@@ -53,8 +53,7 @@ Mirasa/
 │   ├── Proposal Template.{docx,pdf}, BP (Business Plan).{doc,pdf}
 │   └── Academic Report.{docx,pdf}, Academic Presentation.pptx
 │
-├── Meetings/                             # Meeting audio recordings and Persian summaries
-│   ├── Meeting_01_2026-11-20.m4a
+├── Meetings/                             # Persian meeting summaries (audio recordings kept local/gitignored)
 │   └── Meeting_01_Summary.md
 │
 ├── Shared Assets/                        # Mirasa brand identity, UT logos & system diagrams

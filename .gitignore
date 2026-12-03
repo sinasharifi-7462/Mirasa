@@ -25,6 +25,18 @@ ENV/
 # Office Temporary Files
 ~$*
 
+# Audio Files (kept locally, excluded from Git)
+*.m4a
+*.mp3
+*.wav
+*.ogg
+*.aac
+*.flac
+*.opus
+*.wma
+*.aiff
+*.amr
+
 # OS Generated
 .DS_Store
 Thumbs.db
