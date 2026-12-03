@@ -1,313 +1,241 @@
+"""
+Path 2: Time-Domain Regenerative Chatter, Radial Clearance SF & Physical Feed-Mark Ra (Set B).
+
+Outputs:
+  1. path2_chatter_suppression.png — Dual-panel RK4 tool-tip vibration & tungsten core
+     relative stroke verifying SF >= 1.5 against the 0.75 mm (750 um) radial gap.
+  2. path2_surface_roughness.png   — Physical CNMG120408 (r_eps = 0.80 mm, f = 0.16 mm/rev)
+     circular-arc feed-mark bore wall profile and kinematic/chatter Ra calculation.
+"""
+
 import argparse
 import os
 import numpy as np
 import matplotlib.pyplot as plt
 
+from savd_model import (
+    SET_B,
+    compute_feed_mark_profile,
+    pdms_viton_damping_ratio,
+    primary_bar_dynamics,
+    simulate_regenerative_cut,
+)
+
 
 def parse_args():
-    """Parse command-line arguments for realistic time-domain chatter simulation."""
     parser = argparse.ArgumentParser(
-        description="Mirasa SAVD Time-Domain Regenerative Chatter & Surface Finish Simulation"
+        description="Mirasa SAVD Set B Time-Domain Chatter & Physical Surface Roughness Simulation"
     )
-    parser.add_argument("--f1", type=float, default=170.0,
-                        help="Primary boring bar natural frequency [Hz] (default: 170.0)")
-    parser.add_argument("--m1", type=float, default=21.0,
-                        help="Primary equivalent modal mass [kg] (default: 21.0 -> mu ≈ 0.12)")
-    parser.add_argument("--zeta1", type=float, default=0.015,
-                        help="Primary structural damping ratio (default: 0.015)")
-    parser.add_argument("--md", type=float, default=2.5,
-                        help="Tungsten absorber mass [kg] (default: 2.5)")
-    parser.add_argument("--Kf", type=float, default=2000e6,
-                        help="Specific cutting force coefficient [N/m^2] (default: 2000e6)")
     parser.add_argument("--rpm", type=float, default=750.0,
                         help="Spindle speed [RPM] (default: 750.0)")
-    parser.add_argument("--b-cut", type=float, default=1.40,
-                        help="Depth of cut [mm] (default: 1.40)")
-    parser.add_argument("--h0", type=float, default=0.15,
-                        help="Nominal feed per revolution [mm/rev] (default: 0.15)")
-    parser.add_argument("--dt", type=float, default=1e-4,
-                        help="Integration time step [s] (default: 1e-4)")
-    parser.add_argument("--t-total", type=float, default=0.60,
-                        help="Total simulation duration [s] (default: 0.60)")
-    parser.add_argument("--v1-init", type=float, default=0.025,
-                        help="Initial tool-entry velocity disturbance [m/s] (default: 0.025)")
-    parser.add_argument("--detune-pct", type=float, default=3.0,
-                        help="Realistic preload/thermal detuning offset [%%] (default: 3.0)")
-    parser.add_argument("--noise-pct", type=float, default=4.0,
-                        help="Cutting force stochastic chip-load noise [%% of nominal] (default: 4.0)")
-    parser.add_argument("--runout-um", type=float, default=3.0,
-                        help="Spindle 1x RPM radial runout amplitude [um] (default: 3.0)")
-    parser.add_argument("--radial-gap", type=float, default=0.75,
-                        help="Internal cavity radial clearance [mm] (default: 0.75)")
-    parser.add_argument("--target-settling", type=float, default=0.15,
-                        help="Target settling time from Mirasa guidelines [s] (default: 0.15)")
-    parser.add_argument("--safety-factor", type=float, default=1.5,
-                        help="Engineering safety factor for allowable depth of cut (default: 1.5)")
-    parser.add_argument("--seed", type=int, default=42,
-                        help="Random seed for reproducible cutting force noise (default: 42)")
+    parser.add_argument("--b-cut", type=float, default=0.22,
+                        help="Depth of cut [mm] (default: 0.22)")
+    parser.add_argument("--t-total", type=float, default=1.4,
+                        help="Total simulation time [s] (default: 1.4)")
+    parser.add_argument("--detune-pct", type=float, default=SET_B.detune_tol_pct,
+                        help="Viton hysteresis + preload detuning [%%] (default: 4.0)")
+    parser.add_argument("--temp-c", type=float, default=SET_B.temp_nom_c,
+                        help="Operating PDMS temperature [C] (default: 40.0)")
+    parser.add_argument("--safety-factor", type=float, default=SET_B.safety_factor,
+                        help="Design safety factor on 0.75 mm radial gap (default: 1.5)")
     parser.add_argument("--output-dir", type=str,
                         default=os.path.dirname(os.path.abspath(__file__)),
                         help="Directory to save output plots")
     return parser.parse_args()
 
 
-def den_hartog_tuning(w1, m1, md, detune_pct=0.0):
-    """Compute Den Hartog optimal TMD parameters with optional realistic detuning offset."""
-    mu = md / m1
-    f_opt_ratio = 1.0 / (1.0 + mu)
-    zeta_opt = np.sqrt((3.0 * mu) / (8.0 * (1.0 + mu) ** 3))
-    wd_opt = f_opt_ratio * w1 * (1.0 + detune_pct / 100.0)
-    kd_opt = md * (wd_opt ** 2)
-    cd_opt = 2.0 * zeta_opt * md * wd_opt
-    return mu, zeta_opt, kd_opt, cd_opt
-
-
-def simulate_cut(N_steps, delay_steps, dt, m1, k1, c1, md, kd, cd,
-                 Kf, b_cut_m, h0_m, v1_init, rpm, force_noise,
-                 runout_m, radial_gap_m, with_mirasa=True):
-    """
-    Simulate 2-DOF (or 1-DOF) regenerative turning using 4th-order Runge-Kutta.
-    Includes non-linear tool-workpiece separation (h < 0), chip-load noise,
-    spindle 1x runout, and internal cavity radial wall contact guard.
-    """
-    x1 = np.zeros(N_steps)
-    v1 = np.zeros(N_steps)
-    xd = np.zeros(N_steps)
-    vd = np.zeros(N_steps)
-
-    v1[0] = v1_init
-    omega_spindle = 2.0 * np.pi * (rpm / 60.0)
-    k_wall = 50.0 * k1  # Stiff cavity wall contact if radial gap is exceeded
-
-    def derivatives(curr_x1, curr_v1, curr_xd, curr_vd, x1_delayed, step_idx, t_curr):
-        runout_term = runout_m * np.sin(omega_spindle * t_curr)
-        h_inst = h0_m + runout_term - curr_x1 + x1_delayed
-        if h_inst > 0.0:
-            F_cut = Kf * b_cut_m * h_inst + force_noise[step_idx]
-            F_cut = max(F_cut, 0.0)
-        else:
-            F_cut = 0.0
-
-        if with_mirasa:
-            rel_x = curr_xd - curr_x1
-            f_absorber = kd * rel_x + cd * (curr_vd - curr_v1)
-            if abs(rel_x) > radial_gap_m:
-                excess = abs(rel_x) - radial_gap_m
-                f_absorber += np.sign(rel_x) * k_wall * excess
-            a1 = (F_cut - c1 * curr_v1 - k1 * curr_x1 + f_absorber) / m1
-            ad = (-f_absorber) / md
-        else:
-            a1 = (F_cut - c1 * curr_v1 - k1 * curr_x1) / m1
-            ad = 0.0
-
-        return curr_v1, a1, curr_vd, ad
-
-    for i in range(N_steps - 1):
-        t_i = i * dt
-        x1_del = x1[i - delay_steps] if i >= delay_steps else 0.0
-        x1_del_next = x1[i + 1 - delay_steps] if (i + 1) >= delay_steps else 0.0
-        x1_del_mid = 0.5 * (x1_del + x1_del_next)
-
-        k1_x1, k1_v1, k1_xd, k1_vd = derivatives(x1[i], v1[i], xd[i], vd[i], x1_del, i, t_i)
-
-        k2_x1, k2_v1, k2_xd, k2_vd = derivatives(
-            x1[i] + 0.5 * dt * k1_x1, v1[i] + 0.5 * dt * k1_v1,
-            xd[i] + 0.5 * dt * k1_xd, vd[i] + 0.5 * dt * k1_vd,
-            x1_del_mid, i, t_i + 0.5 * dt
-        )
-
-        k3_x1, k3_v1, k3_xd, k3_vd = derivatives(
-            x1[i] + 0.5 * dt * k2_x1, v1[i] + 0.5 * dt * k2_v1,
-            xd[i] + 0.5 * dt * k2_xd, vd[i] + 0.5 * dt * k2_vd,
-            x1_del_mid, i, t_i + 0.5 * dt
-        )
-
-        k4_x1, k4_v1, k4_xd, k4_vd = derivatives(
-            x1[i] + dt * k3_x1, v1[i] + dt * k3_v1,
-            xd[i] + dt * k3_xd, vd[i] + dt * k3_vd,
-            x1_del_next, i + 1, t_i + dt
-        )
-
-        x1[i + 1] = x1[i] + (dt / 6.0) * (k1_x1 + 2.0 * k2_x1 + 2.0 * k3_x1 + k4_x1)
-        v1[i + 1] = v1[i] + (dt / 6.0) * (k1_v1 + 2.0 * k2_v1 + 2.0 * k3_v1 + k4_v1)
-        xd[i + 1] = xd[i] + (dt / 6.0) * (k1_xd + 2.0 * k2_xd + 2.0 * k3_xd + k4_xd)
-        vd[i + 1] = vd[i] + (dt / 6.0) * (k1_vd + 2.0 * k2_vd + 2.0 * k3_vd + k4_vd)
-
-    max_rel_disp_um = np.max(np.abs(xd - x1)) * 1e6 if with_mirasa else 0.0
-    return x1 * 1e6, max_rel_disp_um
-
-
-def estimate_settling_time(t, vib_signal, threshold_um):
-    """Estimate the time [s] after which vibration amplitude stays below threshold_um."""
-    exceed_idx = np.where(np.abs(vib_signal) > threshold_um)[0]
-    if len(exceed_idx) == 0:
+def estimate_settling_time(t: np.ndarray, signal_um: np.ndarray, threshold_um: float) -> float:
+    exceed = np.where(np.abs(signal_um) > threshold_um)[0]
+    if len(exceed) == 0:
         return 0.0
-    last_idx = exceed_idx[-1]
-    return t[min(last_idx + 1, len(t) - 1)]
+    return float(t[min(int(exceed[-1]) + 1, len(t) - 1)])
 
 
-def plot_time_domain(t, vib_undamped, vib_mirasa, rms_undamped, rms_mirasa,
-                     rms_reduction, settling_time, rpm, b_cut_mm, detune_pct, output_dir):
-    """Generate and save the time-domain chatter suppression plot."""
-    fig, ax = plt.subplots(figsize=(10.5, 5.6), dpi=300)
+def plot_time_domain(t, vib_std, vib_mir, stroke_mir, rms_std, rms_mir,
+                     rms_red, settling_time, max_stroke, clearance_sf,
+                     rpm, b_cut_mm, detune_pct, temp_c, safety_factor, output_dir):
+    """Save time-domain vibration suppression + radial wall clearance SF plot."""
+    fig, (ax1, ax2) = plt.subplots(
+        2, 1, figsize=(10.5, 6.4), dpi=300, sharex=True,
+        gridspec_kw={"height_ratios": [1.85, 1.0]}
+    )
 
-    ax.plot(t, vib_undamped, color='#D9534F', linewidth=1.3, alpha=0.85,
-            label=f'Standard Boring Bar — Unstable Chatter (RMS: {rms_undamped:.1f} µm)')
-    ax.plot(t, vib_mirasa, color='#005A9C', linewidth=2.0,
-            label=f'Mirasa Tunable Damper (±{detune_pct:g}% Detune + Noise, RMS: {rms_mirasa:.1f} µm)')
+    ax1.plot(t, vib_std, color="#D9534F", linewidth=1.25, alpha=0.85,
+             label=f"Standard Boring Bar — Unstable Chatter (RMS: {rms_std:.1f} µm)")
+    ax1.plot(t, vib_mir, color="#005A9C", linewidth=1.9,
+             label=f"Mirasa Set B SAVD (±{detune_pct:g}% Detune, {temp_c:g}°C PDMS | RMS: {rms_mir:.2f} µm)")
 
     t_total = t[-1]
-    marker_t = min(max(settling_time, 0.05), 0.75 * t_total)
-    max_amp = max(np.max(np.abs(vib_undamped)), 20.0)
-    text_x = min(marker_t + 0.08 * t_total, 0.62 * t_total)
+    marker_t = min(max(settling_time, 0.04), 0.75 * t_total)
+    max_amp = max(float(np.max(np.abs(vib_std))), 30.0)
+    ax1.axvline(marker_t, color="#2E7D32", linestyle="--", linewidth=1.5)
+    ax1.annotate(
+        f"Stabilized in {settling_time:.3f} s\n(-{rms_red:.1f}% RMS Vibration)",
+        xy=(marker_t, 0.14 * max_amp),
+        xytext=(marker_t + 0.09 * t_total, max_amp * 0.56),
+        arrowprops=dict(arrowstyle="->", color="#2E7D32", lw=1.9),
+        fontsize=10.5, fontweight="bold", color="#1B5E20",
+        bbox=dict(boxstyle="round,pad=0.38", facecolor="#E8F5E9", edgecolor="#2E7D32"),
+    )
 
-    ax.axvline(marker_t, color='#2E7D32', linestyle='--', linewidth=1.5)
-    ax.annotate(f'Chatter Stabilized in {marker_t:.2f} s\n(-{rms_reduction:.0f}% RMS Vibration)',
-                xy=(marker_t, 0.12 * max_amp), xytext=(text_x, max_amp * 0.55),
-                arrowprops=dict(arrowstyle='->', color='#2E7D32', lw=2),
-                fontsize=11, fontweight='bold', color='#1B5E20',
-                bbox=dict(boxstyle='round,pad=0.4', facecolor='#E8F5E9', edgecolor='#2E7D32'))
+    ax1.set_title(
+        f"Set B Time-Domain Chatter Cut ({rpm:g} RPM, b = {b_cut_mm:g} mm, m_d = {SET_B.md_kg:.3f} kg, ζ1 = {SET_B.zeta1:.3f})",
+        fontsize=12.5, fontweight="bold", pad=12, color="#1A1A1A",
+    )
+    ax1.set_ylabel("Tool-Tip Vibration [µm]", fontsize=11, fontweight="bold", color="#333333")
+    ax1.grid(True, linestyle=":", alpha=0.6, color="#BBBBBB")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.legend(frameon=True, facecolor="white", edgecolor="#E0E0E0", fontsize=9.2, loc="upper left")
 
-    ax.set_title(f'Realistic Cut Simulation ({rpm:g} RPM, {b_cut_mm:g} mm DoC): Time-Domain Chatter Suppression',
-                 fontsize=13, fontweight='bold', pad=15, color='#1A1A1A')
-    ax.set_xlabel('Cutting Time [seconds]', fontsize=12, fontweight='bold', color='#333333')
-    ax.set_ylabel('Dynamic Tool-Tip Vibration [µm]', fontsize=12, fontweight='bold', color='#333333')
-    ax.set_xlim(0, t_total)
-    ax.grid(True, linestyle=':', alpha=0.6, color='#BBBBBB')
-    ax.spines['top'].set_visible(False)
-    ax.spines['right'].set_visible(False)
-    ax.legend(frameon=True, facecolor='white', edgecolor='#E0E0E0', fontsize=10, loc='upper left')
+    # Bottom panel: Relative core stroke inside 0.75 mm radial clearance
+    gap_um = SET_B.radial_gap_mm * 1000.0
+    rated_um = gap_um / safety_factor
+    ax2.axhspan(-rated_um, rated_um, color="#E8F5E9", alpha=0.55,
+                label=f"SF ≥ {safety_factor:g} Safe Stroke Envelope (±{rated_um:.0f} µm)")
+    ax2.axhline(gap_um, color="#D9534F", linestyle="--", linewidth=1.4,
+                label=f"Physical Stepped-Bore Wall (±{gap_um:.0f} µm = {SET_B.radial_gap_mm:g} mm)")
+    ax2.axhline(-gap_um, color="#D9534F", linestyle="--", linewidth=1.4)
+    ax2.axhline(rated_um, color="#2E7D32", linestyle=":", linewidth=1.3)
+    ax2.axhline(-rated_um, color="#2E7D32", linestyle=":", linewidth=1.3)
+    ax2.plot(t, stroke_mir, color="#005A9C", linewidth=1.5,
+             label=f"W-Ni-Fe Core Relative Stroke (Peak: {max_stroke:.1f} µm, Clearance SF = {clearance_sf:.1f}×)")
+
+    ax2.set_xlabel("Cutting Time [seconds]", fontsize=11.5, fontweight="bold", color="#333333")
+    ax2.set_ylabel("Core Stroke [µm]", fontsize=11, fontweight="bold", color="#333333")
+    ax2.set_xlim(0.0, t_total)
+    ax2.set_ylim(-gap_um * 1.18, gap_um * 1.18)
+    ax2.grid(True, linestyle=":", alpha=0.6, color="#BBBBBB")
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.legend(frameon=True, facecolor="white", edgecolor="#E0E0E0", fontsize=8.4, loc="upper right", ncol=2)
 
     plt.tight_layout()
-    time_path = os.path.join(output_dir, 'path2_chatter_suppression.png')
-    plt.savefig(time_path, dpi=300)
+    out_path = os.path.join(output_dir, "path2_chatter_suppression.png")
+    plt.savefig(out_path, dpi=300)
     plt.close()
-    return time_path
+    return out_path
 
 
-def plot_surface_finish(t, vib_undamped, vib_mirasa, rpm, output_dir):
-    """Generate and save the machined bore wall surface roughness comparison."""
-    t_total = t[-1]
-    t_start = max(0.0, t_total - 0.18)
-    t_end = max(t_start + 0.02, t_total - 0.08)
-    zoom_mask = (t >= t_start) & (t <= t_end)
-    t_zoom = (t[zoom_mask] - t_start) * 1000.0  # [ms]
+def plot_surface_roughness(z_mm, prof_std, ra_std, prof_mir, ra_mir, ra_kin, output_dir):
+    """Save physical CNMG120408 circular-arc feed-mark bore wall roughness comparison."""
+    y_min = min(float(np.min(prof_std)), float(np.min(prof_mir))) * 1.15
+    y_max = max(float(np.max(prof_std)), float(np.max(prof_mir))) * 1.15
 
-    scallop = 1.2 * np.sin(2.0 * np.pi * (rpm / 60.0) * t[zoom_mask] * 12.0)
-    surf_undamped = vib_undamped[zoom_mask] + scallop
-    surf_mirasa = vib_mirasa[zoom_mask] + scallop
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10.2, 6.0), dpi=300, sharex=True)
 
-    ra_undamped = np.mean(np.abs(surf_undamped - np.mean(surf_undamped)))
-    ra_mirasa = np.mean(np.abs(surf_mirasa - np.mean(surf_mirasa)))
-
-    y_min = min(np.min(surf_undamped), np.min(surf_mirasa)) * 1.15
-    y_max = max(np.max(surf_undamped), np.max(surf_mirasa)) * 1.15
-
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 5.8), dpi=300, sharex=True)
-
-    ax1.plot(t_zoom, surf_undamped, color='#D9534F', linewidth=1.8)
-    ax1.fill_between(t_zoom, y_min, surf_undamped, color='#D9534F', alpha=0.15)
-    ax1.set_title(f'Standard Boring Bar Surface Profile — Severe Chatter Marks (Est. Ra ≈ {ra_undamped:.1f} µm — Part Rejected)',
-                  fontsize=11.5, fontweight='bold', color='#B52B27', loc='left')
-    ax1.set_ylabel('Surface Height [µm]', fontsize=10.5, fontweight='bold', color='#333333')
+    ax1.plot(z_mm, prof_std, color="#D9534F", linewidth=1.8)
+    ax1.fill_between(z_mm, y_min, prof_std, color="#D9534F", alpha=0.15)
+    ax1.set_title(
+        f"Standard Boring Bar Bore Profile — Chatter Wave Modulation (Physical Ra = {ra_std:.1f} µm — Rejected)",
+        fontsize=11.3, fontweight="bold", color="#B52B27", loc="left",
+    )
+    ax1.set_ylabel("Surface Height [µm]", fontsize=10.5, fontweight="bold", color="#333333")
     ax1.set_ylim(y_min, y_max)
-    ax1.grid(True, linestyle=':', alpha=0.6)
-    ax1.spines['top'].set_visible(False)
-    ax1.spines['right'].set_visible(False)
+    ax1.grid(True, linestyle=":", alpha=0.6)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
 
-    ax2.plot(t_zoom, surf_mirasa, color='#005A9C', linewidth=2.0)
-    ax2.fill_between(t_zoom, y_min, surf_mirasa, color='#005A9C', alpha=0.15)
-    ax2.set_title(f'Mirasa Tunable Damper Surface Profile — Controlled Finish (Est. Ra ≈ {ra_mirasa:.1f} µm — Spec Passed)',
-                  fontsize=11.5, fontweight='bold', color='#005A9C', loc='left')
-    ax2.set_xlabel('Cutting Window [milliseconds]', fontsize=11.5, fontweight='bold', color='#333333')
-    ax2.set_ylabel('Surface Height [µm]', fontsize=10.5, fontweight='bold', color='#333333')
+    ax2.plot(z_mm, prof_mir, color="#005A9C", linewidth=2.0)
+    ax2.fill_between(z_mm, y_min, prof_mir, color="#005A9C", alpha=0.15)
+    ax2.set_title(
+        f"Mirasa Set B Bore Profile — CNMG120408 Feed Scallops (Physical Ra = {ra_mir:.2f} µm vs Kinematic {ra_kin:.2f} µm)",
+        fontsize=11.3, fontweight="bold", color="#005A9C", loc="left",
+    )
+    ax2.set_xlabel(
+        f"Axial Bore Wall Position z [mm]  (CNMG120408: r_ε = {SET_B.insert_nose_radius_mm:g} mm, f = {SET_B.feed_mm_rev:g} mm/rev)",
+        fontsize=11, fontweight="bold", color="#333333",
+    )
+    ax2.set_ylabel("Surface Height [µm]", fontsize=10.5, fontweight="bold", color="#333333")
     ax2.set_ylim(y_min, y_max)
-    ax2.grid(True, linestyle=':', alpha=0.6)
-    ax2.spines['top'].set_visible(False)
-    ax2.spines['right'].set_visible(False)
+    ax2.set_xlim(z_mm[0], z_mm[-1])
+    ax2.grid(True, linestyle=":", alpha=0.6)
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
 
-    plt.suptitle('Workpiece Wall Quality Comparison (Identical Vertical Scale)',
-                 fontsize=13.5, fontweight='bold', y=0.98, color='#1A1A1A')
+    # Inset zoom showing crisp CNMG120408 feed scallops at ±6 um scale
+    ax_in = ax2.inset_axes([0.52, 0.42, 0.45, 0.48])
+    in_mask = (z_mm >= 0.48) & (z_mm <= 1.12)
+    ax_in.plot(z_mm[in_mask], prof_mir[in_mask], color="#005A9C", linewidth=1.7)
+    ax_in.fill_between(z_mm[in_mask], -5.0, prof_mir[in_mask], color="#005A9C", alpha=0.14)
+    ax_in.set_xlim(0.48, 1.12)
+    ax_in.set_ylim(-5.0, 5.5)
+    ax_in.set_title("Zoom (±5 µm): CNMG120408 Scallops (f=0.16 mm)", fontsize=8.5, fontweight="bold", color="#004070")
+    ax_in.tick_params(labelsize=7.5)
+    ax_in.grid(True, linestyle=":", alpha=0.55)
+
+    ax2.text(
+        0.02, 0.72,
+        f"Theoretical Kinematic Limit: Ra_kin = f² / (18√3·r_ε) = {ra_kin:.2f} µm\n"
+        f"Simulated Mirasa Finish (incl. chip noise + runout): Ra = {ra_mir:.2f} µm",
+        transform=ax2.transAxes, fontsize=8.8, fontweight="bold", color="#004070",
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#EBF3FA", edgecolor="#005A9C", alpha=0.92),
+    )
+
+    plt.suptitle(
+        "Physical Machined Bore Wall Profile & Surface Roughness (Identical Vertical Scale)",
+        fontsize=13, fontweight="bold", y=0.98, color="#1A1A1A",
+    )
     plt.tight_layout()
-    surf_path = os.path.join(output_dir, 'path2_surface_roughness.png')
-    plt.savefig(surf_path, dpi=300)
+    out_path = os.path.join(output_dir, "path2_surface_roughness.png")
+    plt.savefig(out_path, dpi=300)
     plt.close()
-    return surf_path
+    return out_path
 
 
 def main():
     args = parse_args()
     os.makedirs(args.output_dir, exist_ok=True)
-    rng = np.random.default_rng(args.seed)
 
-    w1 = 2.0 * np.pi * args.f1
-    k1 = args.m1 * (w1 ** 2)
-    c1 = 2.0 * args.zeta1 * args.m1 * w1
+    f1, _, _, _, md_eff, mu = primary_bar_dynamics()
+    zeta_d = pdms_viton_damping_ratio(args.temp_c)
 
-    mu, zeta_opt, kd_detuned, cd_detuned = den_hartog_tuning(
-        w1, args.m1, args.md, detune_pct=args.detune_pct
+    t, vib_std, _ = simulate_regenerative_cut(
+        rpm=args.rpm, b_cut_mm=args.b_cut, t_total=args.t_total,
+        detune_pct=args.detune_pct, temp_c=args.temp_c, with_mirasa=False
+    )
+    _, vib_mir, stroke_mir = simulate_regenerative_cut(
+        rpm=args.rpm, b_cut_mm=args.b_cut, t_total=args.t_total,
+        detune_pct=args.detune_pct, temp_c=args.temp_c, with_mirasa=True
     )
 
-    b_cut_m = args.b_cut * 1e-3
-    h0_m = args.h0 * 1e-3
-    runout_m = args.runout_um * 1e-6
-    radial_gap_m = args.radial_gap * 1e-3
-    tau = 60.0 / args.rpm
+    steady_idx = int(0.55 * len(t))
+    rms_std = float(np.sqrt(np.mean(vib_std[steady_idx:] ** 2)))
+    rms_mir = float(np.sqrt(np.mean(vib_mir[steady_idx:] ** 2)))
+    rms_red = (1.0 - rms_mir / rms_std) * 100.0 if rms_std > 0 else 0.0
 
-    N_steps = int(round(args.t_total / args.dt)) + 1
-    delay_steps = int(round(tau / args.dt))
-    t = np.linspace(0.0, args.t_total, N_steps)
+    settle_thresh = max(8.0, 2.5 * rms_mir)
+    settling_time = estimate_settling_time(t, vib_mir, settle_thresh)
+    max_stroke = float(np.max(np.abs(stroke_mir)))
+    gap_um = SET_B.radial_gap_mm * 1000.0
+    clearance_sf = gap_um / max_stroke if max_stroke > 0 else np.inf
 
-    # Realistic band-limited stochastic cutting force noise (chip segmentation)
-    f_nom = args.Kf * b_cut_m * h0_m
-    raw_noise = rng.normal(0.0, (args.noise_pct / 100.0) * f_nom, size=N_steps)
-    kernel = np.ones(5) / 5.0
-    force_noise = np.convolve(raw_noise, kernel, mode='same')
-
-    disp_undamped, _ = simulate_cut(
-        N_steps, delay_steps, args.dt, args.m1, k1, c1, args.md, kd_detuned, cd_detuned,
-        args.Kf, b_cut_m, h0_m, args.v1_init, args.rpm, force_noise,
-        runout_m, radial_gap_m, with_mirasa=False
+    dt = t[1] - t[0]
+    z_mm, prof_std, ra_std, ra_kin = compute_feed_mark_profile(
+        vib_std, dt, args.rpm, args.t_total, n_revs=15
     )
-    disp_mirasa, max_rel_disp_um = simulate_cut(
-        N_steps, delay_steps, args.dt, args.m1, k1, c1, args.md, kd_detuned, cd_detuned,
-        args.Kf, b_cut_m, h0_m, args.v1_init, args.rpm, force_noise,
-        runout_m, radial_gap_m, with_mirasa=True
+    _, prof_mir, ra_mir, _ = compute_feed_mark_profile(
+        vib_mir, dt, args.rpm, args.t_total, n_revs=15
     )
 
-    x_eq_um = (f_nom / k1) * 1e6
-    vib_undamped = disp_undamped - x_eq_um
-    vib_mirasa = disp_mirasa - x_eq_um
-
-    steady_idx = int(0.60 * N_steps)
-    rms_undamped = np.sqrt(np.mean(vib_undamped[steady_idx:] ** 2))
-    rms_mirasa = np.sqrt(np.mean(vib_mirasa[steady_idx:] ** 2))
-    rms_reduction = (1.0 - rms_mirasa / rms_undamped) * 100.0 if rms_undamped > 0 else 0.0
-
-    # Settle threshold accounts for realistic steady-state cutting noise + runout
-    settle_thresh_um = max(12.0, 2.5 * rms_mirasa)
-    settling_time = estimate_settling_time(t, vib_mirasa, threshold_um=settle_thresh_um)
-    radial_gap_um = args.radial_gap * 1000.0
-    clearance_sf = radial_gap_um / max_rel_disp_um if max_rel_disp_um > 0 else np.inf
-
-    print(f"Mass Ratio (mu = md/m1):                   {mu:.3f} | Optimal zeta_opt: {zeta_opt:.3f}")
-    print(f"Steady-State RMS Vibration (Standard Bar): {rms_undamped:.2f} um")
-    print(f"Steady-State RMS Vibration (Mirasa Tool):  {rms_mirasa:.2f} um")
-    print(f"RMS Vibration Suppression:                 {rms_reduction:.1f}%")
-    print(f"Settling Time (< {settle_thresh_um:.1f} um band):          {settling_time:.3f} s (Target: < {args.target_settling:.2f} s)")
-    print(f"Max Absorber Relative Stroke:              {max_rel_disp_um:.2f} um / {radial_gap_um:.0f} um (Clearance SF: {clearance_sf:.1f}x)")
-
-    plt.rcParams['font.sans-serif'] = 'DejaVu Sans'
-    plt.rcParams['axes.edgecolor'] = '#CCCCCC'
-    plt.rcParams['axes.linewidth'] = 0.8
+    plt.rcParams["font.sans-serif"] = "DejaVu Sans"
+    plt.rcParams["axes.edgecolor"] = "#CCCCCC"
+    plt.rcParams["axes.linewidth"] = 0.8
 
     time_path = plot_time_domain(
-        t, vib_undamped, vib_mirasa, rms_undamped, rms_mirasa,
-        rms_reduction, settling_time, args.rpm, args.b_cut, args.detune_pct, args.output_dir
+        t, vib_std, vib_mir, stroke_mir, rms_std, rms_mir, rms_red,
+        settling_time, max_stroke, clearance_sf, args.rpm, args.b_cut,
+        args.detune_pct, args.temp_c, args.safety_factor, args.output_dir
     )
-    surf_path = plot_surface_finish(t, vib_undamped, vib_mirasa, args.rpm, args.output_dir)
+    surf_path = plot_surface_roughness(
+        z_mm, prof_std, ra_std, prof_mir, ra_mir, ra_kin, args.output_dir
+    )
 
-    print(f"Saved charts successfully to:\n  1. {time_path}\n  2. {surf_path}")
+    print(f"Set B Time-Domain: f1={f1:.1f} Hz, md={SET_B.md_kg:.3f} kg, mu={mu:.3f}, zeta_d({args.temp_c:g}C)={zeta_d:.3f}")
+    print(f"Steady RMS: Std={rms_std:.2f} um | Mirasa={rms_mir:.2f} um (-{rms_red:.1f}%)")
+    print(f"Settling (<{settle_thresh:.1f} um): {settling_time:.3f} s | Core Stroke: {max_stroke:.2f}/{gap_um:.0f} um (Clearance SF={clearance_sf:.2f}x >= {args.safety_factor:g}x)")
+    print(f"Physical CNMG120408 Ra: Std={ra_std:.2f} um | Mirasa={ra_mir:.2f} um | Kinematic Limit={ra_kin:.2f} um")
+    print(f"Saved:\n  1. {time_path}\n  2. {surf_path}")
 
 
 if __name__ == "__main__":

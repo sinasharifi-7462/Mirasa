@@ -1,226 +1,268 @@
+"""
+Path 1: Frequency Response Function (FRF) & FFT Harmonic-Filtered Detection (Set B).
+
+Outputs:
+  1. path1_frf_comparison.png — 2-DOF FRF with turret compliance, Viton hysteresis,
+     PDMS thermal drift (20-60 C), and SF = 1.5 rated compliance margin.
+  2. path1_fft_reduction.png  — True FFT spectrum & spindle-harmonic comb-filtering
+     demonstration (replacing the previous bar-chart placeholder).
+"""
+
 import argparse
 import os
 import numpy as np
 import matplotlib.pyplot as plt
 
+from savd_model import (
+    SET_B,
+    analyze_chatter_fft,
+    compute_frf,
+    pdms_viton_damping_ratio,
+    primary_bar_dynamics,
+    sims_optimal_tuning,
+    simulate_regenerative_cut,
+    viton_preload_curves,
+)
+
 
 def parse_args():
-    """Parse command-line arguments for realistic FRF simulation."""
     parser = argparse.ArgumentParser(
-        description="Mirasa SAVD Frequency Response Function (FRF) & Peak Reduction Analysis"
+        description="Mirasa SAVD Set B FRF & FFT Harmonic-Filtering Simulation"
     )
-    parser.add_argument("--f1", type=float, default=170.0,
-                        help="Primary boring bar natural frequency [Hz] (default: 170.0)")
-    parser.add_argument("--m1", type=float, default=21.0,
-                        help="Primary equivalent modal mass [kg] (default: 21.0 -> mu ≈ 0.12)")
-    parser.add_argument("--zeta1", type=float, default=0.015,
-                        help="Primary structural damping ratio (default: 0.015)")
-    parser.add_argument("--md", type=float, default=2.5,
-                        help="Tungsten absorber mass [kg] (default: 2.5)")
-    parser.add_argument("--f-off", type=float, default=105.0,
-                        help="Detuned fixed passive competitor frequency [Hz] (default: 105.0)")
-    parser.add_argument("--detune-pct", type=float, default=3.0,
-                        help="Realistic thermal/preload tuning tolerance [%%] (default: 3.0)")
-    parser.add_argument("--safety-factor", type=float, default=1.5,
-                        help="Engineering safety factor for rated compliance margin (default: 1.5)")
-    parser.add_argument("--freq-min", type=float, default=None,
-                        help="Minimum sweep frequency [Hz] (default: auto)")
-    parser.add_argument("--freq-max", type=float, default=None,
-                        help="Maximum sweep frequency [Hz] (default: auto)")
-    parser.add_argument("--num-points", type=int, default=2000,
-                        help="Number of frequency sweep points (default: 2000)")
-    parser.add_argument("--bar-diameter", type=float, default=80.0,
-                        help="Boring bar outer diameter [mm] for plot titles (default: 80.0)")
-    parser.add_argument("--ld-ratio", type=float, default=8.0,
-                        help="Boring bar overhang L/D ratio for plot titles (default: 8.0)")
+    parser.add_argument("--rpm", type=float, default=750.0,
+                        help="Spindle speed for FFT cutting spectrum [RPM] (default: 750.0)")
+    parser.add_argument("--b-cut", type=float, default=0.22,
+                        help="Depth of cut for FFT cutting simulation [mm] (default: 0.22)")
+    parser.add_argument("--f-off", type=float, default=175.0,
+                        help="Detuned fixed passive competitor frequency [Hz] (default: 175.0)")
+    parser.add_argument("--safety-factor", type=float, default=SET_B.safety_factor,
+                        help="Engineering safety factor (default: 1.5)")
     parser.add_argument("--output-dir", type=str,
                         default=os.path.dirname(os.path.abspath(__file__)),
                         help="Directory to save output plots")
     return parser.parse_args()
 
 
-def den_hartog_tuning(w1, m1, md):
-    """Compute Den Hartog optimal TMD parameters for a lightly damped primary system."""
-    mu = md / m1
-    f_opt_ratio = 1.0 / (1.0 + mu)
-    zeta_opt = np.sqrt((3.0 * mu) / (8.0 * (1.0 + mu) ** 3))
-    wd_opt = f_opt_ratio * w1
-    kd_opt = md * (wd_opt ** 2)
-    cd_opt = 2.0 * zeta_opt * md * wd_opt
-    return mu, f_opt_ratio, zeta_opt, wd_opt, kd_opt, cd_opt
-
-
-def compute_frf(omegas, m1, k1, c1, md=0.0, kd=0.0, cd=0.0):
-    """Compute vectorized dynamic compliance |X1 / F1| in [um / N] for 1-DOF or 2-DOF TMD system."""
-    if md <= 0.0:
-        H11 = 1.0 / (-omegas ** 2 * m1 + 1j * omegas * c1 + k1)
-    else:
-        Z11 = -omegas ** 2 * m1 + 1j * omegas * (c1 + cd) + (k1 + kd)
-        Z12 = -1j * omegas * cd - kd
-        Z22 = -omegas ** 2 * md + 1j * omegas * cd + kd
-        detZ = Z11 * Z22 - Z12 ** 2
-        H11 = Z22 / detZ
-    return np.abs(H11) * 1e6
-
-
-def plot_frf_comparison(freqs, H_undamped, H_competitor, H_mirasa_nom,
-                        H_mirasa_low, H_mirasa_high, f1, detune_pct,
-                        bar_diameter, ld_ratio, output_dir):
-    """Generate and save the FRF comparison plot with realistic tuning tolerance band."""
-    peak_undamped = np.max(H_undamped)
-    peak_competitor = np.max(H_competitor)
-    peak_mirasa_worst = max(np.max(H_mirasa_nom), np.max(H_mirasa_low), np.max(H_mirasa_high))
+def plot_frf_comparison(freqs, H_undamped, H_fixed, H_mirasa_nom,
+                        H_mirasa_low, H_mirasa_high, H_rated,
+                        f1, fd_sims, output_dir):
+    """Save 2-DOF FRF comparison including thermal/hysteresis envelope and SF margin."""
+    peak_undamped = float(np.max(H_undamped))
+    peak_fixed = float(np.max(H_fixed))
+    peak_mirasa_worst = float(np.max(H_mirasa_high))
+    peak_mirasa_nom = float(np.max(H_mirasa_nom))
     reduction_pct = (1.0 - peak_mirasa_worst / peak_undamped) * 100.0
 
-    freq_min, freq_max = freqs[0], freqs[-1]
-    mirasa_at_f1 = np.interp(f1, freqs, H_mirasa_nom)
+    fig, ax = plt.subplots(figsize=(10.5, 5.8), dpi=300)
 
-    if f1 + 0.30 * (freq_max - freq_min) <= freq_max:
-        text_x = f1 + 0.12 * (freq_max - freq_min)
-    else:
-        text_x = f1 - 0.35 * (freq_max - freq_min)
+    ax.plot(freqs, H_undamped, color="#D9534F", linestyle="--", linewidth=2.2,
+            label=f"Standard Bar (No Damper, Turret-Compliant {f1:.0f} Hz | Peak: {peak_undamped:.2f} µm/N)")
+    ax.plot(freqs, H_fixed, color="#F0AD4E", linestyle="-.", linewidth=2.2,
+            label=f"Fixed Passive Competitor (Detuned @ 175 Hz | Peak: {peak_fixed:.2f} µm/N)")
+    ax.fill_between(freqs, H_mirasa_low, H_mirasa_high, color="#005A9C", alpha=0.18,
+                    label=f"Mirasa Envelope (±{SET_B.detune_tol_pct:g}% Viton Hysteresis & 20–60°C PDMS)")
+    ax.plot(freqs, H_mirasa_nom, color="#005A9C", linestyle="-", linewidth=2.8,
+            label=f"Mirasa Set B Sims-Tuned ({fd_sims:.1f} Hz @ 40°C | Nom: {peak_mirasa_nom:.2f}, Worst: {peak_mirasa_worst:.2f} µm/N)")
+    ax.plot(freqs, H_rated, color="#2E7D32", linestyle=":", linewidth=2.0,
+            label=f"Mirasa Rated Design Limit (SF = {SET_B.safety_factor:g}x Worst-Case: {np.max(H_rated):.2f} µm/N)")
 
-    fig, ax = plt.subplots(figsize=(10, 5.6), dpi=300)
+    mirasa_at_f1 = float(np.interp(f1, freqs, H_mirasa_nom))
+    ax.annotate(
+        f"-{reduction_pct:.1f}% Worst-Case Peak\n(m_d = {SET_B.md_kg:.3f} kg, L/D = {SET_B.ld_ratio:g})",
+        xy=(f1, mirasa_at_f1),
+        xytext=(f1 + 26.0, peak_undamped * 0.62),
+        arrowprops=dict(arrowstyle="->", color="#005A9C", lw=2.0),
+        fontsize=10.5, fontweight="bold", color="#005A9C",
+        bbox=dict(boxstyle="round,pad=0.4", facecolor="#EBF3FA", edgecolor="#005A9C"),
+    )
 
-    ax.plot(freqs, H_undamped, color='#D9534F', linestyle='--', linewidth=2.2,
-            label=f'Standard Boring Bar (Peak: {peak_undamped:.2f} µm/N)')
-    ax.plot(freqs, H_competitor, color='#F0AD4E', linestyle='-.', linewidth=2.2,
-            label=f'Fixed Passive Damper - Detuned (Peak: {peak_competitor:.2f} µm/N)')
-
-    H_band_min = np.minimum(H_mirasa_nom, np.minimum(H_mirasa_low, H_mirasa_high))
-    H_band_max = np.maximum(H_mirasa_nom, np.maximum(H_mirasa_low, H_mirasa_high))
-    ax.fill_between(freqs, H_band_min, H_band_max, color='#005A9C', alpha=0.18,
-                    label=f'Mirasa ±{detune_pct:g}% Thermal/Preload Tolerance')
-    ax.plot(freqs, H_mirasa_nom, color='#005A9C', linestyle='-', linewidth=2.8,
-            label=f'Mirasa Tunable Damper (Worst-Case Peak: {peak_mirasa_worst:.2f} µm/N)')
-
-    ax.annotate(f'-{reduction_pct:.0f}% Peak Vibration\n(Incl. ±{detune_pct:g}% Tolerance)',
-                xy=(f1, mirasa_at_f1), xytext=(text_x, peak_undamped * 0.62),
-                arrowprops=dict(arrowstyle='->', color='#005A9C', lw=2),
-                fontsize=10.5, fontweight='bold', color='#005A9C',
-                bbox=dict(boxstyle='round,pad=0.4', facecolor='#EBF3FA', edgecolor='#005A9C'))
-
-    ax.set_title(f'Frequency Response Function (FRF): {bar_diameter:.0f} mm Boring Bar (L/D = {ld_ratio:g})',
-                 fontsize=14, fontweight='bold', pad=15, color='#1A1A1A')
-    ax.set_xlabel('Excitation Frequency [Hz]', fontsize=12, fontweight='bold', color='#333333')
-    ax.set_ylabel('Dynamic Compliance [µm / N]', fontsize=12, fontweight='bold', color='#333333')
-    ax.set_xlim(freq_min, freq_max)
+    ax.set_title(
+        f"Frequency Response Function (Set B): D={SET_B.bar_diameter_mm:.0f} mm, "
+        f"L={SET_B.total_length_mm:.0f} mm (L/D={SET_B.ld_ratio:g}, Bore Ø{SET_B.bore_diameter_mm:.0f} mm)",
+        fontsize=13, fontweight="bold", pad=14, color="#1A1A1A",
+    )
+    ax.set_xlabel("Excitation Frequency [Hz]", fontsize=12, fontweight="bold", color="#333333")
+    ax.set_ylabel("Dynamic Tip Compliance |H(f)| [µm / N]", fontsize=12, fontweight="bold", color="#333333")
+    ax.set_xlim(freqs[0], freqs[-1])
     ax.set_ylim(0, peak_undamped * 1.15)
-    ax.grid(True, linestyle=':', alpha=0.6, color='#BBBBBB')
-    ax.spines['top'].set_visible(False)
-    ax.spines['right'].set_visible(False)
-    ax.legend(frameon=True, facecolor='white', edgecolor='#E0E0E0', fontsize=9.8, loc='upper left')
+    ax.grid(True, linestyle=":", alpha=0.6, color="#BBBBBB")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.legend(frameon=True, facecolor="white", edgecolor="#E0E0E0", fontsize=8.8, loc="upper left")
 
     plt.tight_layout()
-    frf_path = os.path.join(output_dir, 'path1_frf_comparison.png')
-    plt.savefig(frf_path, dpi=300)
+    out_path = os.path.join(output_dir, "path1_frf_comparison.png")
+    plt.savefig(out_path, dpi=300)
     plt.close()
-    return frf_path
+    return out_path
 
 
-def plot_peak_bar_chart(peak_undamped, peak_competitor, peak_mirasa_worst,
-                        safety_factor, output_dir):
-    """Generate and save peak compliance bar summary with rated safety margin."""
-    fig, ax = plt.subplots(figsize=(7.8, 5), dpi=300)
+def plot_fft_harmonic_filtering(rpm, b_cut_mm, f1, fd_sims, output_dir):
+    """
+    Generate true FFT spectrum & spindle-harmonic comb-filtering diagnostic plot.
+    Panel A: Uncontrolled chatter spectrum vs Mirasa SAVD suppressed spectrum.
+    Panel B: Incipient chatter & Mirasa smart-sensor harmonic comb-filter logic.
+    """
+    dt = 5e-5
+    t_full, vib_std, _ = simulate_regenerative_cut(
+        rpm=rpm, b_cut_mm=b_cut_mm, t_total=0.80, dt=dt, with_mirasa=False
+    )
+    _, vib_mir, _ = simulate_regenerative_cut(
+        rpm=rpm, b_cut_mm=b_cut_mm, t_total=0.80, dt=dt,
+        detune_pct=SET_B.detune_tol_pct, temp_c=SET_B.temp_nom_c, with_mirasa=True
+    )
 
-    peak_mirasa_rated = peak_mirasa_worst * safety_factor
-    categories = [
-        'Standard Bar\n(No Damper)',
-        'Fixed Passive\n(Detuned Setup)',
-        'Mirasa Tool\n(Worst-Case)',
-        f'Mirasa Rated\n(SF = {safety_factor:g}x)'
-    ]
-    peaks = [peak_undamped, peak_competitor, peak_mirasa_worst, peak_mirasa_rated]
-    colors = ['#D9534F', '#F0AD4E', '#005A9C', '#2E7D32']
+    steady_start = int(0.25 * len(t_full))
+    freqs, mag_std, fc_std, amp_std, naive_f_std, _, harm_freqs = analyze_chatter_fft(
+        vib_std[steady_start:], dt, rpm
+    )
+    _, mag_mir, fc_mir, amp_mir, naive_f_mir, naive_amp_mir, _ = analyze_chatter_fft(
+        vib_mir[steady_start:], dt, rpm
+    )
 
-    bars = ax.bar(categories, peaks, color=colors, width=0.52, edgecolor='none')
-    label_offset = 0.025 * peak_undamped
+    # Incipient onset slice (just above b_lim_std=0.094 mm) where 5x gearbox peak (62.5 Hz)
+    # exceeds incipient chatter (~145 Hz) so naive argmax locks on the wrong line
+    _, vib_onset, _ = simulate_regenerative_cut(
+        rpm=rpm, b_cut_mm=0.108, t_total=0.22, dt=dt, v1_init=0.015, with_mirasa=False
+    )
+    onset_slice = slice(int(0.02 / dt), int(0.16 / dt))
+    freqs_on, mag_on, fc_on, amp_on, naive_f_on, naive_amp_on, _ = analyze_chatter_fft(
+        vib_onset[onset_slice], dt, rpm
+    )
 
-    for bar, val in zip(bars, peaks):
-        ax.text(bar.get_x() + bar.get_width() / 2, val + label_offset, f'{val:.2f} µm/N',
-                ha='center', va='bottom', fontsize=10.5, fontweight='bold', color='#222222')
+    # Compute exact M16x1.5 preload screw turn instruction for detected fc
+    turns_grid = np.linspace(0.0, SET_B.max_turns, 400)
+    f_curve, _, _, _ = viton_preload_curves(turns_grid)
+    recommended_turns = float(np.interp(fd_sims, f_curve, turns_grid))
 
-    ax.set_title('Maximum Tool-Tip Deflection Under Cutting Load (With Safety Margin)',
-                 fontsize=12.5, fontweight='bold', pad=15, color='#1A1A1A')
-    ax.set_ylabel('Peak Dynamic Compliance [µm / N]', fontsize=11, fontweight='bold', color='#333333')
-    ax.set_ylim(0, max(peaks) * 1.22)
-    ax.grid(axis='y', linestyle=':', alpha=0.6, color='#BBBBBB')
-    ax.spines['top'].set_visible(False)
-    ax.spines['right'].set_visible(False)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10.5, 7.2), dpi=300, sharex=True)
+
+    # Shade chatter band (100-220 Hz) and spindle comb notches on both panels
+    for ax in (ax1, ax2):
+        ax.axvspan(100.0, 220.0, color="#E8F5E9", alpha=0.45,
+                   label="Chatter Search Band (100–220 Hz)" if ax is ax1 else None)
+        for idx_h, fh in enumerate(harm_freqs):
+            if fh <= 235.0:
+                ax.axvspan(fh - 2.0, fh + 2.0, color="#F0AD4E", alpha=0.22,
+                           label="Spindle Comb Notch (±2 Hz)" if (ax is ax1 and idx_h == 0) else None)
+
+    # Panel 1: Steady-state FFT comparison (log scale)
+    mask = (freqs >= 5.0) & (freqs <= 235.0)
+    mag_std_plot = np.maximum(mag_std[mask], 1e-3)
+    mag_mir_plot = np.maximum(mag_mir[mask], 1e-3)
+    ax1.semilogy(freqs[mask], mag_std_plot, color="#D9534F", linewidth=1.8,
+                 label=f"Standard Bar (Chatter fc={fc_std:.1f} Hz @ {amp_std:.1f} µm)")
+    ax1.semilogy(freqs[mask], mag_mir_plot, color="#005A9C", linewidth=2.0,
+                 label=f"Mirasa Tuned (Band Peak: {amp_mir:.2f} µm, -{(1 - amp_mir / amp_std) * 100:.1f}%)")
+    ax1.scatter([fc_std], [amp_std], color="#B52B27", s=65, zorder=5)
+    ax1.annotate(
+        f"Chatter fc = {fc_std:.1f} Hz (> f1={f1:.0f} Hz)\nSuppressed to {amp_mir:.2f} µm (-{20 * np.log10(amp_std / max(amp_mir, 1e-6)):.1f} dB)",
+        xy=(fc_std, amp_std), xytext=(164.0, 22.0),
+        arrowprops=dict(arrowstyle="->", color="#B52B27", lw=1.8),
+        fontsize=9.2, fontweight="bold", color="#B52B27",
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#FDEDEC", edgecolor="#D9534F"),
+    )
+    ax1.set_title(
+        f"True FFT Spectrum & Spindle-Harmonic Comb Filtering ({rpm:g} RPM = {rpm / 60:.1f} Hz, b = {b_cut_mm:g} mm)",
+        fontsize=12.5, fontweight="bold", pad=12, color="#1A1A1A",
+    )
+    ax1.set_ylabel("FFT Magnitude [µm] (Log)", fontsize=11, fontweight="bold", color="#333333")
+    ax1.set_ylim(0.05, max(amp_std * 18.0, 4000.0))
+    ax1.grid(True, which="both", linestyle=":", alpha=0.55, color="#BBBBBB")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.legend(frameon=True, facecolor="white", edgecolor="#E0E0E0", fontsize=8.3, loc="upper left", ncol=2)
+
+    # Panel 2: Incipient chatter onset — naive argmax false-locks on 5x gearbox line vs Mirasa comb filter
+    mask_on = (freqs_on >= 5.0) & (freqs_on <= 235.0)
+    y_top_on = max(float(np.max(mag_on[mask_on])), 12.0) * 1.55
+    ax2.plot(freqs_on[mask_on], mag_on[mask_on], color="#333333", linewidth=1.7,
+             label="Incipient Chatter Onset Spectrum (b = 0.108 mm, t = 0.02–0.16 s)")
+    ax2.scatter([naive_f_on], [naive_amp_on], color="#E67E22", marker="X", s=95, zorder=6,
+                label=f"Naive argmax Traps on {naive_f_on:.1f} Hz Gearbox Harmonic ({naive_amp_on:.1f} µm)")
+    ax2.scatter([fc_on], [amp_on], color="#2E7D32", s=80, zorder=6,
+                label=f"Filtered Chatter Peak: {fc_on:.1f} Hz -> Guide: {recommended_turns:.2f} Turns ({fd_sims:.1f} Hz)")
+
+    ax2.annotate(
+        f"Naive argmax False Lock\n({naive_f_on:.1f} Hz = 5× Gearbox)",
+        xy=(naive_f_on, naive_amp_on), xytext=(10.0, y_top_on * 0.62),
+        arrowprops=dict(arrowstyle="->", color="#D35400", lw=1.6),
+        fontsize=9.0, fontweight="bold", color="#D35400",
+        bbox=dict(boxstyle="round,pad=0.3", facecolor="#FEF5E7", edgecolor="#E67E22"),
+    )
+    ax2.annotate(
+        f"Comb Filter Isolates fc = {fc_on:.1f} Hz\nLCD Guide: M16×1.5 -> {recommended_turns:.2f} Turns",
+        xy=(fc_on, amp_on), xytext=(fc_on + 15.0, y_top_on * 0.40),
+        arrowprops=dict(arrowstyle="->", color="#2E7D32", lw=1.8),
+        fontsize=9.0, fontweight="bold", color="#1B5E20",
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#E8F5E9", edgecolor="#2E7D32"),
+    )
+    ax2.set_xlabel("Frequency [Hz]", fontsize=11.5, fontweight="bold", color="#333333")
+    ax2.set_ylabel("Onset FFT Amp [µm]", fontsize=11, fontweight="bold", color="#333333")
+    ax2.set_xlim(5.0, 235.0)
+    ax2.set_ylim(0, y_top_on)
+    ax2.grid(True, linestyle=":", alpha=0.6, color="#BBBBBB")
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.legend(frameon=True, facecolor="white", edgecolor="#E0E0E0", fontsize=8.3, loc="upper right")
 
     plt.tight_layout()
-    bar_path = os.path.join(output_dir, 'path1_fft_reduction.png')
-    plt.savefig(bar_path, dpi=300)
+    out_path = os.path.join(output_dir, "path1_fft_reduction.png")
+    plt.savefig(out_path, dpi=300)
     plt.close()
-    return bar_path
+    return out_path, fc_std, amp_std, amp_mir
 
 
 def main():
     args = parse_args()
     os.makedirs(args.output_dir, exist_ok=True)
 
-    w1 = 2.0 * np.pi * args.f1
-    k1 = args.m1 * (w1 ** 2)
-    c1 = 2.0 * args.zeta1 * args.m1 * w1
+    f1, _, k1, c1, md_eff, mu = primary_bar_dynamics()
+    fd_sims, fd_dh, _ = sims_optimal_tuning(f1, mu)
 
-    mu, f_opt_ratio, zeta_opt, wd_opt, kd_opt, cd_opt = den_hartog_tuning(w1, args.m1, args.md)
+    freqs = np.linspace(50.0, 240.0, 3000)
+    H_undamped = np.abs(compute_frf(freqs, SET_B.m1_modal_kg, k1, c1)) * 1e6
+    H_fixed = np.abs(
+        compute_frf(freqs, SET_B.m1_modal_kg, k1, c1, md_eff, args.f_off,
+                    pdms_viton_damping_ratio(SET_B.temp_nom_c))
+    ) * 1e6
 
-    # Realistic thermal/preload detuning bounds (±detune_pct)
-    detune = args.detune_pct / 100.0
-    wd_low = wd_opt * (1.0 - detune)
-    wd_high = wd_opt * (1.0 + detune)
-    kd_low, kd_high = args.md * (wd_low ** 2), args.md * (wd_high ** 2)
-    cd_low = 2.0 * (zeta_opt * 0.90) * args.md * wd_low
-    cd_high = 2.0 * (zeta_opt * 1.10) * args.md * wd_high
+    H_nom = np.abs(
+        compute_frf(freqs, SET_B.m1_modal_kg, k1, c1, md_eff, fd_sims,
+                    pdms_viton_damping_ratio(SET_B.temp_nom_c))
+    ) * 1e6
 
-    # Off-Tuned Fixed Passive Competitor
-    wd_off = 2.0 * np.pi * args.f_off
-    kd_off = args.md * (wd_off ** 2)
-    cd_off = 2.0 * zeta_opt * args.md * wd_off
+    # Envelope over ±4% Viton hysteresis/preload tolerance & 20-60 C PDMS thermal shift
+    h_stack = []
+    for df in (-SET_B.detune_tol_pct / 100.0, 0.0, SET_B.detune_tol_pct / 100.0):
+        for temp in (SET_B.temp_min_c, SET_B.temp_nom_c, SET_B.temp_max_c):
+            h_case = np.abs(
+                compute_frf(freqs, SET_B.m1_modal_kg, k1, c1, md_eff,
+                            fd_sims * (1.0 + df), pdms_viton_damping_ratio(temp))
+            ) * 1e6
+            h_stack.append(h_case)
+    h_arr = np.vstack(h_stack)
+    H_low = np.min(h_arr, axis=0)
+    H_high = np.max(h_arr, axis=0)
+    H_rated = H_high * args.safety_factor
 
-    min_f = min(args.f1, args.f_off)
-    max_f = max(args.f1, args.f_off)
-    freq_min = args.freq_min if args.freq_min is not None else max(10.0, min(80.0, 0.70 * min_f))
-    freq_max = args.freq_max if args.freq_max is not None else max(260.0, 1.45 * max_f)
-    freqs = np.linspace(freq_min, freq_max, args.num_points)
-    omegas = 2.0 * np.pi * freqs
-
-    H_undamped = compute_frf(omegas, args.m1, k1, c1)
-    H_competitor = compute_frf(omegas, args.m1, k1, c1, args.md, kd_off, cd_off)
-    H_mirasa_nom = compute_frf(omegas, args.m1, k1, c1, args.md, kd_opt, cd_opt)
-    H_mirasa_low = compute_frf(omegas, args.m1, k1, c1, args.md, kd_low, cd_low)
-    H_mirasa_high = compute_frf(omegas, args.m1, k1, c1, args.md, kd_high, cd_high)
-
-    peak_undamped = np.max(H_undamped)
-    peak_competitor = np.max(H_competitor)
-    peak_mirasa_nom = np.max(H_mirasa_nom)
-    peak_mirasa_worst = max(peak_mirasa_nom, np.max(H_mirasa_low), np.max(H_mirasa_high))
-    peak_mirasa_rated = peak_mirasa_worst * args.safety_factor
-    reduction_pct = (1.0 - peak_mirasa_worst / peak_undamped) * 100.0
-
-    print(f"Mass Ratio (mu = md/m1):                 {mu:.3f} | Optimal zeta_opt: {zeta_opt:.3f}")
-    print(f"Peak Compliance (Undamped Bar):          {peak_undamped:.3f} um/N")
-    print(f"Peak Compliance (Fixed Competitor):      {peak_competitor:.3f} um/N")
-    print(f"Peak Compliance (Mirasa Nominal):        {peak_mirasa_nom:.3f} um/N")
-    print(f"Peak Compliance (Mirasa ±{args.detune_pct:g}% Worst):    {peak_mirasa_worst:.3f} um/N")
-    print(f"Peak Compliance (Mirasa Rated SF={args.safety_factor:g}x): {peak_mirasa_rated:.3f} um/N")
-    print(f"Worst-Case Resonant Peak Suppression:    {reduction_pct:.1f}%")
-
-    plt.rcParams['font.sans-serif'] = 'DejaVu Sans'
-    plt.rcParams['axes.edgecolor'] = '#CCCCCC'
-    plt.rcParams['axes.linewidth'] = 0.8
+    plt.rcParams["font.sans-serif"] = "DejaVu Sans"
+    plt.rcParams["axes.edgecolor"] = "#CCCCCC"
+    plt.rcParams["axes.linewidth"] = 0.8
 
     frf_path = plot_frf_comparison(
-        freqs, H_undamped, H_competitor, H_mirasa_nom,
-        H_mirasa_low, H_mirasa_high, args.f1, args.detune_pct,
-        args.bar_diameter, args.ld_ratio, args.output_dir
+        freqs, H_undamped, H_fixed, H_nom, H_low, H_high, H_rated,
+        f1, fd_sims, args.output_dir
     )
-    bar_path = plot_peak_bar_chart(
-        peak_undamped, peak_competitor, peak_mirasa_worst,
-        args.safety_factor, args.output_dir
+    fft_path, fc_std, amp_std, amp_mir = plot_fft_harmonic_filtering(
+        args.rpm, args.b_cut, f1, fd_sims, args.output_dir
     )
 
-    print(f"Saved charts successfully to:\n  1. {frf_path}\n  2. {bar_path}")
+    print(f"Set B Modal: m1={SET_B.m1_modal_kg:.2f} kg, md={SET_B.md_kg:.3f} kg (md_eff={md_eff:.3f} kg, mu={mu:.3f})")
+    print(f"Turret-Compliant f1={f1:.1f} Hz (ideal {SET_B.f1_ideal_hz:.1f} Hz), Sims fd={fd_sims:.2f} Hz (DH {fd_dh:.2f} Hz)")
+    print(f"FRF Peaks [um/N]: Std={np.max(H_undamped):.2f} | Fixed={np.max(H_fixed):.2f} | Mirasa Nom={np.max(H_nom):.2f} | Worst={np.max(H_high):.2f} | Rated(SF={args.safety_factor:g})={np.max(H_rated):.2f}")
+    print(f"FFT Chatter Peak ({fc_std:.1f} Hz): Std={amp_std:.2f} um -> Mirasa={amp_mir:.2f} um (-{(1 - amp_mir / amp_std) * 100:.1f}%)")
+    print(f"Saved:\n  1. {frf_path}\n  2. {fft_path}")
 
 
 if __name__ == "__main__":

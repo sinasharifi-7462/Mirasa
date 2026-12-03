@@ -1,43 +1,18 @@
-# Phase 2: Market Analysis, Engineering Design & Request for Funding Brief (RFB)
+# Phase 2: Engineering Models, Cost Research, Simulations & Technical Assumptions
 
 **Startup Name:** **Mirasa (میراسا)**  
-**Status:** In Progress  
 **Instructor:** Prof. Aghil Yousefi-Koma  
 **Team Lead / CEO:** Sina Sharifi (`810603264`) | **CTO:** Amirali Navidi (`810603319`)  
-**Product Focus:** Smart Tunable Vibration-Damped Boring/Turning Bar (SAVD) with Tungsten Core, Viton/FKM Elastomer Springs, PDMS Viscous Oil, Rear Preload Screw & FFT Sensor Guide  
+**Frozen Baseline:** **Dimension Set B (`960 mm` Baseline)** — `D = 80 mm`, `L_total = 960 mm`, `Overhang = 640 mm (L/D = 8)`, `Shank = 320 mm (4D)`, internal bore `Ø48 × 190 mm` (`16 mm` wall), `W-Ni-Fe` core `Ø40 × 132 mm` (`m_d = 2.986 kg` at `18.0 g/cm³`), `121.35 mL` `10,000 cSt` PDMS, and `0.75 mm` radial gap via stepped bore / centering sleeve (`MECH-008`).
 
-*(See [`../Mirasa_Guidelines.md`](../Mirasa_Guidelines.md) for the authoritative Phase 2 engineering baseline, team role matrix, and final `Startup_Sharifi_Ph2.rar` packaging specifications.)*
+*(Authoritative deliverables are packaged in [`../Startup_Sharifi_Ph2/`](../Startup_Sharifi_Ph2/). Course guidelines are stored in [`../00_Guidelines & References/`](../00_Guidelines%20%26%20References/). Cost & pricing reconciliation is documented in [`../COST_CONFLICT_REPORT.md`](../COST_CONFLICT_REPORT.md).)*
 
 ---
 
 ## Directory Contents
 
-- **`CAD/`** — Mechanical engineering section drawings for the $80\text{ mm}$ Mirasa SAVD boring bar:
-  - `SAVD_Longitudinal_Section.jpg` — Full longitudinal cross-section ($900\text{ mm}$ bar, $640\text{ mm}$ overhang, $\text{M}16 \times 1.5$ preload mechanism, rear flange MEMS sensor)
-  - `SAVD_Transverse_Section_AA.jpg` — Transverse Section A-A ($\varnothing 80\text{ mm}$ AISI 4140 housing, $\varnothing 46\text{ mm}$ honed bore, $0.75\text{ mm}$ radial oil gap, $\varnothing 38\text{ mm}$ $\text{W-Ni-Fe}$ core)
-- **`Simulations/`** — Python dynamic analysis scripts and generated figures:
-  - `path1_frequency_analysis.py` (`path1_frf_comparison.png`, `path1_fft_reduction.png`) — 2-DOF FRF & FFT vibration reduction analysis
-  - `path2_time_domain_chatter.py` (`path2_chatter_suppression.png`, `path2_surface_roughness.png`) — RK4 regenerative turning & surface finish simulation
-  - `path3_stability_lobes.py` (`path3_stability_lobes.png`, `path3_operator_tuning_curve.png`) — Stability Lobe Diagram (SLD) & operator preload tuning curve
-- **`Market_Analysis/`** — Market analysis documents & drafts:
-  - `فاز دوم.docx` & `فاز دوم.pdf` — Formal Market Analysis Report (Tahmineh Abouei & Anahita Kakavand)
-  - `Drafts/ph2.{md,docx,pdf}` — Detailed competitor benchmark, technical validation plan, and bottom-up TAM/SAM/SOM draft
-- **`RFB/`** — Request for Funding Brief:
-  - `RFB_SAVD_Phase2_MOCK.docx` — Phase 2 RFB draft document awaiting finalized financial figures
-- **`Cost_Research/`** — Comprehensive Iran & US manufacturing, BOM, and development cost research:
-  - `Data/` — Verified CSV tables and `engineering_assumptions.json`
-  - `Deliverables/` — `Anti_Vibration_Bar_Iran_Cost_Analysis.xlsx`, `Anti_Vibration_Bar_International_Cost_Analysis.xlsx`, `بودجه ساده سه فاز.xlsx`, `فهرست منابع پژوهش.pdf`, and Markdown executive summaries
-  - `Research/` — Domain findings and `Research_Log` evidence files
-  - `Scripts/` — `build_workbooks.py`, `cost_calculations.py`, `presentation.py`, `validate_workbooks.py`
-- **`Startup_Ph2_Guidelines.pdf`** — Official Phase 2 course guidelines
-
----
-
-## Target Delivery Archive (`Startup_Sharifi_Ph2.rar`)
-
-Per [`../Mirasa_Guidelines.md`](../Mirasa_Guidelines.md), the final submission archive will package:
-1. `Market_Analysis/` — Final Market Analysis report (PDF & DOCX) + standardized Team Roles Table
-2. `RFB/` — Final RFB (`RFB-SAVD-1405-02`, PDF & DOCX)
-3. `Financials/` — Consolidated `Financials.xlsx`
-4. `Pitch_Deck/` — Midterm presentation (PPTX & PDF, presenter-labeled slides)
-5. `References/` — Updated Phase 1 RFP aligned with Mirasa SAVD, technical papers, supplier quotes & field notes
+- **`CAD/`** — Conceptual section drawings (`SAVD_Longitudinal_Section.jpg`, `SAVD_Transverse_Section_AA.jpg`) and Set B CAD freeze instructions (`README.md`).
+- **`Simulations/`** — Rebuilt Set B Python dynamic simulations (`savd_model.py`, `path1_frequency_analysis.py`, `path2_time_domain_chatter.py`, `path3_stability_lobes.py`) and generated 300-DPI figures (`path1..3_*.png`) accounting for turret compliance, `zeta1`, Viton hysteresis, thermal PDMS damping, chip noise, `SF >= 1.5`, `N_lobes = 80`, true harmonic-filtered FFT, and physical `CNMG120408` feed-mark `Ra`.
+- **`Ph2_TechnicalComparison-Assumptions.{md,docx,pdf}`** — CPO technical benchmark and engineering assumption/validation analysis (Saghi Asadi).
+- **`Cost_Research/`** — Authoritative Iran & US BOM, manufacturing, and 3-phase financial research (Mohammad Besharat): CSV tables, `engineering_assumptions.json`, Excel workbooks, research logs, and build/validation scripts.
+- **`Archive/`** — Historical Phase 2 working drafts preserved intact (`Market_Analysis_Drafts/فاز دوم.*`, `ph2.*`, and `RFB_Drafts/RFB_SAVD_Phase2_MOCK.docx`).

@@ -15,9 +15,9 @@
 Machining massive flexible axisymmetric components (such as gas/steam turbine rotors, marine drive shafts, and petrochemical vessels with $L/D > 8$) triggers severe regenerative chatter due to low flexural stiffness and shifting modal characteristics. Conventional steady rests (linets) cannot be applied due to stepped profiles, blade slots, internal boring constraints, and rough as-forged outer skins.
 
 **Mirasa** develops a stationary **Smart Tunable Vibration-Damped Boring/Turning Bar (SAVD)** combining:
-1. A high-density **tungsten heavy-alloy absorber core ($\text{W-Ni-Fe}$)** inside a honed AISI 4140 bar cavity ($D = 80\text{ mm}$, $L = 900\text{ mm}$, overhang $640\text{ mm}$).
-2. **Viton/FKM elastomeric spring rings** immersed in **viscous silicone oil ($\text{PDMS}$, $10{,}000\text{ cSt}$)**.
-3. A **rear axial preload screw ($\text{M}16 \times 1.5$)** with a thrust bearing to continuously tune absorber stiffness ($k$) and natural frequency ($130\text{--}210\text{ Hz}$).
+1. A high-density **tungsten heavy-alloy absorber core ($\text{W-Ni-Fe}$, $\varnothing 40 \times 132\text{ mm}$, $m_d = 2.986\text{ kg}$ at $18.0\text{ g/cm}^3$)** inside a honed AISI 4140 bar cavity ($D = 80\text{ mm}$, $L_{\text{total}} = 960\text{ mm}$, overhang $640\text{ mm}$ / $L/D = 8$, shank $320\text{ mm}$ / $4D$, internal bore $\varnothing 48\text{ mm}$ / $16\text{ mm}$ wall).
+2. **Viton/FKM elastomeric spring rings** immersed in **$121.35\text{ mL}$ of viscous silicone oil ($\text{PDMS}$, $10{,}000\text{ cSt}$)** with a **$0.75\text{ mm}$ radial clearance gap** established via a stepped bore / PTFE centering sleeve.
+3. A **rear axial preload screw ($\text{M}16 \times 1.5$)** with a `51102` thrust bearing and $\varnothing 12\text{ mm}$ pushrod (`MECH-014`) to continuously tune absorber stiffness ($k$) and natural frequency ($130\text{--}210\text{ Hz}$).
 4. A **rear-flange industrial accelerometer & FFT guidance display** that directs the operator to the exact tuning setting.
 
 *(Note: See [`Mirasa_Guidelines.md`](./Mirasa_Guidelines.md) for the finalized technical baseline, team roles, and Phase 2 delivery specifications. Phase 1 archival documents reflect the initial active PZT concept prior to the Phase 2 architectural pivot and naming of Mirasa.)*
