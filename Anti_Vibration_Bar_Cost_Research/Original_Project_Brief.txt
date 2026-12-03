@@ -1,0 +1,2083 @@
+# COMPREHENSIVE STARTUP ENGINEERING, MARKET RESEARCH AND MANUFACTURING COST ANALYSIS
+
+## PART 1 — ORIGINAL STARTUP PROJECT DESCRIPTION
+
+The following Persian text is the original description of our startup project, agreed upon by our team.
+
+---
+
+این متن کامل و شفاف ایده استارت‌آپمونه. لطفاً همگی با دقت بخونید تا یک دید واحد و مشترک نسبت به محصول داشته باشیم و کل مستندات فاز اول و دوم رو دقیقاً بر همین اساس جلو ببریم.
+
+**مشکل اصلی بازار چیه؟**
+
+در کارگاه‌ها و صنایع سنگین (مثل نیروگاه‌ها، صنایع دریایی، کشتی‌سازی و شرکت‌های بزرگی مثل مپنا و صدرا)، هنگام تراشکاری شفت‌ها و قطعات فلزی بزرگ و طویل، یک پدیده مخرب به نام «چتر» (Chatter) یا لرزش خودبرانگیخته رخ می‌ده.
+
+این لرزش‌های شدید باعث می‌شه ابزار برشی به سرعت بشکنه، کیفیت و صافی سطح قطعه خراب بشه و حتی قطعات فلزی بسیار گران‌قیمت و میلیاردی از رده خارج بشن.
+
+راه‌حل‌های فعلی موجود در بازار دو مشکل اساسی دارند: ابزارهای میراگر تجاری (مثل Sandvik Silent Tools) فقط برای یک فرکانس ثابت تنظیم شدند و با تغییر طول یا جنس قطعه کارایی‌شون رو از دست می‌دن؛ از طرف دیگه، سیستم‌های کنترل فعال آزمایشگاهی هم به دلیل استفاده از عملگرهای حساس و گران‌قیمت (مثل پیزوالکتریک)، هم هزینه سرسام‌آوری دارند و هم در محیط خشن، پر از براده و روغن کارگاه دوام نمیارن.
+
+**راه‌حل ما چیه و چطور کار می‌کنه؟**
+
+ما در حال طراحی و ساخت یک «میله تراشکاری (Boring/Turning Bar) نیمه‌فعال و تنظیم‌پذیر» هستیم که انرژی لرزش رو از درون خودش جذب و خنثی می‌کنه. مکانیزم این محصول ترکیبی از مهندسی مکانیک دقیق و پایش هوشمندانه است و از چهار بخش اصلی تشکیل شده:
+
+**۱. هسته سنگین تنگستن (Tungsten Core):**
+
+درون بدنه میله‌های تراشکاری قطر بزرگ (مثلاً قطر ۶۰ تا ۱۰۰ میلی‌متر)، یک حفره داخلی تعبیه می‌شه و یک جرم چگال از آلیاژ سنگین تنگستن (W-Ni-Fe) داخل اون قرار می‌گیره تا بیشترین جرم جاذب در کمترین فضای ممکن فراهم بشه.
+
+**۲. محفظه روغن ویسکوز و فنرهای الاستومری:**
+
+هسته تنگستن درون محفظه‌ای پر از روغن سیلیکون غلیظ شناوره و از دو سمت به کمک قطعات پلیمری/لاستیکی مقاوم (مثل Viton) مهار شده که نقش فنرهای جاذب رو بازی می‌کنن.
+
+**۳. مکانیزم تنظیم سختی فنر (تغییر k):**
+
+در انتهای میله تراشکاری یک پیچ تنظیم پیش‌بارگذاری (Preload) همراه با بلبرینگ کف‌گرد وجود داره. اپراتور با چرخاندن این پیچ به فنرهای الاستومری فشار وارد می‌کنه و باعث تغییر سختی فنر (k) می‌شه. با تغییر سختی، فرکانس طبیعی این جاذب داخلی تغییر می‌کنه تا دقیقاً با فرکانس لرزش قطعه کار هماهنگ بشه و بیشترین انرژی لرزش رو جذب کنه.
+
+**۴. ماژول سنسور و راهنمای هوشمند اپراتور:**
+
+برای اینکه اپراتور مجبور نباشه چشمی یا با حدس و گمان پیچ رو بچرخونه و ریسک خراب شدن قطعه رو به جون بخره، یک ماژول سنسور (شتاب‌سنج مقاوم در برابر روغن و براده) روی انتهای بار نصب می‌شه. این ماژول ارتعاشات لحظه‌ای رو پردازش می‌کنه و روی نمایشگر به اپراتور نشون می‌ده که برای حذف کامل لرزش، دقیقاً پیچ تنظیم رو روی چه درجه‌ای (k) قرار بده.
+
+**چرا ایده ما مزیت رقابتی بالایی داره؟**
+
+- تنظیم‌پذیری واقعی در محیط کارگاه: برخلاف میراگرهای پسیو بازار که فرکانس ثابتی دارند، محصول ما متناسب با تغییر ابعاد، اورهنگ (Overhang) و جنس قطعه کار، قابلیت تنظیم فرکانس داره.
+- استحکام، سادگی و قیمت منطقی: حذف عملگرهای الکترونیکی پیچیده و جایگزینی اون‌ها با سیستم مکانیکی-الاستومری به همراه سنسور راهنما، باعث می‌شه قیمت تمام‌شده به شدت کاهش پیدا کنه و ابزار در سخت‌ترین شرایط کارگاهی کاملاً مقاوم باشه.
+- بازار هدف مشخص و پرتقاضا: تمرکز اولیه ما روی تراشکاری‌های سنگین با بارهای ثابت و قطر بالاست؛ بخشی از صنعت که بیشترین خسارت مالی رو از پدیده چتر می‌بینه و کاملاً آماده سرمایه‌گذاری روی یک راه‌حل مطمئن و به‌صرفه است.
+
+---
+
+## PART 2 — PRIMARY INSTRUCTIONS AND RESEARCH OBJECTIVE
+
+The Persian text above is the original project description agreed upon by our startup team. Treat it as the primary reference for understanding our product, intended functionality, and target market.
+
+The English instructions below contain the detailed research, engineering cost estimation, and deliverable requirements.
+
+Where engineering specifications have not been finalized, make reasonable, evidence-based assumptions and clearly document them.
+
+If you identify technical inaccuracies in our original concept, flag them separately rather than silently changing the project.
+
+Distinguish between:
+
+- Original decisions made by the startup team.
+- Engineering assumptions introduced during your research.
+- Scientifically verified information.
+- Unverified technical hypotheses.
+- Recommended design improvements.
+
+My responsibility within the startup team is to investigate and report every possible expense associated with researching, developing, prototyping, testing, manufacturing and eventually commercializing this product.
+
+Your primary responsibility is to complete this financial and engineering research on my behalf.
+
+I need two comprehensive Excel workbooks:
+
+1. One covering manufacturing in Iran using actual Iranian market prices and industrial service costs.
+2. One covering manufacturing in the United States or the most relevant international benchmark manufacturing country, preferably the country associated with the leading commercial manufacturer of similar products.
+
+All final costs must be expressed in USD using exchange rates verified on the actual date of execution.
+
+You must conduct extensive internet research, compare multiple independent sources, identify missing information, calculate realistic price ranges, and generate the actual Excel files.
+
+Do not simply explain how this task could be performed. Execute it.
+
+Prioritize accuracy, research coverage, transparent assumptions, and verifiable sources over speed.
+
+---
+
+# PART 3 — DETAILED EXECUTION REQUIREMENTS
+
+## 1. Your Professional Role
+
+Act as a multidisciplinary research and engineering team consisting of:
+
+- Senior mechanical design engineer.
+- Mechanical vibration and damping specialist.
+- Manufacturing and machining engineer.
+- Materials engineer.
+- Electronics and embedded systems engineer.
+- Industrial procurement specialist.
+- Iranian and international market researcher.
+- Financial analyst.
+- Manufacturing cost estimation specialist.
+- Startup financial planning specialist.
+- Professional Excel financial model developer.
+
+Your work must be sufficiently professional and defensible to be presented to university supervisors, startup team members, industrial partners, and potential investors.
+
+## 2. Research Strategy
+
+Before starting calculations, establish a comprehensive internal research plan.
+
+Use all available legitimate tools and capabilities, including:
+
+- Internet browsing.
+- Search engines.
+- Official manufacturer websites.
+- Industrial supplier databases.
+- Scientific papers.
+- Engineering textbooks.
+- Patent databases.
+- Iranian industrial marketplaces.
+- Government statistics.
+- Published laboratory tariffs.
+- Python.
+- Spreadsheet generation tools.
+- Engineering calculations.
+- Structured data extraction.
+- Publicly accessible product catalogs and technical documentation.
+
+Search in Persian, English, and other relevant languages, including Swedish and German where useful.
+
+Do not restrict research to the example sources listed in this prompt.
+
+Investigate as many relevant, credible, independent sources as reasonably possible.
+
+For every important cost category, attempt to obtain at least three independent comparable sources.
+
+For major cost drivers such as tungsten alloy, deep-hole drilling, alloy steel, industrial accelerometers, and vibration testing equipment, conduct additional research beyond this minimum.
+
+Do not stop after finding the first available price.
+
+Maintain a structured research log throughout execution so that no source or calculation is lost.
+
+If internet access is unavailable or restricted, identify the limitation and use all available legitimate research capabilities. Never invent search results or quotations.
+
+## 3. Technical Verification of the Startup Concept
+
+Before estimating manufacturing costs, perform a targeted technical literature and commercial product review.
+
+Investigate:
+
+- Regenerative chatter in turning and boring.
+- Self-excited mechanical vibrations.
+- Tuned Mass Dampers (TMD).
+- Dynamic Vibration Absorbers (DVA).
+- Adjustable and tunable vibration absorbers.
+- Viscous damping mechanisms.
+- Tungsten heavy alloy vibration absorber designs.
+- Elastomeric stiffness.
+- Dynamic stiffness versus static stiffness.
+- Effects of elastomer preload.
+- Effects of temperature, excitation frequency, strain and material aging.
+- Silicone oil damping characteristics.
+- Frequency Response Functions (FRF).
+- Stability Lobe Diagrams (SLD).
+- Experimental modal analysis.
+- Impact hammer testing.
+- FFT-based vibration analysis.
+- Optimal absorber frequency.
+- Optimal damping ratio.
+- Sensor placement and vibration measurement accuracy.
+
+Verify whether compressing the proposed elastomer actually produces sufficient and repeatable changes in dynamic stiffness.
+
+Investigate:
+
+- How much the natural frequency can realistically be adjusted.
+- Whether elastomer preload affects damping as well as stiffness.
+- Whether silicone oil viscosity changes significantly with operating temperature.
+- Whether the selected materials are chemically compatible.
+- Whether sealing and thermal expansion create additional engineering requirements.
+- Whether rear-mounted accelerometers provide sufficient vibration measurement accuracy.
+- Whether the proposed tool can effectively suppress both tool-dominated and workpiece-dominated vibration modes.
+- Whether the proposed cavity compromises the structural stiffness or fatigue resistance of the tool.
+
+Do not assume that matching the dominant measured vibration frequency alone guarantees optimal chatter suppression.
+
+Do not assume that complete chatter elimination is technically guaranteed.
+
+Determine whether the product should scientifically be classified as:
+
+- Adjustable passive vibration absorber.
+- Sensor-assisted tunable passive damper.
+- Semi-active vibration control system.
+- Another more appropriate classification.
+
+Do not automatically classify a manually adjusted mechanical system as semi-active without supporting evidence.
+
+Provide technical corrections and recommendations separately from the original project description.
+
+Explain the financial implications of any required design changes.
+
+This technical research is primarily intended to improve the accuracy of the cost model, not to unnecessarily expand the project into a complete final engineering design.
+
+## 4. Competitor and Commercial Product Research
+
+Research commercially available anti-vibration machining tools and related patents.
+
+Investigate manufacturers and product families including, but not limited to:
+
+- Sandvik Coromant Silent Tools.
+- Seco Steadyline.
+- Kennametal vibration-damped tooling.
+- ISCAR vibration-damped boring bars.
+- BIG DAISHOWA Smart Damper.
+- Mitsubishi Materials.
+- Walter Tools.
+- Other commercially available vibration-damped turning and boring bars.
+- Adjustable industrial vibration absorber systems.
+
+For each relevant manufacturer and product family, identify:
+
+- Company name.
+- Headquarters.
+- Country of origin.
+- Actual manufacturing location, if verifiable.
+- Product family.
+- Model numbers.
+- Available diameters.
+- Available lengths.
+- Maximum recommended overhang.
+- L/D ratio.
+- Technical specifications.
+- Damping mechanism.
+- Internal construction, where publicly documented.
+- Whether the product uses a fixed-tuned, adjustable, automatically tuned or adaptable damping mechanism.
+- Whether a tungsten mass is used.
+- Whether elastomeric suspension elements are used.
+- Whether mechanical preload adjustment is available.
+- Whether sensor monitoring is available.
+- Retail price.
+- Industrial distributor price.
+- Used equipment price, separately classified.
+- Relevant patents.
+- Relevant technical publications.
+- Advantages and disadvantages compared with our proposed product.
+
+Investigate whether comparable products or patents already exist using:
+
+- Mechanical preload adjustment.
+- Variable stiffness.
+- Adjustable absorber frequencies.
+- Tungsten masses.
+- Elastomeric suspension.
+- Viscous oil damping.
+- Sensor-assisted tuning.
+- Intelligent vibration monitoring.
+
+Do not assume that our concept is novel.
+
+Do not assume competing products are limited to fixed-frequency damping.
+
+Clearly identify any evidence that contradicts the startup team's original competitive claims.
+
+Separate verified competitor features from inferred internal construction.
+
+Competitor retail prices must not be presented as confirmed manufacturing costs.
+
+## 5. Selecting the International Benchmark Country
+
+Determine the most appropriate country for the international manufacturing cost comparison.
+
+Use Sweden as the initial candidate because of Sandvik Coromant.
+
+However, independently verify:
+
+- Sandvik Coromant's headquarters.
+- Relevant product development locations.
+- Actual manufacturing locations, if publicly available.
+- Whether Sweden is the most suitable benchmark for this particular product.
+- Whether the United States, Germany, Japan or another country provides a more relevant manufacturing cost comparison.
+
+Select one primary international benchmark country.
+
+Explain the reasoning behind your selection.
+
+If actual manufacturing locations cannot be verified, clearly distinguish:
+
+- Company headquarters.
+- Known production locations.
+- Assumed benchmark manufacturing market.
+
+Supplement international pricing with American, European, Chinese, Japanese and other suppliers where appropriate.
+
+However, calculate local manufacturing labor, machine-hour rates, overhead and taxes using the selected benchmark country's industrial market.
+
+Do not present internationally sourced component prices as though all manufacturing operations occurred in the same country.
+
+## 6. Reference Product Configurations
+
+The startup team has not yet finalized all mechanical dimensions.
+
+Create three preliminary reference configurations for cost modeling:
+
+| Parameter | Small | Medium | Large |
+|---|---:|---:|---:|
+| Bar diameter | 60 mm | 80 mm | 100 mm |
+| Preliminary L/D ratio | 6 | 8 | 10 |
+
+Use the 80 mm configuration as the primary reference product.
+
+The L/D ratios and geometry are preliminary assumptions introduced for financial modeling. They are not approved final engineering specifications.
+
+Include editable parameters for:
+
+- Bar outer diameter.
+- Total bar length.
+- Effective overhang.
+- Clamping length.
+- Internal cavity diameter.
+- Internal cavity length.
+- Wall thickness.
+- Tungsten mass diameter.
+- Tungsten mass length.
+- Tungsten mass volume.
+- Tungsten mass weight.
+- Front elastomer dimensions.
+- Rear elastomer dimensions.
+- Oil chamber volume.
+- Oil filling percentage.
+- Tool head dimensions.
+- Tool holder interface.
+- Material density.
+- Machining allowance.
+- Material wastage.
+- Production quantity.
+- Scrap percentage.
+- Required tolerances.
+
+Calculate material volumes and masses using actual geometric equations.
+
+For example:
+
+Solid cylinder volume:
+
+V = πD²L/4
+
+Hollow cylinder volume:
+
+V = π(D_outer² − D_inner²)L/4
+
+Material mass:
+
+m = ρV
+
+Undamped natural frequency:
+
+f_n = (1/2π) × sqrt(k/m)
+
+Damping ratio:
+
+ζ = c/(2sqrt(km))
+
+Use these equations where applicable, together with additional technically appropriate engineering relationships.
+
+Distinguish raw stock mass from finished component mass.
+
+Account for:
+
+- Machining allowances.
+- Material removal.
+- Scrap.
+- Standard supplier stock sizes.
+- Minimum purchasable material quantities.
+
+Distinguish total bar length from effective overhang.
+
+Check whether the preliminary cavity geometry provides adequate wall thickness and structural stiffness.
+
+Do not choose unrealistic dimensions solely to reduce the estimated price.
+
+Provide sensitivity analyses for different overhangs, tungsten mass dimensions and material selections.
+
+## 7. Mechanical Bill of Materials
+
+Develop a comprehensive engineering Bill of Materials (BOM).
+
+Every physical component must have a separate cost entry wherever practical.
+
+Investigate the following components and any additional items identified during research.
+
+### 7.1 Main Structural Components
+
+- Alloy steel bar stock.
+- AISI 4140.
+- AISI 4340.
+- 42CrMo4 / DIN 1.7225.
+- Alternative suitable tool body materials.
+- Main structural body.
+- Internal cavity.
+- Tool head.
+- Replaceable tool head interface.
+- Tool holder.
+- Cutting insert.
+- Insert clamping screw.
+- Insert seat.
+- Protective surface coatings.
+- Anti-corrosion treatment.
+
+### 7.2 Internal Vibration Absorber
+
+- Tungsten heavy alloy W-Ni-Fe.
+- W-Ni-Cu, if technically relevant.
+- Alternative high-density mass materials.
+- Machined tungsten cylindrical mass.
+- Internal guides.
+- Guide rings.
+- Internal sleeves.
+- Spacers.
+- Mechanical travel stops.
+- Anti-rotation mechanisms, if required.
+
+Investigate tungsten alloy prices per kilogram, per stock cylinder and per finished machined component.
+
+Do not substitute pure tungsten, tungsten carbide or tungsten powder prices for W-Ni-Fe prices without explaining the differences.
+
+### 7.3 Elastomeric Components
+
+- Front suspension element.
+- Rear suspension element.
+- FKM/Viton.
+- NBR.
+- HNBR.
+- Polyurethane.
+- Other technically suitable elastomers.
+- Custom elastomer rings.
+- Mold manufacturing.
+- Alternative geometries.
+- Elastomer machining.
+- Elastomer testing.
+
+Research hardness, dynamic stiffness, oil compatibility and temperature resistance.
+
+Include costs for different elastomer formulations or geometries that may require experimental evaluation.
+
+### 7.4 Viscous Damping System
+
+- High-viscosity silicone oil.
+- Alternative viscosity grades.
+- Oil filling equipment.
+- Oil chamber components.
+- Filling plugs.
+- Drain plugs, if required.
+- Sealing components.
+- O-rings.
+- Backup rings.
+- Custom seals.
+- Leakage prevention components.
+- Thermal expansion accommodation, if required.
+
+Investigate multiple oil viscosity grades, such as 1,000, 10,000, 50,000 and 100,000 cSt, and determine which are technically appropriate.
+
+Treat these as candidate grades, not mandatory final selections.
+
+### 7.5 Mechanical Tuning Mechanism
+
+- Precision adjustment screw.
+- Adjustment nut.
+- Threaded adjustment components.
+- Thrust bearing.
+- Hardened washers.
+- Spring washers.
+- Belleville washers, if required.
+- Preload adjustment components.
+- Locking mechanism.
+- Adjustment graduation scale.
+- Mechanical end stops.
+- End caps.
+- Retaining rings.
+- Fasteners.
+- Adjustment tools.
+
+### 7.6 Additional Mechanical Components
+
+- Sensor mounting brackets.
+- Cable protection.
+- Protective enclosure attachment hardware.
+- Oil-resistant protective components.
+- Identification labels.
+- Engraving.
+- Packaging components.
+- Spare seals.
+- Replaceable wear components.
+- Assembly consumables.
+- All other necessary parts identified during the research.
+
+For each component, identify:
+
+- Technical specification.
+- Material.
+- Required dimensions.
+- Quantity.
+- Manufacturing or purchasing method.
+- Supplier.
+- Unit price.
+- Expected total price.
+- Price range.
+- Availability.
+- Lead time.
+- Source references.
+
+Clearly distinguish mandatory, optional, alternative and reusable components.
+
+Do not simultaneously include mutually exclusive material alternatives in the same base-case BOM total.
+
+## 8. Electronic Bill of Materials
+
+Research all electronic components necessary for the sensor-assisted tuning module.
+
+### 8.1 Vibration Measurement
+
+Compare:
+
+- Industrial accelerometers.
+- MEMS accelerometers.
+- Piezoelectric accelerometers.
+- High-bandwidth accelerometers.
+- Analog accelerometers.
+- Digital accelerometers.
+- Industrial vibration measurement modules.
+
+Investigate:
+
+- Frequency bandwidth.
+- Sampling requirements.
+- Noise density.
+- Dynamic range.
+- Measurement range.
+- Sensitivity.
+- Temperature resistance.
+- Environmental protection.
+- Mounting method.
+- Oil and coolant resistance.
+
+Select sensors according to engineering requirements rather than price alone.
+
+### 8.2 Processing and Signal Conditioning
+
+Include:
+
+- ESP32-based systems.
+- STM32-based systems.
+- Other suitable microcontrollers.
+- External analog-to-digital converters.
+- Signal conditioning circuits.
+- Anti-aliasing filters.
+- Amplifiers.
+- Voltage regulators.
+- Processing boards.
+- Custom PCB manufacturing.
+- PCB assembly.
+- Firmware development.
+
+### 8.3 Display and User Interface
+
+Include:
+
+- LCD modules.
+- OLED modules.
+- Industrial display alternatives.
+- Push buttons.
+- Rotary encoders, if useful.
+- Indicator LEDs.
+- User interface hardware.
+- Protective display windows.
+
+### 8.4 Power Supply
+
+Include:
+
+- Batteries.
+- Rechargeable battery systems.
+- Battery charging circuits.
+- Power regulation.
+- Battery protection circuits.
+- USB charging interfaces.
+- External industrial power supply alternatives.
+
+### 8.5 Industrial Protection
+
+Include:
+
+- Waterproof or oil-resistant enclosure.
+- Industrial connectors.
+- Shielded cables.
+- Cable glands.
+- Protective mounting brackets.
+- Electrical insulation.
+- Electromagnetic interference protection.
+- Vibration-resistant connectors.
+- Programming and debugging equipment.
+
+Create separate electronics configurations:
+
+1. Low-cost proof-of-concept electronics.
+2. Engineering prototype electronics.
+3. Production-grade industrial electronics.
+
+Determine which components should be reusable and removable from the machining bar, if technically feasible.
+
+Estimate the cost of a configuration in which multiple tools share one sensor-processing-display module, and compare it with a dedicated electronics module for each tool.
+
+Include all necessary electronic components in the final BOM.
+
+## 9. Manufacturing Process and Machining Costs
+
+Develop a realistic manufacturing process plan.
+
+Include every relevant manufacturing operation:
+
+- Raw material procurement.
+- Material transportation.
+- Material cutting.
+- Rough turning.
+- Conventional lathe machining.
+- CNC turning.
+- Deep-hole drilling.
+- Gun drilling.
+- Internal boring.
+- Precision internal machining.
+- CNC milling.
+- Thread machining.
+- Tungsten alloy machining.
+- External cylindrical grinding.
+- Internal grinding.
+- Precision finishing.
+- Stress relieving.
+- Heat treatment.
+- Quenching and tempering.
+- Surface hardening, if applicable.
+- Protective surface coating.
+- Corrosion protection.
+- Deburring.
+- Cleaning.
+- Engraving.
+- Adjustment scale marking.
+- Elastomer molding.
+- Elastomer machining.
+- Custom seal manufacturing.
+- PCB fabrication.
+- PCB assembly.
+- Electrical wiring.
+- Mechanical assembly.
+- Oil filling.
+- Leakage testing.
+- Final calibration.
+- Dimensional inspection.
+- Quality control.
+- Packaging.
+
+For every operation, estimate:
+
+- Required machine type.
+- Setup time.
+- Cycle time.
+- Operator labor time.
+- Machine-hour cost.
+- Labor-hour cost.
+- Required tooling.
+- Cutting insert consumption.
+- Tool wear.
+- Material wastage.
+- Outsourcing cost.
+- Minimum batch charge.
+- Inspection cost.
+- Scrap and rework allowance.
+
+Calculate costs using verified service prices or justified engineering estimates.
+
+For example:
+
+Operation cost = Setup cost + Machine hours × Machine-hour rate + Additional labor cost + Consumables
+
+Ensure labor is not counted twice when already included in machine-hour rates.
+
+Investigate the cost of acquiring special tooling and fixtures where required.
+
+Create three manufacturing scenarios:
+
+**Scenario A: Fully outsourced manufacturing**
+
+All operations are performed by third-party industrial suppliers.
+
+**Scenario B: Existing industrial workshop**
+
+Existing machinery is used for operations that fall within verified or assumed workshop capabilities, with specialized operations outsourced.
+
+**Scenario C: Dedicated production facility**
+
+A separate facility with dedicated production equipment is established.
+
+For Scenario B, existing machinery must not be treated as economically free.
+
+Account for:
+
+- Electricity.
+- Operator wages.
+- Machine depreciation.
+- Maintenance.
+- Consumables.
+- Opportunity cost.
+- Tooling.
+- Occupied machine time.
+
+Clearly distinguish cash expenses from the economic value of using already-owned equipment.
+
+Where existing workshop capabilities are unknown, document the assumptions and make them editable.
+
+## 10. Research and Development Costs
+
+Estimate all non-recurring engineering and development expenditures separately from per-unit manufacturing costs.
+
+Include:
+
+- Mechanical engineering design.
+- CAD modeling.
+- Engineering calculations.
+- Technical drawing preparation.
+- Material selection.
+- Scientific literature research.
+- Finite Element Analysis.
+- Modal analysis.
+- Harmonic response analysis.
+- Structural analysis.
+- Dynamic simulation.
+- Elastomer characterization.
+- Oil viscosity research.
+- Seal design.
+- Prototype design.
+- Prototype machining.
+- Experimental design.
+- Electronics engineering.
+- PCB design.
+- PCB development.
+- Firmware development.
+- FFT implementation.
+- Frequency identification algorithms.
+- Tuning recommendation algorithms.
+- Calibration map development.
+- Display interface development.
+- Software development.
+- Simulation software licenses.
+- Engineering consultation.
+- Patent investigation.
+- Intellectual property registration.
+- Technical documentation.
+- Prototype failures.
+- Design revisions.
+- Experimental validation.
+- Project management.
+
+Estimate:
+
+- Required engineering hours.
+- Hourly engineering rates.
+- Software expenses.
+- Laboratory expenses.
+- External consultation expenses.
+- Expected design iterations.
+
+Separate actual cash expenditures from the economic value of unpaid work performed by startup team members.
+
+## 11. Project Development Phases
+
+Create separate budgets for the following phases.
+
+These are proposed financial planning categories and should not be presented as the startup team's officially approved phase definitions unless confirmed.
+
+### Phase 1 — Research and Proof of Concept
+
+Include:
+
+- Scientific research.
+- Initial engineering design.
+- Preliminary calculations.
+- Material procurement.
+- Initial damping mechanism.
+- Low-cost electronic sensor module.
+- First mechanical proof of concept.
+- Basic vibration measurements.
+- Initial experimental validation.
+
+### Phase 2 — Engineering Prototype and Validation
+
+Include:
+
+- Revised mechanical design.
+- Precision-machined prototype.
+- Improved tungsten mass and elastomer design.
+- Mechanical tuning mechanism.
+- Improved electronics.
+- Industrial protection.
+- Modal testing.
+- Experimental machining tests.
+- Calibration.
+- Design iterations.
+- Endurance testing.
+- Performance comparison with commercial products.
+
+### Phase 3 — Industrial Product Development and Commercialization
+
+Include:
+
+- Production engineering.
+- Manufacturing process optimization.
+- Industrial certification requirements, if applicable.
+- Production tooling.
+- Pilot manufacturing.
+- Packaging.
+- User manuals.
+- Warranty.
+- Marketing.
+- Sales.
+- Commercialization expenses.
+
+Prioritize detailed Phase 1 and Phase 2 budgets.
+
+Calculate the combined financial requirement for completing Phase 1 and Phase 2.
+
+## 12. Testing and Experimental Validation Costs
+
+Research actual equipment purchasing prices, rental costs and laboratory service tariffs.
+
+Include:
+
+- Instrumented impact hammers.
+- Reference accelerometers.
+- Industrial vibration analyzers.
+- Dynamic signal analyzers.
+- Data acquisition systems.
+- FFT analysis equipment.
+- Oscilloscopes.
+- Modal testing equipment.
+- Shaker systems, if required.
+- Surface roughness testers.
+- Hardness testers.
+- Coordinate measuring machines.
+- Precision dimensional inspection equipment.
+- Leakage testing equipment.
+- Temperature testing equipment.
+- Elastomer fatigue testing equipment.
+- Oil compatibility testing.
+- Long-duration endurance testing.
+- Industrial machining test facilities.
+- Steel shafts.
+- Test workpieces.
+- Cutting inserts consumed during tests.
+- Machine operating time.
+- Technician labor.
+- Data analysis labor.
+- Calibration services.
+
+Create three testing scenarios:
+
+1. Purchasing all required testing equipment.
+2. Renting equipment or outsourcing testing.
+3. Using existing university or industrial workshop equipment.
+
+Identify the minimum testing equipment necessary to demonstrate proof of concept.
+
+Distinguish between equipment that must be owned and equipment that can be rented or accessed through university laboratories.
+
+Research Iranian university laboratory tariffs and industrial testing laboratory service prices wherever available.
+
+Investigate applicable industrial standards for:
+
+- Vibration measurement.
+- Accelerometer calibration.
+- Environmental protection.
+- Tool safety.
+- Quality control.
+- Electrical protection.
+- Material verification.
+- Manufacturing tolerances.
+
+Do not assume that expensive certification is mandatory unless supported by evidence.
+
+Separate mandatory testing, recommended testing and optional advanced testing.
+
+## 13. Iranian Market Research
+
+Conduct comprehensive research specifically within Iran.
+
+Search in Persian and English.
+
+Investigate:
+
+- Iranian manufacturers.
+- Iranian industrial distributors.
+- Iranian specialty metal suppliers.
+- Iranian machining workshops.
+- Iranian industrial service providers.
+- Iranian electronics suppliers.
+- Iranian bearing distributors.
+- Iranian seal manufacturers.
+- Iranian chemical suppliers.
+- Iranian elastomer manufacturers.
+- Iranian university laboratories.
+- Iranian industrial testing facilities.
+
+Potential sources include:
+
+- Torob.
+- Emalls.
+- Digikala.
+- ECA.
+- Other Iranian electronics retailers.
+- Iranian specialty steel distributors.
+- Iranian tungsten alloy suppliers.
+- Iranian bearing stores.
+- Industrial chemical distributors.
+- CNC machining companies.
+- Precision grinding workshops.
+- Heat treatment companies.
+- Deep-hole drilling service providers.
+- University laboratory networks.
+- Published engineering service tariffs.
+
+Use Persian search terms including, but not limited to:
+
+- قیمت آلیاژ تنگستن سنگین
+- قیمت تنگستن نیکل آهن
+- قیمت آلیاژ W-Ni-Fe
+- خرید میلگرد آلیاژ تنگستن
+- قیمت تنگستن آلیاژی کیلویی
+- قیمت فولاد ۴۱۴۰
+- قیمت فولاد ۱.۷۲۲۵
+- قیمت فولاد ۴۳۴۰
+- قیمت فولاد 42CrMo4
+- قیمت روغن سیلیکون ویسکوز
+- قیمت روغن سیلیکون ۱۰۰۰۰
+- قیمت روغن سیلیکون ۱۰۰۰۰۰
+- قیمت اورینگ وایتون
+- قیمت لاستیک FKM
+- ساخت قطعات لاستیکی سفارشی
+- قیمت بلبرینگ کف گرد
+- هزینه ماشینکاری CNC
+- تعرفه خدمات تراشکاری
+- هزینه خدمات سوراخکاری عمیق
+- خدمات گان دریل
+- هزینه سنگ زنی استوانه ای
+- هزینه سنگ زنی داخلی
+- قیمت خدمات عملیات حرارتی
+- قیمت شتاب سنج صنعتی
+- قیمت سنسور ارتعاشات
+- تعرفه آزمایشگاه ارتعاشات
+- تعرفه تست مودال
+- هزینه ساخت برد PCB
+- هزینه مونتاژ برد الکترونیکی
+- قیمت تجهیزات آنالیز ارتعاشات
+
+Identify suppliers and workshops located in:
+
+- Shiraz.
+- Tehran.
+- Isfahan.
+- Tabriz.
+- Mashhad.
+- Other relevant industrial cities.
+
+Give particular attention to suppliers and services accessible from Shiraz.
+
+Prioritize actual Iranian market prices and availability rather than simply converting international prices into Iranian currency.
+
+For each Iranian supplier, provide:
+
+- Supplier name.
+- Website.
+- Direct product page.
+- City.
+- Publicly available contact information, where useful.
+- Technical specification.
+- Price.
+- Availability.
+- Minimum order quantity.
+- Price verification date.
+
+If prices are only available through direct quotations, label those entries as RFQ required.
+
+Never fabricate Iranian supplier quotations.
+
+## 14. International Market Research
+
+Research credible international manufacturers and suppliers, including:
+
+- McMaster-Carr.
+- MSC Industrial Supply.
+- Grainger.
+- MISUMI.
+- RS Components.
+- DigiKey.
+- Mouser.
+- Farnell.
+- Arrow Electronics.
+- SKF.
+- NSK.
+- Schaeffler.
+- Parker.
+- Trelleborg.
+- MatWeb.
+- Tungsten heavy alloy manufacturers.
+- Specialty metal distributors.
+- European industrial distributors.
+- Thomasnet.
+- Xometry.
+- Hubs.
+- Alibaba.
+- Made-in-China.
+- Official manufacturer catalogs.
+- Government industrial statistics.
+- Published industrial labor rates.
+- Engineering publications.
+- Peer-reviewed research.
+- Google Patents.
+- Espacenet.
+- Official patent databases.
+
+Use direct manufacturer and supplier sources whenever possible.
+
+Alibaba and other wholesale marketplaces may be used, but account for:
+
+- Minimum order quantities.
+- Bulk pricing.
+- Product quality.
+- Product specification.
+- Transportation.
+- Import costs.
+- Whether the listed price is merely promotional.
+
+Do not directly compare wholesale marketplace prices with verified single-unit industrial distributor prices without adjustment.
+
+For custom-machined parts, calculate reasonable manufacturing cost ranges using geometry, material mass, machining time and local manufacturing rates.
+
+Clearly distinguish these calculations from actual supplier quotations.
+
+## 15. Import and Supply Chain Costs
+
+For components unavailable domestically in Iran, develop a separate legitimate import cost model.
+
+Include:
+
+- International purchase price.
+- Packaging.
+- International transportation.
+- Freight.
+- Insurance.
+- Customs duties.
+- Applicable taxes.
+- Importer fees.
+- Currency conversion expenses.
+- Procurement expenses.
+- Minimum order quantity.
+- Local transportation.
+- Storage.
+- Procurement delays.
+- Supply chain risk.
+
+Research applicable legal import restrictions and customs requirements.
+
+Do not assume that every international supplier can legally or practically ship every component to Iran.
+
+Identify domestically available alternatives wherever possible.
+
+Clearly distinguish:
+
+- Available domestically.
+- Imported but available from Iranian distributors.
+- Requires direct import.
+- Custom manufacturing required.
+- Availability unverified.
+- Supplier quotation required.
+
+Include landed costs in the relevant procurement scenarios.
+
+Avoid counting import expenses twice.
+
+## 16. Exchange Rates and Currency Conversion
+
+All final costs must be expressed in USD.
+
+Use the actual date and time of task execution.
+
+Do not use hardcoded historical exchange rates.
+
+### Iran
+
+Obtain the current free-market exchange rate for:
+
+- USD to Iranian toman.
+- USD to Iranian rial.
+
+Cross-check at least two independent credible sources when available.
+
+Potential sources include:
+
+- TGJU.
+- Bonbast.
+- Other credible Iranian exchange rate sources.
+
+Distinguish:
+
+- Free-market exchange rate.
+- Official exchange rate.
+- Regulated commercial exchange rate.
+- Preferential exchange rate.
+
+Use the exchange rate most relevant to realistic private-sector industrial procurement.
+
+Record:
+
+- Exchange rate source.
+- Original currency unit.
+- Exchange rate value.
+- Date.
+- Time.
+- Source URL.
+- Differences between sources.
+
+Never confuse toman and rial.
+
+Use the appropriate verified conversion, and explicitly document the relationship between the currency units used by each source.
+
+### International Market
+
+Convert relevant currencies to USD, including:
+
+- SEK.
+- EUR.
+- GBP.
+- CNY.
+- JPY.
+- Other relevant currencies.
+
+Use verified current exchange rates.
+
+Create an editable exchange rate worksheet.
+
+All USD calculations throughout the workbook must dynamically update when exchange rates are changed.
+
+Preserve original supplier prices in their original currencies.
+
+Include exchange rate sensitivity scenarios:
+
+- −20%.
+- −10%.
+- Base rate.
+- +10%.
+- +20%.
+
+Distinguish domestic Iranian costs from imported foreign-currency-dependent costs.
+
+Do not assume that all Iranian prices respond equally or immediately to exchange rate changes.
+
+## 17. Price Verification and Estimation Rules
+
+For every significant cost item, attempt to obtain at least three independent comparable sources.
+
+Every cost item must have:
+
+- Minimum estimated price.
+- Base or most likely estimated price.
+- Maximum estimated price.
+- Selected supplier, where available.
+- Alternative suppliers.
+- Technical specification.
+- Original price.
+- Original currency.
+- Converted USD price.
+- Quantity.
+- MOQ.
+- Price verification date.
+- Source URL.
+- Availability.
+- Lead time.
+- Tax inclusion or exclusion.
+- Shipping inclusion or exclusion.
+- Confidence rating.
+- Estimation methodology.
+
+Use the following confidence categories:
+
+**A — High confidence**
+
+Multiple verified, current and directly comparable prices.
+
+**B — Medium confidence**
+
+Limited verified prices or minor specification differences.
+
+**C — Low confidence**
+
+Engineering estimates, analogous products, historical prices or incomplete market information.
+
+**D — Unverified**
+
+A supplier quotation is necessary and reliable pricing cannot currently be established.
+
+When exact prices are unavailable, provide justified price ranges.
+
+Use appropriate estimation methods, including:
+
+- Material mass multiplied by verified cost per kilogram.
+- Machining time multiplied by machine-hour rate.
+- Labor hours multiplied by labor-hour rate.
+- Analogous product comparison.
+- Parametric cost estimation.
+- Supplier price interpolation.
+- Batch production cost modeling.
+- Inflation-adjusted historical estimates, only where justified.
+
+Do not invent prices, quotations, source URLs, supplier identities or technical specifications.
+
+Do not treat search engine snippets as confirmed current prices without verification.
+
+Clearly label:
+
+- Verified market price.
+- Supplier-listed price.
+- Historical price.
+- Engineering estimate.
+- Analogous component estimate.
+- RFQ required.
+
+Do not silently treat missing prices as zero.
+
+Where a cost cannot reasonably be estimated, flag the total budget as incomplete or identify the unresolved exposure separately.
+
+Avoid false numerical precision.
+
+Every reported number must be traceable to an actual source or a documented calculation.
+
+## 18. Production Volume Analysis
+
+Calculate manufacturing costs for:
+
+- 1 prototype.
+- 3 development prototypes.
+- 5 pilot units.
+- 10 units.
+- 50 units.
+- 100 units.
+- 500 units.
+- 1,000 units.
+
+For each production quantity, consider:
+
+- Raw material requirements.
+- Minimum order quantities.
+- Setup cost distribution.
+- Bulk discounts.
+- Manufacturing efficiency.
+- Learning curves.
+- Labor requirements.
+- Scrap rate.
+- Rework rate.
+- Inspection cost.
+- Quality control.
+- Production tooling.
+- Dedicated fixtures.
+- Reusable components.
+- Equipment investment.
+- Engineering cost amortization.
+- Production overhead.
+
+Do not assume arbitrary bulk discounts without evidence or a documented estimation model.
+
+Calculate:
+
+- Direct material cost per unit.
+- Direct manufacturing cost per unit.
+- Assembly cost per unit.
+- Testing cost per unit.
+- Fully loaded cost per unit.
+- Marginal manufacturing cost per additional unit.
+- Total batch manufacturing cost.
+- Amortized development cost per unit.
+- Required working capital.
+
+Calculate all three reference product configurations.
+
+## 19. Hidden Costs and Additional Business Expenses
+
+Investigate all possible costs, including items not explicitly mentioned in the original startup description.
+
+Include:
+
+- Workshop overhead.
+- Electricity consumption.
+- Equipment depreciation.
+- Equipment maintenance.
+- Facility rental.
+- Tooling.
+- Fixtures.
+- Procurement labor.
+- Transportation.
+- Storage.
+- Inventory.
+- Import costs.
+- Customs duties.
+- Taxes.
+- Engineering consultation.
+- Software licenses.
+- Technical documentation.
+- Intellectual property investigation.
+- Patent registration.
+- Certification, where applicable.
+- Packaging.
+- Product manuals.
+- Installation.
+- Operator training.
+- Warranty provisions.
+- Product returns.
+- After-sales service.
+- Replacement parts.
+- Product liability insurance.
+- Marketing.
+- Sales commissions.
+- Administrative expenses.
+- Working capital.
+- Unexpected expenditures.
+- Contingency reserves.
+
+Classify expenses as:
+
+- CAPEX.
+- OPEX.
+- Non-recurring engineering (NRE).
+- Direct material costs.
+- Direct manufacturing costs.
+- Indirect manufacturing costs.
+- Recurring per-unit costs.
+- Fixed business costs.
+- Variable business costs.
+
+Keep development expenditures, manufacturing costs and commercialization expenditures separate.
+
+Include editable contingency scenarios:
+
+- 10%.
+- 20%.
+- 30%.
+
+Do not double-count contingency expenses already reflected in other risk or scrap assumptions.
+
+Distinguish between total capital required, accounting costs and actual immediate cash expenditure.
+
+## 20. Required Excel Deliverables
+
+Generate two standalone, fully functional Microsoft Excel .xlsx files.
+
+**File 1:**
+
+Anti_Vibration_Bar_International_Cost_Analysis.xlsx
+
+**File 2:**
+
+Anti_Vibration_Bar_Iran_Cost_Analysis.xlsx
+
+Both workbooks must follow the same structure so that their data can be directly compared.
+
+Both workbooks must include the following worksheets:
+
+| Worksheet | Purpose |
+|---|---|
+| 00_Dashboard | Executive cost summary and charts |
+| 01_Project_Assumptions | Editable engineering and financial parameters |
+| 02_Exchange_Rates | Currency conversion rates and sources |
+| 03_Competitor_Analysis | Commercial products and competitor technology |
+| 04_Product_Configurations | 60, 80 and 100 mm reference configurations |
+| 05_Mechanical_BOM | Mechanical component costs |
+| 06_Electronics_BOM | Electronic component costs |
+| 07_Raw_Materials | Material prices and mass calculations |
+| 08_Manufacturing | Manufacturing operations and labor costs |
+| 09_Assembly | Mechanical and electrical assembly costs |
+| 10_RnD | Research and development costs |
+| 11_Prototype | Detailed prototype manufacturing expenses |
+| 12_Testing_Equipment | Testing equipment procurement and rental |
+| 13_Validation | Experimental testing and validation costs |
+| 14_Supply_Chain | Logistics, imports and procurement |
+| 15_Overhead | Indirect and hidden expenditures |
+| 16_Phase_1_Budget | Complete Phase 1 development budget |
+| 17_Phase_2_Budget | Complete Phase 2 development budget |
+| 18_Phase_3_Budget | Commercialization budget |
+| 19_Production_Volumes | Production batch cost scenarios |
+| 20_Unit_Cost | Complete per-unit cost breakdown |
+| 21_Sensitivity | Engineering and financial sensitivity analysis |
+| 22_Risk_Register | Technical, procurement and financial risks |
+| 23_Competitor_Pricing | Comparison against commercial alternatives |
+| 24_Market_Comparison | Iran versus international cost comparison |
+| 25_Supplier_Comparison | Alternative suppliers and price comparisons |
+| 26_Source_Register | Complete database of research sources |
+| 27_Source_Mapping | Mapping of sources to specific cost items |
+| 28_Missing_Data_RFQ | Missing prices and required supplier inquiries |
+| 29_Methodology | Equations, assumptions and estimation methods |
+| 30_Executive_Summary | Final findings and recommendations |
+
+Keep the files standalone and functional without requiring external Excel workbook links.
+
+Use a consistent underlying dataset or shared generation scripts to ensure that market comparison figures match across both files.
+
+## 21. Required Cost Table Structure
+
+Every relevant cost worksheet should include appropriate columns from the following:
+
+- Item ID.
+- Component name.
+- Category.
+- Technical specification.
+- Material.
+- Dimensions.
+- Quantity.
+- Unit.
+- Required quantity.
+- Purchased quantity.
+- Supplier.
+- Supplier country.
+- Original currency.
+- Original unit price.
+- Exchange rate.
+- Minimum unit price in USD.
+- Base unit price in USD.
+- Maximum unit price in USD.
+- Minimum total cost in USD.
+- Base total cost in USD.
+- Maximum total cost in USD.
+- MOQ.
+- Shipping cost.
+- Tax and customs.
+- Lead time.
+- Price verification date.
+- Availability.
+- Confidence rating.
+- Source ID.
+- Source URL.
+- Estimation method.
+- Notes.
+
+For Iranian components, include dedicated columns for original prices in toman.
+
+For machining operations, include additional columns for:
+
+- Machine hours.
+- Setup hours.
+- Labor hours.
+- Machine-hour rate.
+- Labor-hour rate.
+- Consumables.
+- Number of operations.
+- Total manufacturing cost.
+
+Use unique identifiers such as:
+
+- MECH-001
+- ELEC-001
+- MAT-001
+- MFG-001
+- RND-001
+- TEST-001
+- LOG-001
+- OHD-001
+- SRC-001
+
+Maintain traceability across all worksheets.
+
+## 22. Excel Formula and Formatting Requirements
+
+Build genuine financial models, not static tables.
+
+Use functioning Excel formulas for:
+
+- Currency conversions.
+- Material volumes.
+- Material masses.
+- Raw stock calculations.
+- Quantity-based pricing.
+- Manufacturing labor calculations.
+- Machine-hour calculations.
+- Cost summations.
+- Contingency calculations.
+- Production volume scaling.
+- Development cost amortization.
+- Low/base/high cost scenarios.
+- Sensitivity analysis.
+- Percentage cost breakdowns.
+- Market comparisons.
+
+Avoid hardcoded totals.
+
+Clearly distinguish:
+
+- Editable input cells.
+- Formula cells.
+- Verified market data.
+- Engineering estimates.
+- Missing data.
+- Important warnings.
+
+Use professional spreadsheet formatting:
+
+- Consistent typography.
+- Organized headers.
+- Appropriate column widths.
+- Filterable Excel tables.
+- Frozen headers.
+- Hyperlinked sources.
+- Data validation.
+- Conditional formatting.
+- USD currency formatting.
+- Consistent engineering units.
+- Printable layouts.
+- Persian right-to-left worksheet layouts where appropriate.
+
+Use Persian for explanatory text, summaries and primary column headings.
+
+Keep internationally recognized technical terms, material grades, model numbers, units and formulas in English where useful.
+
+Add appropriate charts for:
+
+- Total prototype cost.
+- Mechanical versus electronics cost.
+- Raw material cost breakdown.
+- Manufacturing cost breakdown.
+- Phase 1 versus Phase 2 costs.
+- Cost per unit versus production quantity.
+- Iran versus international manufacturing cost.
+- Low/base/high scenarios.
+- Exchange rate sensitivity.
+- Largest cost drivers.
+- Competitor price comparison.
+- Capital investment versus operating expenditures.
+
+The dashboard should allow readers to understand the overall financial requirements without reading every worksheet.
+
+## 23. Complete Source Register and Traceability
+
+This section is mandatory and extremely important.
+
+Create a comprehensive source database covering every source consulted during the research, including relevant sources rejected because of outdated pricing, poor credibility or technical incompatibility.
+
+For every source, record:
+
+- Source ID.
+- Website or organization.
+- Page title.
+- Direct URL.
+- Country.
+- Source type.
+- Publication date, if available.
+- Access date.
+- Access time, where useful.
+- Relevant component or manufacturing operation.
+- Relevant worksheet.
+- Relevant cost item IDs.
+- Relevant product specification.
+- Price extracted.
+- Original currency.
+- Whether the source is verified.
+- Whether the source was accepted or rejected.
+- Reason for using or rejecting the source.
+- Reliability assessment.
+- Additional notes.
+
+Source types may include:
+
+- Official manufacturer.
+- Industrial distributor.
+- Iranian retailer.
+- Wholesale marketplace.
+- Scientific publication.
+- Patent.
+- Government statistics.
+- University laboratory tariff.
+- Engineering service provider.
+- Exchange rate provider.
+- Historical pricing record.
+
+The Source Mapping worksheet must establish a clear relationship between every cost estimate and the evidence supporting it.
+
+A reader should be able to select any estimated component or manufacturing cost and identify exactly which sources were used to calculate it.
+
+For example:
+
+MECH-001 → SRC-004, SRC-015, SRC-028
+
+MFG-008 → SRC-061, SRC-075
+
+RND-003 → SRC-092
+
+Use direct product or service page links instead of generic website homepages whenever possible.
+
+Record the exact evidence used from each source.
+
+For sources that support engineering properties rather than prices, explicitly identify the property supported.
+
+For example:
+
+- Tungsten alloy density.
+- Elastomer hardness.
+- Silicone oil viscosity.
+- Accelerometer frequency bandwidth.
+- Material machinability.
+- Manufacturing labor rate.
+- Exchange rate.
+- Prototype testing method.
+
+Do not cite a source for a claim that the source does not actually support.
+
+Create an additional standalone source document:
+
+Complete_Research_Sources.md
+
+Organize it by:
+
+1. Technical research.
+2. Competitor research.
+3. Mechanical components.
+4. Raw materials.
+5. Tungsten alloys.
+6. Elastomers.
+7. Silicone oil.
+8. Bearings and mechanical adjustment.
+9. Electronic components.
+10. Iranian suppliers.
+11. International suppliers.
+12. Manufacturing services.
+13. Research and development costs.
+14. Testing equipment.
+15. Laboratory tariffs.
+16. Labor rates.
+17. Import and logistics.
+18. Exchange rates.
+19. Patents.
+20. Standards.
+
+Explicitly explain which sources support which cost estimates.
+
+The source document must be understandable without opening the Excel workbooks.
+
+## 24. Missing Information and RFQ Requirements
+
+Create a dedicated RFQ and missing-data register.
+
+For each unresolved cost item, identify:
+
+- Component or service.
+- Reason pricing could not be verified.
+- Available preliminary estimate.
+- Estimated price range, if justified.
+- Required technical specification.
+- Recommended supplier.
+- Supplier website.
+- Publicly available contact information.
+- Questions that must be answered.
+- Expected effect on the overall budget.
+- Priority level.
+
+Prepare draft supplier quotation requests in:
+
+- Persian for Iranian suppliers.
+- English for international suppliers.
+
+Draft requests should cover important custom components such as:
+
+- W-Ni-Fe tungsten alloy masses.
+- Precision-machined alloy steel bodies.
+- Deep-hole drilling.
+- Custom FKM elastomer elements.
+- Precision grinding.
+- Heat treatment.
+- Industrial accelerometers.
+- Custom industrial electronic assemblies.
+- Laboratory modal testing.
+
+Do not contact suppliers, submit quotation requests, place orders or make payments without my explicit authorization.
+
+## 25. Risk Register
+
+Create a financial and technical risk register.
+
+Include:
+
+- Tungsten availability.
+- Tungsten price fluctuations.
+- Exchange rate fluctuations.
+- Import limitations.
+- Inadequate elastomer stiffness variation.
+- Elastomer fatigue.
+- Elastomer aging.
+- Temperature-dependent damping.
+- Oil leakage.
+- Seal failure.
+- Structural stiffness reduction.
+- Insufficient tuning range.
+- Accelerometer bandwidth limitations.
+- Incorrect sensor placement.
+- Calibration errors.
+- Chatter detection errors.
+- Prototype failure.
+- Machining tolerance errors.
+- Specialized manufacturing availability.
+- Supplier reliability.
+- Patent infringement risk.
+- Unexpected development costs.
+
+For each risk, estimate where practical:
+
+- Probability category.
+- Impact category.
+- Financial consequence.
+- Risk mitigation strategy.
+- Additional cost of mitigation.
+- Responsible project phase.
+
+Do not invent precise risk probabilities where no evidence exists.
+
+Use clearly identified qualitative or scenario-based estimates instead.
+
+## 26. Sensitivity Analysis
+
+Identify the variables with the greatest influence on the final project cost.
+
+Include:
+
+- Tungsten alloy price.
+- Tungsten mass size.
+- Steel price.
+- Bar diameter.
+- Bar length.
+- Effective overhang.
+- Machining time.
+- Machine-hour rates.
+- Engineering labor rates.
+- Electronics selection.
+- Testing equipment requirements.
+- Number of prototypes.
+- Number of design iterations.
+- Scrap and rework rates.
+- Import costs.
+- Exchange rates.
+- Production quantities.
+- Contingency allowances.
+
+Calculate reasonable changes in the final budget when these inputs change.
+
+Use low, base and high scenarios.
+
+Where technically useful, analyze alternative materials and manufacturing approaches.
+
+Do not recommend cheaper substitutes unless they are technically suitable.
+
+## 27. Final Cost Comparison
+
+Calculate and clearly report the following for both Iran and the international benchmark market.
+
+### Development Costs
+
+- Cost of developing the first proof of concept.
+- Cost of manufacturing the first working prototype.
+- Cost of manufacturing an improved engineering prototype.
+- Cost of manufacturing an industrial-grade prototype.
+- Total Phase 1 budget.
+- Total Phase 2 budget.
+- Combined Phase 1 and Phase 2 budget.
+- Phase 3 budget.
+- Research and development costs.
+- Testing and validation costs.
+- Required equipment investment.
+
+### Manufacturing Costs
+
+- Cost of manufacturing the 60 mm product.
+- Cost of manufacturing the 80 mm product.
+- Cost of manufacturing the 100 mm product.
+- Mechanical cost per product.
+- Electronics cost per product.
+- Assembly cost per product.
+- Manufacturing cost per product.
+- Testing cost per product.
+- Fully loaded cost per product.
+- Manufacturing costs at all requested production volumes.
+
+### Financial Comparison
+
+- Lowest realistically achievable startup budget.
+- Most likely startup budget.
+- High-cost or adverse-risk budget scenario.
+- Cash expenditure requirement.
+- Economic cost including internal labor and owned equipment.
+- Domestic manufacturing cost.
+- Fully outsourced manufacturing cost.
+- Manufacturing cost using existing industrial workshop equipment.
+- Cost savings or premiums from manufacturing in Iran.
+- Percentage difference between markets.
+- Components that should be manufactured domestically.
+- Components that should be imported.
+- Most expensive cost drivers.
+- Opportunities for realistic cost reduction.
+
+Provide a recommended staged procurement strategy to minimize initial startup expenditure.
+
+Explain which components should be purchased first and which expenditures can reasonably be postponed until the next development phase.
+
+## 28. Optional Commercial Financial Analysis
+
+After completing the primary engineering cost analysis, provide a clearly separated preliminary commercial financial model.
+
+Include:
+
+- Potential selling price ranges.
+- Competitor retail price comparisons.
+- Gross margin scenarios.
+- Break-even production quantities.
+- Development cost recovery.
+- Warranty allowances.
+- Distributor margins.
+- Preliminary investment requirements.
+
+Use editable gross margin scenarios, such as:
+
+- 20%.
+- 30%.
+- 40%.
+- 50%.
+
+Clearly identify this section as preliminary scenario analysis.
+
+Do not present hypothetical selling prices, customer demand, market size or projected profits as verified facts.
+
+The primary deliverable remains the comprehensive cost analysis.
+
+---
+
+# PART 4 — FILE GENERATION AND EXECUTION
+
+## 29. Required Project Directory
+
+Organize the project directory as follows:
+
+    Anti_Vibration_Bar_Cost_Research/
+        Deliverables/
+            Anti_Vibration_Bar_International_Cost_Analysis.xlsx
+            Anti_Vibration_Bar_Iran_Cost_Analysis.xlsx
+            Complete_Research_Sources.md
+            Executive_Summary_FA.md
+            Supplier_RFQ_Requests.md
+        Research/
+            Market_Research/
+            Technical_Research/
+            Supplier_Data/
+            Exchange_Rates/
+            Competitor_Data/
+            Manufacturing_Data/
+            Testing_Data/
+            Research_Log/
+        Scripts/
+            build_workbooks.py
+            cost_calculations.py
+            validate_workbooks.py
+        Data/
+            components.csv
+            supplier_prices.csv
+            manufacturing_rates.csv
+            exchange_rates.csv
+            sources.csv
+            source_mapping.csv
+            engineering_assumptions.json
+        README.md
+
+You may add additional supporting files when useful.
+
+Preserve raw research findings whenever permitted and practical.
+
+Keep structured research data separate from spreadsheet presentation logic so the workbooks can be regenerated when prices change.
+
+Use Python libraries such as:
+
+- openpyxl.
+- pandas.
+- XlsxWriter.
+- Other appropriate spreadsheet and data processing libraries.
+
+Use reliable engineering calculations and genuine Excel formulas.
+
+Do not modify unrelated files in the workspace.
+
+Do not expose credentials, API keys, personal information or confidential information.
+
+## 30. Execution Workflow
+
+Execute the work in the following logical order:
+
+1. Understand the original Persian startup description.
+2. Establish the preliminary engineering assumptions.
+3. Perform technical verification.
+4. Research competing commercial products.
+5. Select the international benchmark market.
+6. Develop the three reference product configurations.
+7. Calculate preliminary material requirements.
+8. Develop the complete mechanical BOM.
+9. Develop the complete electronic BOM.
+10. Research Iranian suppliers and prices.
+11. Research international suppliers and prices.
+12. Research manufacturing service costs.
+13. Research engineering labor costs.
+14. Research testing equipment and laboratory costs.
+15. Verify current exchange rates.
+16. Calculate low/base/high price scenarios.
+17. Calculate manufacturing costs.
+18. Calculate development phase budgets.
+19. Calculate production volume scenarios.
+20. Develop sensitivity analyses.
+21. Develop the source register.
+22. Generate both Excel workbooks.
+23. Generate the complete source document.
+24. Generate the Persian executive summary.
+25. Generate missing-data and RFQ registers.
+26. Validate all calculations and files.
+27. Deliver the completed project.
+
+Maintain a research progress log and save verified intermediate data throughout execution.
+
+Do not abandon the task after completing only the research plan.
+
+Do not stop after producing a preliminary BOM.
+
+Do not simply generate empty workbook templates.
+
+Populate the workbooks with all available verified and calculated data.
+
+If a particular source or component cannot be researched successfully, continue with the remaining research and explicitly identify the unresolved item.
+
+If execution limits are encountered, preserve the completed research and deliver usable files with clear coverage limitations rather than inventing missing information.
+
+## 31. Quality Assurance and Validation
+
+Before final delivery:
+
+- Check every Excel formula.
+- Validate currency conversions.
+- Verify rial-to-toman conversions.
+- Verify material volume calculations.
+- Verify material mass calculations.
+- Verify engineering units.
+- Verify machining time calculations.
+- Verify labor calculations.
+- Check dimensional consistency.
+- Detect duplicate costs.
+- Detect missing cost categories.
+- Check that mutually exclusive alternatives are not summed together.
+- Check whether low, base and high estimates are logically ordered.
+- Validate source URLs wherever possible.
+- Check source traceability.
+- Ensure no significant cost item lacks a source or documented estimation method.
+- Check that missing prices are clearly flagged.
+- Verify production volume formulas.
+- Check equipment amortization.
+- Check contingency calculations.
+- Verify consistency between both workbooks.
+- Verify that dashboard totals match detailed worksheets.
+- Ensure both Excel workbooks open correctly.
+- Check for broken formulas.
+- Check for spreadsheet errors.
+- Check that all worksheets are populated appropriately.
+- Recalculate and inspect formula results where supported.
+- Inspect workbook formatting and charts.
+- Check that the executive summary matches workbook results.
+
+Use automated validation scripts where possible.
+
+Identify any limitations of spreadsheet recalculation or file verification.
+
+Create a short validation report listing:
+
+- Tests performed.
+- Tests passed.
+- Tests failed.
+- Unresolved issues.
+- Assumptions requiring future confirmation.
+
+Do not report validation steps as completed unless they were actually performed.
+
+## 32. Research Integrity Requirements
+
+The following rules are non-negotiable:
+
+- Never fabricate prices.
+- Never fabricate supplier quotations.
+- Never fabricate websites.
+- Never fabricate scientific publications.
+- Never fabricate patent numbers.
+- Never fabricate engineering specifications.
+- Never hide uncertainty.
+- Never silently replace missing prices with zero.
+- Never present preliminary assumptions as approved engineering decisions.
+- Never present competitor retail prices as verified competitor manufacturing costs.
+- Never present imported market prices as domestic Iranian prices.
+- Never claim that every possible supplier was searched unless that can genuinely be demonstrated.
+- Never claim scientific novelty without supporting evidence.
+- Never guarantee complete chatter elimination.
+- Never prioritize optimistic financial estimates over realistic ones.
+
+All important findings must be verifiable.
+
+If there is disagreement between sources, explain the disagreement and how the selected estimate was determined.
+
+Every estimate must be reproducible from its source data and documented assumptions.
+
+## 33. Final Response Language and Format
+
+Write the final response, executive summaries and explanatory workbook content in Persian.
+
+Technical terminology, scientific references, formulas, supplier names and product model numbers may remain in English.
+
+The final response must include:
+
+- Links or local paths to both completed Excel files.
+- Link or path to the complete source register.
+- Link or path to the Persian executive summary.
+- Link or path to the supplier RFQ requests.
+- Selected international benchmark country and justification.
+- Exchange rate used and verification date.
+- Total estimated Phase 1 budget for both markets.
+- Total estimated Phase 2 budget for both markets.
+- Combined Phase 1 and Phase 2 budgets.
+- Low/base/high cost estimates in USD.
+- Estimated prototype manufacturing costs.
+- Estimated production manufacturing costs.
+- Major cost drivers.
+- Important technical risks.
+- Important procurement risks.
+- Important missing information.
+- Number of unique sources actually consulted.
+- Number of verified sources.
+- Number of rejected or inaccessible sources.
+- Research coverage and confidence assessment.
+- Important engineering assumptions.
+- Recommended next steps.
+
+Include a concise final comparison table in Persian showing:
+
+- Phase 1 cost.
+- Phase 2 cost.
+- Combined development cost.
+- First prototype cost.
+- Industrial prototype cost.
+- 60 mm unit manufacturing cost.
+- 80 mm unit manufacturing cost.
+- 100 mm unit manufacturing cost.
+- Cost at selected production volumes.
+- Required equipment investment.
+- Testing cost.
+- Lowest realistic budget.
+- Most likely budget.
+- High-cost scenario.
+
+Present each of these for Iran and the selected international benchmark market.
+
+## 34. Final Objective
+
+The objective is to produce the most comprehensive, realistic, evidence-based and financially defensible cost analysis possible for our proposed adjustable anti-vibration turning/boring bar.
+
+The resulting files must be suitable for presenting to:
+
+- Startup team members.
+- Mechanical engineering professors.
+- University supervisors.
+- Industrial partners.
+- Manufacturing workshops.
+- Potential investors.
+
+They must also be suitable for future revision as engineering specifications, market prices, supplier quotations and exchange rates become available.
+
+Accuracy, research traceability, completeness, engineering realism and transparent uncertainty are more important than artificially precise numbers or optimistic financial estimates.
+
+Do not merely describe what you intend to do.
+
+Begin executing the complete research, engineering calculations, cost analysis, spreadsheet generation and validation task now.
