@@ -1,0 +1,337 @@
+﻿\documentclass[10pt,a4paper]{article}
+
+% Margins according to UT Academic Guidelines (Pamphlet Section 6-1-4: exactly 2.5 cm on all 4 sides)
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=16pt, headsep=12pt, footskip=18pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{indentfirst}
+
+% Color scheme (University of Tehran Engineering Palette)
+\definecolor{utblue}{RGB}{0, 51, 102}
+\definecolor{darkblue}{RGB}{13, 71, 161}
+\definecolor{headgray}{RGB}{240, 244, 250}
+\definecolor{rowgray}{RGB}{245, 248, 252}
+\definecolor{highlightred}{RGB}{183, 28, 28}
+
+% Header and Footer setup according to UT Academic Guidelines (Pamphlet Section 6-1-2: minimal, non-redundant)
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[R]{\footnotesize\textbf{درخواست ارائه پیشنهاد: میراگر فعال هوشمند}}
+\fancyhead[L]{\footnotesize\textbf{دانشگاه تهران $\cdot$ دانشکده مهندسی مکانیک}}
+\fancyfoot[C]{\footnotesize صفحه \thepage\ از \pageref{LastPage}}
+
+% Paragraph formatting according to UT Academic Guidelines (Pamphlet Section 6-1-6 & 6-1-4)
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{2.0pt}
+\linespread{1.16}
+\renewcommand{\labelitemi}{\lr{\textbullet}}
+
+% Hierarchical Form Section Headings (Pamphlet Section 6-1-7: bold, distinct, numbered)
+\newcommand{\rfpsec}[2]{%
+  \par\vspace{1.2mm}\noindent%
+  {\normalsize\textbf{\textcolor{utblue}{#1. #2}}}%
+  \par\vspace{0.5mm}%
+}
+
+% XePersian configuration
+\usepackage{xepersian}
+\settextfont{B Nazanin}
+\setlatintextfont{Times New Roman}
+
+\begin{document}
+
+% =========================================================================
+% COVER PAGE (صفحه روی جلد RFP - کاملاً مطابق با فصل ۶ بند ۱-۱-۶ شیوه‌نامه دانشگاه تهران)
+% =========================================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{-8mm}
+\includegraphics[height=2.0cm]{figures/UT-ENG-logo.png}\\[3mm]
+{\Large\textbf{دانشگاه تهران}}\\[1.5mm]
+{\large\textbf{دانشکدگان فنی $\cdot$ دانشکده مهندسی مکانیک}}\\[1.2mm]
+{\normalsize\textbf{مرکز سیستم‌ها و فناوری‌های پیشرفته (\lr{CAST})}}\\[3.5mm]
+\rule{0.85\textwidth}{0.8pt}\\[4mm]
+{\normalsize\textbf{درس ارتعاشات مکانیکی $\cdot$ نیم‌سال اول تحصیلی ۱۴۰۶-۱۴۰۵}}\\[1.2mm]
+{\normalsize\textbf{پروژه شبیه‌سازی طرح کسب‌وکار استارت‌آپی (فاز اول)}}\\[1.2mm]
+{\small\textbf{درخواست ارائه پیشنهاد (\lr{Request For Proposal - RFP})}}\\[7mm]
+
+% Title compliant with Pamphlet Section 1-5 (under 15 words, concise, non-wordy, no acronyms in Persian title, no hashv)
+{\LARGE\textbf{\textcolor{utblue}{طراحی و ساخت میراگر فعال هوشمند}}}\\[2.5mm]
+{\LARGE\textbf{\textcolor{utblue}{برای تراشکاری قطعات منعطف}}}\\[4mm]
+{\small\lr{\textit{Request for Proposal: Design and Fabrication of a Smart Active Damper for Turning Flexible Workpieces}}}\\[6mm]
+
+{\normalsize\textbf{سازمان کارفرما / متقاضی صنعتی:}\; شرکت مهندسی و ساخت توربین مپنا (توگا) با همکاری صنایع دریایی صدرا}\\[2mm]
+{\normalsize\textbf{شماره سند:}\; \lr{RFP-VIB-1405-01} $\;\vert\;$ \textbf{تاریخ انتشار:}\; ۱۴۰۵/۰۸/۰۱ $\;\vert\;$ \textbf{مهلت تحویل:}\; ۱۴۰۵/۰۸/۲۵}\\[3mm]
+{\normalsize\textbf{نام استارت‌آپ پیشنهاد دهنده:}\; \textcolor{highlightred}{\textbf{[نام شرکت / استارت‌آپ: در حال نهایی‌سازی]}}}\\[5mm]
+
+{\small\textbf{مشخصات تیم پیشنهاد دهنده (استارت‌آپ):}}\\[2mm]
+\begin{tabular}{c c c}
+\textbf{امیرعلی نویدی} & مدیرعامل (\lr{CEO}) & \lr{navidi.amirali@ut.ac.ir}\\
+\textbf{سینا شریفی} & مدیر ارشد فناوری (\lr{CTO}) & \lr{sharifi.s@ut.ac.ir}\\
+\textbf{محمد بشارت} & مدیر ارشد عملیات (\lr{COO}) & \lr{besharat.m@ut.ac.ir}\\
+\textbf{ساقی اسدی} & مدیر ارشد محصول (\lr{CPO}) & \lr{asadi.s@ut.ac.ir}\\
+\textbf{تهمینه ابوعلی} & مدیر ارشد بازاریابی (\lr{CMO}) & \lr{abouei.t@ut.ac.ir}\\
+\textbf{آناهیتا کاکاوند} & مدیر توسعه کسب‌وکار (\lr{CBDO}) & \lr{kakavand.a@ut.ac.ir}
+\end{tabular}\\[5mm]
+
+{\normalsize\textbf{استاد درس:}\; جناب آقای دکتر عقیل یوسفی‌کما}\\[1.5mm]
+{\small\textbf{دستیاران آموزشی:}\; مهندس مجردی $\cdot$ مهندس پورمند}\\[4mm]
+
+\vfill
+\rule{0.85\textwidth}{0.6pt}\\[2.5mm]
+{\normalsize\textbf{آبان ۱۴۰۵}}
+\end{center}
+
+\newpage
+
+% =========================================================================
+% RFP FORM BODY (شروع فرم استاندارد RFP، شماره‌گذاری از ۱ طبق شیوه‌نامه)
+% Enforcing UT Academic Guidelines: Standard clean form tables, flowing narrative
+% with 1.0cm first-line indent, and STRICTLY NO decorative tcolorbox cards.
+% =========================================================================
+\setcounter{page}{1}
+
+% ==================== ROW 0: OFFICIAL HEADER TABLE ====================
+\noindent
+\begin{tabularx}{\textwidth}{| >{\centering\arraybackslash}m{2.0cm} | >{\centering\arraybackslash}X | >{\raggedleft\arraybackslash}m{2.6cm} |}
+\hline
+\includegraphics[height=1.35cm]{figures/ut_logo.png} &
+{\large\textbf{\textcolor{utblue}{فرم درخواست ارائه پیشنهاد (\lr{RFP})}}}\\[0.8mm]
+{\small\textbf{درس ارتعاشات مکانیکی $\cdot$ دانشکده مهندسی مکانیک دانشگاه تهران}}\\[0.5mm]
+{\footnotesize\textbf{کارفرما: گروه مپنا (توگا) با همکاری صنایع دریایی صدرا}}
+&
+\footnotesize
+\textbf{شماره سند:}\\
+\lr{\textbf{RFP-VIB-1405-01}}\\[0.6mm]
+\textbf{تاریخ انتشار:}\\
+۱۴۰۵/۰۸/۰۱\\[0.6mm]
+\textbf{مهلت تحویل:}\\
+۱۴۰۵/۰۸/۲۵ \tabularnewline
+\hline
+\end{tabularx}
+
+\vspace{0.6mm}
+
+% ==================== ROW 1: TITLE & CLASSIFICATION ====================
+\rfpsec{۱}{عنوان و طبقه‌بندی پروژه}
+
+\noindent
+\small
+\renewcommand{\arraystretch}{0.90}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\color{utblue}\raggedleft\arraybackslash}p{3.3cm} X @{}}
+\toprule
+عنوان پروژه به فارسی: & طراحی و ساخت میراگر فعال هوشمند برای تراشکاری قطعات منعطف\\
+عنوان پروژه به انگلیسی: & \lr{\textbf{Design of a Smart Active Damper for Turning Flexible Workpieces}}\\
+نام استارت‌آپ / شرکت: & \textcolor{highlightred}{\textbf{[نام شرکت / استارت‌آپ: در حال نهایی‌سازی]}}\\
+ماهیت پروژه: & \textbf{کاربردی - توسعه‌ای} (طراحی مهندسی، مدل‌سازی تحلیلی/عددی و ساخت تجهیز مکاترونیکی)\\
+مقیاس پروژه: & \textbf{شبیه‌سازی دینامیکی، امکان‌سنجی آزمایشگاهی و آماده‌سازی پایلوت نیمه‌صنعتی}\\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.6mm}
+
+% ==================== ROW 2: PROPONENT SPECIFICATIONS ====================
+\rfpsec{۲}{مشخصات پیشنهاد دهنده}
+
+\noindent
+\small
+\renewcommand{\arraystretch}{0.90}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\color{utblue}\raggedleft\arraybackslash}p{3.4cm} >{\raggedleft\arraybackslash}X >{\bfseries\color{utblue}\raggedleft\arraybackslash}p{2.4cm} >{\raggedleft\arraybackslash}X @{}}
+\toprule
+نام و نام‌خانوادگی سرگروه: & امیرعلی نویدی (مدیرعامل / \lr{CEO}) & مقطع و رشته: & کارشناسی مهندسی مکانیک \\
+دانشگاه محل تحصیل: & دانشگاه تهران - دانشکده مهندسی مکانیک & شغل و سمت: & سرپرست تیم توسعه مکاترونیک \\
+تلفن همراه و ثابت: & \lr{0912-000-0000} $\;\vert\;$ \lr{021-6111-9999} & رایانامه: & \lr{navidi.amirali@ut.ac.ir} \\
+آدرس محل استقرار: & \multicolumn{3}{>{\raggedleft\arraybackslash}X}{تهران، پردیس ۲ دانشکدگان فنی دانشگاه تهران، آزمایشگاه سیستم‌ها و فناوری‌های پیشرفته (\lr{CAST})} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.6mm}\noindent
+\textbf{\textcolor{utblue}{اعضای تیم پروژه و تفکیک مسئولیت‌ها:}}
+\vspace{0.4mm}
+
+\noindent
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}c >{\bfseries}c X c @{}}
+\toprule
+\rowcolor{headgray}
+نام و نام خانوادگی & نقش در استارت‌آپ & حوزه تخصصی و شرح وظایف در پروژه & راه ارتباطی \\
+\midrule
+امیرعلی نویدی & مدیرعامل (\lr{CEO}) & هماهنگی کلان، یکپارچه‌سازی سیستم مکاترونیکی و مدیریت برنامه زمانی & \lr{navidi.amirali@ut.ac.ir} \\
+سینا شریفی & مدیر ارشد فناوری (\lr{CTO}) & انتخاب و ادغام سنسورهای پایش بلادرنگ ادی‌کارنت و ابزاردقیق الکترونیکی & \lr{sharifi.s@ut.ac.ir} \\
+محمد بشارت & مدیر ارشد عملیات (\lr{COO}) & فرآیندهای براده‌برداری، تحلیل عملیات کارگاهی و تعامل صنعتی با مپنا و صدرا & \lr{besharat.m@ut.ac.ir} \\
+ساقی اسدی & مدیر ارشد محصول (\lr{CPO}) & دینامیک سازه‌ای، تحلیل مودال \lr{ANSYS}، استخراج پایداری و مدل ارتعاشی & \lr{asadi.s@ut.ac.ir} \\
+تهمینه ابوعلی & مدیر ارشد بازاریابی (\lr{CMO}) & مطالعات اقتصادی، ارزیابی بازار تجهیزات ابزاردقیق دوار و تعاملات صنعتی & \lr{abouei.t@ut.ac.ir} \\
+آناهیتا کاکاوند & مدیر توسعه کسب‌وکار (\lr{CBDO}) & تحلیل هزینه-فایده، تأمین منابع مالی، استراتژی تجاری‌سازی و قراردادها & \lr{kakavand.a@ut.ac.ir} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.6mm}
+
+% ==================== ROW 3: PROJECT SUMMARY ====================
+\rfpsec{۳}{خلاصه پروژه (بیان و تشریح مسئله)}
+
+\small
+در ماشین‌کاری قطعات طویل صنعتی با نسبت طول به قطر بالا ($L/D > 8$) نظیر شفت روتور توربین‌های بخار و گاز نیروگاهی (مپنا توگا) و شفت‌های انتقال توان دریایی (صنایع دریایی صدرا)، پدیده \textbf{ارتعاشات خودبرانگیخته باززایی (چتر یا \lr{Regenerative Chatter})} اصلی‌ترین گلوگاه ساخت است. به علت انعطاف‌پذیری سازه در مقطع میانی شفت، دامنه ارتعاشات به صورت ناپایدار رشد کرده و به موج‌دار شدن شدید سطح، شکست اینسرت کاربایدی و توقف تولید می‌انجامد. استفاده از لینت‌های مکانیکی سنتی به دلیل تغییر قطر پله‌ای و وجود شیارهای ریشه پره روتور ناممکن است.
+
+راهکار ارائه‌شده در این پروژه، توسعه \textbf{سامانه میراگر فعال هوشمند ارتعاشات (\lr{SAVD})} مبتنی بر یک قلم‌گیر هوشمند (\lr{Smart Tool Post}) است. در این سامانه، انحرافات الاستیک و ارتعاشات قطعه‌کار توسط حسگرهای جریان گردابی (\lr{Eddy Current}) و شتاب‌سنج‌ها به صورت بلادرنگ اندازه‌گیری شده و پردازشگر \lr{FPGA} با تأخیر کمتر از ۱۵ میکروثانیه، نیروی مخالف فاز $F_{\mathrm{anti}}(t) = -F_{\mathrm{vib}}(t)$ را توسط عملگرهای پیزواستک چندلایه اعمال می‌نماید تا چتر در نطفه میرا گردد.
+
+\newpage
+
+% ==================== ROW 4: RESEARCH NECESSITY & OBJECTIVES ====================
+\rfpsec{۴}{ضرورت تحقیق و اهداف کمی و کیفی پروژه}
+
+ضرورت اجرای این طرح ناشی از گلوگاه بودن فرآیند براده‌برداری نهایی روتورهای فوق‌حساس نیروگاهی در کشور و وابستگی شدید به ماشین‌ابزارهای بسیار سنگین است. اهداف تفکیک‌شده به شرح زیر است:
+
+\textbf{الف) اهداف کمی و عملکردی:}
+\begin{enumerate}\setlength{\itemsep}{0.2mm}
+\item کاهش دامنه ارتعاشات چتر ناشی از براده‌برداری به میزان \textbf{حداقل ۷۵ درصد} در شرایط بحرانی ماشین‌کاری شفت‌های $L/D > 8$.
+\item افزایش عمق برش بحرانی پایدار ($b_{\mathrm{lim}}$) به میزان \textbf{حداقل ۳۰۰ درصد} (۳ برابر شدن آستانه ناپایداری لوب‌های پایداری).
+\item دستیابی به زبری سطح نهایی مطابق استاندارد شفت‌های دوار توربین ($R_a \le 1.6\,\mu\mathrm{m}$) بدون نیاز به عملیات سنگ‌زنی تکمیلی.
+\item زمان پاسخ‌دهی و تأخیر کل حلقه بسته کنترلی کمتر از \textbf{۱۵ میکروثانیه} در فرکانس‌های ارتعاشی تا $1.5\,\mathrm{kHz}$.
+\end{enumerate}
+
+\textbf{ب) اهداف کیفی و راهبردی:}
+\begin{enumerate}\setlength{\itemsep}{0.2mm}
+\item بومی‌سازی دانش فنی و فناوری طراحی قلم‌گیرهای هوشمند فعال در داخل کشور و بی‌اثر کردن تحریم‌های ماشین‌ابزارهای دقیق.
+\item حذف ریسک خطای انسانی و آسیب‌های فیزیکی ناشی از تماس لینت‌های مکانیکی با بدنه روتورهای توربینی گران‌قیمت مپنا توگا.
+\item قابلیت انطباق نرم‌افزاری با انواع دستگاه‌های تراش صنعتی \lr{CNC} سنگین موجود بدون دستکاری ساختار مکانیکی ماشین.
+\end{enumerate}
+
+\vspace{1mm}
+
+% ==================== ROW 5: METHODOLOGY & PHASES ====================
+\rfpsec{۵}{مراحل اجرایی و متدولوژی انجام کار (\lr{WBS})}
+
+متدولوژی پروژه در قالب ۵ فاز اجرایی منسجم به شرح جدول زیر طراحی شده است:
+
+\vspace{0.8mm}
+\noindent
+\scriptsize
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}c >{\bfseries}c X c @{}}
+\toprule
+\rowcolor{headgray}
+ردیف & عنوان فاز اجرایی & شرح فعالیت‌ها و اقدامات مهندسی & خروجی و مایلستون تحویلی \\
+\midrule
+فاز ۱ & شناخت و مدل‌سازی مودال & آزمون مودال تجربی (\lr{EMA})، اندازه‌گیری \lr{FRF} و شبیه‌سازی الاستودینامیکی در \lr{ANSYS} & گزارش ماتریس سختی و مودهای شفت \\
+فاز ۲ & شبیه‌سازی دینامیک چتر & شبیه‌سازی معادلات تأخیری (\lr{DDE})، رسم لوب‌های پایداری و طراحی کنترلر وفقی \lr{LMS} & کدهای سیمولینک و الگوریتم کنترل \\
+فاز ۳ & طراحی قلم‌گیر فعال & طراحی مکانیزم انعطاف‌پذیر (\lr{Flexure})، تحلیل تنش و انتخاب عملگر پیزواستک $5\,\mathrm{kN}$ & نقشه‌های ساخت \lr{CAD/CAM} قلم‌گیر \\
+فاز ۴ & ادغام سخت‌افزار در حلقه & برنامه‌نویسی بورد \lr{FPGA}، راه‌اندازی سنسورهای ادی‌کارنت و آزمون پایداری \lr{HIL} & پروتوتایپ آزمایشگاهی کالیبره‌شده \\
+فاز ۵ & تست صنعتی و صحه‌گذاری & تراشکاری تجربی روی دستگاه تراش سنگین، پایش ارتعاشات \lr{ISO 10816} و صحه‌گذاری & گزارش عملکرد و تأییدیه صنعتی \\
+\bottomrule
+\end{tabularx}
+
+\vspace{1mm}
+
+% ==================== ROW 6: BACKGROUND & REFERENCES ====================
+\rfpsec{۶}{سوابق تحقیقاتی یا اجرایی در ارتباط با موضوع پروژه}
+
+\textbf{۱. ادبیات علمی پیشگام:} تحقیقات پروفسور یوسف آلتینتاش (\lr{Altintas \& Weck, 2004}) در مدل‌سازی پایداری تراشکاری و مقالات معتبر ژورنال \lr{JSV} در زمینه کنترل فعال ارتعاشات چتر با عملگرهای پیزوالکتریک (\lr{Ref01} و \lr{Ref02} در پوشه پیوست).
+
+\textbf{۲. تجارب دانشگاهی تیم:} سابقه تیم در آزمایشگاه ارتعاشات و سیستم‌های دینامیکی پیشرفته (\lr{CAST}) دانشگاه تهران در شبیه‌سازی ارتعاشات سیستم‌های پیوسته، تحلیل مودال تجربی و پیاده‌سازی کنترل‌کننده‌های بلادرنگ میکروثانیه‌ای بر روی بوردهای \lr{FPGA}.
+
+\textbf{۳. تعامل با بخش صنعت:} بازدیدهای میدانی و بررسی گلوگاه‌های تراشکاری روتورها در کارخانجات مپنا توگا و شرکت صدرا.
+
+\vspace{1mm}
+
+% ==================== ROW 7: TIMELINE ====================
+\rfpsec{۷}{زمان اجرا و برنامه زمان‌بندی پروژه}
+
+\noindent
+\small
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{2.8cm} X c @{}}
+\toprule
+\rowcolor{headgray}
+بازه زمانی & شرح بسته کاری و مایلستون‌های اجرایی & درصد پیشرفت تجمعی \\
+\midrule
+ماه ۱ تا ۲ & مدل‌سازی الاستودینامیکی شفت روتور، استخراج توابع تبدیل ارتعاشی و تحلیل مودال & ۲۰ درصد \\
+ماه ۳ تا ۴ & شبیه‌سازی پدیده چتر در متلب/سیمولینک، استخراج دیاگرام لوب‌های پایداری و الگوریتم کنترل & ۴۵ درصد \\
+ماه ۵ تا ۶ & طراحی تفصیلی و ساخت مکانیکی قلم‌گیر هوشمند تطبیقی و آماده‌سازی سیستم محرک پیزوالکتریک & ۷۰ درصد \\
+ماه ۷ & پیاده‌سازی الگوریتم روی بورد بلادرنگ \lr{FPGA}، یکپارچه‌سازی سنسورهای ادی‌کارنت و آزمون \lr{HIL} & ۸۵ درصد \\
+ماه ۸ تا ۹ & انجام آزمون‌های ماشین‌کاری آزمایشی و پایلوت در کارگاه مپنا توگا و صدرا و تدوین مستندات نهایی & ۱۰۰ درصد \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+% ==================== ROW 8: BUDGET BREAKDOWN ====================
+\rfpsec{۸}{حدود قیمت پیشنهادی و برآورد تفکیکی هزینه}
+
+برآورد هزینه‌های اجرای پروژه بر اساس محاسبات مهندسی دقیق و استعلام نرخ تجهیزات مکاترونیکی به شرح جدول زیر است:
+
+\vspace{0.8mm}
+\noindent
+\small
+\begin{tabularx}{\textwidth}{@{} c X c c @{}}
+\toprule
+\rowcolor{headgray}
+ردیف & شرح سرفصل هزینه و فعالیت & مبلغ (میلیون تومان) & سهم از کل بودجه \\
+\midrule
+۱ & هزینه‌های پرسنلی و مهندسی (۶ نفر متخصص دینامیک، کنترل، ساخت و مکاترونیک طی ۹ ماه) & ۴۲۰ & ۳۱/۱ درصد \\
+۲ & تجهیزات الکترونیکی و ابزاردقیق (سنسورهای ادی‌کارنت، استک‌های پیزو توان‌بالا، بورد \lr{FPGA}) & ۵۸۰ & ۴۳/۰ درصد \\
+۳ & ساخت مکانیکی دقیق قلم‌گیر هوشمند (ماشین‌کاری \lr{Wire-EDM}، ساخت مکانیزم فلکژر فولادی) & ۱۸۰ & ۱۳/۳ درصد \\
+۴ & هزینه زمان تست و ماشین‌کاری کارگاهی روی تراش‌های سنگین صنعتی در مپنا توگا و صدرا & ۱۱۰ & ۸/۱ درصد \\
+۵ & آزمون‌های استاندارد دینامیکی، کالیبراسیون سنسورها، استهلاک ابزار، بیمه و هزینه‌های پیش‌بینی‌نشده & ۶۰ & ۴/۵ درصد \\
+\midrule
+\rowcolor{headgray}
+\multicolumn{2}{@{}l}{\textbf{مجموع کل هزینه برآوردشده جهت اجرای کامل پروژه:}} & \textbf{۱,۳۵۰} & \textbf{۱۰۰ درصد} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{1.5mm}
+
+% ==================== ROW 9: PROPOSED REVIEWERS ====================
+\rfpsec{۹}{مشخصات داوران و کارشناسان پیشنهادی طرح}
+
+جهت ارزیابی و داوری علمی، فنی و کاربردی طرح پیشنهادی، داوران زیر با توجه به تخصص و سوابق معرفی می‌گردند:
+
+\vspace{0.8mm}
+\noindent
+\small
+\begin{tabularx}{\textwidth}{@{} c >{\bfseries\raggedleft\arraybackslash}p{3.8cm} >{\raggedleft\arraybackslash}p{4.4cm} >{\raggedleft\arraybackslash}X @{}}
+\toprule
+\rowcolor{headgray}
+ردیف & نام و نام خانوادگی & مرتبه علمی / سمت سازمانی & حوزه تخصصی ارزیابی \\
+\midrule
+۱ & جناب آقای دکتر عقیل یوسفی‌کما & استاد تمام دانشکده مهندسی مکانیک & سیستم‌های دینامیکی پیشرفته، ارتعاشات و مکاترونیک \\
+۲ & عضو محترم هیئت علمی ساخت & دانشیار دانشکده مهندسی مکانیک & دینامیک ماشین‌ابزار، براده‌برداری و فرآیندهای ساخت \\
+۳ & کارشناس ارشد مهندسی ساخت & مدیر فناوری مپنا توگا & ماشین‌کاری سنگین روتورها، قابلیت اطمینان و آزمون \\
+\bottomrule
+\end{tabularx}
+
+\vspace{1.5mm}
+
+% ==================== ROW 10: ACCEPTANCE CRITERIA & COMMITMENT ====================
+\rfpsec{۱۰}{معیارهای پذیرش خروجی‌ها و تعهدات رسمی پیشنهاد دهنده}
+
+\textbf{الف) معیارهای پذیرش نهایی (\lr{Acceptance Criteria}):}
+\begin{enumerate}\setlength{\itemsep}{0.2mm}
+\item تحویل مدل شبیه‌سازی دینامیکی صحه‌گذاری‌شده با تطابق فرکانسی بیش از ۹۰ درصد با آزمون‌های تجربی؛
+\item اثبات کاهش ارتعاشات چتر به میزان حداقل ۷۵ درصد در تست پایلوت تراشکاری؛
+\item دستیابی به زبری سطح $R_a \le 1.6\,\mu\mathrm{m}$ بر روی قطعه کار نمونه با نسبت $L/D > 8$؛
+\item تحویل مستندات فنی کامل شامل نقشه‌های ساخت، سورس‌کدهای کنترلی و کتابچه راهنمای کاربری صنعتی.
+\end{enumerate}
+
+\textbf{ب) تعهدات رسمی پیشنهاد دهنده:} اینجانب امیرعلی نویدی به نمایندگی از تیم اجرایی طرح استارت‌آپی سامانه میراگر فعال ارتعاشات، صحت کلیه اطلاعات فنی، مستندات علمی، برنامه زمان‌بندی و برآوردهای مالی فوق را تأیید نموده و آمادگی کامل تیم جهت دفاع حضوری از این پیشنهاد و آغاز فازهای عملیاتی را اعلام می‌دارم.
+
+\vspace{3mm}
+\noindent
+\begin{tabularx}{\textwidth}{@{} X c X @{}}
+\toprule
+\textbf{نام و نام خانوادگی نماینده:} امیرعلی نویدی & & \textbf{تاریخ و امضاء:} ۱۴۰۵/۰۸/۰۱ \\
+\textbf{سمت سازمانی:} مدیرعامل و سرپرست تیم (\lr{CEO}) & & \textit{(امضای الکترونیکی ثبت گردید)} \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

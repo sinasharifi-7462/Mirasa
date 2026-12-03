@@ -1,0 +1,311 @@
+\documentclass[10pt,a4paper]{article}
+
+% --- Typography & Font Setup (Times New Roman per Pamphlet Ch. 6) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} % Times New Roman
+\usepackage{microtype}
+
+% --- Page Geometry & Margins (Pamphlet Section 6-1-5) ---
+\usepackage[a4paper, top=1.6cm, bottom=1.6cm, left=1.8cm, right=1.8cm, headsep=0.35cm, footskip=0.6cm]{geometry}
+
+% --- Graphics, Figures & Captions (Pamphlet Ch. 7) ---
+\usepackage{graphicx}
+\usepackage[labelfont={bf}, labelsep=colon, font=footnotesize, skip=2pt]{caption}
+
+% --- Tables & Professional Academic Styling ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\definecolor{headergray}{gray}{0.92}
+\definecolor{zebragray}{gray}{0.97}
+
+% --- Mathematics & Equations (Pamphlet Ch. 14) ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% --- Headers, Footers & Pagination (Pamphlet Section 6-1-2) ---
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+% --- Hyperlinks ---
+\usepackage[colorlinks=false, pdfborder={0 0 0}]{hyperref}
+
+% --- Section Titles Styling (Hierarchical per Pamphlet 6-1-7) ---
+\usepackage{titlesec}
+\titleformat{\section}{\fontsize{10.5}{12}\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{4pt plus 1pt minus 1pt}{1.5pt plus 0.5pt minus 0.5pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.2pt plus 0.5pt minus 0.5pt}
+\linespread{1.02}
+
+\begin{document}
+
+% =========================================================================
+% COVER PAGE (صفحه جلد - Pamphlet Section 6-1-1 & Figure 6-1)
+% =========================================================================
+\pagenumbering{alph}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{0.2cm}
+% Official University of Tehran Logo
+\includegraphics[height=2.7cm]{ut_logo.png}\\[0.3cm]
+
+% Institutional Heading
+{\scshape\bfseries\Large UNIVERSITY OF TEHRAN}\\[0.15cm]
+{\bfseries\large FACULTY OF ENGINEERING $\cdot$ SCHOOL OF MECHANICAL ENGINEERING}\\[0.1cm]
+{\normalsize CENTER OF ADVANCED SYSTEMS AND TECHNOLOGIES (CAST)}\\[1.1cm]
+
+% Proposal Classification
+{\bfseries\large STARTUP SIMULATION PROJECT PROPOSAL --- PHASE 1}\\[0.5cm]
+
+% Project Title
+{\bfseries\LARGE SMART AUTOMATIC ACTIVE VIBRATION DAMPER (SAVD) FOR HEAVY-DUTY TURNING OF LARGE INDUSTRIAL WORKPIECES}\\[0.4cm]
+
+% Subtitle
+{\large \textit{Real-Time Predictive Chatter Cancellation via Dynamic Counter-Force Actuation on Non-Fixtured Flexible Rotors}}\\[1.1cm]
+
+% Project Group Members
+{\bfseries\normalsize Prepared and Submitted by Project Group:}\\[0.3cm]
+{\normalsize
+\begin{tabular}{rcl}
+\textbf{Amirali Navidi} & & \textit{Team Lead / Project Manager} \\
+\textbf{Saghi Asadi} & & \textit{Lead Structural Dynamicist} \\
+\textbf{Sina Sharifi} & & \textit{Instrumentation \& Sensing Specialist} \\
+\textbf{Anahita Kakavand} & & \textit{Active Control \& DSP Engineer} \\
+\textbf{Tahmineh Abouii} & & \textit{Actuation \& Mechanical Designer} \\
+\textbf{Mohammad Besharat} & & \textit{FEA Simulation \& Testing Engineer} \\
+\end{tabular}
+}\\[1.0cm]
+
+% Academic Course & Supervision
+{\normalsize
+Course: \textbf{Mechanical Vibrations (Fall 2026 / Aban 1405)}\\[0.12cm]
+Project Supervisor \& Course Instructor: \textbf{Prof. Aghil Yousefi-Koma}
+}\\[1.0cm]
+
+\vfill
+
+% Date and Location
+{\normalsize
+School of Mechanical Engineering, University of Tehran\\
+Tehran, Iran $\cdot$ October 2026 / Aban 1405
+}
+\vspace*{0.2cm}
+
+\end{titlepage}
+
+% =========================================================================
+% RUNNING HEADERS & FOOTERS (Pamphlet Section 6-1-2 & 6-1-3)
+% =========================================================================
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{University of Tehran $\cdot$ School of Mechanical Engineering}}
+\fancyhead[R]{\footnotesize\textit{Mechanical Vibrations $\cdot$ Startup Proposal (Phase 1)}}
+\fancyfoot[L]{\footnotesize\textit{Smart Active Vibration Damper (SAVD) for Industrial Lathes}}
+\fancyfoot[R]{\footnotesize\textit{Page \thepage\ of \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% =========================================================================
+% PROJECT CONTROL SHEET (Proposal Template Table 0, 1, 4)
+% =========================================================================
+\noindent
+{\bfseries\normalsize Project Administrative Control Sheet}\\[0.1cm]
+\noindent
+\footnotesize
+\begin{tabularx}{\textwidth}{|p{2.6cm}|X|p{2.6cm}|X|}
+\hline
+\rowcolor{headergray}
+\multicolumn{4}{|c|}{\textbf{Project Overview \& Contractor Information}} \\
+\hline
+\textbf{Project Title} & \multicolumn{3}{X|}{Smart Automatic Active Vibration Damper (SAVD) for Heavy Lathe Turning} \\
+\hline
+\textbf{Target Client} & MAPNA Group, SADRA, Heavy Machine Tool Plants & \textbf{Proposal Phase} & Phase 1: Topic Definition \& Architecture \\
+\hline
+\textbf{Budget / Duration} & \$46,000 USD (4.60 B IRR) $\cdot$ 6 Months (24 Wks) & \textbf{Team Lead / PI} & Amirali Navidi (\texttt{amirali.navidi@ut.ac.ir}) \\
+\hline
+\textbf{Legal Contractor} & CAST, School of Mech. Eng., Univ. of Tehran & \textbf{Academic Advisor} & Prof. Aghil Yousefi-Koma \\
+\hline
+\rowcolor{headergray}
+\multicolumn{4}{|c|}{\textbf{Document Verification and Sign-Off Status}} \\
+\hline
+\textbf{Created By:} & Amirali Navidi (Team Lead) & \textbf{Approved By:} & Prof. Aghil Yousefi-Koma (Supervisor) \\
+\hline
+\end{tabularx}
+\vspace{0.15cm}
+
+% =========================================================================
+% 1. PROBLEM DEFINITION & CRITICAL INDUSTRIAL NEED
+% =========================================================================
+\section{Problem Definition and Industrial Context}
+\textbf{Industrial Challenge:} Heavy-duty lathe turning is essential for manufacturing massive axisymmetric components, including gas and steam turbine rotors, marine propulsion shafts, and thick-walled petrochemical pressure vessels (lengths exceeding 10~m, diameters over 1.5~m, weights 10--60 tons). Due to their high length-to-diameter ratio ($L/D > 8$) and extreme flexibility, these workpieces possess very low structural stiffness and low modal damping.
+
+\textbf{Why Steady Rests (Linets) Fail:} In standard turning, intermediate kinematic supports such as steady rests (``linets'') are used. However, for massive industrial forgings, conventional steady rests cannot be used due to: (1) Complex stepped geometries, tapers, and pre-machined circumferential turbine blade slots that preclude continuous cylindrical roller contact; (2) Rough, non-uniform as-forged outer skins that rapidly destroy steady rest bearings and induce heavy runout; (3) Severe physical envelope constraints and tool carriage interference; and (4) High localized rotational friction and thermal expansion that induce severe workpiece distortion.
+
+\textbf{Catastrophic Risks and Economic Impact:} Machining without intermediate support triggers violent self-excited regenerative chatter. Dynamic cutting forces modulate chip thickness and excite flexural natural modes, leading to explosive carbide insert fractures with dangerous projectile shrapnel, severe spindle bearing overload, dimensional out-of-tolerance, and permanent scrapping of raw forgings valued between \$150,000 and \$500,000 each. An autonomous, non-fixtured solution is urgently required.
+
+% =========================================================================
+% 2. RESEARCH BACKGROUND & ACTIVE CONTROL FRONTIER
+% =========================================================================
+\section{Research Background and Active Control Frontier}
+Chatter in metal cutting is governed by regenerative phase lags between wavy surfaces generated during successive workpiece revolutions [1]. While passive tuned mass dampers (TMDs) are deployed in conventional machine tools, they are fundamentally constrained by fixed tuning parameters: they cannot adapt to continuous workpiece natural frequency shifts caused by heavy mass removal, tool traverse, and variable spindle speeds [2]. Active vibration control (AVC) using destructive dynamic interference represents the modern frontier, dynamically injecting counter-forces to cancel oscillations irrespective of workpiece geometry [3].
+
+% =========================================================================
+% 3. PROPOSED SOLUTION & TECHNICAL METHODOLOGY
+% =========================================================================
+\section{Proposed Solution and Technical Methodology}
+\textbf{Core Operating Principle:} The Smart Automatic Active Vibration Damper (SAVD) enforces destructive dynamic interference at the tool-workpiece interface. Rather than attempting to rigidly brace the massive workpiece, SAVD continuously tracks cutting oscillations, predicts impending chatter harmonics via a real-time state observer, and actively injects an equal-magnitude, $180^\circ$ counter-phase dynamic force ($F_{\text{anti}}(t) = -F_{\text{vib}}(t)$) directly beneath the cutting insert:
+\begin{equation}
+    F_{\text{net}}(t) = F_{\text{cutting}}(t) + F_{\text{anti}}(t) \approx F_{\text{static}}, \quad \Delta h(t) = h_0 - [x(t) - x(t - \tau)] + x_{\text{act}}(t) \approx h_0
+\end{equation}
+By superimposing $x_{\text{act}}(t) = x(t) - x(t - \tau)$, the regenerative feedback loop is broken at its source.
+
+\textbf{Subsystem Integration:} (1) \textit{Dual-Band Sensing:} Non-contact eddy-current probes track low-frequency shaft bending/eccentricity, while tri-axial tool accelerometers capture chatter harmonics up to 5~kHz; (2) \textit{Intelligent Controller:} Embedded FPGA/DSP executing an adaptive Filtered-X LMS (FxLMS) algorithm with an autoregressive (AR) chatter predictor ($< 35~\mu\text{s}$ latency); (3) \textit{High-Force Actuator:} Preloaded Piezoelectric Stack Actuator (PZT, 12~kN force, $\pm 75~\mu\text{m}$ stroke) embedded in an active tool holder cartridge.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{active_vibration_cancellation_diagram.png}
+\caption{Closed-loop architecture of the Smart Active Vibration Damper (SAVD) showing destructive counter-vibration generation.}
+\label{fig:architecture}
+\end{figure}
+
+% =========================================================================
+% PAGE BREAK TO REPORT BODY PAGE 2 (EXACT 2-PAGE BODY)
+% =========================================================================
+\newpage
+
+% =========================================================================
+% 4. TARGET INDUSTRIAL MARKETS & COMMERCIAL VIABILITY
+% =========================================================================
+\section{Target Industrial Applications and Commercial Viability}
+\textbf{Strategic Target Sectors:} (1) \textit{Power Generation:} Gas and steam turbine rotor shafts (MAPNA Group, Siemens Energy) with stepped profiles and blade root slots where mechanical linets cannot operate; (2) \textit{Marine Propulsion:} Long ship propeller drive shafts (lengths up to 25~m, SADRA, ISOICO) subject to coupled bending-torsional resonance; (3) \textit{Petrochemical Plants:} Thick-walled deep-well drill collars and high-pressure reactor tubes requiring mirror surface finishes ($Ra < 0.8~\mu\text{m}$).
+
+% =========================================================================
+% 5. PROJECT IMPLEMENTATION & 24-WEEK SCHEDULE
+% =========================================================================
+\section{Project Implementation and 24-Week Gantt Schedule}
+The project follows a 4-phase milestone structure over 6 months (24 weeks), as detailed in Table~\ref{tab:schedule}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Four-phase project development plan, activity breakdown, and milestone deliverables.}
+\label{tab:schedule}
+\begin{tabularx}{\textwidth}{lp{8.2cm}ccX}
+\toprule
+\rowcolor{headergray}
+\textbf{Phase} & \textbf{Key Engineering Activities \& Tasks} & \textbf{Weight} & \textbf{Duration} & \textbf{Target Deliverable} \\
+\midrule
+Phase 1 & Workpiece analytical modeling (Euler-Bernoulli/FEA), dynamic cutting force simulation, stability lobe diagram (SLD) derivation. & 25\% & Wks 1--6 & Validated Model \& SLD Report \\
+\rowcolor{zebragray}
+Phase 2 & Selection of high-force PZT stack actuators, non-contact eddy probes, CAD/FEA design of active tool cartridge. & 30\% & Wks 7--12 & Hardware Prototype Assembly \\
+Phase 3 & FPGA/DSP real-time FxLMS adaptive filter coding, shaker test rig evaluation, latency minimization \& phase calibration. & 25\% & Wks 13--18 & Tuned Real-Time Controller \\
+\rowcolor{zebragray}
+Phase 4 & Integration on industrial pilot lathe, turning trials on flexible test workpieces, surface finish ($Ra$) validation. & 20\% & Wks 19--24 & Full System Verification Report \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+% 6. BUDGET BREAKDOWN & FINANCIAL PLANNING
+% =========================================================================
+\section{Project Budget Breakdown and Resource Allocation}
+Preliminary financial planning covers capital hardware, instrumentation, machining facilities, and engineering personnel stipends over the 6-month period, as shown in Table~\ref{tab:budget}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Preliminary project budget breakdown across 6 months (USD and IRR Equivalent).}
+\label{tab:budget}
+\begin{tabularx}{\textwidth}{clcc}
+\toprule
+\rowcolor{headergray}
+\textbf{Item} & \textbf{Expense Category and Technical Description} & \textbf{Cost (USD)} & \textbf{Est. IRR (Billion)} \\
+\midrule
+1 & Preloaded High-Force PZT Actuator Stack \& Dedicated Fast Bipolar Switching Amplifier & \$14,500 & 1.45 B \\
+\rowcolor{zebragray}
+2 & Instrumentation: Non-Contact Eddy Current Probes \& Tri-Axial Tool Accelerometers & \$7,200 & 0.72 B \\
+3 & Embedded FPGA Real-Time Controller Board \& Active Tool Cartridge CNC Fabrication & \$6,500 & 0.65 B \\
+\rowcolor{zebragray}
+4 & Lathe Facility Rental, Test Shaft Billets \& Consumable Cutting Inserts for Validation & \$5,800 & 0.58 B \\
+5 & Engineering Personnel Stipends (6 Multidisciplinary Engineers, 24 Weeks) & \$8,000 & 0.80 B \\
+\rowcolor{zebragray}
+6 & Project Overhead, University Facility Indirect Costs, and Contingency Reserve (10\%) & \$4,000 & 0.40 B \\
+\midrule
+\rowcolor{headergray}
+\multicolumn{2}{l}{\textbf{TOTAL ESTIMATED PROJECT INVESTMENT}} & \textbf{\$46,000} & \textbf{4.60 B IRR} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+% 7. TEAM ORGANIZATION & TASK ALLOCATION
+% =========================================================================
+\section{Team Organization and Specialized Responsibilities}
+The project team brings together multidisciplinary capabilities across structural dynamics, instrumentation, active control, and mechanical design. Complete task allocation is detailed in Table~\ref{tab:team}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Six-member project group task allocation and monthly commitment.}
+\label{tab:team}
+\begin{tabularx}{\textwidth}{p{2.6cm}p{3.2cm}Xp{1.2cm}}
+\toprule
+\rowcolor{headergray}
+\textbf{Member Name} & \textbf{Assigned Project Role} & \textbf{Primary Technical Responsibilities} & \textbf{Hours} \\
+\midrule
+\textbf{Amirali Navidi} & Team Lead / Project Manager & Overall system architecture, subsystem integration, progress tracking, client liaison. & 40 h/mo \\
+\rowcolor{zebragray}
+\textbf{Saghi Asadi} & Lead Structural Dynamicist & Analytical modeling of flexible workpieces, modal extraction, stability lobe diagram derivation. & 40 h/mo \\
+\textbf{Sina Sharifi} & Instrumentation Specialist & High-speed non-contact eddy current probe selection, optical calibration, DAQ conditioning. & 40 h/mo \\
+\rowcolor{zebragray}
+\textbf{Anahita Kakavand} & Active Control \& DSP Engineer & Real-time FxLMS adaptive filter coding, latency optimization, FPGA digital control synthesis. & 40 h/mo \\
+\textbf{Tahmineh Abouii} & Actuation \& Mechanical Designer & High-force PZT stack integration, active tool cartridge CAD, preloading spring design. & 40 h/mo \\
+\rowcolor{zebragray}
+\textbf{Mohammad Besharat} & FEA \& Experimental Validation & Coupled workpiece-lathe FEA simulation, shaker rig validation, cutting test data logging. & 40 h/mo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+% 8. RISK MANAGEMENT & MITIGATIONS
+% =========================================================================
+\section{Risk Management and Strategic Mitigations}
+\textbf{Key Risks \& Controls:} (1) \textit{Actuator Thermal Drift:} PZT dielectric dissipation addressed via forced-air cooling channels and thermal voltage scaling; (2) \textit{Control Phase Lag:} Addressed via FPGA-based AR phase-advance state estimation ($< 35~\mu\text{s}$ latency); (3) \textit{Workpiece Eccentricity:} Addressed via differential dual-sensor topology and rotational notch filtering.
+
+% =========================================================================
+% 9. REFERENCES (Pamphlet Chapter 9)
+% =========================================================================
+\section{References}
+\begingroup
+\footnotesize
+\setlength{\parskip}{1.5pt}
+\noindent[1] Altintas, Y. and Weck, M., ``Chatter stability of metal cutting and active suppression,'' \textit{CIRP Annals}, 53(2), pp.~619--642, 2004.\par
+\noindent[2] Munoa, J. et al., ``Key components and active control strategies for chatter mitigation,'' \textit{CIRP Annals}, 65(2), pp.~785--808, 2016.\par
+\noindent[3] Yousefi-Koma, A. and Navidi, A., ``Principles of Active Vibration Damping,'' School of Mech. Eng., Univ. of Tehran, 2026.
+\endgroup
+
+\vspace{0.25cm}
+% =========================================================================
+% 10. FORMAL SIGN-OFF APPROVAL BOX
+% =========================================================================
+\noindent
+\footnotesize
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\rowcolor{headergray}
+\textbf{Submitted by (Project Lead):} & \textbf{Reviewed \& Approved by (Course Instructor):} \\
+\hline
+Amirali Navidi \quad (Signature: \rule{3.2cm}{0.3pt}) & Prof. Aghil Yousefi-Koma \quad (Signature: \rule{3.2cm}{0.3pt}) \\
+\hline
+\end{tabularx}
+
+\end{document}

@@ -1,0 +1,90 @@
+# Mirasa (میراسا) — Smart Tunable Vibration-Damped Boring & Turning Bar
+### Mechanical Vibrations Startup Simulation Project
+
+**Startup Name:** **Mirasa (میراسا)**  
+**Course:** Mechanical Vibrations (Fall 2026 / نیم‌سال اول تحصیلی ۱۴۰۶-۱۴۰۵)  
+**Institution:** University of Tehran, Faculty of Engineering, School of Mechanical Engineering  
+**Research Center:** Center of Advanced Systems and Technologies (CAST)  
+**Course Instructor & Advisor:** Prof. Aghil Yousefi-Koma  
+**Project Mentors & Advisors:** Eng. Mojarradi, Eng. Pourmand  
+
+---
+
+## Project Overview
+
+Machining massive flexible axisymmetric components (such as gas/steam turbine rotors, marine drive shafts, and petrochemical vessels with $L/D > 8$) triggers severe regenerative chatter due to low flexural stiffness and shifting modal characteristics. Conventional steady rests (linets) cannot be applied due to stepped profiles, blade slots, internal boring constraints, and rough as-forged outer skins.
+
+**Mirasa** develops a stationary **Smart Tunable Vibration-Damped Boring/Turning Bar (SAVD)** combining:
+1. A high-density **tungsten heavy-alloy absorber core ($\text{W-Ni-Fe}$)** inside a honed AISI 4140 bar cavity ($D = 80\text{ mm}$, $L = 900\text{ mm}$, overhang $640\text{ mm}$).
+2. **Viton/FKM elastomeric spring rings** immersed in **viscous silicone oil ($\text{PDMS}$, $10{,}000\text{ cSt}$)**.
+3. A **rear axial preload screw ($\text{M}16 \times 1.5$)** with a thrust bearing to continuously tune absorber stiffness ($k$) and natural frequency ($130\text{--}210\text{ Hz}$).
+4. A **rear-flange industrial accelerometer & FFT guidance display** that directs the operator to the exact tuning setting.
+
+*(Note: See [`Mirasa_Guidelines.md`](./Mirasa_Guidelines.md) for the finalized technical baseline, team roles, and Phase 2 delivery specifications. Phase 1 archival documents reflect the initial active PZT concept prior to the Phase 2 architectural pivot and naming of Mirasa.)*
+
+---
+
+## Project Team & Executive Roles
+
+| Member | Student ID | Role | University Email |
+| :--- | :---: | :--- | :--- |
+| **Sina Sharifi** *(Team Lead)* | `810603264` | **Chief Executive Officer (CEO)** / مدیرعامل | `sharifi.s@ut.ac.ir` |
+| **Amirali Navidi** | `810603319` | **Chief Technology Officer (CTO)** / مدیر ارشد فناوری | `navidi.amirali@ut.ac.ir` |
+| **Mohammad Besharat** | `810602279` | **Chief Operating Officer (COO)** / مدیر ارشد عملیات | `besharat.m@ut.ac.ir` |
+| **Saghi Asadi** | `810603211` | **Chief Product Officer (CPO)** / مدیر ارشد محصول | `asadi.s@ut.ac.ir` |
+| **Tahmineh Abouei** | `810603204` | **Chief Marketing Officer (CMO)** / مدیر ارشد بازاریابی | `abouei.t@ut.ac.ir` |
+| **Anahita Kakavand** | `810603291` | **Chief Business Development Officer (CBDO)** / مدیر توسعه کسب‌وکار | `kakavand.a@ut.ac.ir` |
+
+---
+
+## Directory Organization
+
+```
+Mirasa/
+│
+├── Mirasa_Guidelines.md                  # Master startup spec, technical baseline & Phase 2 plan
+├── README.md                             # Project overview and repository map
+│
+├── 00_Guidelines & References/           # Official UT guidelines, forms, PDF/MD templates & Pamphlet
+│   ├── Pamphlet.pdf                      # University of Tehran technical writing manual
+│   ├── UT_ENGINEERING_PAMPHLET_GUIDELINES.md
+│   ├── Startup_Ph1..3_Guidelines.pdf & Startup_Guidelines_Phases_1-3.md
+│   ├── RFP (Request For Proposal).{docx,pdf} & RFP-Form-Guide.{pdf,md}
+│   ├── Proposal Template.{docx,pdf}, BP (Business Plan).{doc,pdf}
+│   └── Academic Report.{docx,pdf}, Academic Presentation.pptx
+│
+├── Meetings/                             # Meeting audio recordings and Persian summaries
+│   ├── Meeting_01_2026-11-20.m4a
+│   └── Meeting_01_Summary.md
+│
+├── Shared Assets/                        # Mirasa brand identity, UT logos & system diagrams
+│   ├── mirasa-logo.svg                   # Official Mirasa vector logo
+│   ├── ut_logo.png
+│   ├── active_vibration_cancellation_diagram.png
+│   ├── diagram_chatter_stability_persian.png
+│   └── diagram_savd_schematic_persian.png
+│
+├── Phase 1/                              # Phase 1: Initial Proposal, Technical Report & RFP
+│   ├── Deliverables/                     # Persian Report, 10-row RFP (PDF/DOCX/TEX/MD) & Startup_Navidi_Ph1.rar
+│   ├── References/                       # Supporting papers and engineering datasheets
+│   ├── Scripts/                          # Python generators for Phase 1 documents & figures
+│   ├── Archive/                          # Pre-upgrade v1 & English proposal snapshots
+│   └── README.md
+│
+├── Phase 2/                              # Phase 2: Mirasa SAVD Engineering, Market Analysis, RFB & Costing
+│   ├── CAD/                              # Mechanical cross-section & longitudinal section drawings
+│   ├── Simulations/                      # FRF, time-domain chatter & SLD Python simulations + plots
+│   ├── Market_Analysis/                  # Formal Market Analysis report (فاز دوم.docx/.pdf) & drafts (ph2.*)
+│   ├── RFB/                              # Request for Funding Brief drafts (RFB_SAVD_Phase2_MOCK.docx)
+│   ├── Cost_Research/                    # Iran & US BOM/cost workbooks, data CSVs, sources & build scripts
+│   ├── Startup_Ph2_Guidelines.pdf
+│   └── README.md
+│
+├── Phase 3/                              # Phase 3: Comprehensive Business Plan & Final Defense
+│   ├── BP (Business Plan).doc
+│   ├── Startup_Ph3_Guidelines.pdf
+│   └── README.md
+│
+└── Phase 4/                              # Phase 4: Hardware Prototyping & Pilot Testing (Optional/Future)
+    └── README.md
+```

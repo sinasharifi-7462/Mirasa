@@ -1,0 +1,204 @@
+\documentclass[10pt,a4paper]{article}
+
+% Margins according to UT Academic Guidelines (Pamphlet Section 6-1-4: exactly 2.5 cm on all 4 sides)
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=15pt, headsep=12pt, footskip=18pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{caption}
+\usepackage{indentfirst}
+
+% University of Tehran Corporate Academic Palette
+\definecolor{utblue}{RGB}{0, 51, 102}
+\definecolor{darkblue}{RGB}{13, 71, 161}
+\definecolor{headgray}{RGB}{240, 244, 250}
+\definecolor{highlightred}{RGB}{183, 28, 28}
+
+\captionsetup[figure]{font=footnotesize, labelfont={bf,color=utblue}, skip=2pt, justification=centering}
+\captionsetup[table]{font=footnotesize, labelfont={bf,color=utblue}, skip=2pt, justification=centering}
+
+% Header and Footer setup according to UT Academic Guidelines (Pamphlet Section 6-1-2: minimal, non-redundant)
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[R]{\footnotesize\textbf{گزارش معرفی طرح: میراگر فعال هوشمند}}
+\fancyhead[L]{\footnotesize\textbf{دانشگاه تهران $\cdot$ دانشکده مهندسی مکانیک}}
+\fancyfoot[C]{\footnotesize صفحه \thepage\ از \pageref{LastPage}}
+
+% Paragraph formatting according to UT Academic Guidelines (Pamphlet Section 6-1-6 & 6-1-4)
+% Indentation: 1.0 cm, Line spacing: 1.15, Paragraph skip: 1.8 pt
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{1.8pt}
+\linespread{1.14}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+% Hierarchical Section Headings (Pamphlet Section 6-1-7: bold, distinct, numbered)
+\newcommand{\utsec}[2]{%
+  \par\vspace{1.5mm}\noindent%
+  {\normalsize\textbf{\textcolor{utblue}{#1- #2}}}%
+  \par\vspace{0.6mm}%
+}
+
+% XePersian configuration
+\usepackage{xepersian}
+\settextfont{B Nazanin}
+\setlatintextfont{Times New Roman}
+
+\begin{document}
+
+% =========================================================================
+% COVER PAGE (صفحه روی جلد - کاملاً مطابق با فصل ۶ بند ۱-۱-۶ شیوه‌نامه دانشگاه تهران)
+% =========================================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{-8mm}
+\includegraphics[height=2.0cm]{figures/UT-ENG-logo.png}\\[3mm]
+{\Large\textbf{دانشگاه تهران}}\\[1.5mm]
+{\large\textbf{دانشکدگان فنی $\cdot$ دانشکده مهندسی مکانیک}}\\[1.2mm]
+{\normalsize\textbf{مرکز سیستم‌ها و فناوری‌های پیشرفته (\lr{CAST})}}\\[3.5mm]
+\rule{0.85\textwidth}{0.8pt}\\[4mm]
+{\normalsize\textbf{درس ارتعاشات مکانیکی $\cdot$ نیم‌سال اول تحصیلی ۱۴۰۶-۱۴۰۵}}\\[1.2mm]
+{\normalsize\textbf{پروژه شبیه‌سازی طرح کسب‌وکار استارت‌آپی (فاز اول)}}\\[1.2mm]
+{\small\textbf{گزارش معرفی موضوع، نوآوری و امکان‌سنجی اولیه}}\\[6mm]
+
+% Title compliant with Pamphlet Section 1-5 (under 15 words, accurate, no acronyms, no hashv)
+{\LARGE\textbf{\textcolor{utblue}{طراحی و تحلیل دینامیکی میراگر فعال هوشمند}}}\\[2.5mm]
+{\LARGE\textbf{\textcolor{utblue}{برای تراشکاری سنگین قطعات منعطف}}}\\[4mm]
+{\small\lr{\textit{Design and Dynamic Analysis of a Smart Active Damper for Turning Flexible Workpieces}}}\\[6mm]
+
+{\normalsize\textbf{نام استارت‌آپ / شرکت:}\; \textcolor{highlightred}{\textbf{[نام شرکت / استارت‌آپ: در حال نهایی‌سازی]}}}\\[6mm]
+
+{\small\textbf{نگارش و اعضای تیم استارت‌آپی:}}\\[2mm]
+\begin{tabular}{c c c}
+\textbf{امیرعلی نویدی} & مدیرعامل (\lr{CEO}) & \lr{navidi.amirali@ut.ac.ir}\\
+\textbf{سینا شریفی} & مدیر ارشد فناوری (\lr{CTO}) & \lr{sharifi.s@ut.ac.ir}\\
+\textbf{محمد بشارت} & مدیر ارشد عملیات (\lr{COO}) & \lr{besharat.m@ut.ac.ir}\\
+\textbf{ساقی اسدی} & مدیر ارشد محصول (\lr{CPO}) & \lr{asadi.s@ut.ac.ir}\\
+\textbf{تهمینه ابوعلی} & مدیر ارشد بازاریابی (\lr{CMO}) & \lr{abouei.t@ut.ac.ir}\\
+\textbf{آناهیتا کاکاوند} & مدیر توسعه کسب‌وکار (\lr{CBDO}) & \lr{kakavand.a@ut.ac.ir}
+\end{tabular}\\[6mm]
+
+{\normalsize\textbf{استاد درس:}\; جناب آقای دکتر عقیل یوسفی‌کما}\\[1.5mm]
+{\small\textbf{دستیاران آموزشی:}\; مهندس مجردی $\cdot$ مهندس پورمند}\\[4mm]
+
+\vfill
+\rule{0.85\textwidth}{0.6pt}\\[2.5mm]
+{\normalsize\textbf{آبان ۱۴۰۵}}
+\end{center}
+
+\newpage
+
+% =========================================================================
+% BODY PAGE 1 OF 2 (گزارش موضوع - صفحه ۱ از ۲، شماره‌گذاری از ۱ طبق شیوه‌نامه)
+% Standard Academic Layout: Flowing text with 1.0cm first-line indent, NO decorative boxes.
+% =========================================================================
+\setcounter{page}{1}
+
+\utsec{۱}{تشریح مسئله، فیزیک چتر و چالش‌های صنعتی}
+
+در ماشین‌کاری قطعات طویل صنعتی با نسبت طول به قطر بالا ($L/D > 8$)، نظیر شفت روتور توربین‌های بخار و گاز نیروگاهی (شرکت مهندسی و ساخت توربین مپنا - توگا) و شفت‌های انتقال توان پیشرانه‌های دریایی (صنایع دریایی ایران - صدرا)، پدیده ارتعاشات خودبرانگیخته باززایی (چتر یا \lr{Regenerative Chatter}) اصلی‌ترین مانع پیشرفت عملیات براده‌برداری سنگین است. با افزایش نسبت $L/D$، سختی خمشی دینامیکی شفت به شدت افت کرده و تابع تبدیل مکانیکی شفت در فرکانس‌های تشدید ($G(i\omega)$) دارای پیک‌های تشدید تند می‌گردد. در اثر مدولاسیون ضخامت براده برشی لحظه‌ای $h(t) = s_0 - [y(t) - y(t - T)]$ (که $s_0$ پیشروی اسمی، $y(t)$ نوسان لحظه‌ای و $T$ دوره تناوب دوران اسپیندل است)، تداخل فاز بین موج قبلی و موج فعلی منجر به تزریق مداوم انرژی جنبشی به سازه می‌شود. مطابق رابطه کلاسیک آلتینتاش [1]، عمق برش بحرانی پایدار از معادله (۱) محاسبه می‌شود:
+\begin{equation}
+b_{\mathrm{lim}} = \frac{-1}{2 K_t \, \mathrm{Re}\{G(i\omega_c)\}}
+\end{equation}
+که در آن $b_{\mathrm{lim}}$ عمق برش بحرانی پایدار، $K_t$ ضریب تجربی برش مماسی، و $\mathrm{Re}\{G(i\omega_c)\}$ بخش حقیقی تابع تبدیل در فرکانس چتر $\omega_c$ است.
+
+فراتر رفتن عمق برش از $b_{\mathrm{lim}}$ به رشد نمایی دامنه ارتعاشات، شکست فاجعه‌بار اینسرت کاربایدی و تخریب سطح قطعه‌کار می‌انجامد. مهار دینامیکی این پدیده با اعمال تداخل مخرب توسط عملگرهای پیزوالکتریک [2] امکان‌پذیر است. استفاده از لینت‌های مکانیکی متداول (\lr{Steady Rest}) به دلیل تغییر قطر پله‌ای و وجود شیارهای ریشه پره روتور ناممکن بوده و معماری مفهومی سامانه پیشنهادی برای پاسخ به این چالش در شکل ۱ ارائه شده است.
+
+\utsec{۲}{بازار هدف و توجیه اقتصادی طرح}
+
+بازار هدف اصلی این طرح، کارخانجات و مجتمع‌های صنعتی سنگین کشور است:
+
+\textbf{(۱) گروه مپنا (توگا و پرتو):} تراشکاری شفت روتور توربین‌های \lr{V94.2} و مپنا \lr{MGT-70} با ارزش قطعه خام فراتر از ۵۰۰ هزار دلار؛
+
+\textbf{(۲) صنایع دریایی صدرا و ایزوایکو:} شفت‌های پروانه شناورهای تجاری به طول فراتر از ۱۲ متر؛
+
+\textbf{(۳) سازندگان تجهیزات دوار نیروگاهی:} شرکت توربین توان‌گستر ایرانیان (توربوتک) و ماشین‌سازی اراک.
+
+بر اساس ارزیابی‌های میدانی صنایع توربین‌سازی [3]، مهار ارتعاشات چتر موجب \textbf{کاهش ۶۰ درصدی زمان براده‌برداری}، \textbf{افزایش ۳ برابری طول عمر ابزارهای برشی} و جلوگیری کامل از تلفات اسقاط قطعات حساس فورج می‌گردد.
+
+\vspace{1mm}
+\begin{center}
+\includegraphics[width=0.82\textwidth]{figures/diagram_savd_schematic_persian.png}\\[-1mm]
+\captionof{figure}{معماری مفهومی، جریان داده‌ها و حلقه کنترلی سامانه میراگر فعال هوشمند}
+\end{center}
+
+\newpage
+
+% =========================================================================
+% BODY PAGE 2 OF 2 (گزارش موضوع - صفحه ۲ از ۲)
+% Standard Academic Layout: Flowing text with 1.0cm first-line indent, NO decorative boxes.
+% =========================================================================
+
+\utsec{۳}{معماری سامانه و نوآوری فنی}
+
+راهکار مهندسی ارائه‌شده، یک سامانه مکاترونیکی مداربسته مشتمل بر چهار جزء اصلی است:
+
+\textbf{(۱) قلم‌گیر تطبیقی هوشمند (\lr{Smart Adaptive Tool Post}):} مجهز به عملگرهای پیزوالکتریک چندلایه (\lr{Multilayer PZT Stack}) با صلبیت فشاری بسیار بالا ($> 200\,\mathrm{N}/\mu\mathrm{m}$) و نیروی مسدودکننده فراتر از $5\,\mathrm{kN}$ [4]. معادله دینامیکی حاکم بر نوک ابزار برشی به صورت معادله (۲) بیان می‌شود:
+\begin{equation}
+\mathbf{M}\ddot{\mathbf{x}}(t) + \mathbf{C}\dot{\mathbf{x}}(t) + \mathbf{K}\mathbf{x}(t) = \mathbf{F}_{\mathrm{cut}}(t) + \mathbf{u}(t)
+\end{equation}
+که در آن $\mathbf{M}$ ماتریس جرم، $\mathbf{C}$ میرایی، $\mathbf{K}$ سختی سازه، $\mathbf{F}_{\mathrm{cut}}(t)$ بردار نیروی براده‌برداری و $\mathbf{u}(t)$ نیروی فعال ترمزی اعمالی از سوی عملگر پیزوالکتریک است.
+
+\textbf{(۲) شبکه حسگرهای پایش پیوسته:} بهره‌گیری از دو حسگر غیرتماسی جریان گردابی (\lr{Eddy Current}) با دقت ۵ نانومتر جهت پایش مستقیم خیز شفت روتور بدون سایش فیزیکی، همگام با شتاب‌سنج‌های پیزوالکتریک در تکیه‌گاه ابزار.
+
+\textbf{(۳) پردازشگر بلادرنگ مجهز به \lr{FPGA / DSP}:} اجرای الگوریتم کنترلی فیلتر وفقی پیش‌بین (\lr{Filtered-X LMS / $H_\infty$}) با نرخ نمونه‌برداری $100\,\mathrm{kS/s}$ و تاخیر کمتر از ۱۵ میکروثانیه.
+
+\textbf{(۴) اعمال تداخل مخرب دینامیکی:} سامانه با اعمال نیروی مخالف فاز $F_{\mathrm{anti}}(t) = -F_{\mathrm{vib}}(t)$، ارتعاشات چتر را در منشأ شکل‌گیری میرا کرده [2] و مرز پایداری را در نمودار تحلیلی لوب‌های پایداری (شکل ۲) تا ۳ برابر ارتقا می‌دهد.
+
+\vspace{0.8mm}
+\begin{center}
+\includegraphics[width=0.58\textwidth]{figures/diagram_chatter_stability_persian.png}\\[-1mm]
+\captionof{figure}{نمودار لوب‌های پایداری براده‌برداری و مقایسه عمق برش سنتی با میراگر فعال}
+\end{center}
+
+\utsec{۴}{مزایای رقابتی در مقایسه با روش‌های سنتی}
+
+\textbf{۱. عدم نیاز به تماس فیزیکی با قطعه‌کار:} بر خلاف لینت‌ها، هیچ‌گونه غلتکی با شفت درگیر نشده و خطر خط و خراش بر روی سطوح فوق‌دقیق سوپرآلیاژی منتفی می‌گردد.
+
+\textbf{۲. انطباق خودکار با تغییر مشخصات دینامیکی:} با براده‌برداری تدریجی، فرکانس طبیعی شفت تغییر می‌کند؛ کنترلر وفقی سامانه به صورت برخط تغییرات فرکانس را دنبال نموده و میراگر همواره در وضعیت بهینه تنظیم می‌ماند.
+
+\textbf{۳. سازگاری ارگونومیک و نصب مستقیم:} قلم‌گیر به‌گونه‌ای مدولار طراحی شده که بدون تغییر ساختاری بر روی تارت دستگاه‌های تراش صنعتی سنگین کارخانجات مپنا و صدرا نصب می‌شود.
+
+\utsec{۵}{امکان‌سنجی فنی و مشخصات پایلوت کارگاهی}
+
+معادلات دیفرانسیل تاخیری چتر با جعبه‌ابزار \lr{DDE-BIFTOOL} در محیط متلب شبیه‌سازی گردیده و مدل الاستودینامیکی شفت روتور در نرم‌افزار \lr{ANSYS} صحت‌سنجی مودال شده است. کلیه حدود ارتعاشی مطابق با استاندارد بین‌المللی \lr{ISO 10816} و \lr{ISO 1940} تعریف شده است. مشخصات فنی ادوات پایلوت در جدول ۱ خلاصه گردیده است.
+
+\vspace{1mm}
+\begin{table}[h!]
+\caption{مشخصات فنی تجهیزات و ادوات کلیدی پایلوت صنعتی}
+\vspace{0.6mm}
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\raggedleft\arraybackslash}p{2.7cm} >{\raggedleft\arraybackslash}X >{\bfseries\raggedleft\arraybackslash}p{2.5cm} >{\raggedleft\arraybackslash}X @{}}
+\toprule
+\rowcolor{headgray}
+تجهیز / پارامتر & مشخصات فنی انتخاب‌شده & تجهیز / پارامتر & مشخصات فنی انتخاب‌شده \\
+\midrule
+عملگر پیزوالکتریک & \lr{PZT Stack (HPSt-5000/40)}، نیرو $> 5\,\mathrm{kN}$ & حسگر جریان گردابی & \lr{Eddy Current (Micro-Epsilon)}، دقت $5\,\mathrm{nm}$ \\
+بورد پردازش بلادرنگ & \lr{Xilinx Zynq FPGA}، نرخ $100\,\mathrm{kS/s}$، تاخیر $< 15\,\mu\mathrm{s}$ & ماشین تراش پایلوت & تراش صنعتی سنگین تبریز \lr{TN50BR} / کارگاه مپنا \\
+قطعه‌کار آزمایشی & شفت روتور فولادی $L/D = 10$ ($L=2000\,\mathrm{mm}$) & هدف زبری سطح & $R_a \le 1.6\,\mu\mathrm{m}$ (حذف کامل سنگ‌زنی تکمیلی) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\utsec{۶}{مراجع}
+
+\begin{latin}
+\scriptsize
+\noindent\textbf{[1]} Y. Altintas and M. Weck, ``Chatter stability of machine tools,'' \textit{CIRP Annals}, vol. 53, no. 2, pp. 619--642, 2004.\\[0.5mm]
+\textbf{[2]} E. Shamoto \textit{et al.}, ``Active chatter suppression in turning using piezoelectric actuators,'' \textit{J. Sound Vib.}, vol. 420, pp. 158--173, 2018.\\[0.5mm]
+\textbf{[3]} MAPNA Turbine Engineering and Manufacturing Co. (TUGA), ``Vibration analysis and dynamic stability in heavy-duty turbine rotor turning,'' Tech. Rep. TR-TUGA-VIB-1403, 2024.\\[0.5mm]
+\textbf{[4]} PI Ceramic GmbH, ``High-load multilayer piezoelectric actuators (HPSt series): Technical specifications,'' Datasheet Cat. P-841, 2022.
+\end{latin}
+
+\end{document}
