@@ -44,9 +44,9 @@ Nominal ring OD 47 mm, ID 13 mm and axial thickness 10 mm. The ring is a radial 
 
 ## روغن و آب‌بندی · MAT-003
 
-PDMS اولیه 10,000 cSt در 25°C و یک گرید مقایسه‌ای؛ بسته ۲۵۰ mL و یک لیتر. قیمت و بچ، نمودار دما، ضریب انبساط، حجم واقعی بسته و COA را اعلام کنید.
+PDMS اولیه 10,000 cSt در 25°C و یک گرید مقایسه‌ای؛ بسته ۰٫۲۵ لیتر و یک لیتر. قیمت و بچ، نمودار دما، ضریب انبساط، حجم واقعی بسته و COA را اعلام کنید.
 
-Candidate PDMS grade 10,000 cSt at 25°C. Include a second grade for comparison, in 250 mL and one-litre packs. Quote both pack sizes with viscosity tolerance, temperature curve, expansion coefficient, batch certificate and available sample.
+Candidate PDMS grade 10,000 cSt at 25°C. Include a second grade for comparison, in 0.25-litre and one-litre packs. Quote both pack sizes with viscosity tolerance, temperature curve, expansion coefficient, batch certificate and available sample.
 
 صفحه فروش روانکار ماهان. [ravankarmahan.com](https://ravankarmahan.com/product-category/grace/siliconeoil/)
 
