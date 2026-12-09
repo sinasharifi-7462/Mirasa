@@ -63,25 +63,30 @@ Mirasa/
 │   ├── diagram_chatter_stability_persian.png
 │   └── diagram_savd_schematic_persian.png
 │
-├── Phase 1/                              # Phase 1: Initial Proposal, Technical Report & RFP
-│   ├── Deliverables/                     # Persian Report, 10-row RFP (PDF/DOCX/TEX/MD) & Startup_Navidi_Ph1.rar
+├── Phase 1/                              # Phase 1: Initial Proposal, Technical Report & Updated RFP
+│   ├── Deliverables/                     # Nov 23 PZT archive (Report & .rar) + Updated Mirasa SAVD RFP (R2)
 │   ├── References/                       # Supporting papers and engineering datasheets
 │   ├── Scripts/                          # Python generators for Phase 1 documents & figures
 │   ├── Archive/                          # Pre-upgrade v1 & English proposal snapshots
 │   └── README.md
 │
-├── Phase 2/                              # Phase 2: Mirasa SAVD Engineering, Market Analysis, RFB & Costing
-│   ├── CAD/                              # Mechanical cross-section & longitudinal section drawings
-│   ├── Simulations/                      # FRF, time-domain chatter & SLD Python simulations + plots
-│   ├── Market_Analysis/                  # Formal Market Analysis report (فاز دوم.docx/.pdf) & drafts (ph2.*)
-│   ├── RFB/                              # Request for Funding Brief drafts (RFB_SAVD_Phase2_MOCK.docx)
+├── Phase 2/                              # Phase 2: Engineering Models, Cost Research, Simulations & Technical Notes
+│   ├── CAD/                              # Mechanical cross-section & longitudinal section drawings (Set B 960 mm)
+│   ├── Simulations/                      # FRF, time-domain chatter & SLD Python simulations + plots (SF >= 1.5)
 │   ├── Cost_Research/                    # Iran & US BOM/cost workbooks, data CSVs, sources & build scripts
-│   ├── Startup_Ph2_Guidelines.pdf
+│   ├── Archive/                          # Historical Market Analysis & RFB working drafts
 │   └── README.md
 │
+├── Startup_Sharifi_Ph2/                  # Authoritative Submission-Ready Phase 2 Package
+│   ├── Market_Analysis/                  # Formal Market Analysis report (Market_Analysis_Mirasa_Ph2.docx/.pdf)
+│   ├── RFB/                              # Request for Funding Brief (RFB-SAVD-1405-02.docx/.pdf)
+│   ├── Financials/                       # Financials.xlsx (8 live-formula sheets incl. Y1_Monthly_CashFlow)
+│   ├── Pitch_Deck/                       # Midterm Pitch Deck (Pitch_Deck_Mirasa_Ph2.pptx/.pdf)
+│   ├── References/                       # Updated Ph1 RFP (R2), CAD/Simulations, RFQ & Interview logs
+│   └── STARTUP_STATUS_AND_ROADMAP_REPORT.md
+│
 ├── Phase 3/                              # Phase 3: Comprehensive Business Plan & Final Defense
-│   ├── BP (Business Plan).doc
-│   ├── Startup_Ph3_Guidelines.pdf
+│   ├── Presentation_Plan/                # Final Defense Plans (3-min & 6-min/member PDFs by COO)
 │   └── README.md
 │
 └── Phase 4/                              # Phase 4: Hardware Prototyping & Pilot Testing (Optional/Future)

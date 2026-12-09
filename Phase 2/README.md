@@ -16,3 +16,11 @@
 - **`Ph2_TechnicalComparison-Assumptions.{md,docx,pdf}`** — CPO technical benchmark and engineering assumption/validation analysis (Saghi Asadi).
 - **`Cost_Research/`** — Authoritative Iran & US BOM, manufacturing, and 3-phase financial research (Mohammad Besharat): CSV tables, `engineering_assumptions.json`, Excel workbooks, research logs, and build/validation scripts.
 - **`Archive/`** — Historical Phase 2 working drafts preserved intact (`Market_Analysis_Drafts/فاز دوم.*`, `ph2.*`, and `RFB_Drafts/RFB_SAVD_Phase2_MOCK.docx`).
+
+
+---
+
+## Cross-Phase Synchronization Note (1405/09/17 / 2026-12-08)
+
+* **Consolidated Phase 2 Submission Package:** Early engineering tradeoffs, CAD explorations, simulations, and baseline cost research live here in `Phase 2/`. The synchronized, submission-ready Phase 2 business, market, financial, and pitch deliverables are maintained in [`../Startup_Sharifi_Ph2/`](../Startup_Sharifi_Ph2/) (`RFB-SAVD-1405-02`, `Market_Analysis_Mirasa_Ph2`, `Financials.xlsx`, `Pitch_Deck_Mirasa_Ph2`, and `References/`).
+* **Phase 3 Presentation Integration:** Following the COO's final presentation plans in [`../Phase 3/Presentation_Plan/README.md`](../Phase%203/Presentation_Plan/README.md), `Startup_Sharifi_Ph2/Financials/Financials.xlsx`, the RFB, Market Analysis, Midterm Pitch Deck, and [`../Startup_Sharifi_Ph2/References/Engineering_Validation_Status.md`](../Startup_Sharifi_Ph2/References/Engineering_Validation_Status.md) have been updated with Y1/Y2 fixed OpEx (`1,260 / 1,638 MT`), 12-month Year-1 cash flow (`Y1_Monthly_CashFlow`), 3-level Break-Even metrics, and CPO/CTO slide traceability.

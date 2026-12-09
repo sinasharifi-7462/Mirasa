@@ -143,3 +143,15 @@
 
 RESULT: ALL VERIFICATIONS PASSED (Exit code: 0)
 ```
+
+
+---
+
+## Revision Sync (`RFP-SAVD-1405-01-R2` — 1405/09/17 / 2026-12-08)
+
+* **Historical Archive vs. Current Baseline:** The original November 23 package (`Startup_Navidi_Ph1_Report.*`, `Deliverables/Startup_Navidi_Ph1/`, and `Startup_Navidi_Ph1.rar`) reflects the superseded Phase 1 **active PZT (`1,350 MT`)** concept and is retained solely as historical course submission evidence.
+* **Synchronized Active RFP (`RFP-SAVD-1405-01-R2`):** [`Deliverables/Startup_Navidi_Ph1_RFP.tex`](Deliverables/Startup_Navidi_Ph1_RFP.tex), [`Deliverables/Startup_Navidi_Ph1_RFP.pdf`](Deliverables/Startup_Navidi_Ph1_RFP.pdf) (4 pages), [`Deliverables/Startup_Navidi_Ph1_RFP.docx`](Deliverables/Startup_Navidi_Ph1_RFP.docx), and [`Deliverables/Startup_Navidi_Ph1_RFP.md`](Deliverables/Startup_Navidi_Ph1_RFP.md) have been synchronized with `Startup_Sharifi_Ph2` (`SAVD — Set B, 960 mm`, `100%` import Batch-10 COGS `924.84 MT`, 9-month capital range `3,684.83 MT` [`5% RFB`] / `4,210.99 MT` [`20% COO`], `11,438.28 MT` Phase 3 horizon, `1,260 / 1,638 MT` Y1/Y2 fixed OpEx, and `1,011.62 MT` Base Y1 monthly cash-flow trough). Per [`../Mirasa_Guidelines.md`](../Mirasa_Guidelines.md), the separate 2-page technical proposal report was retired after the Phase 2 pivot.
+* **Open Phase 1 Closure Actions:**
+  1. Replace `[شماره تماس: نیازمند درج شماره رسمی]` in `Startup_Navidi_Ph1_RFP.{tex,docx,md}` with an official team contact phone number.
+  2. Resolve the open contingency alignment (`5% RFB` vs `20% COO`) between CEO and COO.
+  3. Rebuild `Startup_Navidi_Ph1.rar` only after closing those items if a revised Phase 1 RAR package is requested.
