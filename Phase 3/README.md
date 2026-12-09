@@ -22,7 +22,7 @@ Phase 3 is the culmination of the startup simulation project. The **Mirasa** tea
    - *(Note: Confirm final language [Persian vs. 15-min English per `Meeting_01_Summary.md`] and slot duration [`3 min` vs `6 min`] with Prof. Yousefi-Koma and mentors before locking final slides.)*
 
 2. **Comprehensive Business Plan (`سند طرح کسب‌وکار / BP`) — `[Pending]`**
-   - Formatted based on [`00_Guidelines & References/BP (Business Plan).doc`](../00_Guidelines%20&%20References/BP%20(Business%20Plan).doc) and University of Tehran guidelines (`Pamphlet.pdf` / `UT_ENGINEERING_PAMPHLET_GUIDELINES.md`).
+   - Formatted based on [`00_Guidelines & References/BP (Business Plan).doc`](../00_Guidelines%20%26%20References/BP%20%28Business%20Plan%29.doc) and University of Tehran guidelines (`Pamphlet.pdf` / `UT_ENGINEERING_PAMPHLET_GUIDELINES.md`).
    - Deliverables: Both `.pdf` and editable `.docx` / `.doc`.
 
 3. **Final Pitch Deck (`پیچ‌دک و ارائه پایانی`) — `[Pending]`**

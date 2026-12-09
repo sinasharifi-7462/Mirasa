@@ -5,7 +5,7 @@
 **Team Lead / CEO:** Sina Sharifi (`810603264`) | **CTO:** Amirali Navidi (`810603319`)  
 **Frozen Baseline:** **Dimension Set B (`960 mm` Baseline)** — `D = 80 mm`, `L_total = 960 mm`, `Overhang = 640 mm (L/D = 8)`, `Shank = 320 mm (4D)`, internal bore `Ø48 × 190 mm` (`16 mm` wall), `W-Ni-Fe` core `Ø40 × 132 mm` (`m_d = 2.986 kg` at `18.0 g/cm³`), `121.35 mL` `10,000 cSt` PDMS, and `0.75 mm` radial gap via stepped bore / centering sleeve (`MECH-008`).
 
-*(Authoritative deliverables are packaged in [`../Startup_Sharifi_Ph2/`](../Startup_Sharifi_Ph2/). Course guidelines are stored in [`../00_Guidelines & References/`](../00_Guidelines%20%26%20References/). Cost & pricing reconciliation is documented in [`../COST_CONFLICT_REPORT.md`](../COST_CONFLICT_REPORT.md).)*
+*(Authoritative deliverables are packaged in [`../Startup_Sharifi_Ph2/`](../Startup_Sharifi_Ph2/). Course guidelines are stored in [`../00_Guidelines & References/`](../00_Guidelines%20%26%20References/). Cost/import reconciliation and open technical/commercial status are documented in [`../Startup_Sharifi_Ph2/STARTUP_STATUS_AND_ROADMAP_REPORT.md`](../Startup_Sharifi_Ph2/STARTUP_STATUS_AND_ROADMAP_REPORT.md) and [`Cost_Research/README.md`](Cost_Research/README.md).)*
 
 ---
 

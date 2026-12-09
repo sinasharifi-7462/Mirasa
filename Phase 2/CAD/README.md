@@ -9,4 +9,4 @@ All native SolidWorks modeling (`.SLDPRT` / `.SLDASM`), GD&T tolerances, and 3D 
 - `0.75 mm` radial clearance gap established via stepped bore / PTFE centering sleeve (`MECH-008`)
 - `CNMG120408` insert pocket (`MECH-001`) and `M16×1.5` preload + `51102` thrust bearing
 
-See [`../Startup_Sharifi_Ph2/References/CAD/README_CAD_SET_B.md`](../Startup_Sharifi_Ph2/References/CAD/README_CAD_SET_B.md) and [`../Startup_Sharifi_Ph2/References/Engineering_Validation_Status.md`](../Startup_Sharifi_Ph2/References/Engineering_Validation_Status.md) for full Purchase Gate requirements.
+See [`../../Startup_Sharifi_Ph2/References/CAD/README_CAD_SET_B.md`](../../Startup_Sharifi_Ph2/References/CAD/README_CAD_SET_B.md) and [`../../Startup_Sharifi_Ph2/References/Engineering_Validation_Status.md`](../../Startup_Sharifi_Ph2/References/Engineering_Validation_Status.md) for full Purchase Gate requirements.

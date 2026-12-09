@@ -6,7 +6,7 @@
 **نام شرکت / استارت‌آپ:** **میراسا (`Mirasa`)**  
 **عنوان رسمی طرح (نسخه بازنگری‌شده `RFP-SAVD-1405-01-R2`):** طراحی و ساخت میله بورینگ و تراشکاری ساکن با جاذب ارتعاش مکانیکی-الاستومری قابل تنظیم و راهنمای سنسوری `FFT`  
 *(Design of a Smart Tunable Vibration-Damped Boring/Turning Bar — Mirasa SAVD)*  
-**مستندات مرجع رسمی:** [`../00_Guidelines & References/Startup_Ph1_Guidelines.pdf`](../00_Guidelines%20%26%20References/Startup_Ph1_Guidelines.pdf) | [`RFP (Request For Proposal).docx`](../00_Guidelines%20%26%20References/RFP%20(Request%20For%20Proposal).docx) | [`RFP-Form-Guide.md`](../00_Guidelines%20%26%20References/RFP-Form-Guide.md)  
+**مستندات مرجع رسمی:** [`../00_Guidelines & References/Startup_Ph1_Guidelines.pdf`](../00_Guidelines%20%26%20References/Startup_Ph1_Guidelines.pdf) | [`RFP (Request For Proposal).docx`](../00_Guidelines%20%26%20References/RFP%20%28Request%20For%20Proposal%29.docx) | [`RFP-Form-Guide.md`](../00_Guidelines%20%26%20References/RFP-Form-Guide.md)  
 **نسخه‌های آرشیوشده پیشین:** `Phase 1/Archive/Pre_Upgrade_v1/` و `Phase 1/Archive/Legacy_Synthetic_Refs/`
 
 ---
@@ -41,12 +41,12 @@
 
 ## ۳. مغایرت‌های باز فاز اول با دستورالعمل رسمی (`Startup_Ph1_Guidelines.pdf`) و اقدام‌های تکمیلی
 
-مطابق [`Startup_Ph1_Guidelines.pdf`](../00_Guidelines%20%26%20References/Startup_Ph1_Guidelines.pdf) و [`RFP (Request For Proposal).docx`](../00_Guidelines%20%26%20References/RFP%20(Request%20For%20Proposal).docx)، بسته کامل فاز اول باید شامل **گزارش دوصفحه‌ای موضوع**، **فرم RFP مطابق تمپلیت رسمی** و **پوشه مجزای مستندات پشتیبان** در قالب `Startup_<TeamLead>_Ph1.rar` باشد:
+مطابق [`Startup_Ph1_Guidelines.pdf`](../00_Guidelines%20%26%20References/Startup_Ph1_Guidelines.pdf) و [`RFP (Request For Proposal).docx`](../00_Guidelines%20%26%20References/RFP%20%28Request%20For%20Proposal%29.docx)، بسته کامل فاز اول باید شامل **گزارش دوصفحه‌ای موضوع**، **فرم RFP مطابق تمپلیت رسمی** و **پوشه مجزای مستندات پشتیبان** در قالب `Startup_<TeamLead>_Ph1.rar` باشد (و پیش از ارسال، بازشدن فایل‌ها، کامل‌بودن مستندات، مشخصات اعضا و درست‌بودن نام بسته کنترل شود):
 
 1. **تدوین گزارش دوصفحه‌ای به‌روزشده `SAVD`:** `Startup_Navidi_Ph1_Report.*` همچنان متعلق به طرح منسوخ `PZT` است و باید بر پایه `Mirasa SAVD (Set B, 960 mm)` بازنویسی شود (عنوان، مسئله اصلی، کاربرد/مشتری، نوآوری، راهکار اولیه، امکان اجرا و مشخصات اعضا و سرگروه).
 2. **هم‌ترازی `Startup_Navidi_Ph1_RFP.{docx,pdf,tex,md}` و رفع فیلدهای باز:**
-   - یکسان‌سازی کامل `.docx` با `.tex`/`.pdf` (یا تولید نسخه رسمی واحد مطابق تمپلیت [`RFP (Request For Proposal).docx`](../00_Guidelines%20%26%20References/RFP%20(Request%20For%20Proposal).docx)).
-   - درج عبارت «بسمه تعالی» در نخستین صفحه پس از جلد (`Startup_Navidi_Ph1_RFP.tex` فاقد آن است).
+   - یکسان‌سازی کامل `.docx` با `.tex`/`.pdf` (یا تولید نسخه رسمی واحد مطابق تمپلیت [`RFP (Request For Proposal).docx`](../00_Guidelines%20%26%20References/RFP%20%28Request%20For%20Proposal%29.docx)).
+   - درج عبارت «بسمه تعالی» در نخستین صفحه پس از جلد و حذف رنگ آبی (`#003366`) در عناوین و خطوط `Startup_Navidi_Ph1_RFP.tex`/`.pdf` مطابق اصل متن تمام‌سیاه شیوه‌نامه دانشگاه تهران (`UT_ENGINEERING_PAMPHLET_GUIDELINES.md`).
    - تکمیل شماره تماس رسمی سرگروه (`[شماره تماس: نیازمند درج شماره رسمی]`) و جایگزینی نام داوران واقعی به‌جای عناوین کلی (`عضو محترم هیئت علمی ساخت`، `نماینده فنی صنعت هدف`).
    - افزودن ستون **مسئول اصلی و حدود همکاری** به `جدول ۲` (`WBS` در بخش ۵ فایل `.tex` فاقد ستون مسئول است) و ستون `حوزه پاسخ‌گویی` به `جدول ۱` اعضا، به‌علاوه ارجاع به `Den Hartog` و `Sims (2007)` در بخش ۶.
    - قفل کردن یک مبنای قطعی بین ذخیره `۵٪ RFB` (`3,684.83 MT`) و `۲۰٪ COO` (`4,210.99 MT`)، تعیین تکلیف ردیف ۶ بازاریابی (`0.00`) و یکسان‌سازی تاریخ مبنای `.md` (`۱۷ آذر`) با `.tex`/`.pdf` (`۱۴۰۵/۰۹/۱۲`) و محدوده `L/D >= 6`.
