@@ -1,12 +1,16 @@
-# Phase 2 CAD Working Folder — Frozen Dimension Set B (`960 mm` Baseline)
+# Phase 2 CAD Working Folder — Frozen Dimension Set B (`960.0 mm` Baseline)
 
-The legacy conceptual renders `SAVD_Longitudinal_Section.jpg` and `SAVD_Transverse_Section_AA.jpg` pre-date the **Dimension Set B (`960 mm` Baseline)** freeze and retain legacy Set A labels (`900 mm / 260 mm / Ø46 / 17 mm wall / Ø38×122 mm / 2.5 kg`).
+> **تاريخ مبنا:** `۱۴۰۵/۰۹/۱۲` (`2026-12-03`) | **هم‌ترازی کامل:** `Financials.xlsx`, `Startup_Sharifi_Ph2/References/CAD/`, `Simulations/`
 
-All native SolidWorks modeling (`.SLDPRT` / `.SLDASM`), GD&T tolerances, and 3D `FEA` stress/modal checks must strictly enforce **Set B**:
-- `D = 80 mm`, `L_total = 960 mm`, `Overhang = 640 mm (L/D = 8)`, `Shank = 320 mm (4D)`
-- Honed cavity `Ø48 × 190 mm` (`16 mm` wall, `Ra <= 0.8 µm`) + `Ø12 mm` rear passage (`MECH-014` pushrod)
-- `W-Ni-Fe` core `Ø40 × 132 mm` (`m_d = 2.986 kg` at `18.0 g/cm³`), `121.35 mL` `10,000 cSt` PDMS oil
-- `0.75 mm` radial clearance gap established via stepped bore / PTFE centering sleeve (`MECH-008`)
-- `CNMG120408` insert pocket (`MECH-001`) and `M16×1.5` preload + `51102` thrust bearing
+رندرهای مفهومی پیشین (`Set A`: `900 mm / 260 mm / Ø46 / 17 mm wall / Ø38×122 mm / 2.5 kg`) به پوشه آرشیو [`../Archive/Legacy_CAD_SetA/`](../Archive/Legacy_CAD_SetA/) منتقل شده‌اند. فایل‌های فعال این پوشه (`SAVD_Longitudinal_Section.jpg` با ابعاد `4200×1920` و `SAVD_Transverse_Section_AA.jpg` با ابعاد `3240×2040`) با نسخه منجمدشده **Dimension Set B (`960.0 mm` Baseline)** در [`../../Startup_Sharifi_Ph2/References/CAD/`](../../Startup_Sharifi_Ph2/References/CAD/) یکسان‌سازی شده‌اند.
 
-See [`../../Startup_Sharifi_Ph2/References/CAD/README_CAD_SET_B.md`](../../Startup_Sharifi_Ph2/References/CAD/README_CAD_SET_B.md) and [`../../Startup_Sharifi_Ph2/References/Engineering_Validation_Status.md`](../../Startup_Sharifi_Ph2/References/Engineering_Validation_Status.md) for full Purchase Gate requirements.
+## مشخصات مهندسی منجمدشده Set B برای مدل‌سازی بومی SolidWorks و FEA
+
+* **بدنه اصلی (`AISI 4140 / 1.7225`):** قطر خارجی `D = 80.0 mm`، طول کل `L_total = 960.0 mm`، طول آزاد (Overhang) `640.0 mm` (`L/D = 8`؛ بازه کاربرد طراحی `L/D >= 6`)، طول شفت گیربند (Shank) `320.0 mm` (`4D`)، شمش خام `Ø90 × 978 mm` (`48.84 kg`).
+* **حفره داخلی و گذرگاه میله پیش‌بار:** محفظه هونینگ‌شده جلویی `Ø48.0 × 190.0 mm` (ضخامت دیواره `16.0 mm`، زبری `Ra <= 0.8 µm`، حفظ `87.04%` ممان اینرسی موضعی) + گذرگاه محوری پشتی `Ø12.0 mm` برای میله انتقال پیش‌بار `MECH-014`.
+* **هسته جاذب آلیاژ سنگین تنگستن (`W-Ni-Fe`, `95W-3.5Ni-1.5Fe`, `ASTM B777`, `18.0 g/cm³`):** ابعاد نهایی `Ø40.0 × 132.0 mm`، جرم خالص `m_d = 2.986 kg` (از شمش خام `Ø42.0 × 140.0 mm = 3.491 kg`).
+* **لقی شعاعی و میرایی دوگانه:** لقی شعاعی فعال `0.75 mm` از طریق پله حفره و بوش راهنمای مرکزی `PTFE` (`Ø41.5 mm` ID، کد `MECH-008`) + دو رینگ `Viton/FKM` (`OD 47 / ID 13 / t = 10 mm`، کدهای `MECH-006/007`) + `121.35 mL` روغن سیلیکون `PDMS 10,000 cSt` (`88%` پرشدگی از حجم خالص `137.90 mL`).
+* **مکانیزم پیش‌بار، سر برشی و حسگر:** پیچ تنظیم `M16×1.5` (کورس `0–6.0 mm` / `4` دور) + بلبرینگ کف‌گرد `51102` + میله `Ø12.0 mm` (`MECH-014`) + سر جداشونده `CNMG120408` (`r_ε = 0.80 mm`، کد `MECH-001`) + شتاب‌سنج روی فلنج انتهایی (`IEPE 786A / ADXL1002 IP67`).
+
+## گام‌های باز پیش از گیت خرید ماه ۲
+مشخصات ساخت پارامتریک `.SLDPRT / .SLDASM`، تلرانس‌گذاری `GD&T` و تحلیل سه‌بعدی `FEA` (استاتیک، مودال و کنترل کمانش `MECH-014`) در سند [`SOLIDWORKS_FEA_BUILD_SPEC.md`](SOLIDWORKS_FEA_BUILD_SPEC.md) تدوین شده است. تا تکمیل فایل‌های بومی SolidWorks و تأیید `FEA`، سفارش شمش فولاد و تنگستن انجام نمی‌شود.

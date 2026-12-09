@@ -1,0 +1,466 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{caption}
+\usepackage{seqsplit}
+\usepackage{indentfirst}
+\usepackage[hidelinks]{hyperref}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=16pt, headsep=12pt, footskip=18pt]{geometry}
+
+\definecolor{headgray}{RGB}{242,242,242}
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{2.5pt}
+\linespread{1.15}
+\captionsetup[table]{font=footnotesize, labelfont={bf}, skip=4pt, justification=centering}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[R]{\footnotesize\textbf{استارت‌آپ میراسا (\lr{Mirasa SAVD})}}
+\fancyhead[L]{\footnotesize\textbf{فهرست منابع پژوهش هزینه و شواهد فنی \lr{---} \lr{1405/09/12}}}
+\fancyfoot[C]{\footnotesize صفحه \thepage\ از \pageref{LastPage}}
+
+\usepackage{xepersian}
+\settextfont[ItalicFont={B Nazanin}, BoldItalicFont={B Nazanin Bold}]{B Nazanin}
+\setlatintextfont{Times New Roman}
+
+\begin{document}
+\color{black}
+
+% --- Canonical UT Cover Page (No Basmalah, No Page Number) ---
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{-6mm}
+  \includegraphics[height=2.2cm]{C:/Users/Amirali Navidi/.gemini/config/skills/academic-documents/assets/ut_logo.png}\\[3mm]
+  {\Large\textbf{دانشگاه تهران}}\\
+  {\large\textbf{دانشکدگان فنی \lr{---} دانشکده مهندسی مکانیک}}\\
+  {\normalsize\textbf{مرکز سیستم‌ها و فناوری‌های پیشرفته (\lr{CAST})}}\\[3mm]
+  \rule{0.85\textwidth}{0.8pt}\\[3.5mm]
+  {\normalsize\textbf{درس ارتعاشات مکانیکی (نیم‌سال اول تحصیلی \lr{1406--1405})}}\\
+  {\small\textbf{مستند پشتیبان پژوهش هزینه و شواهد فنی فاز \lr{2} \lr{---} شناسه سند: \lr{REF-COST-SRC-1405-09-12}}}\\[5mm]
+  \rule{0.85\textwidth}{1.2pt}\\[3mm]
+  {\LARGE\textbf{فهرست منابع پژوهش، مستندات فنی و شواهد هزینه‌یابی}}\\
+  {\large\textbf{میله داخل‌تراشی ضدارتعاش تنظیم‌پذیر (\lr{Mirasa SAVD -- Set B})}}\\[2mm]
+  {\small\lr{\textit{Comprehensive Cost Research Evidence Log, Competitor Catalogs \& Literature Index}}}\\[3mm]
+  \rule{0.85\textwidth}{1.2pt}\\[6mm]
+  {\small\textbf{اعضای تیم بنیان‌گذار استارت‌آپ میراسا (\lr{Mirasa}):}}\\[2.5mm]
+  \small
+  \begin{tabular}{cccc}
+    \toprule
+    \rowcolor{headgray}
+    \textbf{نام و نام خانوادگی} & \textbf{سمت اجرایی} & \textbf{شماره دانشجویی} & \textbf{رایانامه دانشگاهی} \\
+    \midrule
+    سینا شریفی & سرگروه / مدیرعامل (\lr{CEO}) & \lr{810603264} & \lr{sharifi.s@ut.ac.ir} \\
+    امیرعلی نویدی & مدیر ارشد فناوری (\lr{CTO}) & \lr{810603319} & \lr{navidi.amirali@ut.ac.ir} \\
+    محمد بشارت & مدیر ارشد عملیات و مالی (\lr{COO}) & \lr{810602279} & \lr{besharat.m@ut.ac.ir} \\
+    ساقی اسدی & مدیر ارشد محصول (\lr{CPO}) & \lr{810603211} & \lr{asadi.s@ut.ac.ir} \\
+    تهمینه ابویی & مدیر ارشد بازاریابی (\lr{CMO}) & \lr{810603204} & \lr{abouei.t@ut.ac.ir} \\
+    آناهیتا کاکاوند & مدیر توسعه کسب‌وکار (\lr{CBDO}) & \lr{810603291} & \lr{kakavand.a@ut.ac.ir} \\
+    \bottomrule
+  \end{tabular}\\[6mm]
+  {\normalsize\textbf{استاد درس: جناب آقای دکتر عقیل یوسفی‌کما}}\\
+  {\small دستیاران آموزشی: مهندس مجردی \lr{---} مهندس پورمند}\\
+  \vfill
+  \rule{0.85\textwidth}{0.6pt}\\[2.5mm]
+  {\normalsize\textbf{تاریخ مبنای قیمت‌گذاری و گردآوری شواهد: \lr{1405/09/12} (\lr{2026-12-03})}}
+\end{center}
+\newpage
+
+% --- Body Starts at Page 1 with Centered Basmalah ---
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\begin{center}
+  {\large\textbf{بسمه تعالی}}
+\end{center}
+\vspace{2mm}
+
+\section*{خلاصه ممیزی شواهد و یکپارچه‌سازی مالی (مبنای \lr{1405/09/12})}
+
+در این سند فهرست جامع منابع بررسی‌شده در پژوهش هزینه‌یابی و فنی استارت‌آپ «میراسا» (\lr{Mirasa SAVD}) بر پایه معماری منجمدشده \lr{Set B} (\lr{D = 80.0 mm}, \lr{L = 960.0 mm}) ارائه شده است. در تاریخ مبنای \lr{1405/09/12} (\lr{2026-12-03}) با نرخ فروش دلار بازار آزاد \lr{299,700 Toman/USD}، از مجموع \lr{100} نشانی یکتا که برای بررسی مستقیم انتخاب شدند، \lr{87} صفحه قابل خواندن بود، \lr{74} منبع برای گزاره محدود ثبت‌شده پذیرفته شد، \lr{13} صفحه رد شد و \lr{13} صفحه مستقیم خوانا نبود.
+
+مرجع انحصاری و رسمی تمام محاسبات مالی پروژه فایل \lr{Financials.xlsx} است که با اعمال مدل واقعی \lr{100\%} سربار واردات تحریمی ایران (\lr{COGS = 924.84 MT})، سرمایه نقدی ۹ماهه را روی گزینه قفل‌شده \lr{20\% COO} برابر \lr{4,210.99 MT} (\lr{909.59 MT} فاز \lr{1} + \lr{3,301.41 MT} فاز \lr{2}) تثبیت کرده است؛ ردیف \lr{6} بازاریابی در بودجه ۹ماهه برابر \lr{0.00 MT} (\lr{41.63 MT} در فاز \lr{3}) و هزینه قالب اختصاصی \lr{FKM} خارج از بودجه پایه فاز \lr{1+2} منظور شده است. تمامی اقلام فاقد پیش‌فاکتور مهرشده در فایل \lr{Financials.xlsx} با برچسب «نیازمند استعلام کتبی» مشخص شده‌اند.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{خلاصه طبقه‌بندی منابع مستندشده در دفتر شواهد پژوهش هزینه}
+  \begin{tabular}{c l c}
+    \toprule
+    \rowcolor{headgray}
+    \textbf{ردیف} & \textbf{گروه موضوعی منابع} & \textbf{تعداد منابع ثبت‌شده} \\
+    \midrule
+\lr{1} & \lr{1}. پژوهش فنی & \lr{4} \\
+    \lr{2} & \lr{2}. رقبا & \lr{15} \\
+    \lr{3} & \lr{3}. قطعات مکانیکی & \lr{2} \\
+    \lr{4} & \lr{4}. مواد خام & \lr{5} \\
+    \lr{5} & \lr{5}. آلیاژ سنگین تنگستن & \lr{9} \\
+    \lr{6} & \lr{6}. الاستومر & \lr{2} \\
+    \lr{7} & \lr{7}. روغن سیلیکون & \lr{4} \\
+    \lr{8} & \lr{8}. بلبرینگ و تنظیم & \lr{2} \\
+    \lr{9} & \lr{9}. الکترونیک & \lr{14} \\
+    \lr{10} & \lr{10}. تأمین‌کنندگان ایران & \lr{2} \\
+    \lr{11} & \lr{11}. تأمین‌کنندگان بین‌المللی & \lr{1} \\
+    \lr{12} & \lr{12}. خدمات ساخت & \lr{13} \\
+    \lr{13} & \lr{13}. هزینه توسعه & \lr{1} \\
+    \lr{14} & \lr{14}. تجهیزات آزمون & \lr{9} \\
+    \lr{15} & \lr{15}. تعرفه آزمایشگاه & \lr{5} \\
+    \lr{16} & \lr{16}. دستمزد & \lr{4} \\
+    \lr{17} & \lr{17}. واردات و لجستیک & \lr{1} \\
+    \lr{18} & \lr{18}. ارز & \lr{4} \\
+    \lr{19} & \lr{19}. پتنت & \lr{1} \\
+    \lr{20} & \lr{20}. استاندارد & \lr{2} \\
+    \midrule
+    \multicolumn{2}{r}{\textbf{جمع کل بندهای مستندشده در دفتر شواهد (از \lr{100} نشانی بررسی‌شده):}} & \textbf{\lr{100}} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section*{\lr{1}. پژوهش فنی}
+
+\noindent \textbf{شاهد \lr{SRC-001} \lr{$\cdot$} \lr{www.sciencedirect.com}} \lr{---} \textbf{\lr{Automatically tuned boring bar system}}\par
+چکیده نمایه‌شده؛ تنظیم فشردگی اورینگ با محرک جداشونده؛ متن ناشر بازیابی نشد. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.sciencedirect.com/science/article/pii/S0007850621000822}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-002} \lr{$\cdot$} \lr{www.sciencedirect.com}} \lr{---} \textbf{\lr{Parametric design of boring bars with adaptive tuned mass dampers}}\par
+چکیده نمایه‌شده؛ بهینه‌سازی \lr{FRF} و میرایی برای عمق برش پایدار؛ متن کامل در دسترس نبود. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.sciencedirect.com/science/article/abs/pii/S1755581722001110}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-003} \lr{$\cdot$} \lr{www.sciencedirect.com}} \lr{---} \textbf{\lr{Damping oil visco-elastic characterisation and modelling framework in high-frequency tuned mass dampers for boring bar applications}}\par
+چکیده نمایه‌شده؛ روغن پُرگرانرو در فرکانس بالا می‌تواند رفتار الاستیک نشان دهد؛ قابل تعمیم کمی به طرح حاضر نیست. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.sciencedirect.com/science/article/pii/S0888327026001780}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-005} \lr{$\cdot$} \lr{mtrc.utk.edu}} \lr{---} \textbf{\lr{A tuned holder for increased boring bar dynamic stiffness}}\par
+مقاله دانشگاهی؛ سختی دینامیکی، آزمون ضربه و پایداری بورینگ؛ سازوکار مقاله روی نگهدارنده است. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://mtrc.utk.edu/wp-content/uploads/sites/45/2019/09/boring\_bar.pdf\#page=1}})\par\vspace{2.5pt}
+
+\section*{\lr{2}. رقبا}
+
+\noindent \textbf{شاهد \lr{SRC-006} \lr{$\cdot$} \lr{cdn.sandvik.coromant.com}} \lr{---} \textbf{\lr{General information}}\par
+گزارش شرکتی \lr{2024}؛ دفتر مرکزی \lr{Sandvik Coromant} در \lr{Sandviken} سوئد. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: \lr{2024}. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://cdn.sandvik.coromant.com/files/sitecollectiondocuments/sustainability/sandvik\%20coromant\%20sustainability\%20information\_dec24\%20\%281\%29.pdf\#page=4}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-007} \lr{$\cdot$} \lr{www.home.sandvik}} \lr{---} \textbf{\lr{Operator (R0099638)}}\par
+اعلام شرکت؛ توسعه و ساخت \lr{Silent Tools} در \lr{Trondheim} نروژ. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.home.sandvik/de/karriere/jobsuche/manufacturing/R0099638/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-008} \lr{$\cdot$} \lr{www.sandvik.coromant.com}} \lr{---} \textbf{\lr{Sandvik Coromant}}\par
+راهنمای \lr{Silent Tools} برای تراش داخلی؛ گزینه‌های تا \lr{14D} و فناوری حسگری در خانواده محصول. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-005}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.sandvik.coromant.com/en-us/tools/silent-tools/what-is-silent-tools/silent-tools-turning}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-009} \lr{$\cdot$} \lr{www.secotools.com}} \lr{---} \textbf{\lr{Seco Offers New Steadyline\textregistered Tooling for Large Diameter Work \textbar{} Seco Tools}}\par
+اعلام عرضه \lr{Steadyline} در قطرهای \lr{60} و \lr{80}؛ جزئیات کامل بعضی صفحات با \lr{JavaScript} ظاهر می‌شود. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.secotools.com/article/seco\_offers\_new\_steadyline\_\_tooling\_for\_large\_diam?language=en}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-010} \lr{$\cdot$} \lr{www.secotools.com}} \lr{---} \textbf{\lr{Extended Steadyline range from Seco Tools reaches for deeper holes \textbar{} Seco Tools}}\par
+خانواده \lr{Steadyline} با \lr{GL50}؛ نمونه قطر \lr{100} و \lr{10D} در نمایه اطلاعیه. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.secotools.com/article/87387}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-011} \lr{$\cdot$} \lr{www.kennametal.com}} \lr{---} \textbf{\lr{KM63TSD40TTB20 / 3768935}}\par
+صفحه \lr{SKU} قابل بازیابی نبود؛ کاتالوگ \lr{SRC-068} مرجع جایگزین. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.kennametal.com/lu/de/products/p.km-tunable-bar-bolt-on-head.3768935.html}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-012} \lr{$\cdot$} \lr{www.iscar.com}} \lr{---} \textbf{\lr{A N T I - V I B R A T I O N}}\par
+راهنمای \lr{WhisperLine}، سری‌های \lr{7D} و \lr{10D}؛ کوتاه‌کردن تابع علامت و مدل. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.iscar.com/Catalogs/publication-2019/USER\_GUIDE\_WhisperLine.pdf\#page=10}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-013} \lr{$\cdot$} \lr{www.bigdaishowa.com}} \lr{---} \textbf{\lr{EWN/EWD Smart Damper For Deep Hole Boring From BIG DAISHOWA}}\par
+\lr{Smart Damper EWN/EWD}؛ میراگر یکپارچه در سر بورینگ؛ کاربرد دورانی مقایسه غیرهمسان. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.bigdaishowa.com/en/products/boring-tools/fine-boring-heads/smart-damper-boring}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-014} \lr{$\cdot$} \lr{data.mmc-carbide.com}} \lr{---} \textbf{\lr{HOW TO READ THE STANDARD}}\par
+کاتالوگ \lr{Dimple Bar}؛ سر سبک و گزینه شفت کاربیدی؛ ساختار داخلی متفاوت. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://data.mmc-carbide.com/7516/5837/2565/catalog\_c009b\_e\_boring.pdf\#page=3}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-015} \lr{$\cdot$} \lr{cdn2.walter-tools.com}} \lr{---} \textbf{\lr{Application information \textbar{} Accure·tec\textregistered A3000/A3001 – Vibration-damped boring bars/adaptors for turning}}\par
+راهنمای \lr{A3000/A3001}؛ محدودیت نصب، بستن بار و تنظیم کارخانه‌ای را برای \lr{SKU} بازبینی کنید. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://cdn2.walter-tools.com/files/a5ea48ae-5fa6-0161-3cb3-0ac22248a0fb/6db243f2-42a0-430f-90d9-d54f1e281d74/adaptors-a3000-a3001-application-information-en-gb.pdf\#page=1}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-016} \lr{$\cdot$} \lr{www.sk-industrial.com}} \lr{---} \textbf{\lr{Anti-Vibration Boring Bars - SK Industrial}}\par
+\lr{570-3C 25 430 CR}؛ قیمت درج‌شده \lr{22,798.38 USD} و لیست \lr{22,936}؛ قطر و تقویت کاربیدی با محصول \lr{80} متفاوت است. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{CMP-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.sk-industrial.com/anti-vibration-boring-bars?p=2\&result=24}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-017} \lr{$\cdot$} \lr{www.ebay.com}} \lr{---} \textbf{\lr{SANDVIK-COROMANT 60mm SILENT TOOLS DAMPENED BORING BAR w/ HEAD \#570-3C 60 808-40 \textbar{} eBay}}\par
+آگهی کارکرده \lr{570-3C 60 808-40} با سر؛ \lr{3,499.99 USD} قیمت پیشنهادی، معامله قطعی نیست. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{CMP-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.ebay.com/itm/236516919900}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-068} \lr{$\cdot$} \lr{catalogs.kennametal.com}} \lr{---} \textbf{\lr{KM4X63 Internal Cutting Units}}\par
+کاتالوگ رسمی \lr{Kennametal KM4X63}، رده \lr{Tunable Bars}؛ ادعای ثابت بودن همه رقبا را رد می‌کند. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-012}. صفحه منبع (\lr{\footnotesize\seqsplit{https://catalogs.kennametal.com/data/kem17flx/011/html/export/KM4X\%20English\%20MetricInch.pdf\#page=62}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-075} \lr{$\cdot$} \lr{www.turnersupply.com}} \lr{---} \textbf{\lr{Sandvik Coromant 5764525 Dampened Boring Bar Adapter, 2.362 in Dia Shank, Shank Connection, 2.362 in Body Dia Workpiece Side, ISO Code: 570-3C 60 808-40 \textbar{} Turner Supply}}\par
+\lr{Turner Supply} شماره \lr{5764525}؛ منشأ \lr{NO}، قطر \lr{2.362 in} و طول کل \lr{31.811 in}؛ قیمت نمایان نیست. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{CMP-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.turnersupply.com/Product/826264525}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-079} \lr{$\cdot$} \lr{cdn2.sandvik.coromant.com}} \lr{---} \textbf{\lr{Certificate Number:}}\par
+گواهی میزبانی‌شده توسط \lr{Sandvik}، سایت \lr{Trondheim} و دامنه توسعه/ساخت/خدمت؛ مبنای مکانی دوم. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://cdn2.sandvik.coromant.com/files/a53b485b-be0f-019d-8100-3f0d1619b9fa/b83b067f-9432-452f-9adf-499911ba2743/0085767\_eng\_14001\_ab\%20sandvik\%20coromant.pdf\#page=3}})\par\vspace{2.5pt}
+
+\section*{\lr{3}. قطعات مکانیکی}
+
+\noindent \textbf{شاهد \lr{SRC-089} \lr{$\cdot$} \lr{tamtools.ir}} \lr{---} \textbf{خرید و قیمت اینسرت تراشکاری \lr{CNMG120408} برند \lr{TAM}+}\par
+\lr{TAM+ CNMG120408} قیمت درج شده \lr{8} تا \lr{8.7} میلیون تومان؛ تعداد واحد بسته نامشخص؛ برای قیمت هر عدد رد شد. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-003}. صفحه منبع (\lr{\footnotesize\seqsplit{https://tamtools.ir/product/\%D8\%A7\%DB\%8C\%D9\%86\%D8\%B3\%D8\%B1\%D8\%AA-\%D8\%AA\%D8\%B1\%D8\%A7\%D8\%B4\%DA\%A9\%D8\%A7\%D8\%B1\%DB\%8C-cnmg120408-\%D8\%A8\%D8\%B1\%D9\%86\%D8\%AF-tam/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-090} \lr{$\cdot$} \lr{www.grainger.com}} \lr{---} \textbf{\lr{WALTER, CNMG432-NMS WSM10, CNMG120408-NMS WSM10, Diamond Turning Insert - 28ME78\textbar{}5866880 - Grainger}}\par
+\lr{Grainger Walter CNMG432} حداقل \lr{10} عدد، هر عدد \lr{\$23.06} و بسته \lr{\$230.60}؛ گرید دقیق برای فولاد آزمون مجدد شود. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-003}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.grainger.com/product/WALTER-Diamond-Turning-Insert-CNMG432-28ME78}})\par\vspace{2.5pt}
+
+\section*{\lr{4}. مواد خام}
+
+\noindent \textbf{شاهد \lr{SRC-018} \lr{$\cdot$} \lr{fouladbonyan.com}} \lr{---} \textbf{قیمت میلگرد آلیاژی امروز \lr{|} بنیان فولاد داریا}\par
+\lr{1.7225} انبار تهران؛ قطر \lr{70} و \lr{110} هر کیلو \lr{211,000} تومان؛ قطر \lr{90} برابر \lr{116,700} با پرچم «نیازمند بررسی». مبنا برای \lr{90} از سایز مجاور. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-001, MAT-001, MAT-004}. صفحه منبع (\lr{\footnotesize\seqsplit{https://fouladbonyan.com/rebar/alloy/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-019} \lr{$\cdot$} \lr{fooladsell.com}} \lr{---} \textbf{قیمت میلگرد آلیاژی \lr{mo40} \lr{|} لیست قیمت انواع میلگرد آلیاژی \lr{mo40}}\par
+\lr{MO40} قطر \lr{90} به صورت شاخه و واحد کیلو؛ خانه قیمت خالی، استعلام. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MAT-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://fooladsell.com/product-category/\%D9\%85\%DB\%8C\%D9\%84\%DA\%AF\%D8\%B1\%D8\%AF-\%D8\%A2\%D9\%84\%DB\%8C\%D8\%A7\%DA\%98\%DB\%8C-mo40/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-020} \lr{$\cdot$} \lr{fooladmatin.ir}} \lr{---} \textbf{میلگرد فولادی \lr{m040}   یزدی    \lr{1.7225}  قطر \lr{90} تا \lr{200} میل \lr{|} مناسب صنایع خودروسازی و نفت}\par
+میلگرد یزد قطر \lr{90} تا \lr{200}؛ قیمت وابسته به انتخاب؛ تأیید سایز و برش. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MAT-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://fooladmatin.ir/product/\%D9\%81\%D8\%B1\%D9\%88\%D8\%B4-\%D9\%85\%DB\%8C\%D9\%84\%DA\%AF\%D8\%B1\%D8\%AF-\%D9\%81\%D9\%88\%D9\%84\%D8\%A7\%D8\%AF\%DB\%8C-1-7225-MO40-\%DB\%8C\%D8\%B2\%D8\%AF-\%D8\%A7\%D8\%B2-\%D9\%82\%D8\%B7\%D8\%B1-\%DB\%B9\%DB\%B0-\%D9\%85\%DB\%8C\%D9\%84-\%D8\%A7\%D9\%84\%DB\%8C-\%DB\%B2\%DB\%B0\%DB\%B0-\%D9\%85\%DB\%8C\%D9\%84-\%D9\%81\%D9\%88\%D9\%84\%D8\%A7\%D8\%AF-\%D9\%85\%D8\%AA\%DB\%8C\%D9\%86}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-021} \lr{$\cdot$} \lr{www.onlinemetals.com}} \lr{---} \textbf{\lr{3.500" Alloy Steel Round Bar 4140 Cold Finished Heat Treated \textbar{} Online Metals}}\par
+\lr{4140} عملیات حرارتی شده، قطر \lr{3.5 in}، طول \lr{12 in} با قیمت \lr{\$275.55}؛ \lr{24 in} برابر \lr{\$551.11}. مبنای تبدیل به دلار/کیلو. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-001, MAT-001, MAT-004}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.onlinemetals.com/en/buy/alloy-steel/3-500-alloy-steel-round-bar-4140-cold-finished-heat-treated/pid/mp-00002467}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-022} \lr{$\cdot$} \lr{www.zoro.com}} \lr{---} \textbf{\lr{MSP Metals 4140/4142, 3.5 × 36 in}}\par
+صفحه \lr{36} اینچ \lr{Zoro} بازیابی نشد؛ قیمت وارد نشد. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.zoro.com/msp-metals-41404142-alloy-steel-round-bar-35-in-diameter-hot-rolled-heat-treated-36-in-cut-length-4140rhrht3500360/i/G524501813/}})\par\vspace{2.5pt}
+
+\section*{\lr{5}. آلیاژ سنگین تنگستن}
+
+\noindent \textbf{شاهد \lr{SRC-023} \lr{$\cdot$} \lr{www.tungsten.com}} \lr{---} \textbf{\lr{Tungsten Alloy Rod - Customize Length \& Diameter \textbar{} Midwest Tungsten Service}}\par
+\lr{MT-18F}، ترکیب \lr{95W}\lr{--}\lr{3.5Ni}\lr{--}\lr{1.5Fe} و چگالی \lr{18 g/cm$^3$}؛ امکان برش سفارشی و گواهی؛ قیمت انتخاب دقیق استعلام. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{CORE-001, CORE-002, CORE-003, MAT-002}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.tungsten.com/collections/tungsten-alloy/products/tungsten-alloy-rod}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-024} \lr{$\cdot$} \lr{www.abccarbide.com}} \lr{---} \textbf{\lr{Quality Guarantee WNiCu \&WNiFe tungsten heavy alloy rod tungsten alloy billets}}\par
+آگهی کارخانه \lr{55}\lr{--}\lr{65 USD/kg} برای چند ترکیب و سایز؛ برای هزینه پایه رد شد، با خوراک روز سازگار نیست. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MAT-002}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.abccarbide.com/html/Product/solid\_carbide\_rods/240.html}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-025} \lr{$\cdot$} \lr{www.haichuan-metal.com}} \lr{---} \textbf{\lr{91W 93W 95W 97W Heavy Alloy WNiFe/ WNiCu Tungsten Rod Factory Price}}\par
+آگهی \lr{48}\lr{--}\lr{50 USD/kg} و حداقل یک کیلو؛ ترکیب و شرایط قطعی نیست؛ برای قیمت مبنا رد شد. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MAT-002}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.haichuan-metal.com/sale-53001770-91w-93w-95w-97w-heavy-alloy-wnife-wnicu-tungsten-rod-factory-price.html}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-026} \lr{$\cdot$} \lr{www.made-in-china.com}} \lr{---} \textbf{\lr{Bulk-buy Tungsten Nickel Iron Alloy 95wnife Heavy Alloy Rod for Sale price comparison}}\par
+عرضه‌کننده \lr{Combat} روی بازارگاه؛ پله‌های \lr{5}\lr{--}\lr{29 kg} برابر \lr{\$61} و \lr{100}+ برابر \lr{\$52/kg}. برای مبلغ مبنا رد شد. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MAT-002}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.made-in-china.com/video-channel/lycombat\_iSDxVQHchMrj\_Tungsten-Nickel-Iron-Alloy-95wnife-Heavy-Alloy-Rod-for-Sale.html}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-027} \lr{$\cdot$} \lr{www.yatechmaterials.com}} \lr{---} \textbf{تنگستن آلیاژ سنگین (\lr{WHA)} \lr{|} مواد \lr{Yatech}}\par
+تولیدکننده خارجی با صفحه فارسی؛ قابلیت \lr{WHA} سفارشی. مدرک عرضه داخلی ایران نیست. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.yatechmaterials.com/ir/products/tungsten-heavy-alloy/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-074} \lr{$\cdot$} \lr{www.mcmaster.com}} \lr{---} \textbf{\lr{Tungsten Alloy Rods \textbar{} McMaster-Carr}}\par
+\lr{McMaster}؛ خانواده‌های تنگستن چند ترکیب؛ بدون قیمت قابل خواندن همسان. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.mcmaster.com/products/tungsten-alloy-rods/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-077} \lr{$\cdot$} \lr{www.yatechmaterials.com}} \lr{---} \textbf{\lr{Tungsten prices on 1 December 2026 — daily session}}\par
+گزارش بازار \lr{1} دسامبر؛ پودر \lr{W} برابر \lr{820}\lr{--}\lr{860 CNY/kg}، میانگین \lr{840}؛ فقط کنترل هزینه خوراک برای برآورد آلیاژ. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: \lr{2026-12-01}. اقلام مرتبط: \lr{CORE-001, CORE-002, CORE-003, MAT-002}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.yatechmaterials.com/tungsten-price/2026-12-01.html}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-082} \lr{$\cdot$} \lr{www.tungsten.com}} \lr{---} \textbf{\lr{Tungsten Cube – Midwest Tungsten Service, Inc.}}\par
+\lr{Midwest}؛ مکعب \lr{1.5} اینچی حدود یک کیلو با آلیاژ \lr{MT-18F}؛ برای قیمت میله مبنا نشد. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.tungsten.com/collections/all/products/tungsten-cube}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-095} \lr{$\cdot$} \lr{www.tungsten.com}} \lr{---} \textbf{\lr{Tungsten 1.5" One Kilo Cube - Engraved Periodic Table Symbol – Midwest Tungsten Service, Inc.}}\par
+مکعب حک‌شده یک کیلو \lr{MT-18F}، شکل متفاوت و قیمت قابل خواندن برای خام طرح ندارد. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.tungsten.com/collections/cubes-spheres-toys-engraved-cubes-element-sets/products/tungsten-1-5-one-kilo-cube-engraved-periodic-table-symbol}})\par\vspace{2.5pt}
+
+\section*{\lr{6}. الاستومر}
+
+\noindent \textbf{شاهد \lr{SRC-042} \lr{$\cdot$} \lr{www.parker.com}} \lr{---} \textbf{\lr{O-Ring Handbook}}\par
+\lr{Parker}؛ راهنمای انتخاب و تغییرشکل ماندگار اورینگ. سازگاری ترکیب اختصاصی با روغن و کولانت با آزمون غوطه‌وری. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-006, MECH-007, MECH-008, MECH-015, MECH-016}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.parker.com/content/dam/Parker-com/Literature/Praedifa/Catalogs/Catalog\_O-Ring-Handbook\_PTD5705-EN.pdf\#page=76}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-048} \lr{$\cdot$} \lr{samentejarat.com}} \lr{---} \textbf{خرید وایتون - لیست کامل قیمت \lr{|} انواع اورینگ وایتون}\par
+\lr{FKM} در ایران؛ مرجع شناسایی فروشنده. بهای اورینگ آب‌بند جایگزین فنر سفارشی نیست. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-006, MECH-007, MECH-016}. صفحه منبع (\lr{\footnotesize\seqsplit{https://samentejarat.com/rubber-sheets/viton/}})\par\vspace{2.5pt}
+
+\section*{\lr{7}. روغن سیلیکون}
+
+\noindent \textbf{شاهد \lr{SRC-041} \lr{$\cdot$} \lr{www.dow.com}} \lr{---} \textbf{\lr{Typical properties of Dow silicone fluids}}\par
+\lr{Dow}؛ تغییر گرانروی و انبساط حجمی تابع گرید و دما. انتخاب روغن نیازمند منحنی دما و آزمون است. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-017, MAT-003}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.dow.com/documents/01/01-4678-01-typical-properties-of-dow-silicone-fluids.pdf?iframe=true\#page=1}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-043} \lr{$\cdot$} \lr{bismoot.com}} \lr{---} \textbf{خرید روغن سیلیکون صنعتی \lr{|} روغن سیلیکون چیست؟ - شرکت بیسموت}\par
+بیسموت؛ انواع سیلیکون؛ نرخ گرید دیگر برای گرید آزمایشی به کار نرفت. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://bismoot.com/\%D8\%B1\%D9\%88\%D8\%BA\%D9\%86-\%D8\%B3\%DB\%8C\%D9\%84\%DB\%8C\%DA\%A9\%D9\%88\%D9\%86/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-044} \lr{$\cdot$} \lr{ravankarmahan.com}} \lr{---} \textbf{روغن سیلیکون - خرید و قیمت روغن سیلیکون}\par
+روانکار ماهان، فهرست گرید \lr{10000}؛ حجم بسته، \lr{COA} و قیمت قطعی استعلام. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MAT-003}. صفحه منبع (\lr{\footnotesize\seqsplit{https://ravankarmahan.com/product-category/grace/siliconeoil/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-045} \lr{$\cdot$} \lr{www.sigmaaldrich.com}} \lr{---} \textbf{\lr{Silicone oil 10,000cSt 25°C 63148-62-9}}\par
+\lr{Sigma-Aldrich 378402}؛ \lr{10,000 cSt} در \lr{25}\lr{$^\circ$}\lr{C}، \lr{250 mL} برابر \lr{\$139} و \lr{1 L} برابر \lr{\$396}؛ بسته کوچک آزمایشگاهی. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MAT-003}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.sigmaaldrich.com/US/en/product/aldrich/378402}})\par\vspace{2.5pt}
+
+\section*{\lr{8}. بلبرینگ و تنظیم}
+
+\noindent \textbf{شاهد \lr{SRC-046} \lr{$\cdot$} \lr{bearingsco.com}} \lr{---} \textbf{خرید بلبرینگ کف‌گرد \lr{|} یک‌طرفه و دوطرفه و قیمت}\par
+\lr{51102} در فهرست \lr{183,000} تومان/عدد؛ تعداد کارتن \lr{720} به‌تنهایی حداقل سفارش نیست. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-013}. صفحه منبع (\lr{\footnotesize\seqsplit{https://bearingsco.com/ball-bearings/thrust-ball/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-047} \lr{$\cdot$} \lr{bearingsanat.com}} \lr{---} \textbf{بلبرینگ \lr{51102 SKF} خرید + کاتالوگ \lr{|} بیرینگ صنعت}\par
+صفحه \lr{51102} برای مقایسه برند؛ اختلاف ریال و تومان/تغییر صفحه، قیمت در مدل استفاده نشد. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-013}. صفحه منبع (\lr{\footnotesize\seqsplit{https://bearingsanat.com/product/\%D8\%A8\%D9\%84\%D8\%A8\%D8\%B1\%DB\%8C\%D9\%86\%DA\%AF-51102/}})\par\vspace{2.5pt}
+
+\section*{\lr{9}. الکترونیک}
+
+\noindent \textbf{شاهد \lr{SRC-049} \lr{$\cdot$} \lr{www.atrinelec.com}} \lr{---} \textbf{مشخصات، قیمت و خرید ماژول \lr{ADXL345} \lr{|} آترین الکترونیک}\par
+\lr{ADXL345} برد ماژول، یک عدد \lr{288,800} تومان و قیمت پلکانی؛ انتخاب اثبات مفهوم. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.atrinelec.com/Product/19458/\%D9\%85\%D8\%A7\%DA\%98\%D9\%88\%D9\%84-ADXL345}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-050} \lr{$\cdot$} \lr{shop.aftabrayaneh.com}} \lr{---} \textbf{ماژول شتاب سنج سه محوره دیجیتال \lr{ADXL345}}\par
+\lr{ADXL345} معادل \lr{349,800} تومان؛ ناموجود هنگام مشاهده. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://shop.aftabrayaneh.com/Sensors/Positioning/Accelerometers/acceleration\_sensor\_adxl345-aftab.html}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-051} \lr{$\cdot$} \lr{shop.daneshja.com}} \lr{---} \textbf{ماژول \lr{ADXL345} دانشجاشاپ}\par
+فروشگاه سوم \lr{ADXL345}؛ صفحه باز نشد؛ قیمت نمایه به مدل منتقل نشد. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://shop.daneshja.com/product/\%D9\%85\%D8\%A7\%DA\%98\%D9\%88\%D9\%84-adxl345/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-052} \lr{$\cdot$} \lr{www.digikey.com}} \lr{---} \textbf{\lr{DigiKey Wilcoxon 786A}}\par
+\lr{DigiKey 786A}؛ صفحه محصول قابل بازیابی نبود؛ قیمت نمایه مبنای خرید نیست. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.digikey.com/en/products/detail/amphenol-wilcoxon-sensing-technologies/786A/9947286}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-053} \lr{$\cdot$} \lr{www.connecticc.com}} \lr{---} \textbf{کاتالوگ \lr{786A}؛ تغییر مسیر}\par
+ارجاع مجدد فروشگاه به صفحه عمومی؛ قیمت \lr{SKU} قابل تأیید نبود. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.connecticc.com/wil786a.html}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-054} \lr{$\cdot$} \lr{www.analog.com}} \lr{---} \textbf{\lr{ADXL1002 Datasheet and Product Info \textbar{} Analog Devices}}\par
+\lr{ADXL1002} تک‌محوره \lr{$\pm$}\lr{50g}، حدود \lr{11 kHz} و \lr{25} \lr{$\mu$}\lr{g}/\lr{$\sqrt{}$}\lr{Hz}؛ قیمت شروع \lr{\$44.97} قیمت برد کامل نیست. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-005, ELEC-007, ELEC-009, ELEC-018}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.analog.com/en/products/adxl1002.html}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-055} \lr{$\cdot$} \lr{www.adafruit.com}} \lr{---} \textbf{\lr{ADXL345 - Triple-Axis Accelerometer (+-2g/4g/8g/16g) w/ I2C/SPI [STEMMA QT / Qwiic] : Adafruit Industries, Unique \& fun DIY electronics and kits}}\par
+\lr{Adafruit 1231}، قیمت یک تا \lr{9} عدد \lr{\$17.50}؛ برد سه‌محوره دیجیتال. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.adafruit.com/product/1231?gQT=2}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-072} \lr{$\cdot$} \lr{www.ctconline.com}} \lr{---} \textbf{\lr{VIBRATION MONITORING}}\par
+\lr{CTC AC102}، خانواده \lr{100 mV/g}؛ نوع کانکتور و حدود پهنای‌باند به \lr{SKU} وابسته است. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-006, ELEC-010, ELEC-017, ELEC-018}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.ctconline.com/media/mtaexjbj/vibration-monitoring-for-the-wind-industry.pdf\#page=3}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-081} \lr{$\cdot$} \lr{core.instrumart.com}} \lr{---} \textbf{\lr{Wilcoxon Sensing Technologies 786A Series Accelerometer \textbar{} Accelerometers \textbar{} Instrumart}}\par
+\lr{Instrumart} سری \lr{786A} از \lr{\$260}؛ \lr{SKU} و کابل باید جداگانه مشخص شوند. تماس عمومی \lr{sales@instrumart.com}. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-006, ELEC-016, EQP-001, EQP-003, EQP-004, EQP-005, EQP-006, EQP-007, EQP-008, EQP-009, EQP-010, EQP-011, EQP-012, EQP-013}. صفحه منبع (\lr{\footnotesize\seqsplit{https://core.instrumart.com/products/49429/wilcoxon-sensing-technologies-786a-series-accelerometer}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-085} \lr{$\cdot$} \lr{atrinelec.com}} \lr{---} \textbf{مشخصات، قیمت و خرید ماژول برد توسعه \lr{ESP32 Development Board} \lr{|} آترین الکترونیک}\par
+آترین؛ \lr{ESP32} تک‌عدد \lr{1,736,400} تومان، موجودی صفر. قیمت خرید قطعی نیست. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-002, ELEC-004}. صفحه منبع (\lr{\footnotesize\seqsplit{https://atrinelec.com/Product/2994/\%D9\%85\%D8\%A7\%DA\%98\%D9\%88\%D9\%84-\%D8\%A8\%D8\%B1\%D8\%AF-\%D8\%AA\%D9\%88\%D8\%B3\%D8\%B9\%D9\%87-ESP32-Development-Board}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-086} \lr{$\cdot$} \lr{pielectronic.ir}} \lr{---} \textbf{ماژول \lr{ESP32-WROOM} دارای وای فای و بلوتوث \lr{30} پایه با مبدل \lr{CP2102} \lr{--} پی الکترونیک}\par
+پی‌الکترونیک؛ \lr{ESP32-WROOM CP2102} قیمت نمایش‌داده شده \lr{1,300,000} تومان. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-002}. صفحه منبع (\lr{\footnotesize\seqsplit{https://pielectronic.ir/product/\%D9\%85\%D8\%A7\%DA\%98\%D9\%88\%D9\%84-\%D8\%A2\%D8\%B1\%D8\%AF\%D9\%88\%DB\%8C\%D9\%86\%D9\%88-\%D9\%86\%D8\%A7\%D9\%86\%D9\%88-arduino-nano-ch340-\%D8\%A8\%D8\%A7-\%D8\%B1\%D8\%A7\%D8\%A8\%D8\%B7-mini-usb-2-2/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-087} \lr{$\cdot$} \lr{www.atrinelec.com}} \lr{---} \textbf{مشخصات، قیمت و خرید ماژول نمایشگر \lr{OLED} سایز \lr{0.96} اینچ دو رنگ \lr{i2c} \lr{|} آترین الکترونیک}\par
+آترین؛ \lr{OLED SSD1306} تک‌عدد \lr{498,400} تومان؛ موجودی صفر. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-003}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.atrinelec.com/Product/62562/\%D9\%85\%D8\%A7\%DA\%98\%D9\%88\%D9\%84-\%D9\%86\%D9\%85\%D8\%A7\%DB\%8C\%D8\%B4\%DA\%AF\%D8\%B1-OLED-\%D8\%B3\%D8\%A7\%DB\%8C\%D8\%B2-0.96-\%D8\%A7\%DB\%8C\%D9\%86\%DA\%86-\%D8\%AF\%D9\%88-\%D8\%B1\%D9\%86\%DA\%AF-i2c}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-088} \lr{$\cdot$} \lr{www.adafruit.com}} \lr{---} \textbf{\lr{Adafruit ESP32-S3 TFT Feather - 4MB Flash, 2MB PSRAM, STEMMA QT : Adafruit Industries, Unique \& fun DIY electronics and kits}}\par
+\lr{Adafruit 5483}، برد \lr{ESP32-S3} و \lr{TFT} یکپارچه \lr{\$24.95} برای \lr{1}\lr{--}\lr{9}؛ نمایشگر مجزا دوباره منظور نشده است. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-002, ELEC-003, ELEC-004, ELEC-007, ELEC-012, ELEC-013}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.adafruit.com/product/5483}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-099} \lr{$\cdot$} \lr{shop.aftabrayaneh.com}} \lr{---} \textbf{پروگرامر \lr{ST-Link V2}}\par
+آفتاب رایانه، \lr{ST-Link V2} ویژه \lr{STM32/STM8} مبلغ \lr{158,400} تومان؛ موجودی و اصالت پیش از خرید بررسی شود. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{EQP-002}. صفحه منبع (\lr{\footnotesize\seqsplit{https://shop.aftabrayaneh.com/st-link-v2-programmer-aftab.html}})\par\vspace{2.5pt}
+
+\section*{\lr{10}. تأمین‌کنندگان ایران}
+
+\noindent \textbf{شاهد \lr{SRC-064} \lr{$\cdot$} \lr{ofoghnovin.com}} \lr{---} \textbf{آزمایشگاه الکتریک \lr{--} افق نوین}\par
+افق نوین، خدمات کالیبراسیون الکتریک در شیراز؛ پوشش مودال یا تعرفه آن تأیید نشده. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://ofoghnovin.com/electeric\_calibration\_lab/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-084} \lr{$\cdot$} \lr{jobs.setno.ir}} \lr{---} \textbf{آگهی خدمات تراشکاری \lr{CNC} در اصفهان (صفحه غیرقابل دسترس مستقیم)}\par
+فهرست کارگاه \lr{CNC} در اصفهان؛ ظرفیت بار طویل، ماشین و قیمت باید بررسی شود. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://jobs.setno.ir/\%D9\%85\%D8\%B4\%D8\%A7\%D8\%BA\%D9\%84/ad/\%D8\%AA\%D8\%B1\%D8\%A7\%D8\%B4\%DA\%A9\%D8\%A7\%D8\%B1\%DB\%8C\%2C192/cnc\%2C1020}})\par\vspace{2.5pt}
+
+\section*{\lr{11}. تأمین‌کنندگان بین‌المللی}
+
+\noindent \textbf{شاهد \lr{SRC-091} \lr{$\cdot$} \lr{www.haascnc.com}} \lr{---} \textbf{\lr{Haas ST-30L – Compare Machines}}\par
+\lr{Haas ST-30L}؛ مقایسه ظرفیت تجهیز. قیمت نصب‌شده برای کارگاه هدف قابل تأیید نیست. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{EQP-001, EQP-003, EQP-004, EQP-005, EQP-006, EQP-007, EQP-008, EQP-009, EQP-010, EQP-011, EQP-012, EQP-013, CELL-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.haascnc.com/content/haascnc/en/machines/compare-machines.ST-30L.html}})\par\vspace{2.5pt}
+
+\section*{\lr{12}. خدمات ساخت}
+
+\noindent \textbf{شاهد \lr{SRC-028} \lr{$\cdot$} \lr{honing.ir}} \lr{---} \textbf{گاندریل ( \lr{GUNDRIL )} - گاندریل ( \lr{GUNDRIL )} گاندریل ( \lr{GUNDRIL )} گاندریل}\par
+ادعای ظرفیت سوراخکاری قطر \lr{5} تا \lr{60} و طول تا \lr{1.5} متر؛ قیمت و کف تخت/پله باید استعلام شود. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MFG-001, MFG-002, MFG-003, MFG-004, MFG-005, MFG-006, MFG-007, MFG-008, MFG-009, MFG-010, MFG-011, MFG-012}. صفحه منبع (\lr{\footnotesize\seqsplit{https://honing.ir/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-029} \lr{$\cdot$} \lr{honing.ir}} \lr{---} \textbf{گاندریل خدمات گاندریل گاندریل خدمات گاندریل گاندریل خدمات گاندریل}\par
+همان ارائه‌دهنده، صفحه خدمت دامنه \lr{5} تا \lr{40} و طول \lr{1} متر را بیان می‌کند؛ برای قطر \lr{48} تأیید کتبی لازم است. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MFG-001, MFG-002, MFG-003, MFG-004, MFG-005, MFG-006, MFG-007, MFG-008, MFG-009, MFG-010, MFG-011, MFG-012}. صفحه منبع (\lr{\footnotesize\seqsplit{https://honing.ir/\%DA\%AF\%D8\%A7\%D9\%86\%D8\%AF\%D8\%B1\%DB\%8C\%D9\%84-2/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-030} \lr{$\cdot$} \lr{scs.illinois.edu}} \lr{---} \textbf{\lr{Machine Shop Rates \textbar{} School of Chemical Sciences \textbar{} Illinois}}\par
+دانشگاه ایلینوی؛ مشتری صنعتی \lr{\$157.07/h} به‌علاوه مواد، اجرا از \lr{2024-11-01}؛ نرخ مرجع، نه پیشنهاد ساخت. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: \lr{2024-11-01}. اقلام مرتبط: \lr{MECH-001, MECH-002, MECH-004, MECH-005, MECH-020, MFG-001, MFG-002, MFG-003, MFG-004, MFG-005, MFG-006, MFG-007, MFG-008, MFG-009, MFG-010, MFG-011, MFG-012, OHD-001, OHD-002, OHD-003, OHD-004, OHD-005, OHD-006, OHD-007, OHD-008, OHD-009, OHD-010, OHD-011, OHD-012, CORE-001, CORE-002, CORE-003}. صفحه منبع (\lr{\footnotesize\seqsplit{https://scs.illinois.edu/research/machine-shop/machine-shop-rates}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-031} \lr{$\cdot$} \lr{engineering.cmu.edu}} \lr{---} \textbf{\lr{Haas UMC-750 - Manufacturing Futures Institute}}\par
+\lr{CMU}؛ نرخ بیرونی \lr{Haas UMC-750} برابر \lr{\$171/h}، فرز پنج محور؛ شاهد مقایسه کلاس دستگاه. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MFG-001, MFG-002, MFG-003, MFG-004, MFG-005, MFG-006, MFG-007, MFG-008, MFG-009, MFG-010, MFG-011, MFG-012}. صفحه منبع (\lr{\footnotesize\seqsplit{https://engineering.cmu.edu/mfi/facilities/equipment-details/haas-umc-750.html}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-033} \lr{$\cdot$} \lr{sanjagh.pro}} \lr{---} \textbf{قیمت تراشکاری در آذر \lr{1405} \lr{|} لیست نرخ و اجرت تراشکاران}\par
+سنجاق؛ تراش قطعات بزرگ \lr{775,000} تا \lr{2,000,000} تومان/ساعت، تراش ساده \lr{500,000} تا \lr{1,000,000}. نرخ خدمات عمومی، عملیات عمیق جداگانه. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-001, MECH-002, MECH-004, MECH-005, MECH-020, MFG-001, MFG-002, MFG-003, MFG-004, MFG-005, MFG-006, MFG-007, MFG-008, MFG-009, MFG-010, MFG-011, MFG-012, OHD-001, OHD-002, OHD-003, OHD-004, OHD-005, OHD-006, OHD-007, OHD-008, OHD-009, OHD-010, OHD-011, OHD-012, CORE-001, CORE-002, CORE-003}. صفحه منبع (\lr{\footnotesize\seqsplit{https://sanjagh.pro/price/\%D8\%AA\%D8\%B1\%D8\%A7\%D8\%B4\%DA\%A9\%D8\%A7\%D8\%B1\%DB\%8C}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-034} \lr{$\cdot$} \lr{parsanat.com}} \lr{---} \textbf{خدمات فرز \lr{CNC} \lr{|} ساخت قطعات صنعتی طبق نقشه \lr{|} پارس صنعت}\par
+پارس صنعت؛ قیمت فرز وابسته به زمان، تعداد بست و نقشه؛ تعرفه تضمین‌شده منتشر نشده. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MFG-001, MFG-002, MFG-003, MFG-004, MFG-005, MFG-006, MFG-007, MFG-008, MFG-009, MFG-010, MFG-011, MFG-012}. صفحه منبع (\lr{\footnotesize\seqsplit{https://parsanat.com/cnc-machine/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-065} \lr{$\cdot$} \lr{www.deepholedrillingtech.com}} \lr{---} \textbf{\lr{Deep Hole Drilling Pricing Quote Inputs and Cost Comparison \textbar{} Deep Hole Drilling Tech Blog}}\par
+یادداشت عوامل قیمت حفاری، قطر و تلرانس؛ عدد قطعی برای هندسه این بار ارائه نمی‌کند. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.deepholedrillingtech.com/application-notes/deep-hole-drilling-pricing-guide/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-066} \lr{$\cdot$} \lr{imperialmetaldrilling.yolasite.com}} \lr{---} \textbf{\lr{Imperial Metal Drilling}}\par
+\lr{Imperial Metal Drilling} در کانادا؛ قیمت تابع قطر/اینچ؛ کشور و شرایط متفاوت، وارد نرخ آمریکا نشد. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://imperialmetaldrilling.yolasite.com/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-067} \lr{$\cdot$} \lr{pcbandassembly.com}} \lr{---} \textbf{هزینه مونتاژ \lr{PCB} با حجم کم: هزینه های سربار و هزینه های پنهان - \lr{OrinewPCB}}\par
+تولیدکننده \lr{PCBA}؛ مونتاژ کم‌تیراژ شامل آماده‌سازی و اجرای برد؛ نرخ خارجی برای ایران پذیرفته نشد. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-011}. صفحه منبع (\lr{\footnotesize\seqsplit{https://pcbandassembly.com/fa/blog/low-volume-pcb-assembly-cost/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-078} \lr{$\cdot$} \lr{swghaem.ir}} \lr{---} \textbf{تعرفه خدمات تراشکاری - کارگاه فنی تخصصی قائم}\par
+تعرفه تراشکاری خودرو مربوط به خدمت دیگر؛ رد به‌دلیل عدم انطباق. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://swghaem.ir/\%D8\%AA\%D8\%B9\%D8\%B1\%D9\%81\%D9\%87-\%D8\%AE\%D8\%AF\%D9\%85\%D8\%A7\%D8\%AA-\%D8\%AA\%D8\%B1\%D8\%A7\%D8\%B4\%DA\%A9\%D8\%A7\%D8\%B1\%DB\%8C-1402/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-083} \lr{$\cdot$} \lr{smdpars.blogfa.com}} \lr{---} \textbf{مونتاز \lr{SMD} ، مونتاژ الکترونیک ، مونتاژ اس ام دی}\par
+تعرفه مونتاژ \lr{SMD} قدیمی؛ برای نرخ امروز رد شد. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-011}. صفحه منبع (\lr{\footnotesize\seqsplit{https://smdpars.blogfa.com/post/1}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-093} \lr{$\cdot$} \lr{tajhizbazaar.com}} \lr{---} \textbf{قیمت دستگاه تراش تبریز \lr{tn50} \lr{|} تجهیز بازار}\par
+تجهیز بازار \lr{TN50} قیمت \lr{12,950,000,000} ریال؛ طول‌های مختلف عرضه می‌شود. قیمت نسخه با طول انتخابی، مالیات و تحویل استعلام شود. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{CELL-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://tajhizbazaar.com/product/\%D8\%AF\%D8\%B3\%D8\%AA\%DA\%AF\%D8\%A7\%D9\%87-\%D8\%AA\%D8\%B1\%D8\%A7\%D8\%B4-\%D8\%AA\%D8\%A8\%D8\%B1\%DB\%8C\%D8\%B2-tn50/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-094} \lr{$\cdot$} \lr{www.usindustrial.com}} \lr{---} \textbf{\lr{U.S. INDUSTRIAL 16” X 60” PRECISION ENGINE LATHE \textbar{} Model Number: USL1660 CX-KIT}}\par
+کاتالوگ \lr{US Industrial USL1660CX-KIT}؛ فاصله مرغک \lr{60} اینچ، \lr{25,990 USD} تحویل \lr{FOB Memphis}؛ پیش‌فاکتور روز لازم است. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{CELL-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.usindustrial.com/wp-content/uploads/2021/11/USL1660CX.pdf\#page=2}})\par\vspace{2.5pt}
+
+\section*{\lr{13}. هزینه توسعه}
+
+\noindent \textbf{شاهد \lr{SRC-032} \lr{$\cdot$} \lr{wsemanufacturing.jhu.edu}} \lr{---} \textbf{\lr{Consulting – wsemanufacturing.jhu.edu}}\par
+\lr{Johns Hopkins}؛ مشاوره مشتری خارجی \lr{\$114/h}؛ قابل استفاده برای مشاوره تخصصی، نه نرخ تراش. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{RND-001, RND-002, RND-003, RND-004, RND-005, RND-006, RND-007, RND-008, RND-009, RND-010, RND-011, RND-012, RND-013, RND-014, RND-015, RND-016, RND-017, RND-018, RND-019, RND-020, RND-021, RND-022, RND-023, RND-024, RND-025, RND-026, RND-027, RND-028}. صفحه منبع (\lr{\footnotesize\seqsplit{https://wsemanufacturing.jhu.edu/professionalservices/consulting/}})\par\vspace{2.5pt}
+
+\section*{\lr{14}. تجهیزات آزمون}
+
+\noindent \textbf{شاهد \lr{SRC-056} \lr{$\cdot$} \lr{www.pcb.com}} \lr{---} \textbf{\lr{Model 086C03 \textbar{} PCB Piezotronics}}\par
+\lr{PCB 086C03}، چکش اندازه‌گیری \lr{2224} نیوتن و \lr{2.25 mV/N}. قیمت خرید قطعی \lr{RFQ}. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{EQP-001, EQP-003, EQP-004, EQP-005, EQP-006, EQP-007, EQP-008, EQP-009, EQP-010, EQP-011, EQP-012, EQP-013}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.pcb.com/products?m=086C03}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-057} \lr{$\cdot$} \lr{www.modalshop.com}} \lr{---} \textbf{\lr{\# Modal / Structural Testing Equipment}}\par
+راهنمای \lr{The Modal Shop}؛ اجاره \lr{30}روزه \lr{086C03/TLD086C03} برابر \lr{\$180}؛ حمل و \lr{DAQ} جدا. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{EQP-001, EQP-003, EQP-004, EQP-005, EQP-006, EQP-007, EQP-008, EQP-009, EQP-010, EQP-011, EQP-012, EQP-013, LAB-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.modalshop.com/docs/themodalshoplibraries/brochures/tms-sound-and-vibration-rental-pricelist-md-0081.pdf\#page=31}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-069} \lr{$\cdot$} \lr{www.pcb.com}} \lr{---} \textbf{\lr{Impact Hammers \textbar{} PCB Piezotronics}}\par
+فهرست \lr{PCB}؛ قیمت چکش از طریق استعلام. نرخ خرید جایگزین اجاره در بودجه پایه نشده است. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.pcb.com/sensors-for-test-measurement/impact-hammers}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-070} \lr{$\cdot$} \lr{pmc.ncbi.nlm.nih.gov}} \lr{---} \textbf{\lr{Vibration Characteristics Analysis of Boring Bar with Tunable Dynamic Vibration Absorber}}\par
+صفحه مقاله پشت \lr{CAPTCHA}؛ برای نتیجه کمی استفاده نشد. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://pmc.ncbi.nlm.nih.gov/articles/PMC11943975/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-073} \lr{$\cdot$} \lr{digilent.com}} \lr{---} \textbf{\lr{IEPE Measurement DAQ HAT for Raspberry Pi}}\par
+\lr{Digilent MCC 172}؛ دو کانال هم‌زمان \lr{24} بیت تا \lr{51.2 kS/s/ch}؛ مثال \lr{DAQ} مرجع، قیمت استعلام. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-008, ELEC-009, ELEC-010, ELEC-014, ELEC-019, TEST-001, TEST-002, TEST-003, TEST-004, TEST-005, TEST-006, TEST-007, TEST-008, TEST-009, TEST-010, TEST-011, TEST-012, TEST-013, TEST-014, EQP-001, EQP-003, EQP-004, EQP-005, EQP-006, EQP-007, EQP-008, EQP-009, EQP-010, EQP-011, EQP-012, EQP-013}. صفحه منبع (\lr{\footnotesize\seqsplit{https://digilent.com/reference/\_media/daq-and-datalogging/specifications/ds-mcc-172.pdf\#page=1}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-096} \lr{$\cdot$} \lr{virtins.com}} \lr{---} \textbf{\lr{IEPE Accelerometers, Velocity Sensors, Impedance heads, Impact Hammers, Simulator, Magnetic Mounting Bases, Microphones, Sound Level Calibrators, Vibration Calibrators \textbar{} Virtins Technology}}\par
+\lr{Virtins}؛ چکش \lr{IEPE} مدل \lr{LC-01KE} برابر \lr{529.95 USD}؛ مدل \lr{CL-YD-186} برابر \lr{199.95 USD}؛ هم‌ارزی با مرجع کالیبره باید آزموده شود. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{EQP-014, EQP-015}. صفحه منبع (\lr{\footnotesize\seqsplit{https://virtins.com/accessories/accessories-IEPE-sensors.html}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-097} \lr{$\cdot$} \lr{noasanaat.com}} \lr{---} \textbf{خرید و قیمت دستگاه منبع تغذیه داژنگ \lr{PS-A305D}}\par
+منبع تغذیه \lr{30} ولت \lr{5} آمپر \lr{PS-A305D} معادل \lr{28,400,000} تومان؛ قیمت صفحه و حمل جدا. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{EQP-002}. صفحه منبع (\lr{\footnotesize\seqsplit{https://noasanaat.com/product/\%D9\%85\%D9\%86\%D8\%A8\%D8\%B9-\%D8\%AA\%D8\%BA\%D8\%B0\%DB\%8C\%D9\%87-\%D8\%AF\%D8\%A7\%DA\%98\%D9\%86\%DA\%AF-a305d/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-098} \lr{$\cdot$} \lr{doroudco.ir}} \lr{---} \textbf{دورودکو؛ منابع تغذیه آزمایشگاهی}\par
+صفحه دورودکو قابل دسترسی نبود؛ قیمت نمایه وارد مدل نشد. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://doroudco.ir/13-laboratory}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-100} \lr{$\cdot$} \lr{vetco.net}} \lr{---} \textbf{\lr{Bench Top Lab Power Supplies \textbar{} Vetco Electronics}}\par
+\lr{Vetco} مدل \lr{VUPN635}، منبع آزمایشگاهی \lr{30V 5A} برابر \lr{99.95 USD}؛ تجهیزات جانبی و مالیات جداگانه. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{EQP-002}. صفحه منبع (\lr{\footnotesize\seqsplit{https://vetco.net/collections/bench-top-lab-power-supplies}})\par\vspace{2.5pt}
+
+\section*{\lr{15}. تعرفه آزمایشگاه}
+
+\noindent \textbf{شاهد \lr{SRC-035} \lr{$\cdot$} \lr{irncm.ir}} \lr{---} \textbf{خدمات آزمایشگاهی \lr{|} مرکز ملی علوم و مهندسی مواد}\par
+تعرفه سال \lr{1405}؛ سختی راکول \lr{7,050,000} ریال و آماده‌سازی \lr{2,100,000} ریال/نمونه. تعرفه مودال نیست. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: \lr{1405}. اقلام مرتبط: \lr{TEST-001, TEST-002, TEST-003, TEST-004, TEST-005, TEST-006, TEST-007, TEST-008, TEST-009, TEST-010, TEST-011, TEST-012, TEST-013, TEST-014}. صفحه منبع (\lr{\footnotesize\seqsplit{https://irncm.ir/laboratory-services/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-036} \lr{$\cdot$} \lr{vibromodares.ir}} \lr{---} \textbf{خدمات آنالیز و تست مودال ارتعاشات مدرس}\par
+شرکت ارتعاشات مدرس؛ نمایه خدمت مودال؛ صفحه مستقیم ناموفق. قیمت و ظرفیت قابل استناد نیست. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://vibromodares.ir/services/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-037} \lr{$\cdot$} \lr{www.ariyainstrument.com}} \lr{---} \textbf{آزمایشگاه تست و کالیبراسیون ارتعاشات آریا فرتاک}\par
+آریا فرتاک؛ سرنخ کالیبراسیون، صفحه باز نشد. تأیید دامنه اعتبار و تعرفه لازم است. متن مستقیم در دسترس نبود. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.ariyainstrument.com/\%D8\%AE\%D8\%AF\%D9\%85\%D8\%A7\%D8\%AA/\%D8\%A2\%D8\%B2\%D9\%85\%D8\%A7\%DB\%8C\%D8\%B4\%DA\%AF\%D8\%A7\%D9\%87-\%D8\%AA\%D8\%B3\%D8\%AA-\%D9\%88-\%DA\%A9\%D8\%A7\%D9\%84\%DB\%8C\%D8\%A8\%D8\%B1\%D8\%A7\%D8\%B3\%DB\%8C\%D9\%88\%D9\%86-\%D8\%A7\%D8\%B1\%D8\%AA\%D8\%B9\%D8\%A7\%D8\%B4\%D8\%A7\%D8\%AA/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-058} \lr{$\cdot$} \lr{media.clemson.edu}} \lr{---} \textbf{\lr{CLEMSON UNIVERSITY  BILLING RATES - FY 23/24DEPART}}\par
+\lr{Clemson FY23/24}؛ تعرفه تاریخی تکنسین \lr{\$100/h} و پشتیبانی آزمایش \lr{\$1,000/day}؛ فقط قیاس. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: \lr{FY23/24}. اقلام مرتبط: \lr{TEST-001, TEST-002, TEST-003, TEST-004, TEST-005, TEST-006, TEST-007, TEST-008, TEST-009, TEST-010, TEST-011, TEST-012, TEST-013, TEST-014, LAB-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://media.clemson.edu/finance/controller/rates/2324/Civil\_Engineering\_FY2324.pdf\#page=5}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-092} \lr{$\cdot$} \lr{cast-tech.ir}} \lr{---} \textbf{\lr{Services – CAST}}\par
+\lr{CAST}، خدمات چکش فرکانس طبیعی \lr{650} و آزمون مودال \lr{1150} به‌ازای ساعت؛ واحد پول و مقیاس جدول روشن نیست. مبلغ دلاری تا تأیید کتبی باز است. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{LAB-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://cast-tech.ir/services/}})\par\vspace{2.5pt}
+
+\section*{\lr{16}. دستمزد}
+
+\noindent \textbf{شاهد \lr{SRC-038} \lr{$\cdot$} \lr{www.bls.gov}} \lr{---} \textbf{\lr{Mechanical Engineers : Occupational Outlook Handbook: : U.S. Bureau of Labor Statistics}}\par
+\lr{BLS}، میانه دستمزد مهندس مکانیک مه \lr{2025} معادل \lr{104,110} دلار/سال یا \lr{50.05} دلار/ساعت، بدون بار کارفرما. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: \lr{May 2025}؛ دوره آمار. اقلام مرتبط: \lr{RND-001, RND-002, RND-003, RND-004, RND-005, RND-006, RND-007, RND-008, RND-009, RND-010, RND-011, RND-012, RND-013, RND-014, RND-015, RND-016, RND-017, RND-018, RND-019, RND-020, RND-021, RND-022, RND-023, RND-024, RND-025, RND-026, RND-027, RND-028, OHD-001, OHD-002, OHD-003, OHD-004, OHD-005, OHD-006, OHD-007, OHD-008, OHD-009, OHD-010, OHD-011, OHD-012}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.bls.gov/OOH/architecture-and-engineering/mechanical-engineers.htm}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-039} \lr{$\cdot$} \lr{www.bls.gov}} \lr{---} \textbf{\lr{Machinery Manufacturing: NAICS 333 : U.S. Bureau of Labor Statistics}}\par
+\lr{BLS NAICS 333}؛ میانه ساعتی ماشینکار \lr{28.65} و مونتاژکار \lr{22.82} دلار؛ نرخ فروش کارگاه جداست. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ASM-001, ASM-002, ASM-003, ASM-004, ASM-005, ASM-006}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.bls.gov/iag/tgs/iag333.htm}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-040} \lr{$\cdot$} \lr{rahtakar.com}} \lr{---} \textbf{درآمد مهندس مکانیک \lr{1405}: حقوق هر سطح و شهر \lr{|} راه تا کار}\par
+پژوهش بازار کار؛ دامنه مشاهده‌شده ماهانه طراح مکانیک مبنای سناریوی \lr{40} میلیون تومان /\lr{176} ساعت، سپس ضریب بار. حقوق پروژه باید استعلام شود. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ASM-001, ASM-002, ASM-003, ASM-004, ASM-005, ASM-006, RND-001, RND-002, RND-003, RND-004, RND-005, RND-006, RND-007, RND-008, RND-009, RND-010, RND-011, RND-012, RND-013, RND-014, RND-015, RND-016, RND-017, RND-018, RND-019, RND-020, RND-021, RND-022, RND-023, RND-024, RND-025, RND-026, RND-027, RND-028, OHD-001, OHD-002, OHD-003, OHD-004, OHD-005, OHD-006, OHD-007, OHD-008, OHD-009, OHD-010, OHD-011, OHD-012}. صفحه منبع (\lr{\footnotesize\seqsplit{https://rahtakar.com/job/mechanical-design-analysis/mechanical-design-engineer}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-071} \lr{$\cdot$} \lr{www.karsara.com}} \lr{---} \textbf{استخدام مهندس مکانیک در شیراز آقا نوع قرارداد تمام وقت لیسانس یا فوق لیسانس}\par
+آگهی استخدام فارس؛ بدون داده قابل استفاده برای ساعت مشاور، وارد مدل نشد. رد برای قیمت/کاربرد. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: زمینه فنی، فهرست مقایسه یا علت رد. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.karsara.com/job/b7hes8t/}})\par\vspace{2.5pt}
+
+\section*{\lr{17}. واردات و لجستیک}
+
+\noindent \textbf{شاهد \lr{SRC-059} \lr{$\cdot$} \lr{ofac.treasury.gov}} \lr{---} \textbf{\lr{Iran Sanctions \textbar{} Office of Foreign Assets Control}}\par
+\lr{OFAC}، چارچوب محدودیت‌های ایران و فهرست مجوزها؛ هیچ مسیر وارداتی برای این قطعات تأیید نشده. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{LOG-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://ofac.treasury.gov/sanctions-programs-and-country-information/iran-sanctions}})\par\vspace{2.5pt}
+
+\section*{\lr{18}. ارز}
+
+\noindent \textbf{شاهد \lr{SRC-061} \lr{$\cdot$} \lr{alanchand.com}} \lr{---} \textbf{نرخ ارز آزاد امروز \lr{12} آذر \lr{|} قیمت دلار آزاد و یورو \lr{|} الان چند؟}\par
+نرخ فروش بازار آزاد تهران \lr{299,700} و خرید \lr{296,700} تومان به‌ازای دلار؛ ساعت \lr{02:10} تهران، \lr{1405/09/12}. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: \lr{1405/09/12 02:10}. اقلام مرتبط: \lr{FX-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://alanchand.com/currencies-price}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-062} \lr{$\cdot$} \lr{nerkhara.com}} \lr{---} \textbf{قیمت دلار امروز `\lr{1405/09/12}` \lr{|} نرخ لحظه‌ای دلار آزاد \lr{---} نرخ‌آرا}\par
+میانگین دلار نقدی آزاد \lr{297,000} تومان، \lr{01:57} تهران، \lr{1405/09/12}؛ سنجه متفاوت از فروش. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: \lr{1405/09/12 01:57}. اقلام مرتبط: \lr{FX-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://nerkhara.com/dollar/}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-063} \lr{$\cdot$} \lr{www.bonbast.com}} \lr{---} \textbf{\lr{IRR Exchange Rates Archive 2026-12-01- Bonbast.com}}\par
+\lr{Bonbast}؛ آرشیو نمایش داده شده \lr{1} دسامبر، \lr{296,000} تومان فروش؛ برای نرخ \lr{3} دسامبر رد شد؛ نسبت \lr{10} ریال به تومان. رد برای قیمت/کاربرد. دوره داده: \lr{2026-12-01}. اقلام مرتبط: \lr{FX-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.bonbast.com/archive}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-076} \lr{$\cdot$} \lr{www.ecb.europa.eu}} \lr{---} \textbf{\lr{\# Euro Foreign Exchange Reference Rates}}\par
+\lr{ECB} نرخ‌های \lr{2} دسامبر \lr{2026}؛ هر \lr{EUR} معادل \lr{USD 1.0856}، \lr{SEK 11.228}، \lr{GBP 0.83385}، \lr{CNY 7.2306} و \lr{JPY 175.17}. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: \lr{2026-12-02}. اقلام مرتبط: \lr{MAT-002, FX-001}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf?d15ddb77e967d40227188110a6aba3d0=\#page=1}})\par\vspace{2.5pt}
+
+\section*{\lr{19}. پتنت}
+
+\noindent \textbf{شاهد \lr{SRC-004} \lr{$\cdot$} \lr{patents.google.com}} \lr{---} \textbf{\lr{US3447402A - Damped tuned boring bar - Google Patents}}\par
+\lr{US3447402A}؛ تکیه‌گاه رزوه‌ای و تغییر پیش‌بار با اندازه‌گیری پاسخ؛ سابقه فنی، بدون نتیجه‌گیری آزادی بهره‌برداری. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{MECH-009, MECH-010, MECH-011, MECH-012, MECH-014, MECH-018, MECH-019}. صفحه منبع (\lr{\footnotesize\seqsplit{https://patents.google.com/patent/US3447402A/en}})\par\vspace{2.5pt}
+
+\section*{\lr{20}. استاندارد}
+
+\noindent \textbf{شاهد \lr{SRC-060} \lr{$\cdot$} \lr{www.iso.org}} \lr{---} \textbf{\lr{ISO 16063-21:2003 - Methods for the calibration of vibration and shock transducers — Part 21: Vibration calibration by comparison to a reference transducer}}\par
+\lr{ISO 16063-21} روش کالیبراسیون مقایسه‌ای حسگر؛ الزام اخذ گواهی محصول نتیجه‌گیری نشده. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{TEST-001, TEST-002, TEST-003, TEST-004, TEST-005, TEST-006, TEST-007, TEST-008, TEST-009, TEST-010, TEST-011, TEST-012, TEST-013, TEST-014}. صفحه منبع (\lr{\footnotesize\seqsplit{https://www.iso.org/standard/27053.html}})\par\vspace{2.5pt}
+
+\noindent \textbf{شاهد \lr{SRC-080} \lr{$\cdot$} \lr{webstore.iec.ch}} \lr{---} \textbf{\lr{IEC 60529:1989 \textbar{} IEC}}\par
+\lr{IEC 60529} طبقه‌بندی حفاظت محفظه؛ ادعای گواهی \lr{IP} برای نمونه نیازمند آزمون است. پذیرفته برای شاهد شرح‌داده‌شده. دوره داده: در استخراج ثبت نشد. اقلام مرتبط: \lr{ELEC-015}. صفحه منبع (\lr{\footnotesize\seqsplit{https://webstore.iec.ch/en/publication/2447}})\par\vspace{2.5pt}
+
+\end{document}

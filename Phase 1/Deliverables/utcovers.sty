@@ -5,7 +5,7 @@
 % =========================================================================
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{utcovers}[2026/11/22 v1.1 University of Tehran Academic Cover Page]
+\ProvidesPackage{utcovers}[2026/12/03 v2.0 University of Tehran Academic Cover Page]
 
 % Metadata Variables with Defaults (Persian Cover Page)
 \newcommand{\@utuniv}{دانشگاه تهران}
@@ -21,7 +21,7 @@
 \newcommand{\@utauthorsblock}{}
 \newcommand{\@utsupervisor}{}
 \newcommand{\@utadvisor}{}
-\newcommand{\@utdate}{آبان ۱۴۰۵}
+\newcommand{\@utdate}{\lr{1405/09/12}}
 \newcommand{\@utlogo}{UT-ENG-logo.png}
 \newcommand{\@utlogoheight}{2.1cm}
 \newcommand{\@utdocnum}{}
@@ -35,7 +35,7 @@
 \newcommand{\@utlatinauthor}{}
 \newcommand{\@utlatinsupervisor}{}
 \newcommand{\@utlatinadvisor}{}
-\newcommand{\@utlatindate}{November 2026}
+\newcommand{\@utlatindate}{December 2026}
 
 % User Setter Commands (Persian Metadata)
 \newcommand{\utuniv}[1]{\renewcommand{\@utuniv}{#1}}
@@ -70,15 +70,15 @@
 % =========================================================================
 % Canonical Persian Cover Page Generator
 % Compliant with Pamphlet Section 6-1-1 & Rule 14:
-% Note: In strict compliance with institutional guidelines, religious
-% invocations ("به نام خدا") are strictly prohibited on the outer cover
-% and are reserved exclusively for the second standalone page (Front Matter).
+% Pure Black (#000000) ink, NO Basmalah on outer cover.
+% Body uses \pagenumbering{arabic} rendered in B Nazanin (NOT persian).
 % =========================================================================
 \newcommand{\makeutcover}{%
   \thispagestyle{empty}%
   \begin{center}%
+    \color{black}%
     \vspace*{-8mm}%
-    % 1. Institutional Logo
+    % 1. Institutional Logo (2.0-2.5 cm)
     \ifx\@utlogo\@empty\else%
       \includegraphics[height=\@utlogoheight]{\@utlogo}\\[2.5mm]%
     \fi%
@@ -94,89 +94,82 @@
       {\normalsize\textbf{\@utcourse}}\\[1.2mm]%
     \fi%
     \ifx\@utdoctype\@empty\else%
-      {\small\textbf{\@utdoctype}}\\[4.5mm]%
+      {\small\textbf{\@utdoctype}}\\[3.5mm]%
     \fi%
     \ifx\@utdocnum\@empty\else%
-      {\small\textbf{شماره سند:}\; \lr{\@utdocnum}}\\[3mm]%
+      {\small\textbf{شناسه سند:}\; \lr{\@utdocnum}}\\[3mm]%
     \fi%
-    % 4. Document Title (Pamphlet Section 1-5 compliant: concise, bold, prominent)
-    \vspace{2mm}%
-    {\LARGE\textbf{\textcolor{utblue}{\@uttitle}}}\\[2.5mm]%
+    % 4. Document Title (Pure Black, Bold)
+    \vspace{1.5mm}%
+    {\LARGE\textbf{\@uttitle}}\\[2.5mm]%
     \ifx\@utsubtitle\@empty\else%
-      {\Large\textbf{\textcolor{utblue}{\@utsubtitle}}}\\[3mm]%
+      {\large\textbf{\@utsubtitle}}\\[3mm]%
     \fi%
     \ifx\@utlatintitle\@empty\else%
-      {\small\lr{\textit{\@utlatintitle}}}\\[4.5mm]%
+      {\small\lr{\textit{\@utlatintitle}}}\\[4mm]%
     \fi%
-    % 5. Company / Industrial Sponsor (if applicable)
+    % 5. Company / Startup Name
     \ifx\@utcompany\@empty\else%
-      {\normalsize\textbf{متقاضی / شرکت:}\; \@utcompany}\\[4mm]%
+      {\normalsize\textbf{نام استارت‌آپ / شرکت:}\; \@utcompany}\\[3.5mm]%
     \fi%
-    % 6. Authorship Metadata
+    % 6. Authorship Metadata (All 6 Members + Student IDs)
     \ifx\@utauthorsblock\@empty%
       \ifx\@utauthor\@empty\else%
         {\normalsize\textbf{نگارش و تدوین:}\; \@utauthor}\\[4mm]%
       \fi%
     \else%
-      {\small\textbf{نگارش و اعضای تیم:}}\\[2mm]%
+      {\small\textbf{اعضای تیم بنیان‌گذار و سرگروه:}}\\[2mm]%
       \@utauthorsblock\\[4mm]%
     \fi%
     % 7. Supervisory Metadata
     \ifx\@utsupervisor\@empty\else%
-      {\normalsize\textbf{استاد درس / راهنما:}\; \@utsupervisor}\\[1.5mm]%
+      {\normalsize\textbf{استاد درس:}\; \@utsupervisor}\\[1.5mm]%
     \fi%
     \ifx\@utadvisor\@empty\else%
-      {\small\textbf{دستیاران آموزشی / مشاور:}\; \@utadvisor}\\[3mm]%
+      {\small\textbf{دستیاران آموزشی:}\; \@utadvisor}\\[3mm]%
     \fi%
     \vfill%
-    % 8. Footer Rule and Persian Date
+    % 8. Footer Rule and Date
     \rule{0.85\textwidth}{0.6pt}\\[2.5mm]%
     {\normalsize\textbf{\@utdate}}%
   \end{center}%
   \newpage%
+  \pagenumbering{arabic}%
   \setcounter{page}{1}%
 }
 
 % =========================================================================
 % Canonical Latin / English Cover Page Generator
-% Compliant with Pamphlet Section 4.3 & 6-1-1 & Rule 14:
-% Placed as the English Title Page / Back Cover in Theses and Dissertations.
-% Strictly enforces the prohibition of religious invocations on the outer cover.
 % =========================================================================
 \newcommand{\makeutlatincover}{%
   \clearpage%
   \thispagestyle{empty}%
   \begin{latin}%
   \begin{center}%
+    \color{black}%
     \vspace*{-8mm}%
-    % 1. Institutional Logo
     \ifx\@utlogo\@empty\else%
       \includegraphics[height=\@utlogoheight]{\@utlogo}\\[3.5mm]%
     \fi%
-    % 2. Institutional Hierarchy
     {\Large\textbf{\@utlatinuniv}}\\[1.8mm]%
     {\large\textbf{\@utlatinfaculty}}\\[1.5mm]%
     \ifx\@utlatindept\@empty\else%
       {\normalsize\textbf{\@utlatindept}}\\[2.5mm]%
     \fi%
     \rule{0.85\textwidth}{0.8pt}\\[5mm]%
-    % 3. Degree / Document Classification
     \ifx\@utlatindegree\@empty\else%
       {\normalsize\@utlatindegree}\\[6mm]%
     \fi%
     \vspace{4mm}%
-    % 4. English Document Title & Subtitle
-    {\LARGE\textbf{\textcolor{utblue}{\@utlatintitle}}}\\[3mm]%
+    {\LARGE\textbf{\@utlatintitle}}\\[3mm]%
     \ifx\@utlatinsubtitle\@empty\else%
-      {\Large\textbf{\textcolor{utblue}{\@utlatinsubtitle}}}\\[3.5mm]%
+      {\Large\textbf{\@utlatinsubtitle}}\\[3.5mm]%
     \fi%
     \vspace{10mm}%
-    % 5. Authorship Metadata
     \ifx\@utlatinauthor\@empty\else%
       {\normalsize\textbf{By:}\\[1.5mm]%
       {\large\textbf{\@utlatinauthor}}}\\[6mm]%
     \fi%
-    % 6. Supervisory Metadata
     \ifx\@utlatinsupervisor\@empty\else%
       {\normalsize\textbf{Supervised by:}\\[1.2mm]%
       {\normalsize\@utlatinsupervisor}}\\[4mm]%
@@ -186,7 +179,6 @@
       {\normalsize\@utlatinadvisor}}\\[4mm]%
     \fi%
     \vfill%
-    % 7. Footer Rule and Latin Date
     \rule{0.85\textwidth}{0.6pt}\\[2.5mm]%
     {\normalsize\textbf{\@utlatindate}}%
   \end{center}%

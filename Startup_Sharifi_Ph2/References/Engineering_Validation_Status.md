@@ -1,6 +1,6 @@
 # وضعیت اعتبارسنجی مهندسی CAD، شبیه‌سازی‌های Set B و موارد باز آزمایشگاهی (SAVD Phase 2)
 
-> **وضعیت تا تاریخ مبنای `۱۴۰۵/۰۹/۱۲`:** مشخصات ابعادی پروژه به‌طور قطعی روی **مجموعه ابعاد Set B (مبنای ۹۶۰ میلی‌متری)** منجمد و در `Financials.xlsx`، `Market_Analysis`، `RFB`، `RFP`، `Pitch_Deck` و شبیه‌سازی‌های عددی `Startup_Sharifi_Ph2/References/Simulations/` یکسان‌سازی شده است. مدل‌های عددی `Simulations/` بر پایه Set B بازاجرا شده‌اند؛ با این حال **هیچ نمونه فیزیکی هنوز ساخته یا تست آزمایشگاهی نشده است** و مدل بومی `SolidWorks` (`GD&T`) + تحلیل `FEA` + آزمون‌های `TEST-001..012` پیش از گیت خرید ماه ۲ الزامی هستند.
+> **وضعیت تا تاریخ مبنای `۱۴۰۵/۰۹/۱۲`:** مشخصات ابعادی پروژه به‌طور قطعی روی **مجموعه ابعاد Set B (مبنای ۹۶۰ میلی‌متری)** منجمد و در `Financials.xlsx` (مبنای قفل‌شده **`20% COO = 4,210.99 MT`**، ردیف ۶ بازاریابی `0.00 MT` در ۹ ماهه + `41.63 MT` در فاز ۳ `OHD-010`، قالب اختصاصی `FKM` خارج از بودجه پایه)، `Market_Analysis`، `RFB`، `RFP`، `Pitch_Deck` و شبیه‌سازی‌های عددی `Startup_Sharifi_Ph2/References/Simulations/` یکسان‌سازی شده است. مدل‌های عددی `Simulations/` بر پایه Set B بازاجرا و از نظر تطابق با `Phase 2/Simulations/` تأیید شده‌اند؛ با این حال **هیچ نمونه فیزیکی هنوز ساخته یا تست آزمایشگاهی نشده است** و مدل بومی `SolidWorks` (`GD&T`) + تحلیل `FEA` (مطابق [`CAD/SOLIDWORKS_FEA_BUILD_SPEC.md`](CAD/SOLIDWORKS_FEA_BUILD_SPEC.md)) + آزمون‌های `TEST-001..012` (مطابق [`Lab_Test_Logs/TEST_001_to_012_PROTOCOLS_AND_LOGS.md`](Lab_Test_Logs/TEST_001_to_012_PROTOCOLS_AND_LOGS.md)) پیش از گیت خرید ماه ۲ الزامی هستند.
 
 ---
 

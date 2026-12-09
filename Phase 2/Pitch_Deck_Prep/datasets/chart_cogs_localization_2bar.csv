@@ -1,0 +1,3 @@
+scenario,local_mfg_mt,imported_plus_burden_mt,total_cogs_mt
+100% Import Baseline,39.98,884.86,924.84
+Localized (Near-Net WHA + ADXL1002),39.98,445.3,485.28

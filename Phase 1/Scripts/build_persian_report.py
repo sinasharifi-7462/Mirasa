@@ -1,497 +1,1048 @@
 ﻿# -*- coding: utf-8 -*-
 """
-Script to build the official University of Tehran Phase 1 Topic Introduction Report (.docx)
-Strictly compliant with University of Tehran Academic Guidelines (Pamphlet.pdf)
-and course requirements under Prof. Aghil Yousefi-Koma (School of Mechanical Engineering).
-
-Key specifications from Pamphlet.pdf:
-- Section 1-5: Concise, precise, non-wordy title (<15 words, no acronyms like SAVD, no hashv).
-- Section 2-1-8: Avoid redundant words, repetition, and verbosity (Hashv).
-- Section 6-1-1: Formal cover page with UT crest, institutional naming, clean bold title, team roles, supervisor, date.
-- Section 6-1-2: Page numbering starting at 1 on body pages, centered in footer in Persian numerals. Minimal header without redundant course details.
-- Section 6-1-3: Justified text body, centered equations/figures/tables and cover elements.
-- Section 6-1-4: Margins exactly 2.5 cm on all 4 sides. No decorative boxes, frames or lines around text.
-- Section 6-1-6: First-line indentation of 1.0 cm on all body paragraphs.
-- Section 6-1-7: Hierarchical bold section titles (B Titr / B Nazanin Bold), numbered properly.
-- Section 6-2: Primary Persian font B Nazanin (10.5-11 pt), English font Times New Roman, bold titles B Titr.
-- Chapter 7: Figures with captions below, tables with captions above.
-- Chapter 9: IEEE ascending numerical citations [1]-[4].
-
-Group Lead & CEO: Sina Sharifi
+Build Phase 1 Topic Introduction Report (.docx) for Mirasa SAVD (Set B - 960.0 mm)
+Compliant with University of Tehran Academic Writing Guidelines (Pamphlet.pdf) and SPEC.md:
+- Pure black (#000000) ink across all text, headings, captions, and rules
+- Fonts strictly B Nazanin (Persian) + Times New Roman (Latin/numbers/units) — zero Calibri/Arial
+- A4, 2.50 cm margins on all 4 sides, 1.25 cm header/footer distance
+- Canonical UT cover (all 6 student IDs, no Basmalah) + Next-Page section break
+- Centered 'بسمه تعالی' at top of body page 1, strictly 2 body pages (3 pages total)
+- Persian footer numerals (صفحه ۱ از ۲) via <w:pgNumType w:fmt="decimal" w:start="1"/> + fa-IR + B Nazanin + RTL
+- Zero U+066B / U+066C, explicit LTR runs with LRM isolation, Booktabs fixed-grid tables
 """
 
 import os
+import re
 import docx
-from docx.shared import Inches, Pt, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
+from docx.shared import Cm, Pt, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.section import WD_SECTION_START
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn, nsdecls
 
-def set_cell_margins(cell, top=30, bottom=30, left=50, right=50):
+BLACK = RGBColor(0, 0, 0)
+
+
+def sanitize_text(text: str) -> str:
+    return text.replace("\u066b", ".").replace("\u066c", ",").replace("\u2013", "-")
+
+
+def force_rfonts_element(rFonts):
+    for attr in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
+        key = qn(f"w:{attr}")
+        if key in rFonts.attrib:
+            del rFonts.attrib[key]
+    rFonts.set(qn("w:ascii"), "Times New Roman")
+    rFonts.set(qn("w:hAnsi"), "Times New Roman")
+    rFonts.set(qn("w:eastAsia"), "Times New Roman")
+    rFonts.set(qn("w:cs"), "B Nazanin")
+
+
+def configure_document_defaults(doc):
+    styles_el = doc.styles.element
+    for rFonts in styles_el.iter(qn("w:rFonts")):
+        force_rfonts_element(rFonts)
+    for col in styles_el.iter(qn("w:color")):
+        col.set(qn("w:val"), "000000")
+        for attr in ("themeColor", "themeTint", "themeShade"):
+            k = qn(f"w:{attr}")
+            if k in col.attrib:
+                del col.attrib[k]
+
+    normal = doc.styles["Normal"]
+    normal.font.name = "Times New Roman"
+    normal.font.size = Pt(9.5)
+    normal.font.color.rgb = BLACK
+    rPr = normal.element.get_or_add_rPr()
+    for tag in ("w:rFonts", "w:color"):
+        for el in rPr.findall(qn(tag)):
+            rPr.remove(el)
+    rf = OxmlElement("w:rFonts")
+    force_rfonts_element(rf)
+    rPr.insert(0, rf)
+    c = OxmlElement("w:color")
+    c.set(qn("w:val"), "000000")
+    rPr.append(c)
+
+
+def set_cell_margins(cell, top=22, bottom=22, left=45, right=45):
     tcPr = cell._tc.get_or_add_tcPr()
-    tcMar = OxmlElement('w:tcMar')
-    for m, val in [('w:top', top), ('w:bottom', bottom), ('w:left', left), ('w:right', right)]:
+    for old in tcPr.findall(qn("w:tcMar")):
+        tcPr.remove(old)
+    tcMar = OxmlElement("w:tcMar")
+    for m, val in [("w:top", top), ("w:bottom", bottom), ("w:left", left), ("w:right", right)]:
         node = OxmlElement(m)
-        node.set(qn('w:w'), str(val))
-        node.set(qn('w:type'), 'dxa')
+        node.set(qn("w:w"), str(val))
+        node.set(qn("w:type"), "dxa")
         tcMar.append(node)
     tcPr.append(tcMar)
 
+
 def set_cell_shading(cell, color_hex):
     tcPr = cell._tc.get_or_add_tcPr()
+    for old in tcPr.findall(qn("w:shd")):
+        tcPr.remove(old)
     shd = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{color_hex}"/>')
     tcPr.append(shd)
 
-def set_paragraph_bottom_border(p, sz="6", val="single", color="003366"):
+
+def set_fixed_table_widths(table, col_widths_cm):
+    total_dxa = sum(w.twips for w in col_widths_cm)
+    tblPr = table._tbl.tblPr
+    for tag in ("w:tblW", "w:tblLayout", "w:bidiVisual"):
+        for old in tblPr.findall(qn(tag)):
+            tblPr.remove(old)
+    tblW = OxmlElement("w:tblW")
+    tblW.set(qn("w:w"), str(total_dxa))
+    tblW.set(qn("w:type"), "dxa")
+    tblPr.append(tblW)
+    tblLayout = OxmlElement("w:tblLayout")
+    tblLayout.set(qn("w:type"), "fixed")
+    tblPr.append(tblLayout)
+    tblPr.append(OxmlElement("w:bidiVisual"))
+
+    old_grid = table._tbl.find(qn("w:tblGrid"))
+    if old_grid is not None:
+        table._tbl.remove(old_grid)
+    new_grid = OxmlElement("w:tblGrid")
+    for w_cm in col_widths_cm:
+        gc = OxmlElement("w:gridCol")
+        gc.set(qn("w:w"), str(w_cm.twips))
+        new_grid.append(gc)
+    tblPr.addnext(new_grid)
+
+    for row in table.rows:
+        for c_i, w_cm in enumerate(col_widths_cm):
+            cell = row.cells[c_i]
+            tcPr = cell._tc.get_or_add_tcPr()
+            for old in tcPr.findall(qn("w:tcW")):
+                tcPr.remove(old)
+            tcW = OxmlElement("w:tcW")
+            tcW.set(qn("w:w"), str(w_cm.twips))
+            tcW.set(qn("w:type"), "dxa")
+            tcPr.insert(0, tcW)
+
+
+def set_paragraph_bottom_border(p, sz="6", val="single", color="000000"):
     pPr = p._p.get_or_add_pPr()
-    pBdr = parse_xml(f'<w:pBdr {nsdecls("w")}><w:bottom w:val="{val}" w:sz="{sz}" w:space="4" w:color="{color}"/></w:pBdr>')
+    pBdr = parse_xml(
+        f'<w:pBdr {nsdecls("w")}><w:bottom w:val="{val}" w:sz="{sz}" w:space="4" w:color="{color}"/></w:pBdr>'
+    )
     pPr.append(pBdr)
 
-def set_paragraph_rtl(p, align=WD_ALIGN_PARAGRAPH.RIGHT, space_before=0, space_after=3.5, line_spacing=1.20, first_line_indent_cm=0.0):
-    p.alignment = align
+
+def set_paragraph_top_border(p, sz="6", val="single", color="000000"):
     pPr = p._p.get_or_add_pPr()
-    pBidi = OxmlElement('w:bidi')
-    pBidi.set(qn('w:val'), '1')
+    pBdr = parse_xml(
+        f'<w:pBdr {nsdecls("w")}><w:top w:val="{val}" w:sz="{sz}" w:space="4" w:color="{color}"/></w:pBdr>'
+    )
+    pPr.append(pBdr)
+
+
+def set_paragraph_rtl(
+    p,
+    align=WD_ALIGN_PARAGRAPH.RIGHT,
+    space_before=0.0,
+    space_after=1.5,
+    line_spacing=1.08,
+    first_line_indent_cm=0.0,
+    keep_with_next=False,
+):
+    p.alignment = align
+    p.paragraph_format.keep_with_next = keep_with_next
+    pPr = p._p.get_or_add_pPr()
+    for old in pPr.findall(qn("w:bidi")):
+        pPr.remove(old)
+    pBidi = OxmlElement("w:bidi")
+    pBidi.set(qn("w:val"), "1")
     pPr.append(pBidi)
-    
-    spPr = OxmlElement('w:spacing')
-    spPr.set(qn('w:before'), str(int(space_before * 20)))
-    spPr.set(qn('w:after'), str(int(space_after * 20)))
-    spPr.set(qn('w:line'), str(int(line_spacing * 240)))
-    spPr.set(qn('w:lineRule'), 'auto')
+
+    for old in pPr.findall(qn("w:spacing")):
+        pPr.remove(old)
+    spPr = OxmlElement("w:spacing")
+    spPr.set(qn("w:before"), str(int(round(space_before * 20))))
+    spPr.set(qn("w:after"), str(int(round(space_after * 20))))
+    spPr.set(qn("w:line"), str(int(round(line_spacing * 240))))
+    spPr.set(qn("w:lineRule"), "auto")
     pPr.append(spPr)
-    
+
+    for old in pPr.findall(qn("w:ind")):
+        pPr.remove(old)
     if first_line_indent_cm > 0:
-        indPr = OxmlElement('w:ind')
-        # 1 cm = 567 twips (dxa)
-        indPr.set(qn('w:firstLine'), str(int(first_line_indent_cm * 567)))
+        indPr = OxmlElement("w:ind")
+        indPr.set(qn("w:firstLine"), str(int(round(first_line_indent_cm * 567))))
         pPr.append(indPr)
 
-def add_rtl_run(p, text, font_name="B Nazanin", cs_font="B Nazanin", size_pt=11.0, bold=False, color_rgb=(0,0,0), italic=False):
+
+def add_rtl_run(p, text, size_pt=9.5, bold=False, italic=False):
+    text = sanitize_text(text)
     run = p.add_run(text)
     run.bold = bold
-    if italic:
-        run.italic = True
+    run.italic = italic
     run.font.size = Pt(size_pt)
-    run.font.color.rgb = RGBColor(*color_rgb)
-    run.font.name = font_name
+    run.font.color.rgb = BLACK
+    run.font.name = "B Nazanin"
     rPr = run._r.get_or_add_rPr()
-    rFonts = OxmlElement('w:rFonts')
-    rFonts.set(qn('w:ascii'), "Times New Roman" if font_name == "Times New Roman" else font_name)
-    rFonts.set(qn('w:hAnsi'), "Times New Roman" if font_name == "Times New Roman" else font_name)
-    rFonts.set(qn('w:cs'), cs_font)
-    rPr.append(rFonts)
-    rtl = OxmlElement('w:rtl')
-    rtl.set(qn('w:val'), '1')
+    rFonts = OxmlElement("w:rFonts")
+    force_rfonts_element(rFonts)
+    rPr.insert(0, rFonts)
+    rtl = OxmlElement("w:rtl")
+    rtl.set(qn("w:val"), "1")
+    rPr.append(rtl)
+    lang = OxmlElement("w:lang")
+    lang.set(qn("w:val"), "fa-IR")
+    lang.set(qn("w:bidi"), "fa-IR")
+    rPr.append(lang)
+    return run
+
+
+def add_ltr_run(p, text, size_pt=9.5, bold=False, italic=False, cs_font="Times New Roman"):
+    text = sanitize_text(text)
+    if any(ch in text for ch in "=<>+-/"):
+        text = "\u200E" + text + "\u200E"
+    run = p.add_run(text)
+    run.bold = bold
+    run.italic = italic
+    run.font.size = Pt(size_pt)
+    run.font.color.rgb = BLACK
+    run.font.name = "Times New Roman"
+    rPr = run._r.get_or_add_rPr()
+    rFonts = OxmlElement("w:rFonts")
+    rFonts.set(qn("w:ascii"), "Times New Roman")
+    rFonts.set(qn("w:hAnsi"), "Times New Roman")
+    rFonts.set(qn("w:eastAsia"), "Times New Roman")
+    rFonts.set(qn("w:cs"), cs_font)
+    rPr.insert(0, rFonts)
+    rtl = OxmlElement("w:rtl")
+    rtl.set(qn("w:val"), "0")
     rPr.append(rtl)
     return run
 
-def add_academic_heading(doc, text):
+
+def add_jalali_date(p, date_str, size_pt=9.5, bold=False):
+    parts = date_str.split("/")
+    safe = "\u200E" + "\u200E/\u200E".join(parts) + "\u200E"
+    return add_ltr_run(p, safe, size_pt=size_pt, bold=bold, cs_font="B Nazanin")
+
+
+def add_mixed(p, segments, size_pt=9.5, bold_all=False):
+    for seg in segments:
+        kind = seg[0]
+        txt = seg[1]
+        b = bold_all or (seg[2] if len(seg) > 2 else False)
+        it = seg[3] if len(seg) > 3 else False
+        if kind == "fa":
+            add_rtl_run(p, txt, size_pt=size_pt, bold=b, italic=it)
+        elif kind == "en":
+            add_ltr_run(p, txt, size_pt=size_pt, bold=b, italic=it)
+        elif kind == "date":
+            add_jalali_date(p, txt, size_pt=size_pt, bold=b)
+
+
+def update_theme_fonts(docx_path):
+    import zipfile, shutil, tempfile
+    tmp_zip = docx_path + ".tmp"
+    with zipfile.ZipFile(docx_path, "r") as zin, zipfile.ZipFile(tmp_zip, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "word/theme/theme1.xml":
+                txt = data.decode("utf-8")
+                txt = txt.replace("Calibri Light", "Times New Roman").replace("Calibri", "Times New Roman").replace("Cambria", "Times New Roman")
+                data = txt.encode("utf-8")
+            zout.writestr(item, data)
+    shutil.move(tmp_zip, docx_path)
+
+
+def add_academic_heading(doc, segs):
     p = doc.add_paragraph()
-    set_paragraph_rtl(p, WD_ALIGN_PARAGRAPH.RIGHT, space_before=8, space_after=3, line_spacing=1.15)
-    add_rtl_run(p, text, "B Titr", "B Titr", 12.0, bold=True, color_rgb=(0, 51, 102))
+    set_paragraph_rtl(p, WD_ALIGN_PARAGRAPH.RIGHT, space_before=3.0, space_after=0.8, line_spacing=1.05, keep_with_next=True)
+    if isinstance(segs, str):
+        add_rtl_run(p, segs, size_pt=10.5, bold=True)
+    else:
+        add_mixed(p, segs, size_pt=10.5, bold_all=True)
     return p
 
-def configure_academic_header(header, right_text, left_text="دانشگاه تهران · دانشکده مهندسی مکانیک"):
-    # Clear existing paragraphs in header
-    for p in header.paragraphs:
-        p.text = ""
-    tbl = header.add_table(rows=1, cols=2, width=Inches(6.3))
-    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-    tblPr = tbl._tbl.tblPr
-    tblBdr = parse_xml(f'<w:tblBorders {nsdecls("w")}><w:bottom w:val="single" w:sz="4" w:space="2" w:color="003366"/><w:top w:val="none"/><w:left w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>')
-    tblPr.append(tblBdr)
-    
-    c_r = tbl.cell(0, 0)
-    c_r.width = Inches(3.5)
-    set_cell_margins(c_r, top=0, bottom=20, left=0, right=0)
-    p_r = c_r.paragraphs[0]
-    set_paragraph_rtl(p_r, WD_ALIGN_PARAGRAPH.RIGHT, space_before=0, space_after=0)
-    add_rtl_run(p_r, right_text, "B Nazanin", "B Nazanin", 8.5, True, (80, 80, 80))
-    
-    c_l = tbl.cell(0, 1)
-    c_l.width = Inches(2.8)
-    set_cell_margins(c_l, top=0, bottom=20, left=0, right=0)
-    p_l = c_l.paragraphs[0]
-    set_paragraph_rtl(p_l, WD_ALIGN_PARAGRAPH.LEFT, space_before=0, space_after=0)
-    add_rtl_run(p_l, left_text, "B Nazanin", "B Nazanin", 8.5, True, (80, 80, 80))
 
-def add_dynamic_page_number(footer, total_pages_field="SECTIONPAGES", prefix_text="صفحه ", mid_text=" از "):
+def set_booktabs_borders(table, has_inner_rows=False):
+    tblPr = table._tbl.tblPr
+    for old in tblPr.findall(qn("w:tblBorders")):
+        tblPr.remove(old)
+    inner_h = '<w:insideH w:val="single" w:sz="2" w:space="0" w:color="D9D9D9"/>' if has_inner_rows else '<w:insideH w:val="none"/>'
+    tblBdr = parse_xml(
+        f'<w:tblBorders {nsdecls("w")}>'
+        '<w:top w:val="single" w:sz="12" w:space="0" w:color="000000"/>'
+        '<w:bottom w:val="single" w:sz="12" w:space="0" w:color="000000"/>'
+        '<w:left w:val="none"/><w:right w:val="none"/>'
+        f'{inner_h}<w:insideV w:val="none"/>'
+        '</w:tblBorders>'
+    )
+    tblPr.append(tblBdr)
+
+
+def set_row_cant_split(row, is_header=False):
+    trPr = row._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:cantSplit"))
+    if is_header:
+        trPr.append(OxmlElement("w:tblHeader"))
+        for cell in row.cells:
+            tcPr = cell._tc.get_or_add_tcPr()
+            for old in tcPr.findall(qn("w:tcBorders")):
+                tcPr.remove(old)
+            tcBdr = parse_xml(
+                f'<w:tcBorders {nsdecls("w")}>'
+                '<w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>'
+                '</w:tcBorders>'
+            )
+            tcPr.append(tcBdr)
+
+
+def clear_header_footer(hf):
+    for tbl in list(hf.tables):
+        tbl._element.getparent().remove(tbl._element)
+    paras = list(hf.paragraphs)
+    for p in paras[1:]:
+        p._element.getparent().remove(p._element)
+    if paras:
+        paras[0].text = ""
+
+
+def configure_academic_header(header, right_text, left_text="دانشگاه تهران · دانشکده مهندسی مکانیک"):
+    clear_header_footer(header)
+    tbl = header.add_table(rows=1, cols=2, width=Cm(16.0))
+    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tbl.autofit = False
+    set_fixed_table_widths(tbl, [Cm(10.0), Cm(6.0)])
+    tblBdr = parse_xml(
+        f'<w:tblBorders {nsdecls("w")}>'
+        '<w:bottom w:val="single" w:sz="4" w:space="2" w:color="000000"/>'
+        '<w:top w:val="none"/><w:left w:val="none"/><w:right w:val="none"/>'
+        '<w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>'
+    )
+    tbl._tbl.tblPr.append(tblBdr)
+
+    c_r = tbl.cell(0, 0)
+    set_cell_margins(c_r, top=0, bottom=16, left=0, right=0)
+    p_r = c_r.paragraphs[0]
+    set_paragraph_rtl(p_r, WD_ALIGN_PARAGRAPH.RIGHT, space_before=0, space_after=0, line_spacing=1.0)
+    add_rtl_run(p_r, right_text, size_pt=8.5, bold=True)
+
+    c_l = tbl.cell(0, 1)
+    set_cell_margins(c_l, top=0, bottom=16, left=0, right=0)
+    p_l = c_l.paragraphs[0]
+    set_paragraph_rtl(p_l, WD_ALIGN_PARAGRAPH.LEFT, space_before=0, space_after=0, line_spacing=1.0)
+    for old in p_l._p.get_or_add_pPr().findall(qn("w:bidi")):
+        p_l._p.get_or_add_pPr().remove(old)
+    add_rtl_run(p_l, left_text, size_pt=8.5, bold=True)
+
+    # Collapse trailing empty paragraph in header so no blank gap appears
+    for p in list(header.paragraphs):
+        sp = p._p.get_or_add_pPr().get_or_add_spacing() if hasattr(p._p.get_or_add_pPr(), "get_or_add_spacing") else OxmlElement("w:spacing")
+        pPr = p._p.get_or_add_pPr()
+        for old in pPr.findall(qn("w:spacing")):
+            pPr.remove(old)
+        sp = OxmlElement("w:spacing")
+        sp.set(qn("w:before"), "0")
+        sp.set(qn("w:after"), "0")
+        sp.set(qn("w:line"), "2")
+        sp.set(qn("w:lineRule"), "exact")
+        pPr.append(sp)
+        rPr = pPr.find(qn("w:rPr")) or OxmlElement("w:rPr")
+        if rPr.getparent() is None:
+            pPr.append(rPr)
+        sz = OxmlElement("w:sz")
+        sz.set(qn("w:val"), "2")
+        rPr.append(sz)
+        rPr.append(OxmlElement("w:vanish"))
+
+
+def add_field_run(p, instr, placeholder="1"):
+    fld = OxmlElement("w:fldSimple")
+    fld.set(qn("w:instr"), f" {instr} \\* MERGEFORMAT ")
+    r = OxmlElement("w:r")
+    rPr = OxmlElement("w:rPr")
+    rFonts = OxmlElement("w:rFonts")
+    rFonts.set(qn("w:ascii"), "B Nazanin")
+    rFonts.set(qn("w:hAnsi"), "B Nazanin")
+    rFonts.set(qn("w:cs"), "B Nazanin")
+    rPr.append(rFonts)
+    sz = OxmlElement("w:sz")
+    sz.set(qn("w:val"), "18")
+    szCs = OxmlElement("w:szCs")
+    szCs.set(qn("w:val"), "18")
+    rPr.append(sz)
+    rPr.append(szCs)
+    col = OxmlElement("w:color")
+    col.set(qn("w:val"), "000000")
+    rPr.append(col)
+    rtl = OxmlElement("w:rtl")
+    rtl.set(qn("w:val"), "1")
+    rPr.append(rtl)
+    lang = OxmlElement("w:lang")
+    lang.set(qn("w:val"), "fa-IR")
+    lang.set(qn("w:bidi"), "fa-IR")
+    rPr.append(lang)
+    r.append(rPr)
+    t = OxmlElement("w:t")
+    t.text = placeholder
+    r.append(t)
+    fld.append(r)
+    p._p.append(fld)
+
+
+def add_dynamic_page_number(footer):
+    clear_header_footer(footer)
     p = footer.paragraphs[0]
-    p.text = ""
-    set_paragraph_rtl(p, WD_ALIGN_PARAGRAPH.CENTER, space_before=0, space_after=0)
-    
-    add_rtl_run(p, prefix_text, "B Nazanin", "B Nazanin", 9.0, False, color_rgb=(100, 100, 100))
-    
-    fld_page = OxmlElement('w:fldSimple')
-    fld_page.set(qn('w:instr'), 'PAGE')
-    r_page = OxmlElement('w:r')
-    rPr_p = OxmlElement('w:rPr')
-    rFonts_p = OxmlElement('w:rFonts')
-    rFonts_p.set(qn('w:cs'), 'B Nazanin')
-    rFonts_p.set(qn('w:ascii'), 'B Nazanin')
-    rPr_p.append(rFonts_p)
-    rtl_p = OxmlElement('w:rtl')
-    rtl_p.set(qn('w:val'), '1')
-    rPr_p.append(rtl_p)
-    r_page.append(rPr_p)
-    t_p = OxmlElement('w:t')
-    t_p.text = '1'
-    r_page.append(t_p)
-    fld_page.append(r_page)
-    p._p.append(fld_page)
-    
-    add_rtl_run(p, mid_text, "B Nazanin", "B Nazanin", 9.0, False, color_rgb=(100, 100, 100))
-    
-    fld_tot = OxmlElement('w:fldSimple')
-    fld_tot.set(qn('w:instr'), total_pages_field)
-    r_tot = OxmlElement('w:r')
-    rPr_t = OxmlElement('w:rPr')
-    rFonts_t = OxmlElement('w:rFonts')
-    rFonts_t.set(qn('w:cs'), 'B Nazanin')
-    rFonts_t.set(qn('w:ascii'), 'B Nazanin')
-    rPr_t.append(rFonts_t)
-    rtl_t = OxmlElement('w:rtl')
-    rtl_t.set(qn('w:val'), '1')
-    rPr_t.append(rtl_t)
-    r_tot.append(rPr_t)
-    t_t = OxmlElement('w:t')
-    t_t.text = '2' if total_pages_field == "SECTIONPAGES" else '3'
-    r_tot.append(t_t)
-    fld_tot.append(r_tot)
-    p._p.append(fld_tot)
+    set_paragraph_rtl(p, WD_ALIGN_PARAGRAPH.CENTER, space_before=0, space_after=0, line_spacing=1.0)
+    pPr = p._p.get_or_add_pPr()
+    p_rPr = OxmlElement("w:rPr")
+    p_rf = OxmlElement("w:rFonts")
+    p_rf.set(qn("w:ascii"), "B Nazanin")
+    p_rf.set(qn("w:hAnsi"), "B Nazanin")
+    p_rf.set(qn("w:cs"), "B Nazanin")
+    p_rPr.append(p_rf)
+    p_rtl = OxmlElement("w:rtl")
+    p_rtl.set(qn("w:val"), "1")
+    p_rPr.append(p_rtl)
+    p_lang = OxmlElement("w:lang")
+    p_lang.set(qn("w:val"), "fa-IR")
+    p_lang.set(qn("w:bidi"), "fa-IR")
+    p_rPr.append(p_lang)
+    pPr.append(p_rPr)
+    add_rtl_run(p, "صفحه ", size_pt=9.0)
+    add_field_run(p, "PAGE", "1")
+    add_rtl_run(p, " از ", size_pt=9.0)
+    add_field_run(p, "SECTIONPAGES", "2")
+
+
+def set_section_a4_margins(section, hindi_restart=False):
+    section.page_width = Cm(21.0)
+    section.page_height = Cm(29.7)
+    section.top_margin = Cm(2.50)
+    section.bottom_margin = Cm(2.50)
+    section.left_margin = Cm(2.50)
+    section.right_margin = Cm(2.50)
+    section.header_distance = Cm(1.25)
+    section.footer_distance = Cm(1.25)
+    if hindi_restart:
+        sectPr = section._sectPr
+        for old in sectPr.findall(qn("w:pgNumType")):
+            sectPr.remove(old)
+        pgNum = OxmlElement("w:pgNumType")
+        pgNum.set(qn("w:fmt"), "decimal")
+        pgNum.set(qn("w:start"), "1")
+        sectPr.append(pgNum)
+
+
+OOXML_ORDERS = {
+    qn("w:pPr"): [
+        "pStyle", "keepNext", "keepLines", "pageBreakBefore", "framePr", "widowControl",
+        "numPr", "suppressLineNumbers", "pBdr", "shd", "tabs", "suppressAutoHyphens",
+        "kinsoku", "wordWrap", "overflowPunct", "topLinePunct", "autoSpaceDE",
+        "autoSpaceDN", "bidi", "adjustRightInd", "snapToGrid", "spacing", "ind",
+        "contextualSpacing", "mirrorIndents", "suppressOverlap", "jc", "textDirection",
+        "textAlignment", "textboxTightWrap", "outlineLvl", "divId", "cnfStyle", "rPr",
+        "sectPr", "pPrChange",
+    ],
+    qn("w:tblPr"): [
+        "tblStyle", "tblpPr", "tblOverlap", "bidiVisual", "tblStyleRowBandSize",
+        "tblStyleColBandSize", "tblW", "jc", "tblCellSpacing", "tblInd", "tblBorders",
+        "shd", "tblLayout", "tblCellMar", "tblLook", "tblCaption", "tblDescription",
+        "tblPrChange",
+    ],
+    qn("w:tcPr"): [
+        "cnfStyle", "tcW", "gridSpan", "hMerge", "vMerge", "tcBorders", "shd",
+        "noWrap", "tcMar", "textDirection", "tcFitText", "vAlign", "hideMark",
+        "headers", "tcPrChange",
+    ],
+    qn("w:rPr"): [
+        "rStyle", "rFonts", "b", "bCs", "i", "iCs", "caps", "smallCaps", "strike",
+        "dstrike", "outline", "shadow", "emboss", "imprint", "noProof", "snapToGrid",
+        "vanish", "webHidden", "color", "spacing", "w", "kern", "position", "sz",
+        "szCs", "highlight", "u", "effect", "bdr", "shd", "fitText", "vertAlign",
+        "rtl", "cs", "em", "lang", "eastAsianLayout", "specVanish", "oMath", "rPrChange",
+    ],
+    qn("w:sectPr"): [
+        "headerReference", "footerReference", "footnotePr", "endnotePr", "type",
+        "pgSz", "pgMar", "paperSrc", "pgBorders", "lnNumType", "pgNumType", "cols",
+        "formProt", "vAlign", "noEndnote", "titlePg", "textDirection", "bidi",
+        "rtlGutter", "docGrid", "printerSettings", "sectPrChange",
+    ],
+}
+
+
+def sort_children_by_schema(el, order_list):
+    rank = {qn(f"w:{name}"): idx for idx, name in enumerate(order_list)}
+    children = list(el)
+    children.sort(key=lambda c: rank.get(c.tag, 999))
+    for c in children:
+        el.remove(c)
+    for c in children:
+        el.append(c)
+
+
+def normalize_ooxml_order(doc):
+    parts = [doc.element.body]
+    for sec in doc.sections:
+        parts.extend([sec.header._element, sec.footer._element, sec.first_page_header._element, sec.first_page_footer._element])
+    for root in parts:
+        for tag, order in OOXML_ORDERS.items():
+            for el in root.iter(tag):
+                sort_children_by_schema(el, order)
+
 
 def main():
     doc = docx.Document()
-    
+    configure_document_defaults(doc)
+
     # =========================================================================
-    # SECTION 0: FORMAL COVER PAGE (صفحه روی جلد - شیوه‌نامه دانشگاه تهران)
-    # Margins: exactly 2.5 cm (0.984 in) on all 4 sides (Section 6-1-4)
+    # SECTION 0: CANONICAL UT COVER PAGE (No Basmalah, Pure Black, 6 IDs)
     # =========================================================================
     s0 = doc.sections[0]
-    s0.page_width = Inches(8.27)
-    s0.page_height = Inches(11.69)
-    s0.top_margin = Inches(0.984)
-    s0.bottom_margin = Inches(0.984)
-    s0.left_margin = Inches(0.984)
-    s0.right_margin = Inches(0.984)
+    set_section_a4_margins(s0, hindi_restart=False)
     s0.different_first_page_header_footer = True
-    
-    logo_path = os.path.abspath("Phase 1/Deliverables/figures/ut_logo.png")
-    if not os.path.exists(logo_path):
-        logo_path = os.path.abspath("Shared Assets/figures/ut_logo.png")
+    clear_header_footer(s0.header)
+    clear_header_footer(s0.footer)
+    clear_header_footer(s0.first_page_header)
+    clear_header_footer(s0.first_page_footer)
 
-    # Emblem & Institutional Cascade
+    logo_path = os.path.abspath("Phase 1/Deliverables/figures/UT-ENG-logo.png")
+    if not os.path.exists(logo_path):
+        logo_path = os.path.abspath("Phase 1/Deliverables/figures/ut_logo.png")
+
     p_logo = doc.add_paragraph()
-    set_paragraph_rtl(p_logo, WD_ALIGN_PARAGRAPH.CENTER, space_before=0, space_after=2)
+    set_paragraph_rtl(p_logo, WD_ALIGN_PARAGRAPH.CENTER, space_before=0, space_after=4)
     if os.path.exists(logo_path):
-        r_logo = p_logo.add_run()
-        r_logo.add_picture(logo_path, height=Inches(0.95))
+        p_logo.add_run().add_picture(logo_path, height=Cm(2.1))
 
     p_ut = doc.add_paragraph()
     set_paragraph_rtl(p_ut, WD_ALIGN_PARAGRAPH.CENTER, space_before=2, space_after=1)
-    add_rtl_run(p_ut, "دانشگاه تهران", "B Titr", "B Titr", 16.0, True, (0, 51, 102))
+    add_rtl_run(p_ut, "دانشگاه تهران", size_pt=16.0, bold=True)
 
     p_eng = doc.add_paragraph()
     set_paragraph_rtl(p_eng, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=1)
-    add_rtl_run(p_eng, "دانشکدگان فنی · دانشکده مهندسی مکانیک", "B Nazanin", "B Nazanin", 13.0, True, (0, 0, 0))
+    add_rtl_run(p_eng, "دانشکدگان فنی · دانشکده مهندسی مکانیک", size_pt=13.0, bold=True)
 
     p_cast = doc.add_paragraph()
-    set_paragraph_rtl(p_cast, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=6)
-    add_rtl_run(p_cast, "مرکز سیستم‌ها و فناوری‌های پیشرفته (CAST)", "B Nazanin", "B Nazanin", 12.0, True, (60, 60, 60))
-    set_paragraph_bottom_border(p_cast, sz="6", val="single", color="003366")
+    set_paragraph_rtl(p_cast, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=8)
+    add_mixed(p_cast, [("fa", "مرکز سیستم‌ها و فناوری‌های پیشرفته (", True), ("en", "CAST", True), ("fa", ")", True)], size_pt=11.0)
+    set_paragraph_bottom_border(p_cast, sz="6", val="single", color="000000")
 
     p_course = doc.add_paragraph()
-    set_paragraph_rtl(p_course, WD_ALIGN_PARAGRAPH.CENTER, space_before=6, space_after=2)
-    add_rtl_run(p_course, "درس ارتعاشات مکانیکی · نیم‌سال اول تحصیلی ۱۴۰۶-۱۴۰۵", "B Nazanin", "B Nazanin", 11.5, True, (0, 0, 0))
+    set_paragraph_rtl(p_course, WD_ALIGN_PARAGRAPH.CENTER, space_before=8, space_after=2)
+    add_rtl_run(p_course, "درس ارتعاشات مکانیکی · نیم‌سال اول تحصیلی ۱۴۰۶-۱۴۰۵", size_pt=11.0, bold=True)
 
-    p_proj = doc.add_paragraph()
-    set_paragraph_rtl(p_proj, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=2)
-    add_rtl_run(p_proj, "پروژه شبیه‌سازی طرح کسب‌وکار استارت‌آپی (فاز اول)", "B Nazanin", "B Nazanin", 11.5, True, (0, 0, 0))
+    p_doc = doc.add_paragraph()
+    set_paragraph_rtl(p_doc, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=10)
+    add_mixed(
+        p_doc,
+        [("fa", "پروژه شبیه‌سازی طرح کسب‌وکار استارت‌آپی (فاز اول · بازنگری معماری ", True), ("en", "Set B", True), ("fa", ") · گزارش معرفی موضوع", True)],
+        size_pt=10.5,
+    )
 
-    p_sub = doc.add_paragraph()
-    set_paragraph_rtl(p_sub, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=10)
-    add_rtl_run(p_sub, "گزارش معرفی موضوع، نوآوری و امکان‌سنجی اولیه", "B Nazanin", "B Nazanin", 11.0, False, (80, 80, 80))
+    p_t1 = doc.add_paragraph()
+    set_paragraph_rtl(p_t1, WD_ALIGN_PARAGRAPH.CENTER, space_before=4, space_after=2)
+    add_rtl_run(p_t1, "طراحی و تحلیل دینامیکی میله تراشکاری هوشمند با میراگر نیمه‌فعال تنظیم‌پذیر", size_pt=15.5, bold=True)
 
-    # Project Title (Refined according to Pamphlet Section 1-5: under 15 words, no acronyms, no hashv)
-    p_title1 = doc.add_paragraph()
-    set_paragraph_rtl(p_title1, WD_ALIGN_PARAGRAPH.CENTER, space_before=4, space_after=2)
-    add_rtl_run(p_title1, "طراحی و تحلیل دینامیکی میراگر فعال هوشمند", "B Nazanin", "B Nazanin", 17.0, True, (0, 51, 102))
+    p_t2 = doc.add_paragraph()
+    set_paragraph_rtl(p_t2, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=4)
+    add_mixed(
+        p_t2,
+        [("fa", "برای مهار ارتعاشات چتر در ماشین‌کاری قطعات طویل صنعتی (", True), ("en", "L/D >= 6", True), ("fa", ")", True)],
+        size_pt=12.5,
+    )
 
-    p_title2 = doc.add_paragraph()
-    set_paragraph_rtl(p_title2, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=4)
-    add_rtl_run(p_title2, "برای تراشکاری سنگین قطعات منعطف", "B Nazanin", "B Nazanin", 17.0, True, (0, 51, 102))
+    p_ent = doc.add_paragraph()
+    set_paragraph_rtl(p_ent, WD_ALIGN_PARAGRAPH.CENTER, space_before=2, space_after=10)
+    add_ltr_run(
+        p_ent,
+        "Design and Dynamic Analysis of a Smart Tunable Vibration-Damped Boring/Turning Bar (Mirasa SAVD)",
+        size_pt=10.0,
+        italic=True,
+    )
 
-    p_entitle = doc.add_paragraph()
-    set_paragraph_rtl(p_entitle, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=10)
-    add_rtl_run(p_entitle, "Design and Dynamic Analysis of a Smart Active Damper for Turning Flexible Workpieces", "Times New Roman", "Times New Roman", 10.0, False, (100, 100, 100), italic=True)
-
-    # Company Name
     p_co = doc.add_paragraph()
-    set_paragraph_rtl(p_co, WD_ALIGN_PARAGRAPH.CENTER, space_before=4, space_after=10)
-    add_rtl_run(p_co, "نام استارت‌آپ / شرکت: ", "B Nazanin", "B Nazanin", 11.0, True, (0, 0, 0))
-    add_rtl_run(p_co, "[نام شرکت / استارت‌آپ: در حال نهایی‌سازی]", "B Nazanin", "B Nazanin", 11.0, True, (183, 28, 28))
+    set_paragraph_rtl(p_co, WD_ALIGN_PARAGRAPH.CENTER, space_before=2, space_after=8)
+    add_mixed(p_co, [("fa", "نام استارت‌آپ / شرکت: استارت‌آپ میراسا (", True), ("en", "Mirasa", True), ("fa", ")", True)], size_pt=11.0)
 
-    # Team Members
-    p_team_hdr = doc.add_paragraph()
-    set_paragraph_rtl(p_team_hdr, WD_ALIGN_PARAGRAPH.CENTER, space_before=2, space_after=4)
-    add_rtl_run(p_team_hdr, "نگارش و اعضای تیم استارت‌آپی:", "B Nazanin", "B Nazanin", 11.0, True, (0, 51, 102))
+    p_th = doc.add_paragraph()
+    set_paragraph_rtl(p_th, WD_ALIGN_PARAGRAPH.CENTER, space_before=2, space_after=4)
+    add_rtl_run(p_th, "اعضای تیم بنیان‌گذار و سرگروه:", size_pt=10.5, bold=True)
 
-    team_table = doc.add_table(rows=6, cols=3)
-    team_table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    team_table.autofit = False
-    team_members = [
-        ("سینا شریفی", "مدیرعامل (CEO)", "sharifi.s@ut.ac.ir"),
-        ("امیرعلی نویدی", "مدیر ارشد فناوری (CTO)", "navidi.amirali@ut.ac.ir"),
-        ("محمد بشارت", "مدیر ارشد عملیات (COO)", "besharat.m@ut.ac.ir"),
-        ("ساقی اسدی", "مدیر ارشد محصول (CPO)", "asadi.s@ut.ac.ir"),
-        ("تهمینه ابوعلی", "مدیر ارشد بازاریابی (CMO)", "abouei.t@ut.ac.ir"),
-        ("آناهیتا کاکاوند", "مدیر توسعه کسب‌وکار (CBDO)", "kakavand.a@ut.ac.ir")
+    team_tbl = doc.add_table(rows=6, cols=4)
+    team_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    team_tbl.autofit = False
+    c_widths = [Cm(3.4), Cm(4.8), Cm(2.4), Cm(4.6)]
+    set_fixed_table_widths(team_tbl, c_widths)
+    team_tbl._tbl.tblPr.append(
+        parse_xml(
+            f'<w:tblBorders {nsdecls("w")}><w:top w:val="none"/><w:bottom w:val="none"/><w:left w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>'
+        )
+    )
+    members = [
+        ("سینا شریفی", "سرگروه / مدیرعامل (CEO)", "810603264", "sharifi.s@ut.ac.ir"),
+        ("امیرعلی نویدی", "مدیر ارشد فناوری (CTO)", "810603319", "navidi.amirali@ut.ac.ir"),
+        ("محمد بشارت", "مدیر ارشد عملیات و مالی (COO)", "810602279", "besharat.m@ut.ac.ir"),
+        ("ساقی اسدی", "مدیر ارشد محصول (CPO)", "810603211", "asadi.s@ut.ac.ir"),
+        ("تهمینه ابویی", "مدیر ارشد بازاریابی (CMO)", "810603204", "abouei.t@ut.ac.ir"),
+        ("آناهیتا کاکاوند", "مدیر توسعه کسب‌وکار (CBDO)", "810603291", "kakavand.a@ut.ac.ir"),
     ]
-    col_widths = [Inches(1.8), Inches(2.2), Inches(2.2)]
-    for r_idx, member in enumerate(team_members):
-        row = team_table.rows[r_idx]
-        for c_idx in range(3):
-            cell = row.cells[c_idx]
-            cell.width = col_widths[c_idx]
-            set_cell_margins(cell, top=15, bottom=15, left=30, right=30)
-            p_cell = cell.paragraphs[0]
-            align = WD_ALIGN_PARAGRAPH.CENTER if c_idx < 2 else WD_ALIGN_PARAGRAPH.LEFT
-            set_paragraph_rtl(p_cell, align, space_before=1, space_after=1)
-            font_n = "Times New Roman" if c_idx == 2 else "B Nazanin"
-            add_rtl_run(p_cell, member[c_idx], font_n, font_n, 9.5, bold=(c_idx == 0))
+    for r_i, (nm, role, sid, mail) in enumerate(members):
+        row = team_tbl.rows[r_i]
+        set_row_cant_split(row)
+        vals = [nm, role, sid, mail]
+        for c_i, v in enumerate(vals):
+            cell = row.cells[c_i]
+            set_cell_margins(cell, top=14, bottom=14, left=30, right=30)
+            pc = cell.paragraphs[0]
+            set_paragraph_rtl(pc, WD_ALIGN_PARAGRAPH.CENTER if c_i < 3 else WD_ALIGN_PARAGRAPH.LEFT, space_before=1, space_after=1)
+            if c_i in (2, 3):
+                add_ltr_run(pc, v, size_pt=9.5, bold=(c_i == 2))
+            elif c_i == 1:
+                m = re.match(r"^(.*)\(([^)]+)\)$", v)
+                if m:
+                    add_mixed(pc, [("fa", m.group(1) + "("), ("en", m.group(2)), ("fa", ")")], size_pt=9.5)
+                else:
+                    add_rtl_run(pc, v, size_pt=9.5)
+            else:
+                add_rtl_run(pc, v, size_pt=9.5, bold=True)
 
-    # Professor & TAs
     p_prof = doc.add_paragraph()
-    set_paragraph_rtl(p_prof, WD_ALIGN_PARAGRAPH.CENTER, space_before=12, space_after=2)
-    add_rtl_run(p_prof, "استاد درس: ", "B Nazanin", "B Nazanin", 11.0, True, (0, 0, 0))
-    add_rtl_run(p_prof, "جناب آقای دکتر عقیل یوسفی‌کما", "B Nazanin", "B Nazanin", 11.0, False, (0, 51, 102))
+    set_paragraph_rtl(p_prof, WD_ALIGN_PARAGRAPH.CENTER, space_before=14, space_after=2)
+    add_mixed(p_prof, [("fa", "استاد درس: ", True), ("fa", "جناب آقای دکتر عقیل یوسفی‌کما", False)], size_pt=10.5)
 
     p_ta = doc.add_paragraph()
-    set_paragraph_rtl(p_ta, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=12)
-    add_rtl_run(p_ta, "دستیاران آموزشی: ", "B Nazanin", "B Nazanin", 10.5, True, (0, 0, 0))
-    add_rtl_run(p_ta, "مهندس مجردی · مهندس پورمند", "B Nazanin", "B Nazanin", 10.5, False, (80, 80, 80))
-    set_paragraph_bottom_border(p_ta, sz="4", val="single", color="B0B0B0")
+    set_paragraph_rtl(p_ta, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=36)
+    add_mixed(p_ta, [("fa", "دستیاران آموزشی: ", True), ("fa", "مهندس مجردی · مهندس پورمند", False)], size_pt=10.0)
 
     p_date = doc.add_paragraph()
-    set_paragraph_rtl(p_date, WD_ALIGN_PARAGRAPH.CENTER, space_before=6, space_after=0)
-    add_rtl_run(p_date, "آبان ۱۴۰۵", "B Nazanin", "B Nazanin", 11.5, True, (0, 0, 0))
+    set_paragraph_rtl(p_date, WD_ALIGN_PARAGRAPH.CENTER, space_before=18, space_after=0)
+    set_paragraph_top_border(p_date, sz="6", val="single", color="000000")
+    add_mixed(
+        p_date,
+        [
+            ("fa", "تاریخ تحویل اولیه فاز ۱: ", True),
+            ("date", "۱۴۰۵/۰۸/۰۱", True),
+            ("en", "  |  ", True),
+            ("fa", "تاریخ بازنگری معماری ", True),
+            ("en", "Set B", True),
+            ("fa", ": ", True),
+            ("date", "۱۴۰۵/۰۹/۱۲", True),
+        ],
+        size_pt=10.5,
+    )
 
     # =========================================================================
-    # SECTION 1: BODY PAGES (STRICTLY 2 PAGES)
-    # Margins: exactly 2.5 cm on all 4 sides (Section 6-1-4)
-    # Page numbering restarts at 1, centered in footer (Section 6-1-2)
-    # Standard academic flowing layout with NO decorative boxes.
+    # SECTION 1: BODY PAGES (STRICTLY 2 BODY PAGES = 3 TOTAL PAGES)
     # =========================================================================
     doc.add_section(WD_SECTION_START.NEW_PAGE)
     s1 = doc.sections[1]
-    s1.page_width = Inches(8.27)
-    s1.page_height = Inches(11.69)
-    s1.top_margin = Inches(0.984)
-    s1.bottom_margin = Inches(0.984)
-    s1.left_margin = Inches(0.984)
-    s1.right_margin = Inches(0.984)
-    
-    # Decouple Section 1 headers/footers from Section 0 (Cover page) (Section 6-1-1 & 6-1-2)
+    set_section_a4_margins(s1, hindi_restart=True)
+    s1.different_first_page_header_footer = False
     s1.header.is_linked_to_previous = False
     s1.footer.is_linked_to_previous = False
-    
-    # Clear any header/footer from Section 0 so cover page has NO headers or footers
-    for p in s0.header.paragraphs:
-        p.text = ""
-    for p in s0.footer.paragraphs:
-        p.text = ""
 
-    # Configure Minimal Non-Redundant Header & Footer (Section 6-1-2)
-    configure_academic_header(s1.header, right_text="گزارش معرفی طرح: میراگر فعال هوشمند", left_text="دانشگاه تهران · دانشکده مهندسی مکانیک")
-    add_dynamic_page_number(s1.footer, total_pages_field="SECTIONPAGES", prefix_text="صفحه ", mid_text=" از ")
+    configure_academic_header(s1.header, right_text="گزارش معرفی موضوع (فاز اول): سامانه میله میراگر قابل تنظیم میراسا")
+    add_dynamic_page_number(s1.footer)
 
-    # Section 1 (Flowing text with 1.0 cm indentation, no decorative border boxes)
+    # Centered Basmalah at top of body page 1
+    p_basm = doc.add_paragraph()
+    set_paragraph_rtl(p_basm, WD_ALIGN_PARAGRAPH.CENTER, space_before=0, space_after=1.5, line_spacing=1.02, keep_with_next=True)
+    add_rtl_run(p_basm, "بسمه تعالی", size_pt=10.5, bold=True)
+
+    # Section 1
     add_academic_heading(doc, "۱- تشریح مسئله، فیزیک چتر و چالش‌های صنعتی")
     p1 = doc.add_paragraph()
-    set_paragraph_rtl(p1, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=2.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p1, "در ماشین‌کاری قطعات طویل صنعتی با نسبت طول به قطر بالا (L/D > 8)، نظیر شفت روتور توربین‌های بخار و گاز نیروگاهی (شرکت مهندسی و ساخت توربین مپنا - توگا) و شفت‌های انتقال توان پیشرانه‌های دریایی (صنایع دریایی ایران - صدرا)، پدیده ارتعاشات خودبرانگیخته باززایی (چتر یا Regenerative Chatter) اصلی‌ترین مانع پیشرفت عملیات براده‌برداری سنگین است. با افزایش نسبت L/D، سختی خمشی دینامیکی شفت به شدت افت کرده و تابع تبدیل مکانیکی شفت در فرکانس‌های تشدید دارای پیک‌های تشدید تند می‌گردد. در اثر مدولاسیون ضخامت براده برشی لحظه‌ای، تداخل فاز بین موج قبلی و موج فعلی منجر به تزریق مداوم انرژی جنبشی به سازه می‌شود. مطابق رابطه کلاسیک آلتینتاش [1]، عمق برش بحرانی پایدار از معادله (۱) محاسبه می‌شود:", "B Nazanin", "B Nazanin", 10.5, False)
-    
-    p_eq1 = doc.add_paragraph()
-    set_paragraph_rtl(p_eq1, WD_ALIGN_PARAGRAPH.CENTER, space_before=1.5, space_after=2.0)
-    add_rtl_run(p_eq1, "b_lim = -1 / (2 * K_t * Re{G(i*omega_c)})            (۱)", "Times New Roman", "Times New Roman", 10.0, True, (0, 51, 102))
+    set_paragraph_rtl(p1, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.0, line_spacing=1.06, first_line_indent_cm=1.0)
+    add_mixed(
+        p1,
+        [
+            ("fa", "در عملیات تراشکاری و داخل‌تراشی سنگین قطعات و ابزارهای طویل با نسبت طول آزاد به قطر بالا ("),
+            ("en", "L/D >= 6"),
+            ("fa", " و پیکربندی مرجع "),
+            ("en", "L/D = 8"),
+            ("fa", ")، نظیر ماشین‌کاری شفت روتور توربین‌های بخار و گاز نیروگاهی، محورهای دریایی و بدنه شیرآلات فشارقوی، پدیده ارتعاشات خودبرانگیخته باززایی یا چتر ("),
+            ("en", "Regenerative Chatter"),
+            ("fa", ") گلوگاه اصلی تولید به شمار می‌رود. با افزایش نسبت "),
+            ("en", "L/D"),
+            ("fa", "، صلابت خمشی دینامیکی مجموعه ابزار و شفت به‌شدت افت کرده و پاسخ فرکانسی سیستم در مود خمشی اول ("),
+            ("en", "f1"),
+            ("fa", ") دارای پیک تشدید تندی می‌شود. در اثر مدولاسیون ضخامت براده لحظه‌ای "),
+            ("en", "h(t) = s0 - [y(t) - y(t - T)]"),
+            ("fa", "، اختلاف فاز میان سطح موج‌دار دوره قبل و عبور فعلی لبه برش انرژی پیوسته‌ای را به سازه تزریق می‌کند. مطابق تئوری کلاسیک دینامیک ماشین‌کاری، عمق برش بحرانی پایدار از رابطه (۱) به دست می‌آید:"),
+        ],
+        size_pt=9.0,
+    )
 
-    p1_cont = doc.add_paragraph()
-    set_paragraph_rtl(p1_cont, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=2.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p1_cont, "فراتر رفتن عمق برش از b_lim به رشد نمایی دامنه ارتعاشات، شکست فاجعه‌بار اینسرت کاربایدی و تخریب سطح قطعه‌کار می‌انجامد. مهار دینامیکی این پدیده با اعمال تداخل مخرب توسط عملگرهای پیزوالکتریک [2] امکان‌پذیر است. استفاده از لینت‌های مکانیکی متداول به دلیل تغییر قطر پله‌ای و شیارهای ریشه پره روتور ناممکن بوده و معماری مفهومی سامانه پیشنهادی برای پاسخ به این چالش در شکل ۱ ارائه شده است.", "B Nazanin", "B Nazanin", 10.5, False)
+    p_eq1 = doc.add_paragraph()
+    set_paragraph_rtl(p_eq1, WD_ALIGN_PARAGRAPH.CENTER, space_before=0.5, space_after=0.5, line_spacing=1.02)
+    add_ltr_run(p_eq1, "b_lim = -1 / (2 * K_t * Re{G(i*omega_c)}),          (1)", size_pt=9.0, bold=True)
+
+    p1b = doc.add_paragraph()
+    set_paragraph_rtl(p1b, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.2, line_spacing=1.06, first_line_indent_cm=1.0)
+    add_mixed(
+        p1b,
+        [
+            ("fa", "که در آن "),
+            ("en", "K_t"),
+            ("fa", " ضریب نیروی برشی مماسی و "),
+            ("en", "Re{G(i*omega_c)}"),
+            ("fa", " بخش حقیقی تابع تبدیل موضعی نوک ابزار است. فراتر رفتن از "),
+            ("en", "b_lim"),
+            ("fa", " به رشد نمایی دامنه لرزش، شکست اینسرت کاربایدی ("),
+            ("en", "CNMG120408"),
+            ("fa", ") و افت زبری سطح ("),
+            ("en", "Ra"),
+            ("fa", ") می‌انجامد. استفاده از لینت مکانیکی به دلیل دسترسی‌نداشتن در سوراخ‌تراشی عمیق یا تغییر قطر پله‌ای ناممکن است و راهکارهای فعال متکی بر حسگر نزدیک نوک برش نیز در محیط آغشته به براده داغ و کولانت دوام کارگاهی ندارند."),
+        ],
+        size_pt=9.0,
+    )
 
     # Section 2
-    add_academic_heading(doc, "۲- بازار هدف و توجیه اقتصادی طرح")
-    p2_intro = doc.add_paragraph()
-    set_paragraph_rtl(p2_intro, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p2_intro, "بازار هدف اصلی این طرح، کارخانجات و مجتمع‌های صنعتی سنگین کشور است:", "B Nazanin", "B Nazanin", 10.5, False)
-
-    p2_1 = doc.add_paragraph()
-    set_paragraph_rtl(p2_1, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p2_1, "(۱) گروه مپنا (توگا و پرتو): ", "B Nazanin", "B Nazanin", 10.5, True)
-    add_rtl_run(p2_1, "تراشکاری شفت روتور توربین‌های V94.2 و مپنا MGT-70 با ارزش قطعه خام فراتر از ۵۰۰ هزار دلار؛", "B Nazanin", "B Nazanin", 10.5, False)
-
-    p2_2 = doc.add_paragraph()
-    set_paragraph_rtl(p2_2, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p2_2, "(۲) صنایع دریایی صدرا و ایزوایکو: ", "B Nazanin", "B Nazanin", 10.5, True)
-    add_rtl_run(p2_2, "شفت‌های پروانه شناورهای تجاری به طول فراتر از ۱۲ متر؛", "B Nazanin", "B Nazanin", 10.5, False)
-
-    p2_3 = doc.add_paragraph()
-    set_paragraph_rtl(p2_3, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p2_3, "(۳) سازندگان تجهیزات دوار نیروگاهی: ", "B Nazanin", "B Nazanin", 10.5, True)
-    add_rtl_run(p2_3, "شرکت توربین توان‌گستر ایرانیان (توربوتک) و ماشین‌سازی اراک.", "B Nazanin", "B Nazanin", 10.5, False)
-
-    p2_concl = doc.add_paragraph()
-    set_paragraph_rtl(p2_concl, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=2.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p2_concl, "بر اساس ارزیابی‌های میدانی صنایع توربین‌سازی [3]، مهار ارتعاشات چتر موجب کاهش ۶۰ درصدی زمان براده‌برداری، افزایش ۳ برابری طول عمر ابزارهای برشی و جلوگیری کامل از تلفات اسقاط قطعات حساس فورج می‌گردد.", "B Nazanin", "B Nazanin", 10.5, False)
+    add_academic_heading(doc, "۲- بازار هدف، کاربردها و توجیه اقتصادی طرح")
+    p2 = doc.add_paragraph()
+    set_paragraph_rtl(p2, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.2, line_spacing=1.06, first_line_indent_cm=1.0)
+    add_mixed(
+        p2,
+        [
+            ("fa", "بازار هدف سامانه میراسا ("),
+            ("en", "Mirasa SAVD"),
+            ("fa", ") در سه بخش صنعتی اصلی در کشور تعریف شده است: "),
+            ("fa", "(۱) نیروگاهی و توربین‌سازی ", True),
+            ("fa", "شامل گروه مپنا (توگا و پرتو) و شرکت‌های تعمیر تجهیزات دوار؛ "),
+            ("fa", "(۲) صنایع دریایی، نفت و گاز ", True),
+            ("fa", "شامل مجتمع‌های صدرا، ایزوایکو و سازندگان بدنه شیرآلات و سیلندرهای هیدرولیک سنگین؛ و "),
+            ("fa", "(۳) پیمانکاران چابک ماشین‌کاری ", True),
+            ("en", "CNC", True),
+            ("fa", " در شهرک‌های صنعتی تهران، اصفهان، تبریز و اراک. کاهش ارتعاشات چتر امکان افزایش عمق برش پایدار، کاهش زمان ماشین‌کاری و حذف تلفات اسقاط قطعات گران‌قیمت فورج را فراهم می‌سازد. با توجه به بهای بسیار بالای میله‌های میراگر وارداتی ("),
+            ("en", "Sandvik Silent Tools"),
+            ("fa", ") و دشواری تأمین ارزی، توسعه نسخه بومی قابل تنظیم توجیه اقتصادی بالایی دارد."),
+        ],
+        size_pt=9.0,
+    )
 
     # Figure 1
-    fig1_path = os.path.abspath("Phase 1/Deliverables/figures/diagram_savd_schematic_persian.png")
+    fig1_path = os.path.abspath("Phase 1/Deliverables/figures/SAVD_Longitudinal_Section.jpg")
     if os.path.exists(fig1_path):
-        p_fig1 = doc.add_paragraph()
-        set_paragraph_rtl(p_fig1, WD_ALIGN_PARAGRAPH.CENTER, space_before=2, space_after=1)
-        r_f1 = p_fig1.add_run()
-        r_f1.add_picture(fig1_path, width=Inches(5.2))
-        
-        p_cap1 = doc.add_paragraph()
-        set_paragraph_rtl(p_cap1, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=4)
-        add_rtl_run(p_cap1, "شکل ۱: ", "B Nazanin", "B Nazanin", 9.5, True, (0, 51, 102))
-        add_rtl_run(p_cap1, "معماری مفهومی، جریان داده‌ها و حلقه کنترلی سامانه میراگر فعال هوشمند", "B Nazanin", "B Nazanin", 9.5, False)
-
-    # Page Break for Page 2
-    doc.add_page_break()
+        pf1 = doc.add_paragraph()
+        set_paragraph_rtl(pf1, WD_ALIGN_PARAGRAPH.CENTER, space_before=1.0, space_after=0.5, keep_with_next=True)
+        pf1.add_run().add_picture(fig1_path, width=Cm(9.5))
+        pc1 = doc.add_paragraph()
+        set_paragraph_rtl(pc1, WD_ALIGN_PARAGRAPH.CENTER, space_before=0.5, space_after=1.5)
+        add_mixed(
+            pc1,
+            [
+                ("fa", "شکل ۱- ", True),
+                ("fa", "نمای برش طولی میله میراگر قابل تنظیم میراسا در پیکربندی مرجع منجمدشده "),
+                ("en", "Set B"),
+            ],
+            size_pt=8.0,
+        )
 
     # Section 3
-    add_academic_heading(doc, "۳- معماری سامانه و نوآوری فنی")
-    p3_intro = doc.add_paragraph()
-    set_paragraph_rtl(p3_intro, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p3_intro, "راهکار مهندسی ارائه‌شده، یک سامانه مکاترونیکی مداربسته مشتمل بر چهار جزء اصلی است:", "B Nazanin", "B Nazanin", 10.5, False)
+    add_academic_heading(doc, [("fa", "۳- معماری سامانه میراسا ("), ("en", "SAVD"), ("fa", ") و نوآوری فنی")])
+    p3_0 = doc.add_paragraph()
+    set_paragraph_rtl(p3_0, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.0, line_spacing=1.06, first_line_indent_cm=1.0)
+    add_mixed(
+        p3_0,
+        [
+            ("fa", "برای عبور از محدودیت فرکانس ثابت در میراگرهای پسیو تجاری و حذف آسیب‌پذیری عملگرهای الکترونیکی در ناحیه برش، معماری "),
+            ("fa", "میراگر نیمه‌فعال قابل تنظیم با راهنمای سنسوری (", True),
+            ("en", "SAVD", True),
+            ("fa", ")", True),
+            ("fa", " بر پایه ابعاد منجمدشده "),
+            ("en", "Set B"),
+            ("fa", " (شکل ۱) طراحی شده است:"),
+        ],
+        size_pt=9.0,
+    )
 
     p3_1 = doc.add_paragraph()
-    set_paragraph_rtl(p3_1, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p3_1, "(۱) قلم‌گیر تطبیقی هوشمند (Smart Adaptive Tool Post): ", "B Nazanin", "B Nazanin", 10.5, True)
-    add_rtl_run(p3_1, "مجهز به عملگرهای پیزوالکتریک چندلایه (Multilayer PZT Stack) با صلبیت فشاری بسیار بالا (> 200 N/um) و نیروی مسدودکننده فراتر از 5 kN مطابق مشخصات سازنده [4]. معادله دینامیکی حاکم به صورت معادله (۲) بیان می‌شود:", "B Nazanin", "B Nazanin", 10.5, False)
-
-    p_eq2 = doc.add_paragraph()
-    set_paragraph_rtl(p_eq2, WD_ALIGN_PARAGRAPH.CENTER, space_before=1.5, space_after=1.5)
-    add_rtl_run(p_eq2, "M * x''(t) + C * x'(t) + K * x(t) = F_cut(t) + u(t)            (۲)", "Times New Roman", "Times New Roman", 10.0, True, (0, 51, 102))
+    set_paragraph_rtl(p3_1, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.0, line_spacing=1.06, first_line_indent_cm=1.0)
+    add_mixed(
+        p3_1,
+        [
+            ("fa", "(۱) بدنه سازه‌ای و جرم جاذب چگال: ", True),
+            ("fa", "بدنه میله از فولاد آلیاژی "),
+            ("en", "AISI 4140"),
+            ("fa", " به قطر خارجی "),
+            ("en", "D = 80.0 mm"),
+            ("fa", " و طول کل "),
+            ("en", "960.0 mm"),
+            ("fa", " ("),
+            ("en", "640.0 mm"),
+            ("fa", " اورهنگ با "),
+            ("en", "L/D = 8"),
+            ("fa", " و "),
+            ("en", "320.0 mm"),
+            ("fa", " شفت گیربند "),
+            ("en", "4D"),
+            ("fa", ") همراه با حفره هونینگ‌شده "),
+            ("en", "Ø48.0 x 190.0 mm"),
+            ("fa", " (ضخامت دیواره "),
+            ("en", "16.0 mm"),
+            ("fa", "، حفظ "),
+            ("en", "87.04%"),
+            ("fa", " ممان اینرسی مقطع توپر) ساخته می‌شود. درون حفره، یک هسته سنگین آلیاژ تنگستن ("),
+            ("en", "W-Ni-Fe"),
+            ("fa", " با چگالی "),
+            ("en", "18.0 g/cm3"),
+            ("fa", ") به ابعاد "),
+            ("en", "Ø40.0 x 132.0 mm"),
+            ("fa", " و جرم خالص "),
+            ("en", "m_d = 2.986 kg"),
+            ("fa", " قرار می‌گیرد."),
+        ],
+        size_pt=9.0,
+    )
 
     p3_2 = doc.add_paragraph()
-    set_paragraph_rtl(p3_2, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p3_2, "(۲) شبکه حسگرهای ترکیبی و پایش پیوسته: ", "B Nazanin", "B Nazanin", 10.5, True)
-    add_rtl_run(p3_2, "بهره‌گیری از دو حسگر غیرتماسی جریان گردابی (Eddy Current) با دقت ۵ نانومتر جهت پایش مستقیم خیز شفت روتور بدون سایش فیزیکی، همگام با شتاب‌سنج‌های پیزوالکتریک در تکیه‌گاه ابزار.", "B Nazanin", "B Nazanin", 10.5, False)
+    set_paragraph_rtl(p3_2, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.0, line_spacing=1.06, first_line_indent_cm=1.0)
+    add_mixed(
+        p3_2,
+        [
+            ("fa", "(۲) محفظه میرایی ویسکوز-الاستومری و لقی کنترل‌شده: ", True),
+            ("fa", "هسته تنگستنی میان دو رینگ الاستومری "),
+            ("en", "Viton/FKM (OD 47 / ID 13 / t = 10 mm)"),
+            ("fa", " مهار شده و درون "),
+            ("en", "121.35 mL"),
+            ("fa", " روغن سیلیکون "),
+            ("en", "PDMS"),
+            ("fa", " با گرانروی "),
+            ("en", "10,000 cSt"),
+            ("fa", " ("),
+            ("en", "88%"),
+            ("fa", " پرشدگی فضای خالص "),
+            ("en", "137.90 mL"),
+            ("fa", ") شناور است. لقی شعاعی فعال "),
+            ("en", "0.75 mm"),
+            ("fa", " از طریق پله حفره و بوش راهنمای "),
+            ("en", "PTFE (Ø41.5 mm)"),
+            ("fa", " برای تأمین ضریب اطمینان "),
+            ("en", "SF >= 1.5"),
+            ("fa", " تثبیت می‌شود."),
+        ],
+        size_pt=9.0,
+    )
 
     p3_3 = doc.add_paragraph()
-    set_paragraph_rtl(p3_3, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p3_3, "(۳) پردازشگر بلادرنگ مجهز به FPGA / DSP: ", "B Nazanin", "B Nazanin", 10.5, True)
-    add_rtl_run(p3_3, "اجرای الگوریتم کنترلی فیلتر وفقی پیش‌بین (Filtered-X LMS / H_inf) با نرخ نمونه‌برداری 100 kS/s و تاخیر کمتر از ۱۵ میکروثانیه.", "B Nazanin", "B Nazanin", 10.5, False)
-
-    p3_4 = doc.add_paragraph()
-    set_paragraph_rtl(p3_4, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=2.0, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p3_4, "(۴) اعمال تداخل مخرب دینامیکی: ", "B Nazanin", "B Nazanin", 10.5, True)
-    add_rtl_run(p3_4, "سامانه با اعمال نیروی مخالف فاز F_anti(t) = -F_vib(t)، ارتعاشات چتر را در منشأ شکل‌گیری میرا کرده [2] و مرز پایداری را در نمودار تحلیلی لوب‌های پایداری (شکل ۲) تا ۳ برابر ارتقا می‌دهد.", "B Nazanin", "B Nazanin", 10.5, False)
+    set_paragraph_rtl(p3_3, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.0, line_spacing=1.06, first_line_indent_cm=1.0)
+    add_mixed(
+        p3_3,
+        [
+            ("fa", "(۳) مکانیزم پیش‌بارگذاری مکانیکی و راهنمای هوشمند "),
+            ("en", "FFT", True),
+            ("fa", ": ", True),
+            ("fa", "پیچ پیش‌بارگذاری انتهایی "),
+            ("en", "M16 x 1.5"),
+            ("fa", " (کورس "),
+            ("en", "0-6.0 mm"),
+            ("fa", " معادل "),
+            ("en", "4"),
+            ("fa", " دور) همراه با بلبرینگ کف‌گرد "),
+            ("en", "51102"),
+            ("fa", " و میله انتقال فشار "),
+            ("en", "Ø12.0 mm"),
+            ("fa", " سختی الاستومر را در بازه فرکانسی "),
+            ("en", "130-210 Hz"),
+            ("fa", " تنظیم می‌کند. هم‌زمان، ماژول شتاب‌سنج صنعتی ("),
+            ("en", "IEPE 786A / ADXL1002 IP67"),
+            ("fa", ") و پردازشگر "),
+            ("en", "STM32"),
+            ("fa", " با فیلتر شانه‌ای حذف هارمونیک‌های اسپیندل، روی فلنج عقبی (دور از براده و کولانت) نصب شده و مقدار چرخش بهینه پیچ را به اپراتور نمایش می‌دهد."),
+        ],
+        size_pt=9.0,
+    )
 
     # Figure 2
-    fig2_path = os.path.abspath("Phase 1/Deliverables/figures/diagram_chatter_stability_persian.png")
+    fig2_path = os.path.abspath("Phase 1/Deliverables/figures/path3_stability_lobes.png")
     if os.path.exists(fig2_path):
-        p_fig2 = doc.add_paragraph()
-        set_paragraph_rtl(p_fig2, WD_ALIGN_PARAGRAPH.CENTER, space_before=2, space_after=1)
-        r_f2 = p_fig2.add_run()
-        r_f2.add_picture(fig2_path, width=Inches(4.5))
-        
-        p_cap2 = doc.add_paragraph()
-        set_paragraph_rtl(p_cap2, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=3)
-        add_rtl_run(p_cap2, "شکل ۲: ", "B Nazanin", "B Nazanin", 9.5, True, (0, 51, 102))
-        add_rtl_run(p_cap2, "نمودار تحلیلی لوب‌های پایداری براده‌برداری و مقایسه مرز پایداری سنتی با میراگر فعال", "B Nazanin", "B Nazanin", 9.5, False)
+        pf2 = doc.add_paragraph()
+        set_paragraph_rtl(pf2, WD_ALIGN_PARAGRAPH.CENTER, space_before=1.0, space_after=0.5, keep_with_next=True)
+        pf2.add_run().add_picture(fig2_path, width=Cm(6.8))
+        pc2 = doc.add_paragraph()
+        set_paragraph_rtl(pc2, WD_ALIGN_PARAGRAPH.CENTER, space_before=0.5, space_after=1.2)
+        add_mixed(
+            pc2,
+            [
+                ("fa", "شکل ۲- ", True),
+                ("fa", "نمودار تحلیلی لوب‌های پایداری "),
+                ("en", "Set B"),
+                ("fa", " با اعمال ضریب اطمینان "),
+                ("en", "SF = 1.5"),
+                ("fa", " در بازه سرعت دورانی "),
+                ("en", "300-1,200 RPM"),
+            ],
+            size_pt=8.0,
+        )
 
     # Section 4
-    add_academic_heading(doc, "۴- مزایای رقابتی در مقایسه با روش‌های سنتی")
-    p4_1 = doc.add_paragraph()
-    set_paragraph_rtl(p4_1, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p4_1, "۱. عدم نیاز به تماس فیزیکی با قطعه‌کار: ", "B Nazanin", "B Nazanin", 10.5, True)
-    add_rtl_run(p4_1, "بر خلاف لینت‌ها، هیچ‌گونه غلتکی با شفت درگیر نشده و خطر خط و خراش بر روی سطوح فوق‌دقیق سوپرآلیاژی منتفی می‌گردد.", "B Nazanin", "B Nazanin", 10.5, False)
-
-    p4_2 = doc.add_paragraph()
-    set_paragraph_rtl(p4_2, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p4_2, "۲. انطباق خودکار با تغییر مشخصات دینامیکی: ", "B Nazanin", "B Nazanin", 10.5, True)
-    add_rtl_run(p4_2, "با براده‌برداری تدریجی، فرکانس طبیعی شفت تغییر می‌کند؛ کنترلر وفقی سامانه به صورت برخط تغییرات فرکانس را دنبال نموده و میراگر همواره در وضعیت بهینه تنظیم می‌ماند.", "B Nazanin", "B Nazanin", 10.5, False)
-
-    p4_3 = doc.add_paragraph()
-    set_paragraph_rtl(p4_3, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=2.0, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p4_3, "۳. سازگاری ارگونومیک و نصب مستقیم: ", "B Nazanin", "B Nazanin", 10.5, True)
-    add_rtl_run(p4_3, "قلم‌گیر به‌گونه‌ای مدولار طراحی شده که بدون تغییر ساختاری بر روی تارت دستگاه‌های تراش صنعتی سنگین کارخانجات مپنا و صدرا نصب می‌شود.", "B Nazanin", "B Nazanin", 10.5, False)
+    add_academic_heading(doc, "۴- مزایای رقابتی در مقایسه با راهکارهای موجود")
+    p4 = doc.add_paragraph()
+    set_paragraph_rtl(p4, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.0, line_spacing=1.06, first_line_indent_cm=1.0)
+    add_mixed(
+        p4,
+        [
+            ("fa", "۱. تنظیم‌پذیری فرکانس در بازه وسیع: ", True),
+            ("fa", "بر خلاف ابزارهای پسیو تجاری فرکانس‌ثابت، اپراتور می‌تواند میراگر میراسا را با تغییرات انعطاف تارت یا تغییر اورهنگ ("),
+            ("en", "L/D >= 6"),
+            ("fa", ") مجدداً روی فرکانس بهینه چتر سیمز ("),
+            ("en", "f_d,Sims = 133.82 Hz"),
+            ("fa", " در "),
+            ("en", "L/D = 8"),
+            ("fa", ") تنظیم کند. "),
+            ("fa", "۲. دوام کارگاهی و ایمنی حسگر: ", True),
+            ("fa", "حذف مدارهای ولتاژ بالا در ناحیه برش و انتقال ماژول سنسوری به فلنج عقب موجب حفاظت کامل در برابر کولانت و براده داغ می‌شود. "),
+            ("fa", "۳. بومی‌سازی و صرفه اقتصادی: ", True),
+            ("fa", "ماشین‌کاری بدنه و مونتاژ در داخل کشور وابستگی ارزی به ابزارهای گران‌قیمت وارداتی را به‌طور معناداری کاهش می‌دهد."),
+        ],
+        size_pt=9.0,
+    )
 
     # Section 5
-    add_academic_heading(doc, "۵- امکان‌سنجی فنی و مشخصات پایلوت کارگاهی")
+    add_academic_heading(doc, [("fa", "۵- امکان‌سنجی فنی، مشخصات منجمد "), ("en", "Set B"), ("fa", " و برنامه اعتبارسنجی")])
     p5 = doc.add_paragraph()
-    set_paragraph_rtl(p5, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=2.5, line_spacing=1.18, first_line_indent_cm=1.0)
-    add_rtl_run(p5, "معادلات دیفرانسیل تاخیری چتر با جعبه‌ابزار DDE-BIFTOOL در متلب شبیه‌سازی گردیده و مدل الاستودینامیکی شفت روتور در ANSYS صحت‌سنجی مودال شده است. کلیه حدود ارتعاشی مطابق استاندارد بین‌المللی ISO 10816 و ISO 1940 تعریف شده است. مشخصات فنی ادوات پایلوت صنعتی در جدول ۱ خلاصه گردیده است.", "B Nazanin", "B Nazanin", 10.5, False)
+    set_paragraph_rtl(p5, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.0, line_spacing=1.06, first_line_indent_cm=1.0)
+    add_mixed(
+        p5,
+        [
+            ("fa", "تحلیل‌های عددی دینامیکی در پایتون/متلب با لحاظ جرم مودال تیر ("),
+            ("en", "m_1 = 4.85 kg"),
+            ("fa", ")، انعطاف تارت ("),
+            ("en", "f_1 = 140.0 Hz"),
+            ("fa", ")، نسبت جرمی مؤثر "),
+            ("en", "mu = 0.319"),
+            ("fa", "، پسماند "),
+            ("en", "Viton (±3.5%)"),
+            ("fa", " و تغییرات دمایی "),
+            ("en", "PDMS (20-60 °C)"),
+            ("fa", " انجام شده است (شکل ۲). کلیه نتایج جدول ۱ صرفاً مبنای طراحی تحلیلی بوده و صحه‌گذاری آزمایشگاهی آن‌ها (آزمون چکش مودال "),
+            ("en", "FRF"),
+            ("fa", " در آزمایشگاه "),
+            ("en", "CAST"),
+            ("fa", " و برش مقایسه‌ای "),
+            ("en", "A/B"),
+            ("fa", ") در فازهای اول و دوم اجرا خواهد شد."),
+        ],
+        size_pt=9.0,
+    )
 
-    # Table 1 Caption
     p_tcap = doc.add_paragraph()
-    set_paragraph_rtl(p_tcap, WD_ALIGN_PARAGRAPH.CENTER, space_before=2, space_after=1)
-    add_rtl_run(p_tcap, "جدول ۱: ", "B Nazanin", "B Nazanin", 9.5, True, (0, 51, 102))
-    add_rtl_run(p_tcap, "مشخصات فنی تجهیزات و ادوات کلیدی پایلوت صنعتی", "B Nazanin", "B Nazanin", 9.5, False)
+    set_paragraph_rtl(p_tcap, WD_ALIGN_PARAGRAPH.CENTER, space_before=1.0, space_after=0.8, keep_with_next=True)
+    add_mixed(
+        p_tcap,
+        [
+            ("fa", "جدول ۱: ", True),
+            ("fa", "مشخصات مهندسی منجمدشده "),
+            ("en", "Set B"),
+            ("fa", " و اهداف طراحی سامانه میراسا ("),
+            ("en", "SAVD"),
+            ("fa", ")"),
+        ],
+        size_pt=8.5,
+    )
 
-    # Table 1
-    t_pilot = doc.add_table(rows=4, cols=4)
-    t_pilot.alignment = WD_TABLE_ALIGNMENT.CENTER
-    t_pilot.autofit = False
-    headers = ["تجهیز / پارامتر", "مشخصات فنی انتخاب‌شده", "تجهیز / پارامتر", "مشخصات فنی انتخاب‌شده"]
-    data_rows = [
-        ("عملگر پیزوالکتریک", "PZT Stack (HPSt-5000/40)، نیرو > 5 kN", "حسگر جریان گردابی", "Eddy Current (Micro-Epsilon)، دقت 5 nm"),
-        ("بورد پردازش بلادرنگ", "Xilinx Zynq FPGA، نرخ 100 kS/s، تاخیر < 15 us", "ماشین تراش پایلوت", "تراش صنعتی سنگین تبریز TN50BR / کارگاه مپنا"),
-        ("قطعه‌کار آزمایشی", "شفت روتور فولادی L/D = 10 (L = 2000 mm)", "هدف زبری سطح", "Ra <= 1.6 um (حذف کامل سنگ‌زنی تکمیلی)")
+    tbl = doc.add_table(rows=4, cols=4)
+    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tbl.autofit = False
+    t_widths = [Cm(2.9), Cm(5.1), Cm(2.9), Cm(5.1)]
+    set_fixed_table_widths(tbl, t_widths)
+    set_booktabs_borders(tbl, has_inner_rows=True)
+
+    headers = [
+        [("fa", "پارامتر / زیرسیستم")],
+        [("fa", "مشخصه منجمدشده "), ("en", "Set B")],
+        [("fa", "پارامتر / زیرسیستم")],
+        [("fa", "مشخصه و هدف طراحی")],
     ]
-    for c_i, h_text in enumerate(headers):
-        cell = t_pilot.cell(0, c_i)
-        set_cell_shading(cell, "F0F4FA")
-        set_cell_margins(cell, top=20, bottom=20, left=30, right=30)
-        p_c = cell.paragraphs[0]
-        set_paragraph_rtl(p_c, WD_ALIGN_PARAGRAPH.CENTER, space_before=1, space_after=1)
-        add_rtl_run(p_c, h_text, "B Nazanin", "B Nazanin", 9.5, True, (0, 51, 102))
+    set_row_cant_split(tbl.rows[0], is_header=True)
+    for c_i, h_segs in enumerate(headers):
+        cell = tbl.cell(0, c_i)
+        set_cell_shading(cell, "F2F2F2")
+        set_cell_margins(cell, top=14, bottom=14, left=30, right=30)
+        pc = cell.paragraphs[0]
+        set_paragraph_rtl(pc, WD_ALIGN_PARAGRAPH.CENTER, space_before=0.5, space_after=0.5, keep_with_next=True)
+        add_mixed(pc, h_segs, size_pt=8.0, bold_all=True)
 
-    for r_i, r_data in enumerate(data_rows):
-        row = t_pilot.rows[r_i + 1]
-        for c_i, val_text in enumerate(r_data):
+    rows_data = [
+        (
+            [("fa", "بدنه فولادی (", True), ("en", "4140", True), ("fa", ")", True)],
+            [("en", "D = 80.0 mm"), ("fa", "، "), ("en", "L = 960.0 mm (640+320)")],
+            [("fa", "بازه فرکانس تنظیم‌پذیر", True)],
+            [("en", "130-210 Hz (f1 = 140.0 Hz, mu = 0.319)")],
+        ),
+        (
+            [("fa", "حفره و هسته تنگستن", True)],
+            [("en", "Ø48 x 190 mm"), ("fa", "؛ هسته "), ("en", "W-Ni-Fe 2.986 kg")],
+            [("fa", "پیش‌بار و حسگر", True)],
+            [("fa", "پیچ "), ("en", "M16 x 1.5"), ("fa", "؛ "), ("en", "IEPE/ADXL1002 + STM32")],
+        ),
+        (
+            [("fa", "سیال و لقی شعاعی", True)],
+            [("en", "PDMS 10,000 cSt (121.35 mL)"), ("fa", "؛ لقی "), ("en", "0.75 mm")],
+            [("fa", "ضریب اطمینان و زبری", True)],
+            [("en", "SF >= 1.5"), ("fa", "؛ هدف برش "), ("en", "A/B: Ra <= 1.6 µm")],
+        ),
+    ]
+    for r_i, r_segs in enumerate(rows_data):
+        row = tbl.rows[r_i + 1]
+        set_row_cant_split(row)
+        for c_i, segs in enumerate(r_segs):
             cell = row.cells[c_i]
-            set_cell_margins(cell, top=15, bottom=15, left=30, right=30)
-            p_c = cell.paragraphs[0]
-            align = WD_ALIGN_PARAGRAPH.RIGHT if c_i % 2 == 1 else WD_ALIGN_PARAGRAPH.CENTER
-            set_paragraph_rtl(p_c, align, space_before=1, space_after=1)
-            is_bold = (c_i % 2 == 0)
-            add_rtl_run(p_c, val_text, "B Nazanin", "B Nazanin", 9.0, is_bold)
+            set_cell_margins(cell, top=12, bottom=12, left=30, right=30)
+            pc = cell.paragraphs[0]
+            set_paragraph_rtl(pc, WD_ALIGN_PARAGRAPH.CENTER if c_i % 2 == 0 else WD_ALIGN_PARAGRAPH.RIGHT, space_before=0.5, space_after=0.5)
+            add_mixed(pc, segs, size_pt=7.8)
 
-    # Section 6: References
-    add_academic_heading(doc, "۶- مراجع")
+    # Section 6
+    add_academic_heading(doc, "۶- جمع‌بندی و نتیجه‌گیری")
+    p6 = doc.add_paragraph()
+    set_paragraph_rtl(p6, WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=1.0, line_spacing=1.06, first_line_indent_cm=1.0)
+    add_mixed(
+        p6,
+        [
+            ("fa", "طراحی میله تراشکاری هوشمند "),
+            ("en", "Mirasa SAVD"),
+            ("fa", " بر مبنای پیکربندی "),
+            ("en", "Set B"),
+            ("fa", "، ترکیبی عملی و مقاوم از میراگر جرمی ویسکوز-الاستومری با قابلیت تنظیم دستی و راهنمای سنسوری "),
+            ("en", "FFT"),
+            ("fa", " را برای سرکوب چتر در قطعات طویل ("),
+            ("en", "L/D >= 6"),
+            ("fa", ") ارائه می‌دهد. اجرای گام‌به‌گام ساخت بومی بدنه، کالیبراسیون آزمایشگاهی و آزمون برش کارگاهی، زمینه را برای جایگزینی اقتصادی ابزارهای وارداتی در صنایع سنگین کشور فراهم می‌کند."),
+        ],
+        size_pt=9.0,
+    )
+
+    # Section 7: References
+    add_academic_heading(doc, "۷- فهرست مراجع")
     refs = [
-        "[1] Y. Altintas and M. Weck, \"Chatter stability of machine tools,\" CIRP Annals, vol. 53, no. 2, pp. 619-642, 2004.",
-        "[2] E. Shamoto et al., \"Active chatter suppression in turning using piezoelectric actuators,\" J. Sound Vib., vol. 420, pp. 158-173, 2018.",
-        "[3] MAPNA Turbine Engineering and Manufacturing Co. (TUGA), \"Vibration analysis and dynamic stability in heavy-duty turbine rotor turning,\" Tech. Rep. TR-TUGA-VIB-1403, 2024.",
-        "[4] PI Ceramic GmbH, \"High-load multilayer piezoelectric actuators (HPSt series): Technical specifications,\" Datasheet Cat. P-841, 2022."
+        "[1] Y. Altintas and M. Weck, \"Chatter stability of metal cutting and grinding,\" CIRP Annals, vol. 53, no. 2, pp. 619-642, 2004.",
+        "[2] N. D. Sims, \"Vibration absorbers for chatter suppression: A new analytical tuning methodology,\" J. Sound Vib., vol. 301, no. 3-5, pp. 592-607, 2007.",
+        "[3] J. P. Den Hartog, Mechanical Vibrations, 4th ed. New York, NY, USA: McGraw-Hill, 1956.",
+        "[4] ASTM International, \"ASTM B777: Standard Specification for Tungsten Base, High-Density Metal,\" West Conshohocken, PA, USA.",
     ]
-    for ref_text in refs:
-        p_ref = doc.add_paragraph()
-        set_paragraph_rtl(p_ref, WD_ALIGN_PARAGRAPH.LEFT, space_before=0, space_after=2, line_spacing=1.15)
-        # LTR for Latin references
-        pPr = p_ref._p.get_or_add_pPr()
-        for bidi_node in pPr.findall(qn('w:bidi')):
-            pPr.remove(bidi_node)
-        add_rtl_run(p_ref, ref_text, "Times New Roman", "Times New Roman", 8.5, False, (50, 50, 50))
+    for ref_txt in refs:
+        pr = doc.add_paragraph()
+        pr.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        pPr = pr._p.get_or_add_pPr()
+        for old in pPr.findall(qn("w:bidi")):
+            pPr.remove(old)
+        spPr = OxmlElement("w:spacing")
+        spPr.set(qn("w:before"), "0")
+        spPr.set(qn("w:after"), "12")
+        spPr.set(qn("w:line"), "235")
+        spPr.set(qn("w:lineRule"), "auto")
+        pPr.append(spPr)
+        add_ltr_run(pr, ref_txt, size_pt=7.8)
 
-    # Save documents
-    out_path1 = os.path.abspath("Phase 1/Deliverables/Startup_Navidi_Ph1_Report.docx")
-    out_path2 = os.path.abspath("Phase 1/Deliverables/Startup_Navidi_Ph1/01_گزارش_موضوع_Report/Startup_Navidi_Ph1_Report.docx")
-    
-    os.makedirs(os.path.dirname(out_path1), exist_ok=True)
-    os.makedirs(os.path.dirname(out_path2), exist_ok=True)
-    
-    doc.save(out_path1)
-    doc.save(out_path2)
-    print(f"Successfully generated: {out_path1}")
-    print(f"Successfully generated: {out_path2}")
+    normalize_ooxml_order(doc)
+    out_path = os.path.abspath("Phase 1/Deliverables/Startup_Navidi_Ph1_Report.docx")
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    doc.save(out_path)
+    update_theme_fonts(out_path)
+    print(f"Successfully generated: {out_path}")
+
 
 if __name__ == "__main__":
     main()

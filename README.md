@@ -20,7 +20,7 @@ Machining massive flexible axisymmetric components (such as gas/steam turbine ro
 3. A **rear axial preload screw ($\text{M}16 \times 1.5$)** with a `51102` thrust bearing and $\varnothing 12\text{ mm}$ pushrod (`MECH-014`) to continuously tune absorber stiffness ($k$) and natural frequency ($130\text{--}210\text{ Hz}$).
 4. A **rear-flange industrial accelerometer & FFT guidance display** that directs the operator to the exact tuning setting.
 
-*(Note: See [`Mirasa_Guidelines.md`](./Mirasa_Guidelines.md) for the finalized technical baseline, team roles, and Phase 2 delivery specifications. Phase 1 archival documents reflect the initial active PZT concept prior to the Phase 2 architectural pivot and naming of Mirasa.)*
+*(Note: See [`Mirasa_Guidelines.md`](./Mirasa_Guidelines.md) for the master startup spec and UT guidelines, [`STARTUP_STATUS_AND_ROADMAP_REPORT.md`](./STARTUP_STATUS_AND_ROADMAP_REPORT.md) for the comprehensive status/economics/roadmap report, and [`CHECKLIST_MIRASA_FIX_AND_COMPLETION.md`](./CHECKLIST_MIRASA_FIX_AND_COMPLETION.md) for the persistent R1–R6 fix and completion checklist. Locked baseline (`۱۴۰۵/۰۹/۱۲`, FX `299,700 Toman/USD`; COO OpEx review `۱۴۰۵/۰۹/۱۷`): **`20% COO` contingency (`4,210.99 MT` 9-month cash = `909.59 MT` Ph1 + `3,301.41 MT` Ph2; `4,328.27 MT` Economic NRE; `11,438.28 MT` Ph3)**, **Row 6 Marketing = `0.00 MT` in 9-month budget (`41.63 MT` `OHD-010` in Phase 3)**, and **custom `FKM` mold tooling (`MECH-006/007`) explicitly excluded (`0.00 MT`) from base Phase 1+2 budget pending pre-Phase-3 proforma**. Phase 1 (`SAVD Set B` 2-page Report, Unified `RFP-SAVD-1405-01-R2`, `Startup_Sharifi_Ph1.rar`) and Phase 2 (`RFB`, `Market_Analysis`, `Financials.xlsx`, `Startup_Sharifi_Ph2.rar`) are synchronized, while Pitch Deck `.pptx` slide redesign material is prepared in [`Phase 2/Pitch_Deck_Prep/`](./Phase%202/Pitch_Deck_Prep/) for a dedicated slide-design chat.)*
 
 ---
 
@@ -43,6 +43,8 @@ Machining massive flexible axisymmetric components (such as gas/steam turbine ro
 Mirasa/
 │
 ├── Mirasa_Guidelines.md                  # Master startup spec, technical baseline & Phase 2 plan
+├── STARTUP_STATUS_AND_ROADMAP_REPORT.md  # Status, 100% import economics & 30/60/90-day roadmap (excluded from .rar)
+├── CHECKLIST_MIRASA_FIX_AND_COMPLETION.md # Persistent R1–R6 fix & completion checklist (excluded from .rar)
 ├── README.md                             # Project overview and repository map
 │
 ├── 00_Guidelines & References/           # Official UT guidelines, forms, PDF/MD templates & Pamphlet
@@ -63,27 +65,27 @@ Mirasa/
 │   ├── diagram_chatter_stability_persian.png
 │   └── diagram_savd_schematic_persian.png
 │
-├── Phase 1/                              # Phase 1: Initial Proposal, Technical Report & Updated RFP
-│   ├── Deliverables/                     # Nov 23 PZT archive (Report & .rar) + Updated Mirasa SAVD RFP (R2)
-│   ├── References/                       # Supporting papers and engineering datasheets
+├── Phase 1/                              # Phase 1: Updated Set B Report, Unified RFP (R2) & Startup_Sharifi_Ph1.rar
+│   ├── Deliverables/                     # SAVD Set B 2-page Report, Unified RFP (R2), Startup_Sharifi_Ph1.rar (+ PZT archive)
+│   ├── References/                       # Supporting SAVD CAD, simulations, validation status & reference inventory
 │   ├── Scripts/                          # Python generators for Phase 1 documents & figures
-│   ├── Archive/                          # Pre-upgrade v1 & English proposal snapshots
+│   ├── Archive/                          # Pre-upgrade v1 & legacy synthetic reference snapshots
 │   └── README.md
 │
-├── Phase 2/                              # Phase 2: Engineering Models, Cost Research, Simulations & Technical Notes
-│   ├── CAD/                              # Mechanical cross-section & longitudinal section drawings (Set B 960 mm)
+├── Phase 2/                              # Phase 2: Engineering Models, Cost Research, Simulations, Pitch Prep & Tech Notes
+│   ├── CAD/                              # Mechanical cross-section & longitudinal section drawings (Set B 960 mm) + FEA spec
 │   ├── Simulations/                      # FRF, time-domain chatter & SLD Python simulations + plots (SF >= 1.5)
 │   ├── Cost_Research/                    # Iran & US BOM/cost workbooks, data CSVs, sources & build scripts
-│   ├── Archive/                          # Historical Market Analysis & RFB working drafts
+│   ├── Pitch_Deck_Prep/                  # Slide-by-slide spec, >=20pt charts & media cleanup manifest (for next slide-design chat)
+│   ├── Archive/                          # Historical Market Analysis, RFB & legacy Set A CAD drafts
 │   └── README.md
 │
-├── Startup_Sharifi_Ph2/                  # Authoritative Submission-Ready Phase 2 Package
+├── Startup_Sharifi_Ph2/                  # Authoritative Submission-Ready Phase 2 Package (Startup_Sharifi_Ph2.rar)
 │   ├── Market_Analysis/                  # Formal Market Analysis report (Market_Analysis_Mirasa_Ph2.docx/.pdf)
 │   ├── RFB/                              # Request for Funding Brief (RFB-SAVD-1405-02.docx/.pdf)
 │   ├── Financials/                       # Financials.xlsx (8 live-formula sheets incl. Y1_Monthly_CashFlow)
-│   ├── Pitch_Deck/                       # Midterm Pitch Deck (Pitch_Deck_Mirasa_Ph2.pptx/.pdf)
-│   ├── References/                       # Updated Ph1 RFP (R2), CAD/Simulations, RFQ & Interview logs
-│   └── STARTUP_STATUS_AND_ROADMAP_REPORT.md
+│   ├── Pitch_Deck/                       # Existing Midterm Pitch Deck (kept intact; redesign prep in Phase 2/Pitch_Deck_Prep/)
+│   └── References/                       # Updated Ph1 RFP (R2), CAD/Simulations, RFQ, Lab & Interview templates
 │
 ├── Phase 3/                              # Phase 3: Comprehensive Business Plan & Final Defense
 │   ├── Presentation_Plan/                # Final Defense Plans (3-min & 6-min/member PDFs by COO)

@@ -1,6 +1,6 @@
-# پیش‌نویس استعلام‌های خرید و خدمت
+# پیش‌نویس استعلام‌های خرید و خدمت (`Set B — 960.0 mm` | مبنای `۱۴۰۵/۰۹/۱۲`)
 
-این متن‌ها برای بازبینی تیم تهیه شده‌اند. مقادیر هندسی مقدماتی‌اند. درخواست مربوط به بازار مقصد و نماینده مجاز همان بازار انتخاب شود.
+این متن‌ها برای بازبینی تیم و تطبیق با مدل `Financials.xlsx` (مبنای قفل‌شده **`20% COO = 4,210.99 MT`**، دلار مبنای `299,700 Toman/USD`، تاریخ `۱۴۰۵/۰۹/۱۲` و بار وارداتی `100%`) تهیه شده‌اند. مقادیر هندسی بر **Dimension Set B (`D = 80.0 mm, L = 960.0 mm`)** منطبق‌اند. درخواست مربوط به بازار مقصد و نماینده مجاز همان بازار انتخاب شود. تا زمان دریافت پیش‌فاکتورهای مهرشده، تمامی اقلام در [`Written_Supplier_Quotes/PLACEHOLDER_PENDING_QUOTES.md`](Written_Supplier_Quotes/PLACEHOLDER_PENDING_QUOTES.md) برچسب **`[مبلغ: نیازمند استعلام کتبی]`** دارند.
 
 ## متن مشترک فارسی
 
@@ -36,6 +36,8 @@ Reference 4140 or certified equivalent 42CrMo4. Quote the prehardened route and 
 
 ## فنرهای FKM و آب‌بند · MECH-006/007/016
 
+> **توضیح بودجه قفل‌شده:** نمونه‌های فاز ۱+۲ از رینگ ماشین‌کاری/آماده (`$1.48/عدد`) استفاده می‌کنند؛ هزینه قالب اختصاصی تولید سری **`0.00 MT — خارج از بودجه پایه فاز ۱+۲ (منوط به اخذ پیش‌فاکتور کتبی ثامن تجارت پیش از تولید سری پایلوت فاز ۳)`** است.
+
 حلقه مرجع OD47، ID13 و ضخامت ۱۰ mm؛ روغن PDMS و نمونه کولانت برای تست. کامپاند، سختی Shore A، منحنی سختی دینامیکی و اتلاف در برابر دما و پیش‌بار، قالب و هزینه نمونه را تفکیک کنید.
 
 Nominal ring OD 47 mm, ID 13 mm and axial thickness 10 mm. The ring is a radial dynamic spring under adjustable axial preload. Service fluid is PDMS with potential machining coolant exposure. Quote the two suspension rings and static seals separately. State compound, hardness, dynamic modulus data, compression set, tooling and sample prices.
@@ -44,7 +46,7 @@ Nominal ring OD 47 mm, ID 13 mm and axial thickness 10 mm. The ring is a radial 
 
 ## روغن و آب‌بندی · MAT-003
 
-PDMS اولیه 10,000 cSt در 25°C و یک گرید مقایسه‌ای؛ بسته ۰٫۲۵ لیتر و یک لیتر. قیمت و بچ، نمودار دما، ضریب انبساط، حجم واقعی بسته و COA را اعلام کنید.
+PDMS اولیه `10,000 cSt` در `25°C` و یک گرید مقایسه‌ای؛ بسته `0.25` لیتر و یک لیتر. قیمت و بچ، نمودار دما، ضریب انبساط، حجم واقعی بسته و COA را اعلام کنید.
 
 Candidate PDMS grade 10,000 cSt at 25°C. Include a second grade for comparison, in 0.25-litre and one-litre packs. Quote both pack sizes with viscosity tolerance, temperature curve, expansion coefficient, batch certificate and available sample.
 

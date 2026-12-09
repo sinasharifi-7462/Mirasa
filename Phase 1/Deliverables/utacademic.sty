@@ -5,7 +5,7 @@
 % =========================================================================
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{utacademic}[2026/11/22 v1.1 University of Tehran Academic XePersian Package]
+\ProvidesPackage{utacademic}[2026/12/03 v2.0 University of Tehran Academic XePersian Package]
 
 % --- Package Options ---
 \newif\if@utthesis\@utthesisfalse
@@ -18,6 +18,7 @@
 \RequirePackage{graphicx}
 \RequirePackage{booktabs}
 \RequirePackage{tabularx}
+\RequirePackage{longtable}
 \RequirePackage{array}
 \RequirePackage{colortbl}
 \RequirePackage{xcolor}
@@ -25,35 +26,38 @@
 \RequirePackage{lastpage}
 \RequirePackage{caption}
 \RequirePackage{indentfirst}
+\RequirePackage{enumitem}
 \RequirePackage[hidelinks]{hyperref}
 
 % --- Page Geometry (Pamphlet Section 6-1-4) ---
-% Default: Exactly 2.5 cm margins on all 4 sides for reports and homeworks
-% Thesis option: 3.5 cm binding margin on right for Persian documents
+% Default: Exactly 2.50 cm margins on all 4 sides
+% Thesis option: 3.50 cm binding margin on right for Persian documents
 \if@utthesis
   \RequirePackage[a4paper, top=2.5cm, bottom=2.5cm, right=3.5cm, left=2.5cm, headheight=16pt, headsep=12pt, footskip=18pt]{geometry}
 \else
   \RequirePackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=16pt, headsep=12pt, footskip=18pt]{geometry}
 \fi
 
-% --- Official University of Tehran Academic Color Palette ---
-\definecolor{utblue}{RGB}{0, 51, 102}        % #003366 - Official UT Deep Navy
-\definecolor{utcyan}{RGB}{0, 151, 241}       % #0097F1 - School of Engineering Blue
-\definecolor{darkblue}{RGB}{13, 71, 161}     % #0D47A1 - Accent Blue
-\definecolor{headgray}{RGB}{240, 244, 250}   % Table header fill
-\definecolor{rowgray}{RGB}{245, 248, 252}    % Table alternating row fill
-\definecolor{bordergray}{RGB}{204, 204, 204} % Subtle borders
-\definecolor{highlightred}{RGB}{183, 28, 28} % Warnings and critical notices
-\definecolor{ansgreen}{RGB}{46, 125, 50}     % Final calculation answer accent
+% --- Academic Color Palette (Strictly Pure Black #000000 Text & Rules) ---
+\definecolor{utblack}{RGB}{0, 0, 0}          % #000000 - Pure Black Academic Ink
+\definecolor{utblue}{RGB}{0, 0, 0}           % #000000 - Enforced Pure Black Ink
+\definecolor{utcyan}{RGB}{0, 0, 0}           % #000000 - Enforced Pure Black Ink
+\definecolor{darkblue}{RGB}{0, 0, 0}         % #000000 - Enforced Pure Black Ink
+\definecolor{headgray}{RGB}{242, 242, 242}   % Subtle neutral grayscale table header fill
+\definecolor{rowgray}{RGB}{248, 248, 248}    % Subtle neutral grayscale alternating row fill
+\definecolor{bordergray}{RGB}{180, 180, 180} % Subtle grayscale borders if needed
+\definecolor{highlightred}{RGB}{0, 0, 0}     % #000000 - Enforced Pure Black Ink
+\definecolor{ansgreen}{RGB}{0, 0, 0}         % #000000 - Enforced Pure Black Ink
 
 % --- Typography and Paragraph Layout (Pamphlet Section 6-1-6 & 6-1-4) ---
-% First-line indent: 1.0 cm (or 0.5 in / 1.27 cm)
+% First-line indent: 1.0 cm (with indentfirst)
 \setlength{\parindent}{1.0cm}
 \setlength{\parskip}{2.0pt}
 \linespread{1.15}
 
 % Display math spacing (Pamphlet Chapter 14)
 \AtBeginDocument{%
+  \color{black}%
   \setlength{\abovedisplayskip}{4pt}%
   \setlength{\belowdisplayskip}{4pt}%
   \setlength{\abovedisplayshortskip}{2pt}%
@@ -61,41 +65,41 @@
 }
 
 % Caption styling (Pamphlet Chapter 7)
-\captionsetup[figure]{font=footnotesize, labelfont={bf,color=utblue}, skip=3pt, justification=centering}
-\captionsetup[table]{font=footnotesize, labelfont={bf,color=utblue}, skip=3pt, justification=centering}
+\captionsetup[figure]{font={footnotesize,color=black}, labelfont={bf,color=black}, skip=3pt, justification=centering}
+\captionsetup[table]{font={footnotesize,color=black}, labelfont={bf,color=black}, skip=3pt, justification=centering}
 
 % Bullet list item label fix for XePersian
 \renewcommand{\labelitemi}{\lr{\textbullet}}
 
-% Header and Footer setup (Pamphlet Section 6-1-2: Minimal, non-redundant)
+% Header and Footer setup (Pamphlet Section 6-1-2: Minimal, non-redundant, Pure Black)
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
-\fancyfoot[C]{\footnotesize صفحه \thepage\ از \pageref{LastPage}}
+\fancyfoot[C]{\footnotesize\color{black} صفحه \thepage\ از \pageref{LastPage}}
 
 \newcommand{\utrunninghead}[2]{%
-  \fancyhead[R]{\footnotesize\textbf{#1}}%
-  \fancyhead[L]{\footnotesize\textbf{#2}}%
+  \fancyhead[R]{\footnotesize\textbf{\color{black}#1}}%
+  \fancyhead[L]{\footnotesize\textbf{\color{black}#2}}%
 }
 
-% Hierarchical Section Headings (Pamphlet Section 6-1-7: bold, distinct, numbered)
+% Hierarchical Section Headings (Pamphlet Section 6-1-7: bold, distinct, numbered, Pure Black)
 \newcommand{\utsec}[2]{%
   \par\vspace{2.0mm}\noindent%
-  {\normalsize\textbf{\textcolor{utblue}{#1- #2}}}%
+  {\normalsize\textbf{\color{black}#1- #2}}%
   \par\vspace{0.8mm}%
 }
 
 \newcommand{\rfpsec}[2]{%
   \par\vspace{2.0mm}\noindent%
-  {\normalsize\textbf{\textcolor{utblue}{#1. #2}}}%
+  {\normalsize\textbf{\color{black}#1. #2}}%
   \par\vspace{0.8mm}%
 }
 
-% Final Result Box for Engineering Calculations (Pamphlet compliant - Final values ONLY)
+% Final Result Box for Engineering Calculations (Pamphlet compliant - Pure Black Border)
 \newcommand{\ansbox}[1]{%
   \fboxsep=3.5pt\relax%
-  \fcolorbox{utblue}{headgray}{$\displaystyle #1$}%
+  \fcolorbox{black}{headgray}{$\displaystyle #1$}%
 }
 
 % Custom Column Types for tabularx
@@ -103,10 +107,9 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 
-% --- XePersian Configuration (MUST BE AT THE END OF PREAMBLE SETUP) ---
+% --- XePersian Configuration (ONLY B Nazanin + Times New Roman) ---
 \RequirePackage{xepersian}
 \settextfont{B Nazanin}
 \setlatintextfont{Times New Roman}
-\defpersianfont\titr{B Titr}
 
 \endinput
