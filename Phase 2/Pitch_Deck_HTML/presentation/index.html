@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirasa (میراسا) — Phase 2 Pitch Deck | University of Tehran</title>
+
+  <!-- Typography: Vazirmatn (Persian Sans) + Inter (Tabular Latin) + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- KaTeX Equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Minimalist White-Mode Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <main id="presentation-viewport">
+    <div id="stage" class="presentation-stage" tabindex="-1">
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 01: COVER (Live Damping Wave Canvas + Full-Color Logos)      -->
+      <!-- ================================================================== -->
+      <section class="slide active layout-cover" data-slide-id="SLIDE-01">
+        <div class="cover-top-bar">
+          <div class="cover-inst-logos">
+            <img src="./assets/images/logo_ut_blue.png" alt="University of Tehran" class="cover-logo-ut">
+            <img src="./assets/images/logo_eng_blue.png" alt="Faculty of Engineering" class="cover-logo-eng">
+            <div class="cover-inst-text">
+              <div class="cover-inst-title">دانشگاه تهران — دانشکده مهندسی مکانیک</div>
+              <div class="cover-inst-sub">مرکز سیستم‌ها و فناوری‌های پیشرفته (<span dir="ltr" class="en-term">CAST</span>) · درس ارتعاشات مکانیکی</div>
+            </div>
+          </div>
+          <img src="../../../Shared Assets/mirasa-logo.svg" alt="Mirasa" class="cover-logo-mirasa">
+        </div>
+
+        <div class="cover-main-grid">
+          <div class="cover-copy">
+            <h1 class="cover-hero">میله هوشمند میراسا (<span dir="ltr" class="en-term">Mirasa SAVD</span>)</h1>
+            <p class="cover-sub">ارزیابی فاز دوم | مدل منجمد <span dir="ltr" class="ltr-num">Set B (80×960 mm)</span></p>
+            <div class="cover-rule"></div>
+
+            <div class="cover-meta-list">
+              <div class="cover-meta-line">سینا شریفی (<span dir="ltr" class="mono">810603264</span> · سرگروه)، امیرعلی نویدی (<span dir="ltr" class="mono">810603319</span>)</div>
+              <div class="cover-meta-line">محمد بشارت (<span dir="ltr" class="mono">810602279</span>)، ساقی اسدی (<span dir="ltr" class="mono">810603211</span>)</div>
+              <div class="cover-meta-line">تهمینه ابویی (<span dir="ltr" class="mono">810603204</span>)، آناهیتا کاکاوند (<span dir="ltr" class="mono">810603291</span>)</div>
+              <div class="cover-meta-line">استاد درس: جناب آقای دکتر عقیل یوسفی‌کما</div>
+              <div class="cover-meta-line">تاریخ مبنا: ۱۴۰۵/۰۹/۱۲ (<span dir="ltr" class="ltr-num">2026-12-03</span>) · نرخ دلار: <span dir="ltr" class="ltr-num">299,700 Toman</span></div>
+            </div>
+          </div>
+
+          <div class="cover-canvas-wrap">
+            <canvas id="cover-wave-canvas" aria-label="Live Mirasa damping wave simulation"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 02: DYNAMIC AGENDA (Auto-Populated from MIRASA_SLIDES)       -->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-02">
+        <header class="slide-head">
+          <h2 class="slide-title">فهرست ارائه و نقش اعضا</h2>
+          <span class="slide-kicker-en">18:00 · 6 Founders × 3:00</span>
+        </header>
+
+        <div id="dynamic-agenda-grid" class="agenda-grid"></div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 04: SOLUTION — SET B SAVD + LIVE 2-DOF FRF PRELOAD TUNER     -->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-04">
+        <header class="slide-head">
+          <h2 class="slide-title">راه‌حل: <span dir="ltr" class="en-term">SAVD</span> با راهنمای <span dir="ltr" class="en-term">FFT</span></h2>
+          <span class="slide-kicker-en">Set B · Interactive 2-DOF Model</span>
+        </header>
+
+        <div class="split-grid">
+          <div class="split-text">
+            <ul class="clean-list">
+              <li class="step" data-step-initial="true">هسته تنگستن <span dir="ltr" class="ltr-num c-blue">2.986 kg</span> (<span dir="ltr" class="ltr-num">D=80mm</span>)</li>
+              <li class="step" data-step-initial="true">روغن <span dir="ltr" class="ltr-num">10,000 cSt</span>؛ آب‌بند <span dir="ltr" class="en-term">FKM</span></li>
+              <li class="step">تنظیم <span dir="ltr" class="ltr-num c-blue">130-210 Hz</span> با پیچ <span dir="ltr" class="mono">M16x1.5</span></li>
+              <li class="step">لقی <span dir="ltr" class="ltr-num">0.75 mm</span> (<span dir="ltr" class="en-term">PTFE</span>)، ضریب <span dir="ltr" class="ltr-num c-green">SF&gt;=1.5</span></li>
+              <li class="step">حسگر فلنج عقبی با فیلتر <span dir="ltr" class="en-term">FFT</span></li>
+              <li class="step pass-item">شبیه‌سازی: <span dir="ltr" class="ltr-num c-green">-78.2% FRF</span> و <span dir="ltr" class="ltr-num c-blue">4.80x</span> عمق</li>
+            </ul>
+          </div>
+
+          <div class="split-visual">
+            <div class="visual-swap">
+              <div class="visual-layer" data-show-from-step="0">
+                <img src="../../CAD/SAVD_Longitudinal_Section.jpg" alt="Mirasa Set B Longitudinal Cutaway">
+                <p class="visual-caption">برش طولی مدل منجمد <span dir="ltr" class="ltr-num">Set B (80 × 960 mm)</span></p>
+              </div>
+              <div class="visual-layer" data-show-from-step="5" style="opacity: 0; pointer-events: none;">
+                <div class="frf-widget">
+                  <div class="frf-canvas-box">
+                    <canvas id="frf-tuner-canvas" aria-label="Interactive 2-DOF SAVD FRF plot"></canvas>
+                  </div>
+                  <div id="frf-sim-controls" class="sim-controls">
+                    <div class="sim-slider-group">
+                      <div class="sim-slider-label">
+                        <span>M16×1.5 Preload: <span id="val-turns" class="mono">0.35 turns</span></span>
+                        <span>f<sub>d</sub> = <span id="val-fd" class="mono">133.8 Hz</span></span>
+                      </div>
+                      <input id="preload-slider" class="mirasa-range" type="range" min="0" max="4" step="0.01" value="0.35" aria-label="M16x1.5 Preload turns">
+                      <div class="sim-readout">
+                        <span>SAVD Peak: <span id="val-peak" class="mono">1.32 um/N</span></span>
+                        <span>Compliance Drop: <span id="val-red" class="mono c-green">-78.2%</span></span>
+                      </div>
+                    </div>
+                    <button id="btn-sims-opt" type="button" class="sim-btn">Sims 2007 Opt</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 12: CLOSING (Footer Smoothly Fades Out via data-hide-footer) -->
+      <!-- ================================================================== -->
+      <section class="slide layout-closing" data-slide-id="SLIDE-12">
+        <img src="../../../Shared Assets/mirasa-logo.svg" alt="Mirasa" class="closing-logo">
+        <h2 class="closing-title">تشکر و قدردانی</h2>
+        <div class="closing-lines">
+          <p>سپاس از استاد و داوران محترم</p>
+          <p>آماده پاسخ‌گویی به پرسش‌های فنی-مالی</p>
+          <p>ایمیل سرگروه: <span dir="ltr" class="mono c-blue">sharifi.s@ut.ac.ir</span></p>
+          <p>آزمایشگاه: مرکز <span dir="ltr" class="en-term">CAST</span> دانشگاه تهران</p>
+        </div>
+        <div class="closing-inst-strip">
+          <img src="./assets/images/logo_ut_blue.png" alt="University of Tehran">
+          <img src="./assets/images/logo_eng_blue.png" alt="Faculty of Engineering">
+        </div>
+      </section>
+
+      <!-- Note: SLIDE-03, SLIDE-05..11, and B1..B8 are dynamically generated as
+           clean architectural placeholders by deck.js from js/slides-config.js -->
+
+      <!-- ================================================================== -->
+      <!-- #OURS-ALIGNED CORNER LOGOS & MINIMAL FOOTER CHROME (Inside Stage)  -->
+      <!-- ================================================================== -->
+      <div id="deck-logos" class="deck-logos-minimal is-hidden" aria-hidden="true">
+        <img src="./assets/images/logo_eng_blue.png" alt="Faculty of Engineering">
+        <img src="./assets/images/logo_ut_blue.png" alt="University of Tehran">
+        <img src="../../../Shared Assets/mirasa-logo.svg" alt="Mirasa">
+      </div>
+
+      <div id="deck-source" class="deck-source is-hidden"></div>
+
+      <div id="deck-status" class="deck-status-minimal">
+        <span id="speaker-badge">S. Sharifi</span>
+        <span>&nbsp;•&nbsp;</span>
+        <span id="slide-counter">
+          <input id="slide-num-input" type="text" inputmode="numeric" maxlength="3" value="01" aria-label="Slide number (type 1-20 or B1-B8 and press Enter)">
+          <span>/</span>
+          <span id="slide-total">20</span>
+        </span>
+        <span id="status-backup-tag" class="status-backup-tag is-hidden"></span>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Hidden Rehearsal Presenter HUD ('H' key) -->
+  <aside id="presenter-hud" class="hud-hidden" aria-hidden="true">
+    <div class="hud-grid">
+      <div><span class="hud-label">Slide</span><span id="hud-slide" class="hud-val">-</span></div>
+      <div><span class="hud-label">Speaker</span><span id="hud-speaker" class="hud-val">-</span></div>
+      <div><span class="hud-label">Total Elapsed</span><span id="hud-elapsed" class="hud-val">00:00 / 18:00</span></div>
+      <div><span class="hud-label">Slot Remaining</span><span id="hud-remain" class="hud-val">00:30</span></div>
+    </div>
+    <div id="hud-notes" class="hud-notes"></div>
+    <div class="hud-shortcuts">
+      [Space / →] Next · [←] Back · [H] HUD · [B] Slide/Backup Drawer · [R] Reset Timer · [F] Fullscreen
+    </div>
+  </aside>
+
+  <!-- Slide & Q&A Backup Navigator Drawer ('B' key) -->
+  <div id="backup-drawer" class="drawer-hidden" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-title">
+        <span>Mirasa 20-Slide &amp; Q&amp;A Backup Navigator</span>
+        <button id="drawer-close" type="button" class="drawer-btn" style="padding: 4px 12px;">Close (Esc)</button>
+      </div>
+      <div id="drawer-grid" class="drawer-grid"></div>
+    </div>
+  </div>
+
+  <!-- Presentation Manifest, Dynamic Physics Engine & Stage Controller -->
+  <script src="./js/slides-config.js"></script>
+  <script src="./js/visuals.js"></script>
+  <script src="./js/deck.js"></script>
+</body>
+</html>

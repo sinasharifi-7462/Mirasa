@@ -1,0 +1,1023 @@
+/* ==========================================================================
+   MIRASA (میراسا) — MINIMALIST WHITE-MODE PRESENTATION ENGINE
+   Adapted from #Presentations/#Ours (AmiraliNotFound/srs_presentation)
+   Canvas: Pure #FFFFFF | Floor: >= 27px (20pt) | Stage: 1920x1080
+   ========================================================================== */
+
+:root {
+  /* Typography Stacks */
+  --font-fa: "Vazirmatn", "Sahel", "IRANSans", "B Roya", Tahoma, sans-serif;
+  --font-en: "Inter", "Calibri", "Arial", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+
+  /* White-Mode Palette (Mirasa Brand + Okabe-Ito High-Contrast) */
+  --bg-canvas: #ffffff;
+  --bg-subtle: #f8fafb;
+  --bg-accent-soft: #f1f6fa;
+  --border-accent-soft: #d2e3ef;
+  --border-hairline: #e2e8ed;
+
+  --ink-primary: #202b32;
+  --ink-secondary: #475863;
+  --ink-muted: #7a8a94;
+  --ink-footer: rgba(32, 43, 50, 0.42);
+
+  --accent-blue: #005a9c;
+  --brand-blue: #468bb9;
+  --accent-amber: #d55e00;
+  --brand-gold: #d98a36;
+  --ink-gold: #9a5b13;
+  --accent-green: #1b7a4a;
+
+  /* Stage Geometry */
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --pad-x: 96px;
+  --pad-top: 72px;
+  --pad-bottom: 94px;
+
+  /* Readability Scale (27px ~= 20.25pt @ 144px/in equivalent) */
+  --fs-min: 27px;
+  --fs-body: 35px;
+  --fs-title: 50px;
+  --fs-hero: 62px;
+  --fs-source: 15px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-fa);
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.cursor-hidden,
+body.cursor-hidden * {
+  cursor: none !important;
+}
+
+/* BiDi Isolation & Tabular Numerals (Zero U+066B / U+066C) */
+.ltr-num,
+.en-term {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: var(--font-en);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.mono {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.c-blue { color: var(--accent-blue); font-weight: 700; }
+.c-amber { color: var(--accent-amber); font-weight: 700; }
+.c-gold { color: var(--ink-gold); font-weight: 700; }
+.c-green { color: var(--accent-green); font-weight: 700; }
+.c-muted { color: var(--ink-muted); }
+
+/* ==========================================================================
+   1. Fullscreen Pure-White Viewport & Scaled 1920x1080 Stage
+   ========================================================================== */
+#presentation-viewport {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+#stage.presentation-stage {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  flex-shrink: 0;
+  background-color: var(--bg-canvas);
+  overflow: hidden;
+  outline: none;
+  transform-origin: center center;
+}
+
+/* ==========================================================================
+   2. Slide Transitions & Progressive Steps
+   ========================================================================== */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-canvas);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.step {
+  opacity: 0.14;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.step.step-hide {
+  opacity: 0;
+}
+
+.step.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   3. Minimal Slide Header (No Top Ribbons or Full-Width Dividers)
+   ========================================================================== */
+.slide-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.slide-title {
+  font-size: var(--fs-title);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.slide-kicker-en {
+  font-family: var(--font-en);
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  direction: ltr;
+  white-space: nowrap;
+}
+
+/* Clean Bullets (Rule of 6) */
+.clean-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.clean-list li {
+  position: relative;
+  padding-right: 30px;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.clean-list li::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0.56em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--brand-blue);
+}
+
+.clean-list li.alert-item::before { background-color: var(--accent-amber); }
+.clean-list li.pass-item::before { background-color: var(--accent-green); }
+
+/* ==========================================================================
+   4. Cover Slide (Slide 01 + Live Canvas Damping Wave)
+   ========================================================================== */
+.layout-cover {
+  justify-content: space-between;
+}
+
+.cover-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 32px;
+}
+
+.cover-inst-logos {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cover-logo-ut,
+.cover-logo-eng {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+}
+
+.cover-inst-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cover-inst-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
+.cover-inst-sub {
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.cover-logo-mirasa {
+  height: 98px;
+  width: auto;
+  object-fit: contain;
+}
+
+.cover-main-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 56% 42%;
+  gap: 2%;
+  align-items: center;
+  min-height: 0;
+}
+
+.cover-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.cover-hero {
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  line-height: 1.22;
+  color: var(--ink-primary);
+}
+
+.cover-sub {
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+.cover-rule {
+  width: 110px;
+  height: 4px;
+  background-color: var(--brand-blue);
+  border-radius: 2px;
+  margin: 4px 0 8px;
+}
+
+.cover-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cover-meta-line {
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.48;
+}
+
+.cover-canvas-wrap {
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#cover-wave-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   5. Dynamic Agenda Slide (Slide 02 — Auto-Built from MIRASA_SLIDES)
+   ========================================================================== */
+.agenda-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 48px;
+  align-content: center;
+}
+
+.agenda-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  background-color: var(--bg-subtle);
+  border-right: 4px solid var(--brand-blue);
+  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.2s ease;
+}
+
+.agenda-card.is-built {
+  background-color: var(--bg-accent-soft);
+  border-right-color: var(--accent-blue);
+}
+
+.agenda-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.agenda-topic {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.agenda-owner {
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.agenda-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.agenda-window {
+  font-family: var(--font-mono);
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  direction: ltr;
+}
+
+.agenda-slides-tag {
+  font-family: var(--font-en);
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  direction: ltr;
+}
+
+/* ==========================================================================
+   6. Split Visual & Interactive Physics Simulator (Slide 04 & General)
+   ========================================================================== */
+.split-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 42% 54%;
+  gap: 4%;
+  align-items: center;
+  min-height: 0;
+}
+
+.split-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.split-visual {
+  height: 100%;
+  max-height: 770px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.visual-swap {
+  position: relative;
+  width: 100%;
+  height: 740px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: opacity 0.35s ease;
+}
+
+.visual-layer img {
+  max-width: 100%;
+  max-height: 650px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background-color: var(--bg-canvas);
+}
+
+.visual-caption {
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+/* Interactive 2-DOF FRF Tuner Widget */
+.frf-widget {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.frf-canvas-box {
+  width: 100%;
+  height: 540px;
+  position: relative;
+}
+
+#frf-tuner-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sim-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 22px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  direction: ltr;
+}
+
+.sim-slider-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sim-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-en);
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.sim-slider-label .mono {
+  color: var(--accent-blue);
+}
+
+input[type="range"].mirasa-range {
+  width: 100%;
+  accent-color: var(--accent-blue);
+  height: 8px;
+  cursor: pointer;
+}
+
+.sim-btn {
+  padding: 12px 20px;
+  border: 1px solid var(--accent-blue);
+  background: var(--bg-accent-soft);
+  color: var(--accent-blue);
+  font-family: var(--font-en);
+  font-size: 27px;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sim-btn:hover {
+  background: var(--accent-blue);
+  color: #ffffff;
+}
+
+.sim-readout {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-en);
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  direction: ltr;
+}
+
+/* ==========================================================================
+   7. Closing Layout (Slide 12 — Footer Fades Out Smoothly)
+   ========================================================================== */
+.layout-closing {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 28px;
+}
+
+.closing-logo {
+  height: 124px;
+  width: auto;
+  margin-bottom: 6px;
+}
+
+.closing-title {
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.closing-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.closing-inst-strip {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  opacity: 0.72;
+}
+
+.closing-inst-strip img {
+  height: 52px;
+  width: auto;
+}
+
+/* ==========================================================================
+   8. Auto-Generated Architectural Placeholder Slides
+   ========================================================================== */
+.layout-placeholder {
+  justify-content: space-between;
+}
+
+.placeholder-frame {
+  flex: 1;
+  border: 2px dashed #cbd5dc;
+  background-color: var(--bg-subtle);
+  border-radius: 12px;
+  padding: 44px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.placeholder-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 20px;
+}
+
+.placeholder-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 6px;
+  background-color: #fff6ee;
+  border: 1px solid #f0c9a8;
+  color: var(--accent-amber);
+  font-family: var(--font-mono);
+  font-size: 27px;
+  font-weight: 700;
+  direction: ltr;
+}
+
+.placeholder-meta-info {
+  font-family: var(--font-en);
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  direction: ltr;
+}
+
+.placeholder-body {
+  display: grid;
+  grid-template-columns: 58% 38%;
+  gap: 4%;
+  align-items: start;
+}
+
+.placeholder-spec-box {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.placeholder-spec-label {
+  font-family: var(--font-en);
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--accent-blue);
+  direction: ltr;
+}
+
+.placeholder-spec-val {
+  font-family: var(--font-mono);
+  font-size: 27px;
+  color: var(--ink-secondary);
+  direction: ltr;
+  word-break: break-word;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   9. #Ours-Aligned Corner Logos & Minimal Footer Chrome (Inside 1920x1080 Stage)
+   ========================================================================== */
+.deck-logos-minimal {
+  position: absolute;
+  bottom: 28px;
+  left: 42px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0.42;
+  user-select: none;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transition: opacity 0.35s ease;
+}
+
+.deck-logos-minimal img {
+  display: block;
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(100%) brightness(0.32);
+}
+
+.deck-logos-minimal.is-hidden,
+.deck-logos-minimal.footer-faded,
+.deck-status-minimal.footer-faded,
+.deck-source.footer-faded,
+.deck-source.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.deck-status-minimal.footer-faded #slide-num-input {
+  pointer-events: none;
+}
+
+.deck-source {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  font-family: var(--font-en);
+  font-size: var(--fs-source);
+  color: var(--ink-muted);
+  direction: ltr;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.deck-status-minimal {
+  position: absolute;
+  bottom: 28px;
+  right: 42px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  color: var(--ink-footer);
+  font-family: var(--font-en);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  user-select: none;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  transition: opacity 0.35s ease;
+}
+
+#slide-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.16em;
+}
+
+#slide-num-input {
+  width: 2.3ch;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: right;
+  caret-color: var(--accent-blue);
+  pointer-events: auto;
+  cursor: text;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#slide-num-input:hover,
+#slide-num-input:focus {
+  color: var(--ink-primary);
+  border-bottom-color: rgba(0, 90, 156, 0.45);
+}
+
+.status-backup-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  color: var(--accent-blue);
+}
+
+.status-backup-tag.is-hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   10. Hidden Rehearsal Presenter HUD ('H') & Backup Drawer ('B')
+   ========================================================================== */
+#presenter-hud {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 120;
+  width: 480px;
+  max-width: calc(100vw - 36px);
+  background: rgba(32, 43, 50, 0.94);
+  color: #f8fafb;
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-family: var(--font-en);
+  font-size: 13px;
+  line-height: 1.5;
+  direction: ltr;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#presenter-hud.hud-hidden {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.hud-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hud-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9cb0bc;
+  display: block;
+}
+
+.hud-val {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.hud-val.warn { color: #ffb703; }
+.hud-val.over { color: #ff6b6b; }
+
+.hud-notes {
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 13px;
+  color: #e4ebf0;
+  white-space: pre-line;
+}
+
+.hud-shortcuts {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  color: #9cb0bc;
+}
+
+#backup-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(32, 43, 50, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+#backup-drawer.drawer-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drawer-panel {
+  width: 920px;
+  max-width: 94vw;
+  max-height: 84vh;
+  overflow-y: auto;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  padding: 26px 30px;
+  direction: ltr;
+  text-align: left;
+  font-family: var(--font-en);
+}
+
+.drawer-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drawer-btn {
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font-en);
+  font-size: 13px;
+  color: var(--ink-primary);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.drawer-btn:hover,
+.drawer-btn.is-current {
+  border-color: var(--accent-blue);
+  background: var(--bg-accent-soft);
+}
+
+.drawer-btn .tag-status {
+  float: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.drawer-btn .tag-status.built {
+  background: #e6f4ec;
+  color: var(--accent-green);
+}
+
+.drawer-btn .tag-status.placeholder {
+  background: #fff4eb;
+  color: var(--accent-amber);
+}
+
+.drawer-btn small {
+  display: block;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   11. Print-to-PDF Rules (16:9 Landscape, All Steps Revealed)
+   ========================================================================== */
+@media print {
+  @page {
+    size: 13.333in 7.5in landscape;
+    margin: 0;
+  }
+
+  html, body {
+    width: auto;
+    height: auto;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  #presentation-viewport {
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  #stage.presentation-stage {
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  .slide {
+    position: relative !important;
+    width: 13.333in !important;
+    height: 7.5in !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    page-break-after: always;
+    break-after: page;
+    zoom: 0.66667;
+  }
+
+  .step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .step.step-hide {
+    display: none !important;
+  }
+
+  #presenter-hud,
+  #backup-drawer,
+  .sim-controls {
+    display: none !important;
+  }
+}
