@@ -84,8 +84,8 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 - **Typography:** Title `56px` (`Anjoman Black 900`); 5 bullets `40px` (`Anjoman 500`); Layer 2 hairline rows `>= 32px`; Canvas labels `28–30px` bold `Anjoman`; Persian numerals everywhere (`۶`, `۸`, `۶۴۰`, `۲,۰۹۸`, footer `۰۳ / ۱۲`).
 - **True Progressive Choreography (`Step 0` → `Step 8`, Zero Redundancy):**
   - `Step 0` (Slide Entry): Title `مسئله: چتر در تراشکاری طویل` only — clean blank canvas.
-  - `Step 1`: Bullet 1 (`چتر در شفت‌های طویل (طول به قطر ≥ ۶)`) + Upper Canvas elevation (clamped `۶۴۰ میلی‌متر` bar vibrating axially parallel to bar axis vs `شفت پله‌دار`) centered smoothly.
-  - `Step 2`: Bullet 2 (`شکست سریع اینسرت و افت صافی سطح`) + Upper elevation glides up while lower `برش پایدار` vs `چتر بازتولیدی` comparison fades in (no redundant caption).
+  - `Step 1`: Bullet 1 (`چتر در شفت‌های طویل (طول به قطر ≥ ۶)`) + Upper 3D isometric chuck, cylindrical `۶۴۰ میلی‌متر` bar vibrating axially (`↔`), and rotating `شفت پله‌دار` with helical chatter marks.
+  - `Step 2`: Bullet 2 (`شکست سریع اینسرت و افت صافی سطح`) + Upper 3D assembly glides up while lower 3D curved surface patches (`برش پایدار` vs `چتر بازتولیدی`) fade in.
   - `Step 3`: Bullet 3 (`کاهش اجباری عمق برش و بهره‌وری`).
   - `Step 4`: Concise bridge bullet (`نارسایی راه‌حل‌های فعلی در کارگاه`) + Layer 2 crossfade (`چرا راه‌حل‌های موجود پاسخگو نیستند؟` + Row 1 `پسیو وارداتی`).
   - `Step 5`: Layer 2 Row 2 (`پایشگر لرزش`).
