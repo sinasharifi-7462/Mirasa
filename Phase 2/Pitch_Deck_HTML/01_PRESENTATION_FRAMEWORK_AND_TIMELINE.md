@@ -2,7 +2,7 @@
 
 **Baseline Date:** `۱۴۰۵/۰۹/۱۲` (`2026-12-03`) | **OpEx & Defense Review:** `۱۴۰۵/۰۹/۱۷` (`2026-12-08`) | **FX Anchor:** `299,700 Toman/USD`  
 **Frozen Engineering Spec:** `Set B` (`D = 80.0 mm`, `L_total = 960.0 mm`, `Overhang = 640.0 mm` / `L/D = 8`, `Shank = 320.0 mm` / `4D`)  
-**Total Presentation Duration:** **`18:00` (`1,080 s`)** — **`3:00` (`180 s`) per team member** (`12` Core Slides + `8` Backup Slides `B1–B8`)  
+**Total Presentation Duration:** **`18:00` (`1,080 s`)** — **`3:00` (`180 s`) per team member** (`12` Core Slides; probable jury Q&A kept in [`JURY_QA_CHEATSHEET.md`](./JURY_QA_CHEATSHEET.md) for fast skimming)  
 **Narrative Balance (`Meetings/Meeting_01_Summary.md`):** **`40%` Engineering & Physics (`CPO + CTO`)** / **`60%` Customer, Market, Competition, Business Model, Finance & Leadership (`CMO + CBDO + COO + CEO`)**
 
 > **Single Source of Truth Alignment:** Every engineering parameter, market band, COGS figure, OpEx figure, and capital tranche in this document is locked to [`Phase 2/Pitch_Deck_Prep/PITCH_DECK_SLIDE_BY_SLIDE_SPEC.md`](../Pitch_Deck_Prep/PITCH_DECK_SLIDE_BY_SLIDE_SPEC.md), [`Phase 2/Deliverables/Financials/Financials.xlsx`](../Deliverables/Financials/Financials.xlsx), [`Phase 2/Simulations/savd_model.py`](../Simulations/savd_model.py), [`Phase 3/Presentation_Plan/README.md`](../../Phase%203/Presentation_Plan/README.md), and [`STARTUP_STATUS_AND_ROADMAP_REPORT.md`](../../STARTUP_STATUS_AND_ROADMAP_REPORT.md).
@@ -11,10 +11,10 @@
 
 ## 1. Deck Architecture & Locked Team Decisions
 
-### 1.1 Structure Overview (`20 Slides Total`)
+### 1.1 Structure Overview (`12 Core Slides + Standalone Q&A Cheatsheet`)
 - **Core Deck (`Slides 01–12`, presented live in `18:00`):**
-  - `Slide 01` — Cover (`عنوان`)
-  - `Slide 02` — Agenda & Member Roles (`فهرست ارائه و نقش اعضا`)
+  - `Slide 01` — Cover (`میله هوشمند میراسا (SAVD)`)
+  - `Slide 02` — Dynamic Agenda & Member Roles (`فهرست ارائه و نقش اعضا`)
   - `Slide 03` — Section 1/9: Problem (`مسئله: چتر در تراشکاری طویل`)
   - `Slide 04` — Section 2/9: Solution (`راه‌حل: SAVD با راهنمای FFT`)
   - `Slide 05` — Section 3/9: Customer (`مشتری هدف و سه‌گانه خرید`)
@@ -25,15 +25,7 @@
   - `Slide 10` — Section 8/9: Roadmap & Control Gates (`نقشه راه و گیت‌های کنترلی`)
   - `Slide 11` — Section 9/9: Team Summary (`تیم بنیان‌گذار و مسئولیت پاسخ‌گویی`)
   - `Slide 12` — Closing (`تشکر و قدردانی`)
-- **Backup Deck (`Slides B1–B8`, Q&A defense only — accessed on demand via `B` drawer):**
-  - `B1` (`CTO`) — Frozen Set B Geometric & Modal Specs
-  - `B2` (`COO`) — BOM, 100% Import Burden & Localization Cost-Down
-  - `B3` (`COO`) — 3-Level Break-Even & Y1 Monthly Cash Flow
-  - `B4` (`CBDO`) — Patent Freedom-to-Operate (`FTO`) & `OFAC` Dual-Use Risk
-  - `B5` (`CPO`) — Radical Transparency: Simulation vs. Pending Lab Tests (`TEST-001..012`) & Interviews (`INT-001..050`)
-  - `B6` (`CTO`) — 2-DOF `FRF`, `Sims 2007` Optimization, `SLD` (`N_lobes = 80`) & `RK4` Time Suppression
-  - `B7` (`CEO`) — Financial Gate Comparison (`Ph1+2` vs. `Ph3`) & Explicit `FKM` Mold Exclusion
-  - `B8` (`CTO`) — Rear-Flange Sensor, Comb-Filtered `FFT` & `M16×1.5` Preload Calibration
+- **Q&A Defense Reference (No Backup Slides in HTML Deck):** Probable jury challenges (`Q1–Q8`) live in [`JURY_QA_CHEATSHEET.md`](./JURY_QA_CHEATSHEET.md) for rapid skimming during defense.
 
 ### 1.2 Locked Numerical Invariants (Must Never Drift Across Slides or Speech)
 

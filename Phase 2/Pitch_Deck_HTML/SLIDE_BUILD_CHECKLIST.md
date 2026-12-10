@@ -1,0 +1,202 @@
+# Mirasa Pitch Deck — Master Cross-Chat Build Checklist (`SLIDE_BUILD_CHECKLIST.md`)
+
+> **Purpose:** Self-contained handoff checklist & specification for building and finalizing every slide of Mirasa's 12-slide pure-white HTML pitch deck across chat sessions. Paste the **Resume Prompt** below into any new chat and pick the next `[ ]` slide.
+
+---
+
+## 1. Non-Negotiable Global Invariants (Every Slide Must Pass)
+
+1. **12 Core Slides Only (`01 / 12` .. `12 / 12`):** Zero backup slides inside the HTML deck. Probable jury defense data lives in [`JURY_QA_CHEATSHEET.md`](./JURY_QA_CHEATSHEET.md) for fast skimming.
+2. **Pure `#FFFFFF` White Canvas + Zero Chrome Clutter:**
+   - **No bottom `[Source: ...]` line** anywhere on the slides.
+   - **No top-left English section kicker** in `.slide-head` (Persian title only).
+   - **>= 40%** open white space; zero drop shadows or heavy boxes.
+3. **Typography (`Anjoman` + 65" TV @ 7-Meter Distance):**
+   - Primary Persian font: **`"Anjoman"`** (mapped via local OpenType `@font-face` `400–900` in `presentation/css/style.css`) with **`letter-spacing: 0` strictly** on all Persian prose.
+   - Isolated LTR numbers/units/specs: `<span dir="ltr" class="ltr-num">` / `.mono` (`Inter` / `JetBrains Mono`), zero `U+066B`/`U+066C`.
+   - **Strict `>= 32px` Optical Floor (`24 mm` cap height on 65" 16:9 TV at `7 m`):** NO visible character on any slide, chart axis, tick, legend, table cell, or footer may drop below `32px` (Canvas ticks `>= 28–30px` bold).
+4. **Logo Handling (`mirasa-mark.svg` — Mark Only, Sharp Brand Colors):**
+   - Use [`mirasa-mark.svg`](./presentation/assets/images/mirasa-mark.svg) (badge without `MIRASA` text underneath) on Cover, Footer, and Closing.
+   - Bottom-left `.deck-logos-minimal` displays sharp natural-color [`logo_eng_blue.png`](./presentation/assets/images/logo_eng_blue.png), [`logo_ut_blue.png`](./presentation/assets/images/logo_ut_blue.png), and `mirasa-mark.svg` (`height: 40px`, `opacity: 0.86`, `contrast(1.06)`, **NO grayscale/darkening filter**). Hidden on `SLIDE-01`; smoothly faded on `SLIDE-12`.
+5. **Persian RTL Footer & Controls:**
+   - Bottom-right `.deck-status-minimal` (`32px`) displays exact Persian short names: **`س. شریفی`**, **`س. اسدی`**, **`ا. نویدی`**, **`ت. ابویی`**, **`آ. کاکاوند`**, **`م. بشارت`** + `•` + isolated LTR `01 / 12` (`#slide-num-input`).
+   - **Swapped RTL Keyboard Arrows:** `←` (`ArrowLeft`) / `Space` / `PageDown` = **Next**; `→` (`ArrowRight`) / `PageUp` / `Backspace` = **Previous**.
+6. **Spoken Narrative in `slides-config.js` ONLY:** Never put speaker paragraphs on the canvas; use `notes` in `js/slides-config.js` for Presenter HUD (`H`).
+
+---
+
+## 2. Copy-Paste Resume Prompt for New Chats
+
+```text
+We are continuing the Mirasa Phase 2 Pitch Deck in Phase 2/Pitch_Deck_HTML/ on branch feat/pitch-deck-html.
+Read these 3 files first:
+1. Phase 2/Pitch_Deck_HTML/SLIDE_BUILD_CHECKLIST.md
+2. Phase 2/Pitch_Deck_HTML/02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md
+3. Phase 2/Pitch_Deck_HTML/01_PRESENTATION_FRAMEWORK_AND_TIMELINE.md
+
+Keep all global invariants strictly intact (12 slides only, Anjoman font, >=32px 65"@7m floor, pure #FFFFFF, mirasa-mark.svg without text, sharp natural-color footer logos, Persian footer names, swapped Left=Next / Right=Prev RTL controls, zero bottom source / zero top-left kicker).
+Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md and slides-config.js (status: 'built'), and run a 1920x1080 browser screenshot audit.
+```
+
+---
+
+## 3. Master Build Status (`12 / 12` Core Slides)
+
+| Slide | Owner (`Footer`) | Budget (`Window`) | Status | Primary Visual / Dynamic Element |
+| :---: | :--- | :---: | :---: | :--- |
+| **`SLIDE-01`** | `س. شریفی` | `30 s` (`00:00–00:30`) | `[x]` | Cover + Full-color UT/ENG + `mirasa-mark.svg` + **Live 60fps Damping Wave Canvas** |
+| **`SLIDE-02`** | `س. شریفی` | `60 s` (`00:30–01:30`) | `[x]` | **Dynamic Manifest-Driven 6-Card Agenda** (`MIRASA_SLIDES`) |
+| **`SLIDE-03`** | `س. اسدی` | `180 s` (`01:30–04:30`) | `[ ]` | Dynamic animated inline SVG Cantilever `L/D=8` Chatter vs Steady Cut + 6 Bullets |
+| **`SLIDE-04`** | `ا. نویدی` | `180 s` (`04:30–07:30`) | `[x]` | `SAVD_Longitudinal_Section.jpg` <-> **Interactive 2-DOF `M16×1.5` FRF Tuner Canvas** |
+| **`SLIDE-05`** | `ت. ابویی` | `90 s` (`07:30–09:00`) | `[ ]` | 3-Column Buying Triad (`استفاده‌کننده / خریدار / تصمیم‌گیر`) + Entry Wedge |
+| **`SLIDE-06`** | `ت. ابویی` | `90 s` (`09:00–10:30`) | `[ ]` | Dynamic Canvas/SVG `TAM / SAM / SOM` Grouped Bars (`>= 32px`) + `0/50` Flag |
+| **`SLIDE-07`** | `آ. کاکاوند` | `95 s` (`10:30–12:05`) | `[ ]` | 5-Row × 5-Col Booktabs Competitor Matrix (`>= 32px` or cleanly fitted `>= 28px`) |
+| **`SLIDE-08`** | `آ. کاکاوند` | `85 s` (`12:05–13:30`) | `[ ]` | Dynamic Animated `COGS` Waterfall/Comparison (`924.84 -> 485.28 MT`, `-47.5%`) |
+| **`SLIDE-09`** | `م. بشارت` | `95 s` (`13:30–15:05`) | `[ ]` | Dynamic Animated Stacked Allocation Bar (`4,210.99 MT`) + `Row 6 / FKM` Exclusions |
+| **`SLIDE-10`** | `م. بشارت` | `85 s` (`15:05–16:30`) | `[ ]` | Horizontal 4-Phase Gate Track (`Gate 1 M3: 909.59 MT` -> `Ph3`) + Cash Trough Callout |
+| **`SLIDE-11`** | `س. شریفی` | `60 s` (`16:30–17:30`) | `[ ]` | 6-Row Booktabs Founding Team Accountability Matrix (w/ Student IDs) |
+| **`SLIDE-12`** | `س. شریفی` | `30 s` (`17:30–18:00`) | `[x]` | Closing + `mirasa-mark.svg` + `UT/ENG` strip + Smooth Footer Fadeout |
+
+---
+
+## 4. Detailed Per-Slide Specifications & Verification Gates
+
+### `SLIDE-01` — Cover (`[x]` Built & Verified)
+- **Layout:** `.layout-cover` (Top bar w/ UT + ENG + `mirasa-mark.svg`; 2-column `58% / 40%` grid: hero copy right, `#cover-wave-canvas` left).
+- **Font Sizes:** Hero `72px` (`Anjoman 800`), Subtitle `38px`, Inst header `34px/32px`, Team/Meta `32px`.
+- **Dynamic Code:** `VisualEngine.startCoverWave()` animates incoming `#D55E00` chatter decaying through `#1C262D`/`#D98A36` tungsten core into `#005A9C` calm line at 60fps.
+- **Footer:** Bottom-left logos hidden; bottom-right `س. شریفی • 01 / 12` visible.
+
+### `SLIDE-02` — Dynamic Agenda (`[x]` Built & Verified)
+- **Layout:** `.layout-agenda` (`2 × 3` grid of `.agenda-card` blocks).
+- **Font Sizes:** Title `56px`, Card topic `36px`, Owner / Time Window / Slide range `32px`.
+- **Dynamic Code:** `VisualEngine.mountAgenda()` renders all 6 founder blocks directly from `MIRASA_SLIDES`; reveals progressively in 3 pairs (`Step 0: CPO+CTO`, `Step 1: CMO+CBDO`, `Step 2: COO+CEO`).
+
+### `SLIDE-03` — Section 1/9: Problem (`[ ]` To Build)
+- **Owner & Window:** `س. اسدی` (`CPO`) · `01:30–04:30` (`180 s`)
+- **Layout & Positioning:** `.layout-split` (`44%` RTL bullets right / `53%` live SVG/Canvas schematic left).
+- **Typography:** Title `56px`; 6 bullets `38–40px` (`Anjoman 500`, max 6 words/line); SVG labels `>= 32px`.
+- **Exact On-Screen Bullets (`.step` in 3 groups):**
+  1. `چتر در شفت‌های طویل (L/D>=6)` *(initial)*
+  2. `شکست سریع اینسرت، افت صافی سطح` *(initial)*
+  3. `کاهش اجباری عمق برش و بهره‌وری` *(Step 1)*
+  4. `دمپر پسیو وارداتی: گران و تک‌فرکانسه` *(Step 2)*
+  5. `پیزوالکتریک فعال: آسیب‌پذیر زیر براده، کولانت` *(Step 2)*
+  6. `وضعیت فعلی: هنوز آزمایشگاهی نشده است` *(Step 3, `.alert-item`)*
+- **Dynamic Coding Idea (`visuals.js`):** Interactive/animated HTML5 Canvas or SVG showing a cantilevered `L/D = 8` boring bar vibrating with regenerative surface waviness (`#D55E00`) + cutting insert chatter flashes, contrasting with `L/D` overhang sensitivity.
+- **Done Checklist:**
+  - [ ] Replace placeholder in `index.html` + add `initProblemVisual()` in `visuals.js`
+  - [ ] Confirm all Canvas/SVG labels `>= 32px` and zero overlap
+  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+
+### `SLIDE-04` — Section 2/9: Solution (`[x]` Built & Verified)
+- **Layout:** `.layout-split` + `.visual-swap` (`SAVD_Longitudinal_Section.jpg` -> Interactive 2-DOF `M16×1.5` FRF Tuner Canvas).
+- **Font Sizes:** Title `56px`, Bullets `40px`, Caption & Simulator controls `32px`, Canvas axis ticks `28px` / axis labels `30px`.
+- **Dynamic Code:** `VisualEngine.mountFrfTuner()` evaluates exact `savd_model.py` complex receptance across `80–240 Hz`, hitting `-78.2%` (`6.06 -> 1.32 um/N`) at `0.35` turns (`133.8 Hz`).
+
+### `SLIDE-05` — Section 3/9: Customer & Buying Triad (`[ ]` To Build)
+- **Owner & Window:** `ت. ابویی` (`CMO`) · `07:30–09:00` (`90 s`)
+- **Layout & Positioning:** `.layout-triad` (3 equal horizontal columns `1fr 1fr 1fr`, `30px` gap, top `4px` color bar per role, plus 3 bottom summary callouts separated by `1px` hairline).
+- **Typography:** Title `56px`; Card Kicker `32px`; Card Heading `38px`; Card Body `32px`; Bottom 3 lines `34px`.
+- **Exact On-Screen Content:**
+  - Card 1 (`#468BB9`): **استفاده‌کننده** — `اپراتور و سرپرست کارگاه؛ نیازمند تنظیم ساده و دوام IP67`
+  - Card 2 (`#D55E00`): **خریدار** — `واحد تدارکات؛ نیازمند قیمت ریالی و تامین بی‌تحریم`
+  - Card 3 (`#1B7A4A`): **تصمیم‌گیر** — `مدیر تولید یا مالک؛ متمرکز بر کاهش ضایعات و بازگشت سرمایه`
+  - Bottom 3 lines (`.step`): `اولویت ورود: کارگاه‌های چابک سنگین` | `تمایل پرداخت: کاهش ضایعات و توقف` | `مانع خرید: نیاز به دمو A/B`
+- **Done Checklist:**
+  - [ ] Build `.layout-triad` section in `index.html` & verify card CSS >= `32px`
+  - [ ] Test progressive 2-step reveal (`3 cards` -> `3 footer insights`)
+  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+
+### `SLIDE-06` — Section 4/9: Market Evidence & Sizing (`[ ]` To Build)
+- **Owner & Window:** `ت. ابویی` (`CMO`) · `09:00–10:30` (`90 s`)
+- **Layout & Positioning:** `.layout-split` (`43%` bullets right / `54%` dynamic Canvas chart left — prefer **dynamic Canvas grouped bar chart** over static PNG so font size strictly meets `>= 32px` at 7 m!).
+- **Typography:** Title `56px`; 5 bullets `38px`; Canvas bar values & labels `>= 28–32px`.
+- **Exact On-Screen Content:**
+  1. `TAM سالانه: 110.4-476.0 میلیارد (80-280)`
+  2. `SAM: 55.2-238.0 میلیارد تومان (L/D>=6)`
+  3. `SOM سه‌ساله: 11.0-51.0 میلیارد (8-30)`
+  4. `مبنا: Rentech در نرخ B2B/لیست`
+  5. `مصاحبه میدانی: 0 از 50 تکمیل‌شده` *(highlighted `#D55E00`)*
+- **Dynamic Coding Idea (`visuals.js`):** Animated grouped bar chart on `#FFFFFF` Canvas plotting `TAM`, `SAM`, `3-Yr SOM` (`Direct-B2B 1,380.36 MT` solid `#005A9C` vs `Channel List 1,700.08 MT` hatched `#D55E00`) with smooth bar-rise animation on slide entry!
+- **Done Checklist:**
+  - [ ] Build `SLIDE-06` in `index.html` + `initMarketChart()` in `visuals.js`
+  - [ ] Confirm `0/50` honesty bullet stands out in `#D55E00`
+  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+
+### `SLIDE-07` — Section 5/9: Competitors & Advantage Matrix (`[ ]` To Build)
+- **Owner & Window:** `آ. کاکاوند` (`CBDO`) · `10:30–12:05` (`95 s`)
+- **Layout & Positioning:** `.layout-matrix` (Full-width Booktabs table, zero vertical borders, Mirasa column tinted `#F1F6FA`).
+- **Typography:** Title `56px`; Table headers & cells **`30–32px`** (tight, punchy 3–5 word cells so 5 columns fit cleanly inside `1752px` content width without cramping).
+- **Exact Matrix Rows (5 Criteria × 4 Competitors):**
+  - `قیمت` | `کارایی` | `خدمات` | `محدودیت‌ها` | `دسترسی` across `میراسا (Set B)` vs `پسیو (Sandvik)` vs `تنظیم‌پذیر (MAQ/KM4X63)` vs `فعال (PZT)` (matching `PITCH_DECK_SLIDE_BY_SLIDE_SPEC.md` Slide 7).
+- **Done Checklist:**
+  - [ ] Build `.booktabs-table` in `index.html` & verify zero horizontal overflow at `1920×1080`
+  - [ ] Verify cell text stays legible at `7 m` and Mirasa limitation row (`هنوز در کارگاه تست نشده`) is visible
+  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+
+### `SLIDE-08` — Section 6/9: Initial Revenue Model & COGS (`[ ]` To Build)
+- **Owner & Window:** `آ. کاکاوند` (`CBDO`) · `12:05–13:30` (`85 s`)
+- **Layout & Positioning:** `.layout-split` (`43%` bullets right / `54%` dynamic Canvas stacked bar chart left).
+- **Typography:** Title `56px`; 6 bullets `38px`; Canvas labels `>= 28–32px`.
+- **Exact On-Screen Content:**
+  1. `COGS مبنای واردات: 924.84 MT`
+  2. `فروش مستقیم B2B: 1,380.36 MT`
+  3. `قیمت لیست کانال: 1,700.08 MT`
+  4. `زمان رسیدن به درآمد: ماه 10`
+  5. `وصول: 40% پیش‌پرداخت، 60% تحویل`
+  6. `سربه‌سر عملیاتی: 4 میله سالانه`
+- **Dynamic Coding Idea (`visuals.js`):** Animated 2-bar stacked Canvas comparing `100% Import Baseline (924.84 MT = 39.98 Local + 884.86 Import)` vs `Localized Near-Net WHA + ADXL1002 (485.28 MT = -47.5%)` with a crisp `-47.5%` callout arrow.
+- **Done Checklist:**
+  - [ ] Build `SLIDE-08` in `index.html` + `initCogsChart()` in `visuals.js`
+  - [ ] Verify `61.8%` localized B2B margin callout and `>= 32px` Canvas labels
+  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+
+### `SLIDE-09` — Section 7/9: Capital Need & Use of Funds (`[ ]` To Build)
+- **Owner & Window:** `م. بشارت` (`COO`) · `13:30–15:05` (`95 s`)
+- **Layout & Positioning:** `.layout-split` (`43%` bullets right / `54%` dynamic proportional allocation visual + Phase 1 vs Phase 2 gate cards left).
+- **Typography:** Title `56px`; Hero ask number `64px` (`4,210.99 MT`); 6 bullets `38px`; Bar/card labels `>= 32px`.
+- **Exact On-Screen Content:**
+  1. `بودجه قفل‌شده 20%: 4,210.99 MT`
+  2. `مستقیم 3,509.36 + ذخیره 701.63 MT`
+  3. `مواد و واردات: 3,006.75 MT`
+  4. `ساخت، تیم و تست: 420.35 MT`
+  5. `بازاریابی ۹ماهه: 0.00 MT (41.63 Ph3)`
+  6. `قالب FKM: خارج از بودجه پایه`
+- **Dynamic Coding Idea (`visuals.js`):** Interactive or animated horizontal stacked bar (`3,006.75` Materials `#005A9C` | `420.35` Mfg/Team/Test `#468BB9` | `82.26` R&D/OHD `#8FA3B0` | `701.63` Reserve `#D55E00`) + side-by-side `Ph1: 909.59 MT` vs `Ph2: 3,301.41 MT` + `UT Lab In-Kind: 5,676.32 MT` callout.
+- **Done Checklist:**
+  - [ ] Build `SLIDE-09` in `index.html` + animated allocation bar
+  - [ ] Confirm `Row 6 = 0.00 MT` and `FKM mold excluded` are unmistakable
+  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+
+### `SLIDE-10` — Section 8/9: Roadmap & Control Gates (`[ ]` To Build)
+- **Owner & Window:** `م. بشارت` (`COO`) · `15:05–16:30` (`85 s`)
+- **Layout & Positioning:** `.layout-timeline` (Top horizontal 4-node gate track + 6 concise bullets or 3×2 grid below).
+- **Typography:** Title `56px`; Gate badges & node headings `32–34px`; Roadmap bullets `34–36px`.
+- **Exact On-Screen Content:**
+  - Nodes: `M1–M3 · Gate 1 (909.59 MT PoC+FRF)` -> `M4–M5 (WHA+2ENG+1IND)` -> `M6–M7 · Gate 2 (3,301.41 MT A/B)` -> `M8–M9 -> Ph3 (11,438.28 MT)`
+  - 6 concise lines synced with `PITCH_DECK_SLIDE_BY_SLIDE_SPEC.md` Slide 10.
+- **Done Checklist:**
+  - [ ] Build `.layout-timeline` in `index.html` with progressive `.step` node highlights
+  - [ ] Confirm all timeline node text is `>= 32px` with zero line wrapping collision
+  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+
+### `SLIDE-11` — Section 9/9: Team Summary (`[ ]` To Build)
+- **Owner & Window:** `س. شریفی` (`CEO`) · `16:30–17:30` (`60 s`)
+- **Layout & Positioning:** `.layout-matrix` (6-row Booktabs Accountability Table).
+- **Typography:** Title `56px`; Header & all 6 rows **`32px`** (compact 3–5 word deliverable cells so all 6 rows fit comfortably inside `720px` vertical height).
+- **Exact 6 Rows (Full Names + UT IDs + Roles + Deliverables):**
+  - `سینا شریفی (سرگروه)` | `810603264` | `CEO` | `راهبری، جذب سرمایه، قرارداد (RFB)`
+  - `امیرعلی نویدی` | `810603319` | `CTO` | `طراحی CAD/FEA، شبیه‌سازی و FFT`
+  - `محمد بشارت` | `810602279` | `COO` | `تامین، ساخت و مدل Financials.xlsx`
+  - `ساقی اسدی` | `810603211` | `CPO` | `سند RFP، ارگونومی و برنامه تست`
+  - `تهمینه ابویی` | `810603204` | `CMO` | `بازار TAM/SAM/SOM، برند و پیچ‌دک`
+  - `آناهیتا کاکاوند` | `810603291` | `CBDO` | `مشتری هدف، رقبا و قیف B2B`
+- **Done Checklist:**
+  - [ ] Build 6-row `.booktabs-table` in `index.html` (`>= 32px`)
+  - [ ] Verify every student ID matches `Mirasa_Guidelines.md` §4
+  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+
+### `SLIDE-12` — Closing (`[x]` Built & Verified)
+- **Layout:** `.layout-closing` (`mirasa-mark.svg`, centered `76px` closing title, `38px` contact/lab lines, UT/ENG strip, `hideFooter: true`).
+- **Behavior:** Bottom logos and `س. شریفی • 12 / 12` fade out smoothly (`0.65s ease`).

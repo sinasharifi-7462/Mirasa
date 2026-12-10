@@ -1,14 +1,14 @@
 /**
  * MIRASA (میراسا) — Minimalist White-Mode Stage Controller Engine
- * Modeled on #Presentations/#Ours (AmiraliNotFound/srs_presentation)
+ * 12-Slide Persian RTL Engine (ArrowLeft = Next, ArrowRight = Prev)
  *
  * Features:
- *  - Manifest-driven 20-slide assembly (Built slides + Auto-generated Placeholders)
- *  - Exact #Ours corner logo hiding (Slide 01) & closing fadeout (Slide 12)
- *  - Minimal bottom-right footer ("S. Sharifi • 01 / 20") w/ inline jump input
- *  - Dynamic physics & visual lifecycle hooks (window.MirasaVisuals)
- *  - Hidden Rehearsal Presenter HUD ('H'), Slide/Backup Drawer ('B'), Timers ('R')
- *  - KaTeX auto-rendering & 2s cursor inactivity auto-hide
+ *  - Manifest-driven 12-slide assembly (Built slides + Auto-generated Placeholders)
+ *  - Zero backup slides in deck (Q&A data kept in JURY_QA_CHEATSHEET.md)
+ *  - Zero bottom source strip & zero top-left section kicker
+ *  - Sharp bottom-left corner logos (hidden on Slide 01, faded on Slide 12)
+ *  - Persian bottom-right footer ("س. شریفی • 01 / 12") w/ inline jump input
+ *  - Hidden Presenter HUD ('H'), Slide Drawer ('B'), Timers ('R'), Fullscreen ('F')
  */
 
 class MirasaStageController {
@@ -18,12 +18,10 @@ class MirasaStageController {
 
     // Footer & Minimal Corner Chrome
     this.deckLogos = document.getElementById('deck-logos');
-    this.deckSource = document.getElementById('deck-source');
     this.deckStatus = document.getElementById('deck-status');
     this.speakerBadge = document.getElementById('speaker-badge');
     this.slideNumInput = document.getElementById('slide-num-input');
     this.slideTotal = document.getElementById('slide-total');
-    this.backupTag = document.getElementById('status-backup-tag');
 
     // Presenter HUD ('H')
     this.hud = document.getElementById('presenter-hud');
@@ -33,14 +31,13 @@ class MirasaStageController {
     this.hudRemain = document.getElementById('hud-remain');
     this.hudNotes = document.getElementById('hud-notes');
 
-    // Slide & Backup Navigator Drawer ('B')
+    // Slide Navigator Drawer ('B')
     this.drawer = document.getElementById('backup-drawer');
     this.drawerGrid = document.getElementById('drawer-grid');
     this.drawerClose = document.getElementById('drawer-close');
 
     this.slides = [];
     this.totalSlides = 0;
-    this.coreSlidesCount = 12;
     this.currentSlideIndex = 0;
     this.currentStepIndex = -1;
 
@@ -64,11 +61,12 @@ class MirasaStageController {
     this.startClockLoop();
 
     const initialIdx = this.resolveInitialHashIndex();
-    this.goToSlide(initialIdx, { revealAllSteps: false });
+    const revealAll = new URLSearchParams(window.location.search).get('all') === '1';
+    this.goToSlide(initialIdx, { revealAllSteps: revealAll });
   }
 
   /* ------------------------------------------------------------------------
-   * 1. Manifest-Driven Assembly & Auto-Placeholder Generation
+   * 1. Manifest-Driven 12-Slide Assembly & Auto-Placeholder Generation
    * ------------------------------------------------------------------------ */
   mountSlidesFromManifest() {
     if (!this.stage || !this.manifest.length) {
@@ -91,17 +89,13 @@ class MirasaStageController {
         section = this.createPlaceholderSection(meta);
       }
 
-      // Sync canonical metadata attributes onto <section>
       section.dataset.slideId = meta.id;
       section.dataset.slideNum = meta.num;
-      section.dataset.isBackup = meta.isBackup ? 'true' : 'false';
-      section.dataset.backupLabel = meta.backupLabel || '';
       section.dataset.speaker = meta.speaker;
       section.dataset.speakerShort = meta.speakerShort;
       section.dataset.timeBudget = String(meta.timeBudget);
       section.dataset.hideLogos = meta.hideLogos ? 'true' : 'false';
       section.dataset.hideFooter = meta.hideFooter ? 'true' : 'false';
-      section.dataset.source = meta.source || '';
       section.dataset.speakerNotes = meta.notes || '';
       section.dataset.status = meta.status;
       section.dataset.index = String(idx);
@@ -116,7 +110,6 @@ class MirasaStageController {
 
     this.slides = orderedSlides;
     this.totalSlides = this.slides.length;
-    this.coreSlidesCount = this.manifest.filter((s) => !s.isBackup).length || this.totalSlides;
   }
 
   createPlaceholderSection(meta) {
@@ -127,19 +120,14 @@ class MirasaStageController {
       .map((line, i) => `<li class="step${i < 2 ? '" data-step-initial="true' : ''}">${this.escapeHtml(line)}</li>`)
       .join('');
 
-    const badgeText = meta.isBackup
-      ? `BACKUP PLACEHOLDER · ${meta.backupLabel}`
-      : `PLACEHOLDER · SLIDE ${meta.num} / 12`;
-
     sec.innerHTML = `
       <header class="slide-head">
         <h2 class="slide-title">${this.escapeHtml(meta.titleFa)}</h2>
-        <span class="slide-kicker-en">${this.escapeHtml(meta.subtitleEn)}</span>
       </header>
       <div class="placeholder-frame">
         <div class="placeholder-top-meta">
-          <span class="placeholder-badge">${this.escapeHtml(badgeText)}</span>
-          <span class="placeholder-meta-info">${this.escapeHtml(meta.speaker)} · ${this.escapeHtml(meta.window)} (${meta.timeBudget}s)</span>
+          <span class="placeholder-badge">PLACEHOLDER · SLIDE ${this.escapeHtml(meta.num)} / ${this.manifest.length}</span>
+          <span class="placeholder-meta-info">${this.escapeHtml(meta.speakerShort)} · <span dir="ltr" class="ltr-num">${this.escapeHtml(meta.window)} (${meta.timeBudget}s)</span></span>
         </div>
         <div class="placeholder-body">
           <ul class="clean-list">
@@ -188,7 +176,6 @@ class MirasaStageController {
     const idx = this.slides.findIndex(
       (s) =>
         (s.dataset.slideId || '').toUpperCase() === hash ||
-        (s.dataset.backupLabel || '').toUpperCase() === hash ||
         (s.dataset.slideNum || '').toUpperCase() === hash
     );
     return idx >= 0 ? idx : 0;
@@ -206,7 +193,11 @@ class MirasaStageController {
     const activeSlide = this.slides[targetIndex];
     activeSlide.classList.add('active');
 
-    // Step reveal initialization
+    // Activate dynamic visual builders BEFORE querying .step elements (e.g., Dynamic Agenda)
+    if (window.MirasaVisuals && typeof window.MirasaVisuals.activate === 'function') {
+      window.MirasaVisuals.activate(activeSlide.dataset.slideId);
+    }
+
     const steps = this.getSlideSteps(activeSlide);
     if (revealAllSteps) {
       steps.forEach((st) => st.classList.add('visible'));
@@ -224,18 +215,12 @@ class MirasaStageController {
 
     this.syncVisualSwap(activeSlide);
 
-    // Activate any dynamic canvas/interactive code for this slide
-    if (window.MirasaVisuals && typeof window.MirasaVisuals.activate === 'function') {
-      window.MirasaVisuals.activate(activeSlide.dataset.slideId);
-    }
-
-    // Slot budget & footer/HUD sync
     this.slotRemainingSec = parseInt(activeSlide.dataset.timeBudget || '60', 10);
     this.updateFooterAndHud(activeSlide);
     this.syncDrawerHighlight();
 
     try {
-      const hashTag = activeSlide.dataset.backupLabel || activeSlide.dataset.slideNum || String(targetIndex + 1);
+      const hashTag = activeSlide.dataset.slideNum || String(targetIndex + 1).padStart(2, '0');
       window.history.replaceState(null, '', `#${hashTag}`);
     } catch (err) {}
   }
@@ -286,12 +271,11 @@ class MirasaStageController {
   }
 
   /* ------------------------------------------------------------------------
-   * 3. Exact #Ours Corner Logo & Minimal Footer Synchronization
+   * 3. Sharp Corner Logos & Persian Minimal Footer Synchronization
    * ------------------------------------------------------------------------ */
   syncFooterVisibility(slide) {
     const hideLogos = this.currentSlideIndex === 0 || slide?.dataset.hideLogos === 'true';
     const hideFooter = slide?.dataset.hideFooter === 'true';
-    const sourceText = slide?.dataset.source || '';
 
     if (this.deckLogos) {
       this.deckLogos.classList.toggle('is-hidden', hideLogos);
@@ -300,11 +284,6 @@ class MirasaStageController {
     if (this.deckStatus) {
       this.deckStatus.classList.toggle('footer-faded', hideFooter);
     }
-    if (this.deckSource) {
-      this.deckSource.textContent = sourceText;
-      this.deckSource.classList.toggle('is-hidden', !sourceText || hideLogos);
-      this.deckSource.classList.toggle('footer-faded', hideFooter);
-    }
   }
 
   updateFooterAndHud(slide) {
@@ -312,20 +291,14 @@ class MirasaStageController {
 
     const currentNum = String(this.currentSlideIndex + 1).padStart(2, '0');
     const totalNum = String(this.totalSlides).padStart(2, '0');
-    const speakerShort = slide.dataset.speakerShort || 'Team';
-    const backupLabel = slide.dataset.backupLabel || '';
+    const speakerShort = slide.dataset.speakerShort || 'تیم میراسا';
 
     if (this.speakerBadge) this.speakerBadge.textContent = speakerShort;
     if (this.slideNumInput && document.activeElement !== this.slideNumInput) {
       this.slideNumInput.value = currentNum;
     }
     if (this.slideTotal) this.slideTotal.textContent = totalNum;
-    if (this.backupTag) {
-      this.backupTag.textContent = backupLabel ? `· ${backupLabel}` : '';
-      this.backupTag.classList.toggle('is-hidden', !backupLabel);
-    }
 
-    // Update Presenter HUD ('H')
     if (this.hud) {
       const slideId = slide.dataset.slideId || `SLIDE-${currentNum}`;
       const statusLabel = slide.dataset.status === 'placeholder' ? ' [Placeholder]' : '';
@@ -337,7 +310,7 @@ class MirasaStageController {
   }
 
   /* ------------------------------------------------------------------------
-   * 4. Timers, Drawer & Events
+   * 4. Timers, Drawer & Swapped Persian RTL Keyboard Controls
    * ------------------------------------------------------------------------ */
   formatClock(sec) {
     const sign = sec < 0 ? '-' : '';
@@ -391,7 +364,7 @@ class MirasaStageController {
       const isBuilt = slide.dataset.status === 'built';
       const statusBadge = `<span class="tag-status ${isBuilt ? 'built' : 'placeholder'}">${isBuilt ? 'BUILT' : 'PLACEHOLDER'}</span>`;
 
-      btn.innerHTML = `${statusBadge}<strong>${num} · ${this.escapeHtml(id)}</strong> — ${this.escapeHtml(title)}<small>${this.escapeHtml(slide.dataset.speaker || '')}</small>`;
+      btn.innerHTML = `${statusBadge}<strong>${num} · ${this.escapeHtml(id)}</strong> — ${this.escapeHtml(title)}<small>${this.escapeHtml(slide.dataset.speakerShort || '')}</small>`;
       btn.addEventListener('click', () => {
         this.goToSlide(idx, { revealAllSteps: false });
         this.toggleDrawer(false);
@@ -474,9 +447,7 @@ class MirasaStageController {
       return true;
     }
     const foundIdx = this.slides.findIndex(
-      (s) =>
-        (s.dataset.backupLabel || '').toUpperCase() === q ||
-        (s.dataset.slideId || '').toUpperCase() === q
+      (s) => (s.dataset.slideId || '').toUpperCase() === q
     );
     if (foundIdx >= 0) {
       this.goToSlide(foundIdx, { revealAllSteps: false });
@@ -486,7 +457,6 @@ class MirasaStageController {
   }
 
   bindEvents() {
-    // Inline #slide-num-input handling matching #Ours exact UX
     if (this.slideNumInput) {
       const syncInput = () => {
         this.slideNumInput.value = String(this.currentSlideIndex + 1).padStart(2, '0');
@@ -531,14 +501,14 @@ class MirasaStageController {
       });
     }
 
-    // Global Keyboard Shortcuts
+    // Swapped Persian RTL Arrows: ArrowLeft = Next, ArrowRight = Previous
     window.addEventListener('keydown', (e) => {
       if (document.activeElement === this.slideNumInput) return;
 
-      if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'PageDown') {
+      if (e.key === ' ' || e.key === 'ArrowLeft' || e.key === 'PageDown') {
         e.preventDefault();
         this.next();
-      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+      } else if (e.key === 'ArrowRight' || e.key === 'PageUp' || e.key === 'Backspace') {
         e.preventDefault();
         this.prev();
       } else if (e.key === 'Home') {
@@ -564,7 +534,6 @@ class MirasaStageController {
       }
     });
 
-    // Click to advance (ignore interactive widgets, inputs, HUD, drawer, footer)
     document.addEventListener('click', (e) => {
       if (e.target.closest('input, button, a, label, .sim-controls, #presenter-hud, #backup-drawer, #deck-status')) {
         return;

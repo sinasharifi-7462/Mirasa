@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mirasa (میراسا) — Phase 2 Pitch Deck | University of Tehran</title>
 
-  <!-- Typography: Vazirmatn (Persian Sans) + Inter (Tabular Latin) + JetBrains Mono -->
+  <!-- Latin/Math Webfonts (Persian uses local Anjoman font via @font-face in style.css) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- KaTeX Equations -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
@@ -24,7 +24,7 @@
     <div id="stage" class="presentation-stage" tabindex="-1">
 
       <!-- ================================================================== -->
-      <!-- SLIDE 01: COVER (Live Damping Wave Canvas + Full-Color Logos)      -->
+      <!-- SLIDE 01: COVER (Anjoman 65"@7m + Mark-Only Logo + Live Wave)      -->
       <!-- ================================================================== -->
       <section class="slide active layout-cover" data-slide-id="SLIDE-01">
         <div class="cover-top-bar">
@@ -33,24 +33,23 @@
             <img src="./assets/images/logo_eng_blue.png" alt="Faculty of Engineering" class="cover-logo-eng">
             <div class="cover-inst-text">
               <div class="cover-inst-title">دانشگاه تهران — دانشکده مهندسی مکانیک</div>
-              <div class="cover-inst-sub">مرکز سیستم‌ها و فناوری‌های پیشرفته (<span dir="ltr" class="en-term">CAST</span>) · درس ارتعاشات مکانیکی</div>
+              <div class="cover-inst-sub">مرکز سیستم‌ها و فناوری‌های پیشرفته (<span dir="ltr" class="en-term">CAST</span>)</div>
             </div>
           </div>
-          <img src="../../../Shared Assets/mirasa-logo.svg" alt="Mirasa" class="cover-logo-mirasa">
+          <img src="./assets/images/mirasa-mark.svg" alt="Mirasa Mark" class="cover-logo-mirasa">
         </div>
 
         <div class="cover-main-grid">
           <div class="cover-copy">
-            <h1 class="cover-hero">میله هوشمند میراسا (<span dir="ltr" class="en-term">Mirasa SAVD</span>)</h1>
-            <p class="cover-sub">ارزیابی فاز دوم | مدل منجمد <span dir="ltr" class="ltr-num">Set B (80×960 mm)</span></p>
+            <h1 class="cover-hero">میله هوشمند میراسا (<span dir="ltr" class="en-term">SAVD</span>)</h1>
+            <p class="cover-sub">ارزیابی فاز دوم | مدل <span dir="ltr" class="ltr-num">Set B (80×960 mm)</span></p>
             <div class="cover-rule"></div>
 
             <div class="cover-meta-list">
-              <div class="cover-meta-line">سینا شریفی (<span dir="ltr" class="mono">810603264</span> · سرگروه)، امیرعلی نویدی (<span dir="ltr" class="mono">810603319</span>)</div>
-              <div class="cover-meta-line">محمد بشارت (<span dir="ltr" class="mono">810602279</span>)، ساقی اسدی (<span dir="ltr" class="mono">810603211</span>)</div>
-              <div class="cover-meta-line">تهمینه ابویی (<span dir="ltr" class="mono">810603204</span>)، آناهیتا کاکاوند (<span dir="ltr" class="mono">810603291</span>)</div>
-              <div class="cover-meta-line">استاد درس: جناب آقای دکتر عقیل یوسفی‌کما</div>
-              <div class="cover-meta-line">تاریخ مبنا: ۱۴۰۵/۰۹/۱۲ (<span dir="ltr" class="ltr-num">2026-12-03</span>) · نرخ دلار: <span dir="ltr" class="ltr-num">299,700 Toman</span></div>
+              <div class="cover-meta-line">س. شریفی (<span dir="ltr" class="mono">810603264</span> · سرگروه)، ا. نویدی (<span dir="ltr" class="mono">810603319</span>)</div>
+              <div class="cover-meta-line">س. اسدی (<span dir="ltr" class="mono">810603211</span>)، م. بشارت (<span dir="ltr" class="mono">810602279</span>)</div>
+              <div class="cover-meta-line">آ. کاکاوند (<span dir="ltr" class="mono">810603291</span>)، ت. ابویی (<span dir="ltr" class="mono">810603204</span>)</div>
+              <div class="cover-meta-line">استاد: دکتر عقیل یوسفی‌کما · مبنا: ۱۴۰۵/۰۹/۱۲</div>
             </div>
           </div>
 
@@ -66,7 +65,6 @@
       <section class="slide" data-slide-id="SLIDE-02">
         <header class="slide-head">
           <h2 class="slide-title">فهرست ارائه و نقش اعضا</h2>
-          <span class="slide-kicker-en">18:00 · 6 Founders × 3:00</span>
         </header>
 
         <div id="dynamic-agenda-grid" class="agenda-grid"></div>
@@ -78,7 +76,6 @@
       <section class="slide" data-slide-id="SLIDE-04">
         <header class="slide-head">
           <h2 class="slide-title">راه‌حل: <span dir="ltr" class="en-term">SAVD</span> با راهنمای <span dir="ltr" class="en-term">FFT</span></h2>
-          <span class="slide-kicker-en">Set B · Interactive 2-DOF Model</span>
         </header>
 
         <div class="split-grid">
@@ -107,16 +104,16 @@
                   <div id="frf-sim-controls" class="sim-controls">
                     <div class="sim-slider-group">
                       <div class="sim-slider-label">
-                        <span>M16×1.5 Preload: <span id="val-turns" class="mono">0.35 turns</span></span>
+                        <span>M16×1.5: <span id="val-turns" class="mono">0.35 turns</span></span>
                         <span>f<sub>d</sub> = <span id="val-fd" class="mono">133.8 Hz</span></span>
                       </div>
                       <input id="preload-slider" class="mirasa-range" type="range" min="0" max="4" step="0.01" value="0.35" aria-label="M16x1.5 Preload turns">
                       <div class="sim-readout">
-                        <span>SAVD Peak: <span id="val-peak" class="mono">1.32 um/N</span></span>
-                        <span>Compliance Drop: <span id="val-red" class="mono c-green">-78.2%</span></span>
+                        <span>Peak: <span id="val-peak" class="mono">1.32 um/N</span></span>
+                        <span>Drop: <span id="val-red" class="mono c-green">-78.2%</span></span>
                       </div>
                     </div>
-                    <button id="btn-sims-opt" type="button" class="sim-btn">Sims 2007 Opt</button>
+                    <button id="btn-sims-opt" type="button" class="sim-btn">Sims Opt</button>
                   </div>
                 </div>
               </div>
@@ -126,10 +123,10 @@
       </section>
 
       <!-- ================================================================== -->
-      <!-- SLIDE 12: CLOSING (Footer Smoothly Fades Out via data-hide-footer) -->
+      <!-- SLIDE 12: CLOSING (Mark-Only Logo + Smooth Footer Fadeout)         -->
       <!-- ================================================================== -->
       <section class="slide layout-closing" data-slide-id="SLIDE-12">
-        <img src="../../../Shared Assets/mirasa-logo.svg" alt="Mirasa" class="closing-logo">
+        <img src="./assets/images/mirasa-mark.svg" alt="Mirasa" class="closing-logo">
         <h2 class="closing-title">تشکر و قدردانی</h2>
         <div class="closing-lines">
           <p>سپاس از استاد و داوران محترم</p>
@@ -143,29 +140,26 @@
         </div>
       </section>
 
-      <!-- Note: SLIDE-03, SLIDE-05..11, and B1..B8 are dynamically generated as
-           clean architectural placeholders by deck.js from js/slides-config.js -->
+      <!-- Note: SLIDE-03 and SLIDE-05..11 are dynamically generated as clean
+           65"@7m architectural placeholders by deck.js from js/slides-config.js -->
 
       <!-- ================================================================== -->
-      <!-- #OURS-ALIGNED CORNER LOGOS & MINIMAL FOOTER CHROME (Inside Stage)  -->
+      <!-- SHARP CORNER LOGOS & PERSIAN MINIMAL FOOTER (No Bottom Source)     -->
       <!-- ================================================================== -->
       <div id="deck-logos" class="deck-logos-minimal is-hidden" aria-hidden="true">
         <img src="./assets/images/logo_eng_blue.png" alt="Faculty of Engineering">
         <img src="./assets/images/logo_ut_blue.png" alt="University of Tehran">
-        <img src="../../../Shared Assets/mirasa-logo.svg" alt="Mirasa">
+        <img src="./assets/images/mirasa-mark.svg" alt="Mirasa">
       </div>
 
-      <div id="deck-source" class="deck-source is-hidden"></div>
-
       <div id="deck-status" class="deck-status-minimal">
-        <span id="speaker-badge">S. Sharifi</span>
-        <span>&nbsp;•&nbsp;</span>
+        <span id="speaker-badge">س. شریفی</span>
+        <span>•</span>
         <span id="slide-counter">
-          <input id="slide-num-input" type="text" inputmode="numeric" maxlength="3" value="01" aria-label="Slide number (type 1-20 or B1-B8 and press Enter)">
+          <input id="slide-num-input" type="text" inputmode="numeric" maxlength="2" value="01" aria-label="Slide number (type 1-12 and press Enter)">
           <span>/</span>
-          <span id="slide-total">20</span>
+          <span id="slide-total">12</span>
         </span>
-        <span id="status-backup-tag" class="status-backup-tag is-hidden"></span>
       </div>
 
     </div>
@@ -181,15 +175,15 @@
     </div>
     <div id="hud-notes" class="hud-notes"></div>
     <div class="hud-shortcuts">
-      [Space / →] Next · [←] Back · [H] HUD · [B] Slide/Backup Drawer · [R] Reset Timer · [F] Fullscreen
+      [Space / ←] Next · [→] Back · [H] HUD · [B] Slide Drawer · [R] Reset Timer · [F] Fullscreen
     </div>
   </aside>
 
-  <!-- Slide & Q&A Backup Navigator Drawer ('B' key) -->
+  <!-- 12-Slide Navigator Drawer ('B' key) -->
   <div id="backup-drawer" class="drawer-hidden" aria-hidden="true">
     <div class="drawer-panel">
       <div class="drawer-title">
-        <span>Mirasa 20-Slide &amp; Q&amp;A Backup Navigator</span>
+        <span>Mirasa 12-Slide Navigator</span>
         <button id="drawer-close" type="button" class="drawer-btn" style="padding: 4px 12px;">Close (Esc)</button>
       </div>
       <div id="drawer-grid" class="drawer-grid"></div>
