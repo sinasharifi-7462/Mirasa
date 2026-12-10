@@ -110,6 +110,8 @@
         this.startCoverWave();
       } else if (slideId === 'SLIDE-02') {
         this.mountAgenda();
+      } else if (slideId === 'SLIDE-03') {
+        this.startProblemChatter();
       } else if (slideId === 'SLIDE-04') {
         this.mountFrfTuner();
       }
@@ -290,6 +292,314 @@
       });
 
       this.agendaMounted = true;
+    }
+
+    /* --------------------------------------------------------------------
+     * SLIDE 03: Live 60fps Cantilever Chatter + Surface Waviness Schematic
+     * -------------------------------------------------------------------- */
+    startProblemChatter() {
+      const canvas = document.getElementById('problem-chatter-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let t = 0;
+
+      const draw = () => {
+        if (this.activeSlideId !== 'SLIDE-03') return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = canvas.clientWidth || 946;
+        const h = canvas.clientHeight || 640;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+
+        // --- Upper Zone: Cantilever Bar (L/D = 8) vs Stepped Shaft ---
+        const chuckX0 = 24;
+        const barStart = 136;
+        const barEnd = w * 0.675;
+        const barLen = barEnd - barStart;
+        const cyBar = 244;
+        const barHalfH = 19;
+
+        // Top dimension bracket ("بیرون‌زدگی ۶۴۰ میلی‌متر (نسبت ۸)")
+        const dimY = 58;
+        ctx.strokeStyle = '#43545F';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(barStart, dimY);
+        ctx.lineTo(barEnd, dimY);
+        ctx.moveTo(barStart, dimY - 10);
+        ctx.lineTo(barStart, dimY + 10);
+        ctx.moveTo(barEnd, dimY - 10);
+        ctx.lineTo(barEnd, dimY + 10);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#1C262D';
+        ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('بیرون‌زدگی ۶۴۰ میلی‌متر (نسبت ۸)', (barStart + barEnd) / 2, dimY - 12);
+        ctx.restore();
+
+        // Stepped Heavy Shaft (right side — blocks steady rest)
+        const shaftX1 = barEnd + 6;
+        const shaftX2 = w * 0.82;
+        const shaftX3 = w - 24;
+        const cutY = cyBar - barHalfH - 18; // Cutting wall at y = 207
+        const shaftCy = 152;
+        const step1Top = shaftCy - (cutY - shaftCy); // Symmetric around shaftCy
+        const step2Half = 82;
+
+        ctx.save();
+        ctx.fillStyle = '#F8FAFB';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(shaftX1, step1Top);
+        ctx.lineTo(shaftX2, step1Top);
+        ctx.lineTo(shaftX2, shaftCy - step2Half);
+        ctx.lineTo(shaftX3, shaftCy - step2Half);
+        ctx.lineTo(shaftX3, shaftCy + step2Half);
+        ctx.lineTo(shaftX2, shaftCy + step2Half);
+        ctx.lineTo(shaftX2, cutY);
+        ctx.lineTo(shaftX1, cutY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Subtle shaft centerline across cutting neck (stops before shoulder label)
+        ctx.strokeStyle = '#B8C5CE';
+        ctx.setLineDash([10, 6, 3, 6]);
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(shaftX1 - 12, shaftCy);
+        ctx.lineTo(shaftX2 - 6, shaftCy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Label inside large stepped shoulder
+        ctx.direction = 'rtl';
+        ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
+        ctx.fillStyle = '#43545F';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('شفت پله‌دار', (shaftX2 + shaftX3) / 2, shaftCy);
+        ctx.restore();
+
+        // Regeneratively cut wavy marks along Step 1 lower edge
+        ctx.save();
+        ctx.strokeStyle = '#D55E00';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let sx = shaftX1 + 2; sx <= shaftX2 - 4; sx += 2) {
+          const wy = cutY + 4.5 * Math.sin(0.24 * sx - t * 6.5);
+          if (sx === shaftX1 + 2) ctx.moveTo(sx, wy);
+          else ctx.lineTo(sx, wy);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Turret / Chuck Clamp Block (left side)
+        ctx.save();
+        ctx.fillStyle = '#F2F6F9';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.rect(chuckX0, cyBar - 110, barStart - chuckX0, 220);
+        ctx.fill();
+        ctx.stroke();
+
+        // Diagonal chuck hatching
+        ctx.beginPath();
+        ctx.rect(chuckX0, cyBar - 110, barStart - chuckX0, 220);
+        ctx.clip();
+        ctx.strokeStyle = '#CFD9E0';
+        ctx.lineWidth = 2;
+        for (let hx = chuckX0 - 220; hx < barStart + 220; hx += 20) {
+          ctx.beginPath();
+          ctx.moveTo(hx, cyBar - 110);
+          ctx.lineTo(hx + 180, cyBar + 110);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Undeflected neutral axis
+        ctx.save();
+        ctx.strokeStyle = '#9AAAB5';
+        ctx.setLineDash([7, 7]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(barStart, cyBar);
+        ctx.lineTo(barEnd + 18, cyBar);
+        ctx.stroke();
+        ctx.restore();
+
+        // Cantilever 1st bending mode deflection: phi(u) = 0.5 * (3u^2 - u^3)
+        const tipDy = 17 * Math.sin(t * 4.8);
+        const modeShape = (u) => 0.5 * (3 * u * u - u * u * u);
+
+        const topPts = [];
+        const botPts = [];
+        const steps = 48;
+        for (let i = 0; i <= steps; i += 1) {
+          const u = i / steps;
+          const x = barStart + u * barLen;
+          const dy = tipDy * modeShape(u);
+          topPts.push([x, cyBar - barHalfH + dy]);
+          botPts.push([x, cyBar + barHalfH + dy]);
+        }
+
+        // Boring bar body
+        ctx.save();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        topPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+        for (let i = botPts.length - 1; i >= 0; i -= 1) {
+          ctx.lineTo(botPts[i][0], botPts[i][1]);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Carbide Cutting Insert at bar tip (Vermilion #D55E00)
+        const tipTopY = cyBar - barHalfH + tipDy;
+        ctx.save();
+        ctx.fillStyle = '#D55E00';
+        ctx.beginPath();
+        ctx.moveTo(barEnd - 16, tipTopY + 2);
+        ctx.lineTo(barEnd + 12, tipTopY - 15);
+        ctx.lineTo(barEnd + 4, tipTopY + 12);
+        ctx.closePath();
+        ctx.fill();
+
+        // Vibration amplitude double arrow at tip
+        const arrX = barEnd + 28;
+        ctx.strokeStyle = '#D55E00';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(arrX, cyBar - 30);
+        ctx.lineTo(arrX, cyBar + 30);
+        ctx.moveTo(arrX - 6, cyBar - 22);
+        ctx.lineTo(arrX, cyBar - 30);
+        ctx.lineTo(arrX + 6, cyBar - 22);
+        ctx.moveTo(arrX - 6, cyBar + 22);
+        ctx.lineTo(arrX, cyBar + 30);
+        ctx.lineTo(arrX + 6, cyBar + 22);
+        ctx.stroke();
+        ctx.restore();
+
+        // --- Separator ---
+        const sepY = 392;
+        ctx.strokeStyle = '#E6ECF0';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(16, sepY);
+        ctx.lineTo(w - 16, sepY);
+        ctx.stroke();
+
+        // --- Lower Zone: Steady Cut (Right) vs Regenerative Chatter (Left) ---
+        const boxY = 414;
+        const boxH = h - boxY - 12;
+        const gap = 26;
+        const boxW = (w - 32 - gap) / 2;
+        const leftBoxX = 16;
+        const rightBoxX = leftBoxX + boxW + gap;
+
+        // Right Box: Steady Cut (برش پایدار)
+        ctx.save();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#DDE5EA';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(rightBoxX, boxY, boxW, boxH);
+
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#005A9C';
+        ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText('برش پایدار', rightBoxX + boxW / 2, boxY + 18);
+
+        const steadyY = boxY + boxH * 0.64;
+        ctx.strokeStyle = '#005A9C';
+        ctx.lineWidth = 4.8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(rightBoxX + 34, steadyY);
+        ctx.lineTo(rightBoxX + boxW - 34, steadyY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Left Box: Regenerative Chatter (چتر بازتولیدی)
+        ctx.save();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#DDE5EA';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(leftBoxX, boxY, boxW, boxH);
+
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#D55E00';
+        ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText('چتر بازتولیدی', leftBoxX + boxW / 2, boxY + 18);
+
+        const wx0 = leftBoxX + 34;
+        const wx1 = leftBoxX + boxW - 34;
+        const waveCy = boxY + boxH * 0.64;
+        const prevPts = [];
+        const currPts = [];
+        for (let wx = wx0; wx <= wx1; wx += 2) {
+          const yp = waveCy - 12 + 22 * Math.sin(0.052 * wx - t * 3.8);
+          const yc = waveCy + 12 + 22 * Math.sin(0.052 * wx - t * 3.8 + 1.45);
+          prevPts.push([wx, yp]);
+          currPts.push([wx, yc]);
+        }
+
+        // Shaded chip-thickness modulation band
+        ctx.fillStyle = 'rgba(213, 94, 0, 0.13)';
+        ctx.beginPath();
+        prevPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+        for (let i = currPts.length - 1; i >= 0; i -= 1) {
+          ctx.lineTo(currPts[i][0], currPts[i][1]);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // Previous pass (dashed)
+        ctx.strokeStyle = 'rgba(213, 94, 0, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        prevPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Current pass (solid vermilion)
+        ctx.strokeStyle = '#D55E00';
+        ctx.lineWidth = 4.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        currPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+        t += 0.028;
+        this.rafIds.push(requestAnimationFrame(draw));
+      };
+
+      this.rafIds.push(requestAnimationFrame(draw));
     }
 
     /* --------------------------------------------------------------------

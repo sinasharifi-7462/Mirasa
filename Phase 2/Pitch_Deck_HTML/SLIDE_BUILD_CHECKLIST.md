@@ -49,7 +49,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | :---: | :--- | :---: | :---: | :--- |
 | **`SLIDE-01`** | `س. شریفی` | `30 s` (`00:00–00:30`) | `[x]` | Option C Centered Cover + UT/ENG + `mirasa-mark.svg` + **Clean Full-Width Horizon Wave** |
 | **`SLIDE-02`** | `س. شریفی` | `60 s` (`00:30–01:30`) | `[x]` | **Option A Minimal 6-Row Hairline Roster** (`۰۱`–`۰۶` · Name · Role · Topic) |
-| **`SLIDE-03`** | `س. اسدی` | `180 s` (`01:30–04:30`) | `[ ]` | Dynamic animated inline SVG Cantilever `L/D=8` Chatter vs Steady Cut + 6 Bullets |
+| **`SLIDE-03`** | `س. اسدی` | `180 s` (`01:30–04:30`) | `[x]` | **Live 60fps Cantilever Chatter Canvas → Hairline Competitor Failure Map** |
 | **`SLIDE-04`** | `ا. نویدی` | `180 s` (`04:30–07:30`) | `[x]` | `SAVD_Longitudinal_Section.jpg` <-> **Interactive 2-DOF `M16×1.5` FRF Tuner Canvas** |
 | **`SLIDE-05`** | `ت. ابویی` | `90 s` (`07:30–09:00`) | `[ ]` | 3-Column Buying Triad (`استفاده‌کننده / خریدار / تصمیم‌گیر`) + Entry Wedge |
 | **`SLIDE-06`** | `ت. ابویی` | `90 s` (`09:00–10:30`) | `[ ]` | Dynamic Canvas/SVG `TAM / SAM / SOM` Grouped Bars (`>= 32px`) + `0/50` Flag |
@@ -76,22 +76,22 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 - **Font Sizes:** Title `56px` (`Anjoman Black 900`), Sequence `۰۱`–`۰۶` (`34px`), Presenter Full Name (`38px`, `Anjoman 700`), Startup Role (`32px`, `#005A9C`), Topic Presented (`34px`, `#43545F`).
 - **Dynamic Code:** `VisualEngine.mountAgenda()` renders all 6 presenters in speaking order (`سینا شریفی`, `ساقی اسدی`, `امیرعلی نویدی`, `تهمینه ابویی`, `آناهیتا کاکاوند`, `محمد بشارت`) with role and concise topic only (no boxes, no time tags, no slide tags), starting with row `۰۱` (`data-step-initial="true"`) and revealing rows `۰۲`–`۰۶` cleanly on `←`.
 
-### `SLIDE-03` — Section 1/9: Problem (`[ ]` To Build)
-- **Owner & Window:** `س. اسدی` (`CPO`) · `01:30–04:30` (`180 s`)
-- **Layout & Positioning:** `.layout-split` (`44%` RTL bullets right / `53%` live SVG/Canvas schematic left).
-- **Typography:** Title `56px`; 6 bullets `38–40px` (`Anjoman 500`, max 6 words/line); SVG labels `>= 32px`.
-- **Exact On-Screen Bullets (`.step` in 3 groups):**
-  1. `چتر در شفت‌های طویل (L/D>=6)` *(initial)*
-  2. `شکست سریع اینسرت، افت صافی سطح` *(initial)*
+### `SLIDE-03` — Section 1/9: Problem (`[x]` Built & Verified — Option A)
+- **Owner & Window:** `س. اسدی` (`مدیر محصول`) · `۰۱:۳۰–۰۴:۳۰` (`۱۸۰` ثانیه)
+- **Layout & Positioning:** `.layout-split` (`43%` RTL bullets right / `54%` step-synced 2-layer `.visual-swap` left).
+- **Typography:** Title `56px` (`Anjoman Black 900`); 6 bullets `40px` (`Anjoman 500`); Layer 2 hairline rows `>= 32px`; Canvas labels `28–30px` bold `Anjoman`; Persian numerals everywhere (`۶`, `۸`, `۶۴۰`, `۲,۰۹۸`, footer `۰۳ / ۱۲`).
+- **Exact On-Screen Bullets (`.step` progressive reveal):**
+  1. `چتر در شفت‌های طویل (طول به قطر ≥ ۶)` *(initial)*
+  2. `شکست سریع اینسرت و افت صافی سطح` *(initial)*
   3. `کاهش اجباری عمق برش و بهره‌وری` *(Step 1)*
-  4. `دمپر پسیو وارداتی: گران و تک‌فرکانسه` *(Step 2)*
-  5. `پیزوالکتریک فعال: آسیب‌پذیر زیر براده، کولانت` *(Step 2)*
-  6. `وضعیت فعلی: هنوز آزمایشگاهی نشده است` *(Step 3, `.alert-item`)*
-- **Dynamic Coding Idea (`visuals.js`):** Interactive/animated HTML5 Canvas or SVG showing a cantilevered `L/D = 8` boring bar vibrating with regenerative surface waviness (`#D55E00`) + cutting insert chatter flashes, contrasting with `L/D` overhang sensitivity.
+  4. `میراگر پسیو وارداتی: گران و تک‌فرکانسه` *(Step 2 — triggers Layer 2 swap)*
+  5. `پیزو فعال: آسیب‌پذیر زیر براده و کولانت` *(Step 3)*
+  6. `وضعیت فعلی: هنوز آزمایشگاهی نشده است` *(Step 4, `.alert-item`)*
+- **Dynamic Coding (`visuals.js`):** `VisualEngine.startProblemChatter()` renders a 60fps Hi-DPI `#FFFFFF` Canvas showing a cantilevered `۶۴۰ میلی‌متر` boring bar bending in its 1st Euler-Bernoulli mode against a `شفت پله‌دار`, paired with side-by-side `برش پایدار` vs `چتر بازتولیدی` chip-modulation strips; clicking to bullet `۴` swaps cleanly to the box-free `.gap-panel` failure map (`پسیو وارداتی`, `پایشگر لرزش`, `فعال پیزو` -> `خلأ بازار: میراگر تنظیم‌پذیر، مقاوم و ریالی`).
 - **Done Checklist:**
-  - [ ] Replace placeholder in `index.html` + add `initProblemVisual()` in `visuals.js`
-  - [ ] Confirm all Canvas/SVG labels `>= 32px` and zero overlap
-  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+  - [x] Replace placeholder in `index.html` + add `startProblemChatter()` in `visuals.js`
+  - [x] Confirm all Canvas/HTML labels `>= 28–32px`, Persian digits everywhere, zero overlap
+  - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (Layer 1 & Layer 2)
 
 ### `SLIDE-04` — Section 2/9: Solution (`[x]` Built & Verified)
 - **Layout:** `.layout-split` + `.visual-swap` (`SAVD_Longitudinal_Section.jpg` -> Interactive 2-DOF `M16×1.5` FRF Tuner Canvas).

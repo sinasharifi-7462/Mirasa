@@ -567,6 +567,84 @@ input[type="range"].mirasa-range {
 }
 
 /* ==========================================================================
+   6B. SLIDE 03: PROBLEM — LIVE CHATTER CANVAS & HAIRLINE GAP MAP
+   ========================================================================== */
+.problem-canvas-wrap {
+  width: 100%;
+  height: 640px;
+  position: relative;
+}
+
+#problem-chatter-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  direction: ltr;
+}
+
+.gap-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 12px 6px;
+}
+
+.gap-head {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink-primary);
+}
+
+.gap-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.gap-row {
+  display: grid;
+  grid-template-columns: 42px 230px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 26px 4px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.gap-mark {
+  font-size: 34px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.gap-mark.is-fail { color: var(--accent-amber); }
+.gap-mark.is-warn { color: var(--ink-muted); }
+
+.gap-name {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.gap-desc {
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.gap-target {
+  margin-top: 8px;
+  padding: 24px 28px;
+  background-color: var(--bg-accent-soft);
+  border-right: 5px solid var(--accent-blue);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
+/* ==========================================================================
    7. SLIDE 12: CLOSING (Mark-Only Logo + Smooth Footer Fadeout)
    ========================================================================== */
 .layout-closing {
