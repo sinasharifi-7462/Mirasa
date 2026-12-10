@@ -68,7 +68,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 - **Layout:** `.layout-cover` (Top bar w/ UT + ENG + `mirasa-mark.svg`; `.cover-center-stack` centered hero + pure-Persian subtitle + full-width `#cover-wave-canvas` horizon strip + single advisor/baseline footer line; team roster moved cleanly to `SLIDE-02`).
 - **Font Sizes:** Hero `76px` (`Anjoman Black 900`), Subtitle `38px`, Inst header `34px/32px`, Advisor/Baseline `32px` (`.ltr-num` isolated `۱۴۰۵/۰۹/۱۲`).
 - **Copy (Mirasa-Only, Minimal English):** Title `میله هوشمند میراسا`; Subtitle `ارزیابی فاز دوم | میراگر هوشمند تراشکاری طویل` (no `SAVD`, no `Mirasa` duplicate, no internal `Set B` code).
-- **Dynamic Code:** `VisualEngine.startCoverWave()` animates clean RTL right-to-left `#D55E00` chatter entering a centered anti-phase `#1C262D`/`#D98A36` tungsten core and decaying cleanly into `#005A9C` calm line at 60fps (zero text clutter).
+- **Dynamic Code:** `VisualEngine.startCoverWave()` animates a smooth pure single `#D55E00` sine wave on the left entering the centered anti-phase `#1C262D`/`#D98A36` tungsten core and decaying cleanly into a `#005A9C` calm line on the right at 60fps (matching `mirasa-mark.svg`, zero text clutter).
 - **Footer:** Bottom-left logos hidden; bottom-right `س. شریفی • ۰۱ / ۱۲` visible.
 
 ### `SLIDE-02` — Dynamic Agenda (`[x]` Built & Verified — Option A Hairline Rows)

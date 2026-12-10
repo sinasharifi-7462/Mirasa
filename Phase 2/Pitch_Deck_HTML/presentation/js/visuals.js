@@ -116,7 +116,7 @@
     }
 
     /* --------------------------------------------------------------------
-     * SLIDE 01: Clean Full-Width Horizon Damping Wave (RTL Right-to-Left)
+     * SLIDE 01: Clean Smooth Horizon Sine Wave (Left -> Core -> Right, mirasa-mark match)
      * -------------------------------------------------------------------- */
     startCoverWave() {
       const canvas = document.getElementById('cover-wave-canvas');
@@ -153,41 +153,37 @@
         ctx.lineTo(w - padX, cy);
         ctx.stroke();
 
-        // Right incoming regenerative chatter wave (Vermilion #D55E00, right-to-left)
-        const inStart = coreX + ringR + 16;
-        const inEnd = w - padX;
+        // Left incoming pure smooth sine wave (Vermilion #D55E00, left-to-right)
+        const leftStart = padX;
+        const leftEnd = coreX - ringR - 16;
         ctx.save();
         ctx.strokeStyle = '#D55E00';
         ctx.lineWidth = 4.6;
         ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
         ctx.beginPath();
-        for (let x = inStart; x <= inEnd; x += 2) {
-          const u = (x - inStart) / Math.max(1, inEnd - inStart);
-          const edgeTaper = Math.sin(Math.PI * 0.5 * Math.min(1, (1 - u) * 3.5));
-          const approachBoost = 0.55 + 0.45 * (1 - u);
-          const env = edgeTaper * approachBoost;
-          const y =
-            cy +
-            env *
-              66 *
-              (0.72 * Math.sin(0.036 * x + t * 4.2) + 0.28 * Math.sin(0.082 * x + t * 6.8));
-          if (x === inStart) ctx.moveTo(x, y);
+        for (let x = leftStart; x <= leftEnd; x += 1) {
+          const u = (x - leftStart) / Math.max(1, leftEnd - leftStart);
+          const edgeTaper = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, u * 3.0));
+          const y = cy + edgeTaper * 58 * Math.sin(0.028 * x - t * 2.8);
+          if (x === leftStart) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
         ctx.restore();
 
-        // Left outgoing damped stable cut wave (Mirasa Blue #005A9C, right-to-left)
-        const outStart = padX;
-        const outEnd = coreX - ringR - 16;
+        // Right outgoing damped stable cut line (Mirasa Blue #005A9C, left-to-right)
+        const outStart = coreX + ringR + 16;
+        const outEnd = w - padX;
         ctx.save();
         ctx.strokeStyle = '#005A9C';
         ctx.lineWidth = 5.0;
         ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
         ctx.beginPath();
-        for (let x = outStart; x <= outEnd; x += 2) {
-          const d = (outEnd - x) / Math.max(1, outEnd - outStart);
-          const residual = 12 * Math.exp(-4.2 * d) * Math.sin(0.032 * x + t * 3.6);
+        for (let x = outStart; x <= outEnd; x += 1) {
+          const d = (x - outStart) / Math.max(1, outEnd - outStart);
+          const residual = 10 * Math.exp(-4.5 * d) * Math.sin(0.028 * x - t * 2.8);
           const y = cy + residual;
           if (x === outStart) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
@@ -195,9 +191,9 @@
         ctx.stroke();
         ctx.restore();
 
-        // Anti-phase 2-DOF core kinematics
-        const shellDy = 3 * Math.sin(t * 3.8);
-        const coreDy = 10 * Math.sin(t * 3.8 + Math.PI);
+        // Anti-phase 2-DOF core kinematics synchronized with sine phase
+        const shellDy = 2.5 * Math.sin(t * 2.8);
+        const coreDy = 8.5 * Math.sin(t * 2.8 + Math.PI);
 
         // Outer steel bar ring (#1C262D)
         ctx.strokeStyle = '#1C262D';
