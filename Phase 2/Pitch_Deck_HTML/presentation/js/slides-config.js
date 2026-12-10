@@ -103,18 +103,18 @@ window.MIRASA_SLIDES = [
     role: 'CMO',
     timeBudget: 90,
     window: '07:30–09:00',
-    status: 'placeholder',
-    archetype: '.layout-triad',
-    asset: '3-Column End-User / Buyer / Decision-Maker Cards',
+    status: 'built',
+    archetype: '.layout-triad (Option A Box-Free 3-Col + Strip)',
+    asset: 'Box-Free 3-Column Buying Triad + 3-Item Go-to-Market Strip (Step 0 -> 6)',
     hideLogos: false,
     hideFooter: false,
     plannedBullets: [
       'استفاده‌کننده: اپراتور و سرپرست کارگاه',
       'خریدار: واحد تدارکات و بازرگانی',
-      'تصمیم‌گیر: مدیر تولید یا مالک',
+      'تصمیم‌گیر: مدیر تولید یا مالک کارگاه',
       'اولویت ورود: کارگاه‌های چابک سنگین',
-      'تمایل پرداخت: کاهش ضایعات و توقف',
-      'مانع خرید: نیاز به دمو A/B'
+      'انگیزه پرداخت: کاهش ضایعات و توقف',
+      'مانع اصلی: نیاز به دمو مقایسه‌ای'
     ],
     notes:
       'Beat 1 (7:30-8:15): Separate User (operator ease/IP67), Buyer (Rial invoice, local service), and Decision-Maker (scrap avoidance & ROI).\n' +

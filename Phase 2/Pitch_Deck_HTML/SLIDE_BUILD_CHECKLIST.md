@@ -53,7 +53,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-02`** | `س. شریفی` | `60 s` (`00:30–01:30`) | `[x]` | **Option A Minimal 6-Row Hairline Roster** (`۰۱`–`۰۶` · Name · Role · Topic) |
 | **`SLIDE-03`** | `س. اسدی` | `180 s` (`01:30–04:30`) | `[x]` | **Live 60fps Cantilever Chatter Canvas → Hairline Competitor Failure Map** |
 | **`SLIDE-04`** | `ا. نویدی` | `180 s` (`04:30–07:30`) | `[x]` | **100% Persian Component Cutaway Canvas → Interactive 2-DOF FRF Tuner** |
-| **`SLIDE-05`** | `ت. ابویی` | `90 s` (`07:30–09:00`) | `[ ]` | 3-Column Buying Triad (`استفاده‌کننده / خریدار / تصمیم‌گیر`) + Entry Wedge |
+| **`SLIDE-05`** | `ت. ابویی` | `90 s` (`07:30–09:00`) | `[x]` | **Option A Box-Free 3-Column Buying Triad + 3-Item Go-to-Market Strip** |
 | **`SLIDE-06`** | `ت. ابویی` | `90 s` (`09:00–10:30`) | `[ ]` | Dynamic Canvas/SVG `TAM / SAM / SOM` Grouped Bars (`>= 32px`) + `0/50` Flag |
 | **`SLIDE-07`** | `آ. کاکاوند` | `95 s` (`10:30–12:05`) | `[ ]` | 5-Row × 5-Col Booktabs Competitor Matrix (`>= 32px` or cleanly fitted `>= 28px`) |
 | **`SLIDE-08`** | `آ. کاکاوند` | `85 s` (`12:05–13:30`) | `[ ]` | Dynamic Animated `COGS` Waterfall/Comparison (`924.84 -> 485.28 MT`, `-47.5%`) |
@@ -109,19 +109,20 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - `Step 5`: `حسگر فلنج عقبی با پالایش بسامدی` → highlights `شتاب‌سنج عقبی` with sensing arc pulses.
   - `Step 6`: `پیش‌بینی مدل: افت ۷۸.۲٪ و ۴.۸× عمق` → swaps cleanly to the 100% Persian `savd_model.py` FRF Tuner (`بدون میراگر (۶.۰۶)` vs `میراسا (۱.۳۲)`, `نقطه بهینه` button, `افت دامنه پیک: ۷۸.۲٪`).
 
-### `SLIDE-05` — Section 3/9: Customer & Buying Triad (`[ ]` To Build)
-- **Owner & Window:** `ت. ابویی` (`CMO`) · `07:30–09:00` (`90 s`)
-- **Layout & Positioning:** `.layout-triad` (3 equal horizontal columns `1fr 1fr 1fr`, `30px` gap, top `4px` color bar per role, plus 3 bottom summary callouts separated by `1px` hairline).
-- **Typography:** Title `56px`; Card Kicker `32px`; Card Heading `38px`; Card Body `32px`; Bottom 3 lines `34px`.
-- **Exact On-Screen Content:**
-  - Card 1 (`#468BB9`): **استفاده‌کننده** — `اپراتور و سرپرست کارگاه؛ نیازمند تنظیم ساده و دوام IP67`
-  - Card 2 (`#D55E00`): **خریدار** — `واحد تدارکات؛ نیازمند قیمت ریالی و تامین بی‌تحریم`
-  - Card 3 (`#1B7A4A`): **تصمیم‌گیر** — `مدیر تولید یا مالک؛ متمرکز بر کاهش ضایعات و بازگشت سرمایه`
-  - Bottom 3 lines (`.step`): `اولویت ورود: کارگاه‌های چابک سنگین` | `تمایل پرداخت: کاهش ضایعات و توقف` | `مانع خرید: نیاز به دمو A/B`
+### `SLIDE-05` — Section 3/9: Customer & Buying Triad (`[x]` Built & Verified — Option A)
+- **Owner & Window:** `ت. ابویی` (`مدیر بازاریابی`) · `۰۷:۳۰–۰۹:۰۰` (`۹۰` ثانیه)
+- **Layout & Positioning:** `.triad-layout` (3 box-free columns `1fr 1fr 1fr` w/ `5px` top accent bar + aligned 3-column bottom go-to-market strip separated by `1px` hairlines).
+- **Typography:** Title `56px` (`Anjoman Black 900`); Role heading `40px`; Who/Need/Label `32px`; Takeaway value `34px`; 100% Persian prose & numerals (`ت. ابویی • ۰۵ / ۱۲`).
+- **True Progressive Choreography (`Step 0` → `Step 6`):**
+  - `Step 0`: Title `مشتری هدف و سه‌گانه خرید` only.
+  - `Step 1` (`#468BB9`): **استفاده‌کننده** — `اپراتور و سرپرست کارگاه` · `تنظیم ساده و دوام زیر کولانت`
+  - `Step 2` (`#D55E00`): **خریدار** — `واحد تدارکات و بازرگانی` · `قیمت ریالی و تامین بی‌تحریم`
+  - `Step 3` (`#1B7A4A`): **تصمیم‌گیر** — `مدیر تولید یا مالک کارگاه` · `کاهش ضایعات و بازگشت سرمایه`
+  - `Steps 4 → 6`: `اولویت ورود: کارگاه‌های چابک سنگین` → `انگیزه پرداخت: کاهش ضایعات و توقف` → `مانع اصلی: نیاز به دمو مقایسه‌ای` (`#D55E00`)
 - **Done Checklist:**
-  - [ ] Build `.layout-triad` section in `index.html` & verify card CSS >= `32px`
-  - [ ] Test progressive 2-step reveal (`3 cards` -> `3 footer insights`)
-  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+  - [x] Build `.triad-layout` in `index.html` & `style.css` (`>= 32px`, zero boxes, 100% Persian)
+  - [x] Verify progressive `Step 0` → `Step 6` reveal & `1920×1080` screenshots (`Step 0`, `Step 3`, `Step 6`)
+  - [x] Set `status: 'built'` in `slides-config.js`
 
 ### `SLIDE-06` — Section 4/9: Market Evidence & Sizing (`[ ]` To Build)
 - **Owner & Window:** `ت. ابویی` (`CMO`) · `09:00–10:30` (`90 s`)
