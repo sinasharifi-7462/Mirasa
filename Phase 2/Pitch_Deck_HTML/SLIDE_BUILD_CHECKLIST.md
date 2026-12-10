@@ -57,7 +57,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-05`** | `ت. ابویی` | `90 s` (`07:30–09:00`) | `[x]` | **Option A Box-Free 3-Column Buying Triad + 3-Item Go-to-Market Strip** |
 | **`SLIDE-06`** | `ت. ابویی` | `۹۰ s` (`۰۹:۰۰–۱۰:۳۰`) | `[x]` | **Option A 100% Pure-Persian Grouped Bar Canvas (`بازار کل` / `بازار در دسترس` / `سهم سه‌ساله`)** + `۰ از ۵۰` Alert |
 | **`SLIDE-07`** | `آ. کاکاوند` | `۹۵ s` (`۱۰:۳۰–۱۲:۰۵`) | `[x]` | **Option A 5×5 Pure-Persian Booktabs Matrix (`>= 32px`)** + `تست کارگاهی نشده` Alert |
-| **`SLIDE-08`** | `آ. کاکاوند` | `85 s` (`12:05–13:30`) | `[ ]` | Dynamic Animated `COGS` Waterfall/Comparison (`924.84 -> 485.28 MT`, `-47.5%`) |
+| **`SLIDE-08`** | `آ. کاکاوند` | `۸۵ s` (`۱۲:۰۵–۱۳:۳۰`) | `[x]` | **Option A 100% Pure-Persian COGS Canvas (`۹۲۵` → `۴۸۵` م.ت، `-۴۷.۵٪`)** + جهش حاشیه سود (`۳۰٪ ← ۶۱.۸٪`) |
 | **`SLIDE-09`** | `م. بشارت` | `95 s` (`13:30–15:05`) | `[ ]` | Dynamic Animated Stacked Allocation Bar (`4,210.99 MT`) + `Row 6 / FKM` Exclusions |
 | **`SLIDE-10`** | `م. بشارت` | `85 s` (`15:05–16:30`) | `[ ]` | Horizontal 4-Phase Gate Track (`Gate 1 M3: 909.59 MT` -> `Ph3`) + Cash Trough Callout |
 | **`SLIDE-11`** | `س. شریفی` | `60 s` (`16:30–17:30`) | `[ ]` | 6-Row Booktabs Founding Team Accountability Matrix (w/ Student IDs) |
@@ -157,22 +157,22 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - [x] Verify row-by-row progressive reveal (`Step 0`, `Step 1`, `Step 5`) and zero overflow at `1920×1080`
   - [x] Set `status: 'built'` in `slides-config.js` & push to `feat/pitch-deck-html`
 
-### `SLIDE-08` — Section 6/9: Initial Revenue Model & COGS (`[ ]` To Build)
-- **Owner & Window:** `آ. کاکاوند` (`CBDO`) · `12:05–13:30` (`85 s`)
-- **Layout & Positioning:** `.layout-split` (`43%` bullets right / `54%` dynamic Canvas stacked bar chart left).
-- **Typography:** Title `56px`; 6 bullets `38px`; Canvas labels `>= 28–32px`.
-- **Exact On-Screen Content:**
-  1. `COGS مبنای واردات: 924.84 MT`
-  2. `فروش مستقیم B2B: 1,380.36 MT`
-  3. `قیمت لیست کانال: 1,700.08 MT`
-  4. `زمان رسیدن به درآمد: ماه 10`
-  5. `وصول: 40% پیش‌پرداخت، 60% تحویل`
-  6. `سربه‌سر عملیاتی: 4 میله سالانه`
-- **Dynamic Coding Idea (`visuals.js`):** Animated 2-bar stacked Canvas comparing `100% Import Baseline (924.84 MT = 39.98 Local + 884.86 Import)` vs `Localized Near-Net WHA + ADXL1002 (485.28 MT = -47.5%)` with a crisp `-47.5%` callout arrow.
+### `SLIDE-08` — Section 6/9: Initial Revenue Model & COGS (`[x]` Built & Verified — Option A Pure Persian)
+- **Owner & Window:** `آ. کاکاوند` (`توسعه کسب‌وکار`) · `۱۲:۰۵–۱۳:۳۰` (`۸۵` ثانیه)
+- **Layout & Positioning:** `.layout-split` (`43%` 5 pure-Persian revenue/cashflow bullets right / `54%` `.cogs-panel` w/ step-animated 2-bar stacked Canvas + `.cogs-margin-bar` left, zero cross-panel redundancy).
+- **Typography:** Title `56px` (`Anjoman Black 900`); 5 bullets `40px`; Margin bar `32px`; Canvas labels `26–32px` `Anjoman`; explicit `میلیارد تومان` / `میلیون تومان` units; Persian numerals everywhere (`۱.۳۸`, `۱.۷`, `۱۰`, `۴۰٪`, `۶۰٪`, `۴`, `۲`, `۹۲۵`, `۴۸۵`, `−۴۷.۵٪`, `۳۰٪`, `۶۱.۸٪`, footer `آ. کاکاوند • ۰۸ / ۱۲`).
+- **True Progressive Choreography (`Step 0` → `Step 6`, Zero Redundancy):**
+  1. `Step 0`: Title `مدل اولیه درآمد و بهای تمام‌شده` only.
+  2. `Step 1`: `فروش مستقیم: ۱.۳۸ میلیارد تومان` + Canvas Bar 1 (`مبنای واردات کامل: ۹۲۵ میلیون تومان`).
+  3. `Step 2`: `نرخ لیست کانال: ۱.۷ میلیارد تومان`
+  4. `Step 3`: `نخستین درآمد: ماه ۱۰ (فاز سوم)`
+  5. `Step 4`: `وصول: ۴۰٪ پیش‌پرداخت، ۶۰٪ تحویل`
+  6. `Step 5`: `سربه‌سر عملیاتی: ۴ میله (۲ میله بومی)`
+  7. `Step 6`: Canvas Bar 2 (`پس از بومی‌سازی: ۴۸۵ میلیون تومان`) + arrow `−۴۷.۵٪` + bottom strip `حاشیه سود فروش مستقیم: ۳۰٪ ← ۶۱.۸٪`
 - **Done Checklist:**
-  - [ ] Build `SLIDE-08` in `index.html` + `initCogsChart()` in `visuals.js`
-  - [ ] Verify `61.8%` localized B2B margin callout and `>= 32px` Canvas labels
-  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+  - [x] Build `SLIDE-08` in `index.html`, `style.css` & `startCogsChart()` in `visuals.js` (100% pure Persian, explicit units)
+  - [x] Verify `−۴۷.۵٪` callout, `۶۱.۸٪` margin strip & zero collision across `Step 0`, `Step 1`, `Step 6` at `1920×1080`
+  - [x] Set `status: 'built'` in `slides-config.js` & push to `feat/pitch-deck-html`
 
 ### `SLIDE-09` — Section 7/9: Capital Need & Use of Funds (`[ ]` To Build)
 - **Owner & Window:** `م. بشارت` (`COO`) · `13:30–15:05` (`95 s`)

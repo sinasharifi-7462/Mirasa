@@ -174,24 +174,23 @@ window.MIRASA_SLIDES = [
   {
     id: 'SLIDE-08',
     num: '08',
-    titleFa: 'مدل اولیه درآمد و COGS',
+    titleFa: 'مدل اولیه درآمد و بهای تمام‌شده',
     speaker: 'آناهیتا کاکاوند (CBDO)',
     speakerShort: 'آ. کاکاوند',
     role: 'CBDO',
     timeBudget: 85,
     window: '12:05–13:30',
-    status: 'placeholder',
-    archetype: '.layout-split',
-    asset: 'Phase 2/Pitch_Deck_Prep/charts/chart_cogs_localization_2bar.png',
+    status: 'built',
+    archetype: '.layout-split + Step-Animated COGS Localization Canvas',
+    asset: '100% Pure-Persian 2-Bar Stacked COGS Canvas (۹۲۵ -> ۴۸۵ میلیون تومان، ۴۷.۵٪-)',
     hideLogos: false,
     hideFooter: false,
     plannedBullets: [
-      'COGS مبنای واردات: 924.84 MT',
-      'فروش مستقیم B2B: 1,380.36 MT',
-      'قیمت لیست کانال: 1,700.08 MT',
-      'زمان رسیدن به درآمد: ماه 10',
-      'وصول: 40% پیش‌پرداخت، 60% تحویل',
-      'سربه‌سر عملیاتی: 4 میله سالانه'
+      'فروش مستقیم: ۱.۳۸ میلیارد تومان',
+      'نرخ لیست کانال: ۱.۷ میلیارد تومان',
+      'نخستین درآمد: ماه ۱۰ (فاز سوم)',
+      'وصول: ۴۰٪ پیش‌پرداخت، ۶۰٪ تحویل',
+      'سربه‌سر عملیاتی: ۴ میله (۲ میله بومی)'
     ],
     notes:
       'Beat 1 (12:05-12:45): 100% import COGS = 924.84 MT. Direct-B2B 1,380.36 MT, List 1,700.08 MT, first revenue Month 10 (40/60 terms), OpEx BEP = 4 bars/yr.\n' +

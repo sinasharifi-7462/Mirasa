@@ -96,6 +96,8 @@
       this.solutionStep = 0;
       this.marketStep = 0;
       this.marketProgress = [0, 0, 0];
+      this.cogsStep = 0;
+      this.cogsProgress = [0, 0];
     }
 
     onStep(slideId, stepNum, instant = false) {
@@ -113,6 +115,14 @@
             stepNum >= 1 ? 1 : 0,
             stepNum >= 2 ? 1 : 0,
             stepNum >= 3 ? 1 : 0
+          ];
+        }
+      } else if (slideId === 'SLIDE-08') {
+        this.cogsStep = stepNum;
+        if (instant) {
+          this.cogsProgress = [
+            stepNum >= 1 ? 1 : 0,
+            stepNum >= 6 ? 1 : 0
           ];
         }
       }
@@ -142,6 +152,8 @@
         this.mountFrfTuner();
       } else if (slideId === 'SLIDE-06') {
         this.startMarketChart();
+      } else if (slideId === 'SLIDE-08') {
+        this.startCogsChart();
       }
     }
 
@@ -1498,6 +1510,283 @@
           ctx.fillText(g.listTxt, xList + barW / 2, yList - 10);
           ctx.restore();
         });
+
+        ctx.restore();
+        this.rafIds.push(requestAnimationFrame(draw));
+      };
+
+      this.rafIds.push(requestAnimationFrame(draw));
+    }
+
+    /* --------------------------------------------------------------------
+     * SLIDE 08: 100% Pure Persian COGS Localization Stacked Comparison Chart
+     * -------------------------------------------------------------------- */
+    startCogsChart() {
+      const canvas = document.getElementById('cogs-localization-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const bars = [
+        { label: 'مبنای واردات کامل', local: 39.98, imp: 884.86, total: 924.84, totalTxt: '۹۲۵', accent: '#1C262D' },
+        { label: 'پس از بومی‌سازی', local: 39.98, imp: 445.30, total: 485.28, totalTxt: '۴۸۵', accent: '#1B7A4A' }
+      ];
+
+      const topRoundedRect = (x, y, width, height, r) => {
+        const path = new Path2D();
+        if (height <= 0.5) return path;
+        const rad = Math.min(r, width * 0.5, height);
+        path.moveTo(x, y + height);
+        path.lineTo(x, y + rad);
+        path.quadraticCurveTo(x, y, x + rad, y);
+        path.lineTo(x + width - rad, y);
+        path.quadraticCurveTo(x + width, y, x + width, y + rad);
+        path.lineTo(x + width, y + height);
+        path.closePath();
+        return path;
+      };
+
+      const draw = () => {
+        if (this.activeSlideId !== 'SLIDE-08') return;
+
+        const targets = [this.cogsStep >= 1 ? 1 : 0, this.cogsStep >= 6 ? 1 : 0];
+        for (let i = 0; i < 2; i += 1) {
+          const diff = targets[i] - this.cogsProgress[i];
+          if (Math.abs(diff) < 0.004) {
+            this.cogsProgress[i] = targets[i];
+          } else {
+            this.cogsProgress[i] += diff * 0.14;
+          }
+        }
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = canvas.clientWidth || 946;
+        const h = canvas.clientHeight || 590;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+
+        const pad = { top: 96, right: 36, bottom: 84, left: 104 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+        const yMax = 1080;
+        const yOf = (val) => pad.top + plotH - (val / yMax) * plotH;
+        const baseY = pad.top + plotH;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.direction = 'ltr';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+
+        // Horizontal gridlines & Persian Y ticks
+        const yTicks = [0, 200, 400, 600, 800, 1000];
+        ctx.font = '600 26px Anjoman, Tahoma, sans-serif';
+        ctx.textBaseline = 'middle';
+        yTicks.forEach((yv) => {
+          const yy = yOf(yv);
+          if (yv > 0) {
+            ctx.strokeStyle = '#E6ECF0';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(pad.left, yy);
+            ctx.lineTo(pad.left + plotW, yy);
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#43545F';
+          ctx.textAlign = 'right';
+          ctx.fillText(this.toFaDigits(yv.toLocaleString('en-US')), pad.left - 16, yy);
+        });
+
+        // Axes
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, pad.top);
+        ctx.lineTo(pad.left, baseY);
+        ctx.lineTo(pad.left + plotW, baseY);
+        ctx.stroke();
+
+        // Top-left Y-axis unit label
+        ctx.save();
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 26px Anjoman, Tahoma, sans-serif';
+        ctx.fillStyle = '#43545F';
+        ctx.fillText('میلیون تومان', pad.left - 52, 42);
+        ctx.restore();
+
+        // Top-right 2-series horizontal legend
+        const legY = 42;
+        const swW = 28;
+        const swH = 22;
+        const rightEdge = pad.left + plotW - 8;
+
+        ctx.save();
+        ctx.fillStyle = '#005A9C';
+        ctx.fillRect(rightEdge - swW, legY - swH / 2, swW, swH);
+
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 26px Anjoman, Tahoma, sans-serif';
+        ctx.fillStyle = '#1C262D';
+        const lblLocal = 'ساخت داخل';
+        const lblLocalX = rightEdge - swW - 12;
+        ctx.fillText(lblLocal, lblLocalX, legY);
+
+        const lblLocalW = ctx.measureText(lblLocal).width;
+        const sw2Right = lblLocalX - lblLocalW - 38;
+        const sw2Left = sw2Right - swW;
+        const sw2Top = legY - swH / 2;
+
+        ctx.save();
+        const swPath = new Path2D();
+        swPath.rect(sw2Left, sw2Top, swW, swH);
+        ctx.fillStyle = '#FDF2EB';
+        ctx.fill(swPath);
+        ctx.clip(swPath);
+        ctx.strokeStyle = '#D55E00';
+        ctx.lineWidth = 2.2;
+        for (let hx = sw2Left - swH; hx <= sw2Right + swH; hx += 8) {
+          ctx.beginPath();
+          ctx.moveTo(hx, sw2Top + swH);
+          ctx.lineTo(hx + swH, sw2Top);
+          ctx.stroke();
+        }
+        ctx.restore();
+        ctx.strokeStyle = '#D55E00';
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(sw2Left, sw2Top, swW, swH);
+
+        ctx.fillStyle = '#1C262D';
+        ctx.fillText('واردات و سربار', sw2Left - 12, legY);
+        ctx.restore();
+
+        // Two stacked bars (RTL reading order: Right = Baseline 925, Left = Localized 485)
+        const barW = 148;
+        const cxArr = [pad.left + plotW * 0.72, pad.left + plotW * 0.28];
+
+        bars.forEach((b, idx) => {
+          const cx = cxArr[idx];
+          const p = Math.max(0, Math.min(1, this.cogsProgress[idx]));
+          const ease = 1 - Math.pow(1 - p, 3);
+          const isRevealed = idx === 0 ? this.cogsStep >= 1 : this.cogsStep >= 6;
+
+          ctx.save();
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.font = '700 29px Anjoman, Tahoma, sans-serif';
+          ctx.fillStyle = isRevealed ? b.accent : '#9AA9B3';
+          ctx.fillText(b.label, cx, baseY + 22);
+          ctx.restore();
+
+          if (ease <= 0.005) return;
+
+          const curLocal = b.local * ease;
+          const curTotal = b.total * ease;
+          const xL = cx - barW / 2;
+          const yLocalTop = yOf(curLocal);
+          const yBarTop = yOf(curTotal);
+
+          // Bottom segment: Local Machining (#005A9C)
+          ctx.fillStyle = '#005A9C';
+          ctx.fillRect(xL, yLocalTop, barW, baseY - yLocalTop);
+
+          // Top segment: Imported Material & Surcharge (Hatched #D55E00)
+          const impH = yLocalTop - yBarTop;
+          const impPath = topRoundedRect(xL, yBarTop, barW, impH, 8);
+          ctx.save();
+          ctx.fillStyle = '#FDF2EB';
+          ctx.fill(impPath);
+          ctx.clip(impPath);
+          ctx.strokeStyle = 'rgba(213, 94, 0, 0.55)';
+          ctx.lineWidth = 2.6;
+          for (let hy = yLocalTop + barW; hy >= yBarTop - barW; hy -= 16) {
+            ctx.beginPath();
+            ctx.moveTo(xL - 6, hy);
+            ctx.lineTo(xL + barW + 6, hy - barW);
+            ctx.stroke();
+          }
+          ctx.restore();
+          ctx.strokeStyle = '#D55E00';
+          ctx.lineWidth = 2.6;
+          ctx.stroke(impPath);
+
+          // Crisp bold total above bar
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, ease * 1.15);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.font = '800 32px Anjoman, Tahoma, sans-serif';
+          ctx.fillStyle = b.accent;
+          ctx.fillText(b.totalTxt, cx, yBarTop - 10);
+          ctx.restore();
+        });
+
+        // Reduction callout: -47.5% drop from 924.84 down to 485.28
+        const p2 = Math.max(0, Math.min(1, this.cogsProgress[1]));
+        const ease2 = 1 - Math.pow(1 - p2, 3);
+        if (ease2 > 0.05) {
+          const yHigh = yOf(bars[0].total);
+          const yLowLabelTop = yOf(bars[1].total) - 46;
+          const cx0 = cxArr[0];
+          const cx1 = cxArr[1];
+          const arrowTipY = yLowLabelTop - 12;
+
+          ctx.save();
+          ctx.globalAlpha = ease2;
+
+          // Dashed reference line across from top of 925 bar
+          ctx.strokeStyle = 'rgba(27, 122, 74, 0.65)';
+          ctx.lineWidth = 2.6;
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          ctx.moveTo(cx0 - barW / 2 - 8, yHigh);
+          ctx.lineTo(cx1, yHigh);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Vertical green drop arrow at cx1
+          ctx.strokeStyle = '#1B7A4A';
+          ctx.lineWidth = 3.4;
+          ctx.beginPath();
+          ctx.moveTo(cx1, yHigh);
+          ctx.lineTo(cx1, arrowTipY - 4);
+          ctx.stroke();
+
+          ctx.fillStyle = '#1B7A4A';
+          ctx.beginPath();
+          ctx.moveTo(cx1, arrowTipY);
+          ctx.lineTo(cx1 - 9, arrowTipY - 14);
+          ctx.lineTo(cx1 + 9, arrowTipY - 14);
+          ctx.closePath();
+          ctx.fill();
+
+          // Rounded green badge centered along vertical arrow
+          const pillW = 134;
+          const pillH = 44;
+          const pillY = (yHigh + arrowTipY - 10) / 2 - pillH / 2;
+          const pillX = cx1 - pillW / 2;
+          const pillPath = new Path2D();
+          pillPath.roundRect(pillX, pillY, pillW, pillH, 22);
+          ctx.fillStyle = '#EEF7F2';
+          ctx.fill(pillPath);
+          ctx.strokeStyle = '#1B7A4A';
+          ctx.lineWidth = 2.4;
+          ctx.stroke(pillPath);
+
+          ctx.direction = 'ltr';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '800 28px Anjoman, Tahoma, sans-serif';
+          ctx.fillStyle = '#1B7A4A';
+          ctx.fillText('−۴۷.۵٪', cx1, pillY + pillH / 2 + 1);
+
+          ctx.restore();
+        }
 
         ctx.restore();
         this.rafIds.push(requestAnimationFrame(draw));

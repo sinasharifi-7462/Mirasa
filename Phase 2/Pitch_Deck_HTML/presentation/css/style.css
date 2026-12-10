@@ -366,6 +366,7 @@ body.cursor-hidden * {
 #solution-cutaway-canvas,
 #frf-tuner-canvas,
 #market-sizing-canvas,
+#cogs-localization-canvas,
 #cover-wave-canvas {
   width: 100%;
   height: 100%;
@@ -824,6 +825,35 @@ input[type="range"].mirasa-range {
 .m-cell.m-mirasa.is-alert {
   color: var(--accent-amber);
   font-weight: 700;
+}
+
+/* ==========================================================================
+   6E. SLIDE 08: REVENUE MODEL & COGS LOCALIZATION (100% Pure Persian)
+   ========================================================================== */
+.cogs-panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.cogs-canvas-wrap {
+  width: 100%;
+  height: 590px;
+  position: relative;
+}
+
+.cogs-margin-bar {
+  padding: 18px 26px;
+  background-color: #EEF7F2;
+  border-right: 5px solid var(--accent-green);
+  font-size: var(--fs-min);
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-align: right;
+  direction: rtl;
 }
 
 /* ==========================================================================
