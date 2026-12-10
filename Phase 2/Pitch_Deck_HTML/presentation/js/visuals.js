@@ -94,6 +94,8 @@
       this.problemStep = 0;
       this.problemLowerAlpha = 0;
       this.solutionStep = 0;
+      this.marketStep = 0;
+      this.marketProgress = [0, 0, 0];
     }
 
     onStep(slideId, stepNum, instant = false) {
@@ -104,6 +106,15 @@
         }
       } else if (slideId === 'SLIDE-04') {
         this.solutionStep = stepNum;
+      } else if (slideId === 'SLIDE-06') {
+        this.marketStep = stepNum;
+        if (instant) {
+          this.marketProgress = [
+            stepNum >= 1 ? 1 : 0,
+            stepNum >= 2 ? 1 : 0,
+            stepNum >= 3 ? 1 : 0
+          ];
+        }
       }
     }
 
@@ -129,6 +140,8 @@
       } else if (slideId === 'SLIDE-04') {
         this.startSolutionCutaway();
         this.mountFrfTuner();
+      } else if (slideId === 'SLIDE-06') {
+        this.startMarketChart();
       }
     }
 
@@ -1268,6 +1281,229 @@
       ctx.restore();
 
       ctx.restore();
+    }
+
+    /* --------------------------------------------------------------------
+     * SLIDE 06: 100% Pure Persian Step-Animated Grouped Bar Chart
+     * -------------------------------------------------------------------- */
+    startMarketChart() {
+      const canvas = document.getElementById('market-sizing-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const groups = [
+        { label: 'بازار کل', direct: 110.4, directTxt: '۱۱۰.۴', list: 476.0, listTxt: '۴۷۶' },
+        { label: 'بازار در دسترس', direct: 55.2, directTxt: '۵۵.۲', list: 238.0, listTxt: '۲۳۸' },
+        { label: 'سهم سه‌ساله', direct: 11.0, directTxt: '۱۱', list: 51.0, listTxt: '۵۱' }
+      ];
+
+      const topRoundedRect = (x, y, width, height, r) => {
+        const path = new Path2D();
+        if (height <= 0.5) return path;
+        const rad = Math.min(r, width * 0.5, height);
+        path.moveTo(x, y + height);
+        path.lineTo(x, y + rad);
+        path.quadraticCurveTo(x, y, x + rad, y);
+        path.lineTo(x + width - rad, y);
+        path.quadraticCurveTo(x + width, y, x + width, y + rad);
+        path.lineTo(x + width, y + height);
+        path.closePath();
+        return path;
+      };
+
+      const draw = () => {
+        if (this.activeSlideId !== 'SLIDE-06') return;
+
+        for (let i = 0; i < groups.length; i += 1) {
+          const target = this.marketStep >= i + 1 ? 1 : 0;
+          const diff = target - this.marketProgress[i];
+          if (Math.abs(diff) < 0.004) {
+            this.marketProgress[i] = target;
+          } else {
+            this.marketProgress[i] += diff * 0.14;
+          }
+        }
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = canvas.clientWidth || 946;
+        const h = canvas.clientHeight || 680;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+
+        const pad = { top: 96, right: 32, bottom: 88, left: 96 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+        const yMax = 540;
+        const yOf = (val) => pad.top + plotH - (val / yMax) * plotH;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.direction = 'ltr';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+
+        // Horizontal reference gridlines & Persian Y-axis ticks
+        const yTicks = [0, 100, 200, 300, 400, 500];
+        ctx.font = '600 26px Anjoman, Tahoma, sans-serif';
+        ctx.textBaseline = 'middle';
+        yTicks.forEach((yv) => {
+          const yy = yOf(yv);
+          if (yv > 0) {
+            ctx.strokeStyle = '#E6ECF0';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(pad.left, yy);
+            ctx.lineTo(pad.left + plotW, yy);
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#43545F';
+          ctx.textAlign = 'right';
+          ctx.fillText(this.toFaDigits(String(yv)), pad.left - 16, yy);
+        });
+
+        // Baseline & left axis
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, pad.top);
+        ctx.lineTo(pad.left, pad.top + plotH);
+        ctx.lineTo(pad.left + plotW, pad.top + plotH);
+        ctx.stroke();
+
+        // Y-axis unit label (top-left)
+        ctx.save();
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 26px Anjoman, Tahoma, sans-serif';
+        ctx.fillStyle = '#43545F';
+        ctx.fillText('میلیارد تومان', pad.left - 44, 42);
+        ctx.restore();
+
+        // Top-right 2-series horizontal legend
+        const legY = 42;
+        const swW = 28;
+        const swH = 22;
+        const rightEdge = pad.left + plotW - 8;
+
+        ctx.save();
+        ctx.fillStyle = '#005A9C';
+        ctx.fillRect(rightEdge - swW, legY - swH / 2, swW, swH);
+
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 26px Anjoman, Tahoma, sans-serif';
+        ctx.fillStyle = '#1C262D';
+        const lblDirect = 'کف فروش مستقیم';
+        const lblDirectX = rightEdge - swW - 12;
+        ctx.fillText(lblDirect, lblDirectX, legY);
+
+        const lblDirectW = ctx.measureText(lblDirect).width;
+        const sw2Right = lblDirectX - lblDirectW - 36;
+        const sw2Left = sw2Right - swW;
+        const sw2Top = legY - swH / 2;
+
+        ctx.save();
+        const swPath = new Path2D();
+        swPath.rect(sw2Left, sw2Top, swW, swH);
+        ctx.fillStyle = '#FDF2EB';
+        ctx.fill(swPath);
+        ctx.clip(swPath);
+        ctx.strokeStyle = '#D55E00';
+        ctx.lineWidth = 2.2;
+        for (let hx = sw2Left - swH; hx <= sw2Right + swH; hx += 8) {
+          ctx.beginPath();
+          ctx.moveTo(hx, sw2Top + swH);
+          ctx.lineTo(hx + swH, sw2Top);
+          ctx.stroke();
+        }
+        ctx.restore();
+        ctx.strokeStyle = '#D55E00';
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(sw2Left, sw2Top, swW, swH);
+
+        ctx.fillStyle = '#1C262D';
+        ctx.fillText('سقف نرخ لیست', sw2Left - 12, legY);
+        ctx.restore();
+
+        // Grouped Bars (RTL Funnel: right = بازار کل, middle = بازار در دسترس, left = سهم سه‌ساله)
+        const baseY = pad.top + plotH;
+        const barW = 68;
+        const barGap = 16;
+
+        groups.forEach((g, idx) => {
+          const cx = pad.left + plotW * ((5 - idx * 2) / 6);
+          const p = Math.max(0, Math.min(1, this.marketProgress[idx]));
+          const ease = 1 - Math.pow(1 - p, 3);
+
+          // X-axis group label (always visible cleanly once chart is shown)
+          ctx.save();
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.font = '700 29px Anjoman, Tahoma, sans-serif';
+          ctx.fillStyle = this.marketStep >= idx + 1 ? '#1C262D' : '#9AA9B3';
+          ctx.fillText(g.label, cx, baseY + 22);
+          ctx.restore();
+
+          if (ease <= 0.005) return;
+
+          const directVal = g.direct * ease;
+          const listVal = g.list * ease;
+          const xDirect = cx + barGap / 2;
+          const xList = cx - barGap / 2 - barW;
+          const yDirect = yOf(directVal);
+          const yList = yOf(listVal);
+          const hDirect = baseY - yDirect;
+          const hList = baseY - yList;
+
+          // Direct B2B Bar (Solid #005A9C)
+          const directPath = topRoundedRect(xDirect, yDirect, barW, hDirect, 6);
+          ctx.fillStyle = '#005A9C';
+          ctx.fill(directPath);
+
+          // Channel List Ceiling Bar (Hatched #D55E00)
+          const listPath = topRoundedRect(xList, yList, barW, hList, 6);
+          ctx.save();
+          ctx.fillStyle = '#FDF2EB';
+          ctx.fill(listPath);
+          ctx.clip(listPath);
+          ctx.strokeStyle = 'rgba(213, 94, 0, 0.55)';
+          ctx.lineWidth = 2.4;
+          for (let hy = baseY + barW; hy >= yList - barW; hy -= 14) {
+            ctx.beginPath();
+            ctx.moveTo(xList - 4, hy);
+            ctx.lineTo(xList + barW + 4, hy - barW);
+            ctx.stroke();
+          }
+          ctx.restore();
+          ctx.strokeStyle = '#D55E00';
+          ctx.lineWidth = 2.6;
+          ctx.stroke(listPath);
+
+          // Value labels cleanly above each bar
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, ease * 1.15);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
+
+          ctx.fillStyle = '#005A9C';
+          ctx.fillText(g.directTxt, xDirect + barW / 2, yDirect - 10);
+
+          ctx.fillStyle = '#D55E00';
+          ctx.fillText(g.listTxt, xList + barW / 2, yList - 10);
+          ctx.restore();
+        });
+
+        ctx.restore();
+        this.rafIds.push(requestAnimationFrame(draw));
+      };
+
+      this.rafIds.push(requestAnimationFrame(draw));
     }
   }
 

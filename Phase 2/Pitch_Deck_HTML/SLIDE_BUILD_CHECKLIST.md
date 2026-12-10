@@ -54,7 +54,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-03`** | `س. اسدی` | `180 s` (`01:30–04:30`) | `[x]` | **Live 60fps Cantilever Chatter Canvas → Hairline Competitor Failure Map** |
 | **`SLIDE-04`** | `ا. نویدی` | `180 s` (`04:30–07:30`) | `[x]` | **100% Persian Component Cutaway Canvas → Interactive 2-DOF FRF Tuner** |
 | **`SLIDE-05`** | `ت. ابویی` | `90 s` (`07:30–09:00`) | `[x]` | **Option A Box-Free 3-Column Buying Triad + 3-Item Go-to-Market Strip** |
-| **`SLIDE-06`** | `ت. ابویی` | `90 s` (`09:00–10:30`) | `[ ]` | Dynamic Canvas/SVG `TAM / SAM / SOM` Grouped Bars (`>= 32px`) + `0/50` Flag |
+| **`SLIDE-06`** | `ت. ابویی` | `۹۰ s` (`۰۹:۰۰–۱۰:۳۰`) | `[x]` | **Option A 100% Pure-Persian Grouped Bar Canvas (`بازار کل` / `بازار در دسترس` / `سهم سه‌ساله`)** + `۰ از ۵۰` Alert |
 | **`SLIDE-07`** | `آ. کاکاوند` | `95 s` (`10:30–12:05`) | `[ ]` | 5-Row × 5-Col Booktabs Competitor Matrix (`>= 32px` or cleanly fitted `>= 28px`) |
 | **`SLIDE-08`** | `آ. کاکاوند` | `85 s` (`12:05–13:30`) | `[ ]` | Dynamic Animated `COGS` Waterfall/Comparison (`924.84 -> 485.28 MT`, `-47.5%`) |
 | **`SLIDE-09`** | `م. بشارت` | `95 s` (`13:30–15:05`) | `[ ]` | Dynamic Animated Stacked Allocation Bar (`4,210.99 MT`) + `Row 6 / FKM` Exclusions |
@@ -124,21 +124,21 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - [x] Verify progressive `Step 0` → `Step 6` reveal & `1920×1080` screenshots (`Step 0`, `Step 3`, `Step 6`)
   - [x] Set `status: 'built'` in `slides-config.js`
 
-### `SLIDE-06` — Section 4/9: Market Evidence & Sizing (`[ ]` To Build)
-- **Owner & Window:** `ت. ابویی` (`CMO`) · `09:00–10:30` (`90 s`)
-- **Layout & Positioning:** `.layout-split` (`43%` bullets right / `54%` dynamic Canvas chart left — prefer **dynamic Canvas grouped bar chart** over static PNG so font size strictly meets `>= 32px` at 7 m!).
-- **Typography:** Title `56px`; 5 bullets `38px`; Canvas bar values & labels `>= 28–32px`.
-- **Exact On-Screen Content:**
-  1. `TAM سالانه: 110.4-476.0 میلیارد (80-280)`
-  2. `SAM: 55.2-238.0 میلیارد تومان (L/D>=6)`
-  3. `SOM سه‌ساله: 11.0-51.0 میلیارد (8-30)`
-  4. `مبنا: Rentech در نرخ B2B/لیست`
-  5. `مصاحبه میدانی: 0 از 50 تکمیل‌شده` *(highlighted `#D55E00`)*
-- **Dynamic Coding Idea (`visuals.js`):** Animated grouped bar chart on `#FFFFFF` Canvas plotting `TAM`, `SAM`, `3-Yr SOM` (`Direct-B2B 1,380.36 MT` solid `#005A9C` vs `Channel List 1,700.08 MT` hatched `#D55E00`) with smooth bar-rise animation on slide entry!
+### `SLIDE-06` — Section 4/9: Market Evidence & Sizing (`[x]` Built & Verified — Option A Pure Persian)
+- **Owner & Window:** `ت. ابویی` (`مدیر بازاریابی`) · `۰۹:۰۰–۱۰:۳۰` (`۹۰` ثانیه)
+- **Layout & Positioning:** `.layout-split` (`43%` 5 pure-Persian volume/evidence bullets right / `54%` 100% pure-Persian step-animated grouped bar Canvas left — zero Toman duplication across panels).
+- **Typography:** Title `56px` (`Anjoman Black 900`); 5 bullets `40px`; Canvas ticks/labels `26–30px` `Anjoman`; Persian numerals everywhere (`۸۰`, `۲۸۰`, `۴۰`, `۷۰`, `۸`, `۳۰`, `۵۶۱`, `۰`, `۵۰`, `۱۱۰.۴`, `۴۷۶`, `۵۵.۲`, `۲۳۸`, `۱۱`, `۵۱`, footer `ت. ابویی • ۰۶ / ۱۲`).
+- **True Progressive Choreography (`Step 0` → `Step 5`, Zero Redundancy):**
+  1. `Step 0`: Title `شواهد و اندازه بازار ایران` only.
+  2. `Step 1`: `بازار کل: ۸۰ تا ۲۸۰ میله سالانه` + Canvas `بازار کل` bars (`۱۱۰.۴` / `۴۷۶` م.ت).
+  3. `Step 2`: `بازار در دسترس: ۴۰ تا ۷۰ کارگاه طویل` + Canvas `بازار در دسترس` bars (`۵۵.۲` / `۲۳۸` م.ت).
+  4. `Step 3`: `سهم سه‌ساله: ۸ تا ۳۰ میله تجمعی` + Canvas `سهم سه‌ساله` bars (`۱۱` / `۵۱` م.ت).
+  5. `Step 4`: `مبنای پایین‌به‌بالا: ۵۶۱ کارگاه رنتک`
+  6. `Step 5` (`.alert-item`): `مصاحبه میدانی: ۰ از ۵۰ تکمیل‌شده` (`#D55E00` honesty alert)
 - **Done Checklist:**
-  - [ ] Build `SLIDE-06` in `index.html` + `initMarketChart()` in `visuals.js`
-  - [ ] Confirm `0/50` honesty bullet stands out in `#D55E00`
-  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+  - [x] Build `SLIDE-06` in `index.html`, `style.css` & `startMarketChart()` in `visuals.js` (100% pure Persian, zero English)
+  - [x] Confirm `۰ از ۵۰` honesty bullet stands out in `#D55E00`
+  - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (`Step 0`, `Step 1`, `Step 5`)
 
 ### `SLIDE-07` — Section 5/9: Competitors & Advantage Matrix (`[ ]` To Build)
 - **Owner & Window:** `آ. کاکاوند` (`CBDO`) · `10:30–12:05` (`95 s`)

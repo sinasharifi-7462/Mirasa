@@ -129,17 +129,17 @@ window.MIRASA_SLIDES = [
     role: 'CMO',
     timeBudget: 90,
     window: '09:00–10:30',
-    status: 'placeholder',
-    archetype: '.layout-split',
-    asset: 'Phase 2/Pitch_Deck_Prep/charts/chart_market_tam_sam_som.png',
+    status: 'built',
+    archetype: '.layout-split + Step-Animated Grouped Bar Canvas',
+    asset: '100% Persian Grouped Bar Canvas (بازار کل / بازار در دسترس / سهم سه‌ساله)',
     hideLogos: false,
     hideFooter: false,
     plannedBullets: [
-      'TAM سالانه: 110.4-476.0 میلیارد (80-280)',
-      'SAM: 55.2-238.0 میلیارد تومان (L/D>=6)',
-      'SOM سه‌ساله: 11.0-51.0 میلیارد (8-30)',
-      'مبنا: Rentech در نرخ B2B/لیست',
-      'مصاحبه میدانی: 0 از 50 تکمیل‌شده'
+      'بازار کل: ۸۰ تا ۲۸۰ میله سالانه',
+      'بازار در دسترس: ۴۰ تا ۷۰ کارگاه طویل',
+      'سهم سه‌ساله: ۸ تا ۳۰ میله تجمعی',
+      'مبنای پایین‌به‌بالا: ۵۶۱ کارگاه رنتک',
+      'مصاحبه میدانی: ۰ از ۵۰ تکمیل‌شده'
     ],
     notes:
       'Beat 1 (9:00-9:55): Bottom-up from Rentech (561 firms): TAM 110.4-476.0B, SAM 55.2-238.0B, 3-yr SOM 11.0-51.0B (8-30 bars; 24 Base / 8 Cons).\n' +

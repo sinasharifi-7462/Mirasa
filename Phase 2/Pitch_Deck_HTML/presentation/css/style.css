@@ -356,7 +356,8 @@ body.cursor-hidden * {
   margin: 0 14px;
 }
 
-.cutaway-canvas-wrap {
+.cutaway-canvas-wrap,
+.market-canvas-wrap {
   width: 100%;
   height: 680px;
   position: relative;
@@ -364,6 +365,7 @@ body.cursor-hidden * {
 
 #solution-cutaway-canvas,
 #frf-tuner-canvas,
+#market-sizing-canvas,
 #cover-wave-canvas {
   width: 100%;
   height: 100%;
