@@ -58,7 +58,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-06`** | `ت. ابویی` | `۹۰ s` (`۰۹:۰۰–۱۰:۳۰`) | `[x]` | **Option A 100% Pure-Persian Grouped Bar Canvas (`بازار کل` / `بازار در دسترس` / `سهم سه‌ساله`)** + `۰ از ۵۰` Alert |
 | **`SLIDE-07`** | `آ. کاکاوند` | `۹۵ s` (`۱۰:۳۰–۱۲:۰۵`) | `[x]` | **Option A 5×5 Pure-Persian Booktabs Matrix (`>= 32px`)** + `تست کارگاهی نشده` Alert |
 | **`SLIDE-08`** | `آ. کاکاوند` | `۸۵ s` (`۱۲:۰۵–۱۳:۳۰`) | `[x]` | **Option A 100% Pure-Persian COGS Canvas (`۹۲۵` → `۴۸۵` م.ت، `-۴۷.۵٪`)** + جهش حاشیه سود (`۳۰٪ ← ۶۱.۸٪`) |
-| **`SLIDE-09`** | `م. بشارت` | `95 s` (`13:30–15:05`) | `[ ]` | Dynamic Animated Stacked Allocation Bar (`4,210.99 MT`) + `Row 6 / FKM` Exclusions |
+| **`SLIDE-09`** | `م. بشارت` | `۹۵ s` (`۱۳:۳۰–۱۵:۰۵`) | `[x]` | **Option A 100% Pure-Persian Stacked Allocation Bar (`۴.۲۱ میلیارد تومان`)** + فازهای پرداخت + خطوط قرمز بودجه |
 | **`SLIDE-10`** | `م. بشارت` | `85 s` (`15:05–16:30`) | `[ ]` | Horizontal 4-Phase Gate Track (`Gate 1 M3: 909.59 MT` -> `Ph3`) + Cash Trough Callout |
 | **`SLIDE-11`** | `س. شریفی` | `60 s` (`16:30–17:30`) | `[ ]` | 6-Row Booktabs Founding Team Accountability Matrix (w/ Student IDs) |
 | **`SLIDE-12`** | `س. شریفی` | `30 s` (`17:30–18:00`) | `[x]` | Closing + `mirasa-mark.svg` + `UT/ENG` strip + Smooth Footer Fadeout |
@@ -174,22 +174,22 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - [x] Verify `−۴۷.۵٪` callout, `۶۱.۸٪` margin strip & zero collision across `Step 0`, `Step 1`, `Step 6` at `1920×1080`
   - [x] Set `status: 'built'` in `slides-config.js` & push to `feat/pitch-deck-html`
 
-### `SLIDE-09` — Section 7/9: Capital Need & Use of Funds (`[ ]` To Build)
-- **Owner & Window:** `م. بشارت` (`COO`) · `13:30–15:05` (`95 s`)
-- **Layout & Positioning:** `.layout-split` (`43%` bullets right / `54%` dynamic proportional allocation visual + Phase 1 vs Phase 2 gate cards left).
-- **Typography:** Title `56px`; Hero ask number `64px` (`4,210.99 MT`); 6 bullets `38px`; Bar/card labels `>= 32px`.
-- **Exact On-Screen Content:**
-  1. `بودجه قفل‌شده 20%: 4,210.99 MT`
-  2. `مستقیم 3,509.36 + ذخیره 701.63 MT`
-  3. `مواد و واردات: 3,006.75 MT`
-  4. `ساخت، تیم و تست: 420.35 MT`
-  5. `بازاریابی ۹ماهه: 0.00 MT (41.63 Ph3)`
-  6. `قالب FKM: خارج از بودجه پایه`
-- **Dynamic Coding Idea (`visuals.js`):** Interactive or animated horizontal stacked bar (`3,006.75` Materials `#005A9C` | `420.35` Mfg/Team/Test `#468BB9` | `82.26` R&D/OHD `#8FA3B0` | `701.63` Reserve `#D55E00`) + side-by-side `Ph1: 909.59 MT` vs `Ph2: 3,301.41 MT` + `UT Lab In-Kind: 5,676.32 MT` callout.
+### `SLIDE-09` — Section 7/9: Capital Need & Use of Funds (`[x]` Built & Verified — Option A Pure Persian)
+- **Owner & Window:** `م. بشارت` (`مدیر عملیات`) · `۱۳:۳۰–۱۵:۰۵` (`۹۵` ثانیه)
+- **Layout & Positioning:** `.layout-split` (`43%` 5 pure-Persian bullets right / `54%` `.budget-panel` w/ Hero `۴.۲۱ میلیارد تومان`, animated stacked allocation bar Canvas, 2×2 legend, and Phase 1 / Phase 2 tranches left — zero cross-panel redundancy).
+- **Typography:** Title `56px` (`Anjoman Black 900`); Hero ask `56px`; Tranche values `36px`; Bullets `40px`; Legend/Labels `32px`; explicit `میلیارد تومان` / `میلیون تومان` units; Persian numerals everywhere (`۴.۲۱`, `۳.۵۱`, `۵.۶۸`, `۹۹`, `۴۲`, `۷۰۲`, `۴۲۰`, `۸۲`, `۹۱۰`, `۳.۳۰`, `۷۱٪`, `۱۷٪`, `۱۰٪`, footer `م. بشارت • ۰۹ / ۱۲`).
+- **True Progressive Choreography (`Step 0` → `Step 6`, Zero Redundancy):**
+  1. `Step 0`: Title `نیاز سرمایه و محل مصرف` only.
+  2. `Step 1`: `هزینه مستقیم نقدی: ۳.۵۱ میلیارد تومان` + Hero `۴.۲۱ میلیارد تومان` + animated allocation bar + 2×2 legend.
+  3. `Step 2`: `اهرم آزمایشگاه دانشگاه: ۵.۶۸ میلیارد تومان` (`#1B7A4A`).
+  4. `Step 3`: `مشارکت غیرنقدی تیم: ۹۹ میلیون تومان`.
+  5. `Step 4`: `بازاریابی ۹ماهه: صفر (۴۲ میلیون در فاز ۳)` (`#D55E00`).
+  6. `Step 5`: `قالب آب‌بند لاستیکی: خارج از بودجه پایه` (`#D55E00`).
+  7. `Step 6`: Phase 1 (`۹۱۰ میلیون تومان`) vs Phase 2 (`۳.۳۰ میلیارد تومان`) tranche callout strip.
 - **Done Checklist:**
-  - [ ] Build `SLIDE-09` in `index.html` + animated allocation bar
-  - [ ] Confirm `Row 6 = 0.00 MT` and `FKM mold excluded` are unmistakable
-  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+  - [x] Build `SLIDE-09` in `index.html`, `style.css` & `startBudgetChart()` in `visuals.js` (100% pure Persian, explicit units)
+  - [x] Confirm `بازاریابی ۹ماهه: صفر` and `قالب آب‌بند لاستیکی: خارج از بودجه پایه` stand out cleanly
+  - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (`Step 0`, `Step 1`, `Step 6`)
 
 ### `SLIDE-10` — Section 8/9: Roadmap & Control Gates (`[ ]` To Build)
 - **Owner & Window:** `م. بشارت` (`COO`) · `15:05–16:30` (`85 s`)

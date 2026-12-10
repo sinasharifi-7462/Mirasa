@@ -206,18 +206,17 @@ window.MIRASA_SLIDES = [
     role: 'COO',
     timeBudget: 95,
     window: '13:30–15:05',
-    status: 'placeholder',
-    archetype: '.layout-split (Allocation Bar)',
-    asset: 'Dynamic Stacked Allocation Bar (4,210.99 MT = Ph1 909.59 + Ph2 3,301.41)',
+    status: 'built',
+    archetype: '.layout-split + Animated Allocation Bar & Phase Tranches',
+    asset: '100% Pure-Persian Allocation Bar (۴.۲۱ میلیارد تومان = ۹۱۰ میلیون فاز ۱ + ۳.۳۰ میلیارد فاز ۲)',
     hideLogos: false,
     hideFooter: false,
     plannedBullets: [
-      'بودجه قفل‌شده 20%: 4,210.99 MT',
-      'مستقیم 3,509.36 + ذخیره 701.63 MT',
-      'مواد و واردات: 3,006.75 MT',
-      'ساخت، تیم و تست: 420.35 MT',
-      'بازاریابی ۹ماهه: 0.00 MT (41.63 Ph3)',
-      'قالب FKM: خارج از بودجه پایه'
+      'هزینه مستقیم نقدی: ۳.۵۱ میلیارد تومان',
+      'اهرم آزمایشگاه دانشگاه: ۵.۶۸ میلیارد تومان',
+      'مشارکت غیرنقدی تیم: ۹۹ میلیون تومان',
+      'بازاریابی ۹ماهه: صفر (۴۲ میلیون در فاز ۳)',
+      'قالب آب‌بند لاستیکی: خارج از بودجه پایه'
     ],
     notes:
       'Beat 1 (13:30-14:25): Locked 9-month ask = 4,210.99 MT ($14,050.69) with 20% COO reserve (3,509.36 direct + 701.63 reserve); UT lab saves 5,676.32 MT Capex + 98.74 MT in-kind.\n' +

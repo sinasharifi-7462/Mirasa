@@ -98,6 +98,8 @@
       this.marketProgress = [0, 0, 0];
       this.cogsStep = 0;
       this.cogsProgress = [0, 0];
+      this.budgetStep = 0;
+      this.budgetProgress = 0;
     }
 
     onStep(slideId, stepNum, instant = false) {
@@ -124,6 +126,11 @@
             stepNum >= 1 ? 1 : 0,
             stepNum >= 6 ? 1 : 0
           ];
+        }
+      } else if (slideId === 'SLIDE-09') {
+        this.budgetStep = stepNum;
+        if (instant) {
+          this.budgetProgress = stepNum >= 1 ? 1 : 0;
         }
       }
     }
@@ -154,6 +161,8 @@
         this.startMarketChart();
       } else if (slideId === 'SLIDE-08') {
         this.startCogsChart();
+      } else if (slideId === 'SLIDE-09') {
+        this.startBudgetChart();
       }
     }
 
@@ -1784,6 +1793,101 @@
           ctx.font = '800 28px Anjoman, Tahoma, sans-serif';
           ctx.fillStyle = '#1B7A4A';
           ctx.fillText('−۴۷.۵٪', cx1, pillY + pillH / 2 + 1);
+
+          ctx.restore();
+        }
+
+        ctx.restore();
+        this.rafIds.push(requestAnimationFrame(draw));
+      };
+
+      this.rafIds.push(requestAnimationFrame(draw));
+    }
+
+    /* --------------------------------------------------------------------
+     * SLIDE 09: 100% Pure Persian 9-Month Capital Allocation Bar
+     * -------------------------------------------------------------------- */
+    startBudgetChart() {
+      const canvas = document.getElementById('budget-alloc-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const slices = [
+        { share: 3006.75 / 4210.99, color: '#005A9C', pctTxt: '۷۱٪' },
+        { share: 701.63 / 4210.99, color: '#D55E00', pctTxt: '۱۷٪' },
+        { share: 420.35 / 4210.99, color: '#468BB9', pctTxt: '۱۰٪' },
+        { share: 82.26 / 4210.99, color: '#8FA3B0', pctTxt: '' }
+      ];
+
+      const draw = () => {
+        if (this.activeSlideId !== 'SLIDE-09') return;
+
+        const target = this.budgetStep >= 1 ? 1 : 0;
+        const diff = target - this.budgetProgress;
+        if (Math.abs(diff) < 0.004) {
+          this.budgetProgress = target;
+        } else {
+          this.budgetProgress += diff * 0.14;
+        }
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = canvas.clientWidth || 946;
+        const h = canvas.clientHeight || 78;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.direction = 'ltr';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+
+        const barH = 64;
+        const barY = (h - barH) * 0.5;
+        const trackPath = new Path2D();
+        trackPath.roundRect(0, barY, w, barH, 10);
+
+        ctx.fillStyle = '#F1F5F8';
+        ctx.fill(trackPath);
+
+        const ease = 1 - Math.pow(1 - Math.max(0, Math.min(1, this.budgetProgress)), 3);
+        if (ease > 0.005) {
+          ctx.save();
+          ctx.clip(trackPath);
+
+          const sweepPath = new Path2D();
+          sweepPath.rect(w * (1 - ease), barY, w * ease, barH);
+          ctx.clip(sweepPath);
+
+          let cursorR = w;
+          slices.forEach((s, idx) => {
+            const sliceW = s.share * w;
+            const xL = idx === slices.length - 1 ? 0 : cursorR - sliceW;
+            const drawW = idx === slices.length - 1 ? cursorR : sliceW;
+
+            ctx.fillStyle = s.color;
+            ctx.fillRect(xL, barY, drawW, barH);
+
+            if (idx > 0) {
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(cursorR - 1.5, barY, 3, barH);
+            }
+
+            if (s.pctTxt && drawW >= 68) {
+              ctx.save();
+              ctx.globalAlpha = Math.min(1, ease * 1.25);
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.font = '800 28px Anjoman, Tahoma, sans-serif';
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillText(s.pctTxt, xL + drawW * 0.5, barY + barH * 0.5 + 1);
+              ctx.restore();
+            }
+
+            cursorR -= sliceW;
+          });
 
           ctx.restore();
         }
