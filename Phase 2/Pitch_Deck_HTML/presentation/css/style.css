@@ -1390,7 +1390,7 @@ input[type="range"].mirasa-range {
   display: flex;
   align-items: center;
   gap: 16px;
-  opacity: 0.86;
+  opacity: 1;
   user-select: none;
   pointer-events: none;
   background: transparent;
@@ -1403,8 +1403,16 @@ input[type="range"].mirasa-range {
   height: 40px;
   width: auto;
   object-fit: contain;
-  filter: contrast(1.06);
   image-rendering: -webkit-optimize-contrast;
+}
+
+.deck-logos-minimal img.footer-logo-inst {
+  filter: url(#footer-ink-blue);
+}
+
+.deck-logos-minimal img.footer-logo-mark {
+  filter: grayscale(1) contrast(1.18) brightness(1.04);
+  opacity: 0.66;
 }
 
 .deck-logos-minimal.is-hidden,

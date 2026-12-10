@@ -609,13 +609,26 @@
 
       <!-- All 12 slides (SLIDE-01..12) are statically built and verified -->
 
+      <!-- SVG Filter to recolor institutional footer PNGs cleanly into slate ink -->
+      <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+        <defs>
+          <filter id="footer-ink-blue" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="
+              0.587 0 0 0 0.413
+              0.562 0 0 0 0.438
+              0.544 0 0 0 0.456
+              0     0 0 1 0" />
+          </filter>
+        </defs>
+      </svg>
+
       <!-- ================================================================== -->
       <!-- SHARP CORNER LOGOS & PERSIAN MINIMAL FOOTER (No Bottom Source)     -->
       <!-- ================================================================== -->
       <div id="deck-logos" class="deck-logos-minimal is-hidden" aria-hidden="true">
-        <img src="./assets/images/logo_eng_blue.png" alt="Faculty of Engineering">
-        <img src="./assets/images/logo_ut_blue.png" alt="University of Tehran">
-        <img src="./assets/images/mirasa-mark.svg" alt="Mirasa">
+        <img src="./assets/images/logo_eng_blue.png" alt="Faculty of Engineering" class="footer-logo-inst">
+        <img src="./assets/images/logo_ut_blue.png" alt="University of Tehran" class="footer-logo-inst">
+        <img src="./assets/images/mirasa-mark.svg" alt="Mirasa" class="footer-logo-mark">
       </div>
 
       <div id="deck-status" class="deck-status-minimal">
