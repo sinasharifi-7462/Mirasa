@@ -19,7 +19,7 @@ Only the directories and governance documents listed below are permitted at repo
 | `Phase 4/` | Future hardware prototyping, modal testing & pilot logs | Tracked in Git |
 | `Shared Assets/` | Project-wide brand logo (`mirasa-logo.svg`) and official UT emblem (`ut_logo.png`) | Tracked in Git |
 | `.agents/` | Local agent workflow skills (`github-sync`, etc.) | Tracked in Git; excluded from `.rar` |
-| Root governance `.md` files | `README.md`, `AGENTS.md`, `DIRECTORY_PROTOCOL.md`, `Mirasa_Guidelines.md`, `STARTUP_STATUS_AND_ROADMAP_REPORT.md`, `CHECKLIST_MIRASA_FIX_AND_COMPLETION.md` | Tracked in Git; **excluded from `.rar` submissions** |
+| Root governance `.md` files | `README.md`, `AGENTS.md`, `DIRECTORY_PROTOCOL.md`, `Mirasa_Guidelines.md`, `USER_INSTRUCTIONS_AND_PREFERENCES.md`, `STARTUP_STATUS_AND_ROADMAP_REPORT.md`, `CHECKLIST_MIRASA_FIX_AND_COMPLETION.md` | Tracked in Git; **excluded from `.rar` submissions** |
 
 > **Hard Rule 1 (No Split Phase Folders at Root):** Never create `Startup_Sharifi_Ph1/`, `Startup_Sharifi_Ph2/`, `Startup_Sharifi_Ph3/`, or any phase deliverable/submission folder at repository root. All files belonging to Phase $N$ must reside inside `Phase N/`.
 
@@ -74,7 +74,7 @@ Do not copy binary assets, engineering models, or reference documents across pha
    - Verify archive opens cleanly and matches expected contents.
    - **Immediately delete `_rar_staging/`** once compressed.
 4. **Mandatory Exclusions from Every Submission `.rar`:**
-   - Root governance/internal docs (`AGENTS.md`, `DIRECTORY_PROTOCOL.md`, `STARTUP_STATUS_AND_ROADMAP_REPORT.md`, `CHECKLIST_MIRASA_FIX_AND_COMPLETION.md`)
+   - Root governance/internal docs (`AGENTS.md`, `DIRECTORY_PROTOCOL.md`, `USER_INSTRUCTIONS_AND_PREFERENCES.md`, `STARTUP_STATUS_AND_ROADMAP_REPORT.md`, `CHECKLIST_MIRASA_FIX_AND_COMPLETION.md`)
    - `.git/`, `.agents/`, `__pycache__/`, `*.pyc`
    - LaTeX build auxiliaries (`*.aux`, `*.bbl`, `*.blg`, `*.fdb_latexmk`, `*.fls`, `*.log`, `*.out`, `*.synctex.gz`)
    - Office temporary lock files (`~$*`)
