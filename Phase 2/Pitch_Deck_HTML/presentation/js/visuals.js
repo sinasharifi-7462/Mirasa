@@ -375,11 +375,11 @@
         ctx.fillText('بیرون‌زدگی ۶۴۰ میلی‌متر (نسبت ۸)', (barStart + barEnd) / 2, dimY - 12);
         ctx.restore();
 
-        // Stepped Heavy Shaft (right side — blocks steady rest)
-        const shaftX1 = barEnd + 6;
+        // Stepped Heavy Shaft (extends over bar tip so axial tip motion cuts cleanly along step)
+        const shaftX1 = barEnd - 44;
         const shaftX2 = w * 0.82;
         const shaftX3 = w - 24;
-        const cutY = cyBar - barHalfH - 18; // Cutting wall at y = 207
+        const cutY = cyBar - barHalfH - 16; // Cutting edge just above bar tip
         const shaftCy = 152;
         const step1Top = shaftCy - (cutY - shaftCy); // Symmetric around shaftCy
         const step2Half = 82;
@@ -457,71 +457,69 @@
         }
         ctx.restore();
 
-        // Undeflected neutral axis
+        // Axial (parallel-to-bar) vibration along horizontal X-axis
+        const tipDx = 16 * Math.sin((t + 0.4) * 4.8);
+        const curEnd = barEnd + tipDx;
+
+        // Equilibrium reference tick at nominal bar tip
         ctx.save();
         ctx.strokeStyle = '#9AAAB5';
-        ctx.setLineDash([7, 7]);
+        ctx.setLineDash([5, 5]);
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(barStart, cyBar);
-        ctx.lineTo(barEnd + 18, cyBar);
+        ctx.moveTo(barEnd, cyBar - barHalfH - 6);
+        ctx.lineTo(barEnd, cyBar + barHalfH + 34);
         ctx.stroke();
         ctx.restore();
 
-        // Cantilever 1st bending mode deflection: phi(u) = 0.5 * (3u^2 - u^3)
-        const tipDy = 17 * Math.sin(t * 4.8);
-        const modeShape = (u) => 0.5 * (3 * u * u - u * u * u);
-
-        const topPts = [];
-        const botPts = [];
-        const steps = 48;
-        for (let i = 0; i <= steps; i += 1) {
-          const u = i / steps;
-          const x = barStart + u * barLen;
-          const dy = tipDy * modeShape(u);
-          topPts.push([x, cyBar - barHalfH + dy]);
-          botPts.push([x, cyBar + barHalfH + dy]);
-        }
-
-        // Boring bar body
+        // Boring bar body (oscillating axially parallel to bar centerline)
         ctx.save();
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#1C262D';
         ctx.lineWidth = 3.2;
         ctx.beginPath();
-        topPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-        for (let i = botPts.length - 1; i >= 0; i -= 1) {
-          ctx.lineTo(botPts[i][0], botPts[i][1]);
-        }
-        ctx.closePath();
+        ctx.rect(barStart, cyBar - barHalfH, curEnd - barStart, barHalfH * 2);
         ctx.fill();
         ctx.stroke();
         ctx.restore();
 
-        // Carbide Cutting Insert at bar tip (Vermilion #D55E00)
-        const tipTopY = cyBar - barHalfH + tipDy;
+        // Undeflected centerline
+        ctx.save();
+        ctx.strokeStyle = '#9AAAB5';
+        ctx.setLineDash([7, 7]);
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(barStart, cyBar);
+        ctx.lineTo(curEnd - 6, cyBar);
+        ctx.stroke();
+        ctx.restore();
+
+        // Carbide Cutting Insert at bar tip (Vermilion #D55E00) moving parallel to bar axis
+        const tipTopY = cyBar - barHalfH;
         ctx.save();
         ctx.fillStyle = '#D55E00';
         ctx.beginPath();
-        ctx.moveTo(barEnd - 16, tipTopY + 2);
-        ctx.lineTo(barEnd + 12, tipTopY - 15);
-        ctx.lineTo(barEnd + 4, tipTopY + 12);
+        ctx.moveTo(curEnd - 18, tipTopY + 2);
+        ctx.lineTo(curEnd + 8, tipTopY - 15);
+        ctx.lineTo(curEnd + 2, tipTopY + 12);
         ctx.closePath();
         ctx.fill();
 
-        // Vibration amplitude double arrow at tip
-        const arrX = barEnd + 28;
+        // Horizontal double-headed vibration arrow parallel to bar axis
+        const arrY = cyBar + barHalfH + 26;
+        const arrL = barEnd - 44;
+        const arrR = barEnd + 44;
         ctx.strokeStyle = '#D55E00';
         ctx.lineWidth = 2.8;
         ctx.beginPath();
-        ctx.moveTo(arrX, cyBar - 30);
-        ctx.lineTo(arrX, cyBar + 30);
-        ctx.moveTo(arrX - 6, cyBar - 22);
-        ctx.lineTo(arrX, cyBar - 30);
-        ctx.lineTo(arrX + 6, cyBar - 22);
-        ctx.moveTo(arrX - 6, cyBar + 22);
-        ctx.lineTo(arrX, cyBar + 30);
-        ctx.lineTo(arrX + 6, cyBar + 22);
+        ctx.moveTo(arrL, arrY);
+        ctx.lineTo(arrR, arrY);
+        ctx.moveTo(arrL + 9, arrY - 6);
+        ctx.lineTo(arrL, arrY);
+        ctx.lineTo(arrL + 9, arrY + 6);
+        ctx.moveTo(arrR - 9, arrY - 6);
+        ctx.lineTo(arrR, arrY);
+        ctx.lineTo(arrR - 9, arrY + 6);
         ctx.stroke();
         ctx.restore();
         ctx.restore(); // End upperShiftY transform
@@ -805,14 +803,24 @@
         });
         ctx.restore();
 
-        // Elastomer FKM rings flanking the tungsten core (Step 2 highlight)
+        // Axial vibration of tungsten core parallel to bar axis (X-axis)
+        const coreActive = step === 1;
+        const coreXBase = cavX0 + 46;
+        const coreW = cavX1 - cavX0 - 94;
+        const coreHalf = 34;
+        const coreDx = (coreActive ? 8 : 4.5) * Math.sin((t + 0.4) * 3.4);
+        const coreX = coreXBase + coreDx;
+
+        // Elastomer FKM rings flanking the tungsten core (compress/relax axially with coreDx)
         const fkmStroke = fluidActive ? '#005A9C' : '#1C262D';
         const fkmFill = fluidActive ? '#468BB9' : '#2E3B44';
+        const leftRingW = Math.max(12, 20 + coreDx * 0.55);
+        const rightRingW = Math.max(12, 20 - coreDx * 0.55);
         const ringPositions = [
-          [cavX0 + 14, cy - 40, 20, 22],
-          [cavX0 + 14, cy + 18, 20, 22],
-          [cavX1 - 36, cy - 40, 20, 22],
-          [cavX1 - 36, cy + 18, 20, 22]
+          [cavX0 + 14, cy - 40, leftRingW, 22],
+          [cavX0 + 14, cy + 18, leftRingW, 22],
+          [cavX1 - 16 - rightRingW, cy - 40, rightRingW, 22],
+          [cavX1 - 16 - rightRingW, cy + 18, rightRingW, 22]
         ];
         ctx.save();
         ctx.fillStyle = fkmFill;
@@ -824,16 +832,11 @@
         });
         ctx.restore();
 
-        // Heavy Tungsten Core W-Ni-Fe (Step 1 highlight)
-        const coreActive = step === 1;
-        const coreX = cavX0 + 46;
-        const coreW = cavX1 - cavX0 - 94;
-        const coreHalf = 34;
-        const coreDy = step === 1 ? 3 * Math.sin(t * 3.4) : 0;
+        // Heavy Tungsten Core W-Ni-Fe (Step 1 highlight, vibrating axially parallel to bar)
         ctx.save();
         ctx.fillStyle = coreActive ? '#D98A36' : '#586873';
         ctx.beginPath();
-        ctx.rect(coreX, cy - coreHalf + coreDy, coreW, coreHalf * 2);
+        ctx.rect(coreX, cy - coreHalf, coreW, coreHalf * 2);
         ctx.fill();
 
         // Fine diamond cross-hatch inside tungsten core
@@ -843,17 +846,36 @@
         ctx.lineWidth = 1.6;
         for (let cx0 = coreX - 100; cx0 < coreX + coreW + 100; cx0 += 14) {
           ctx.beginPath();
-          ctx.moveTo(cx0, cy - coreHalf + coreDy);
-          ctx.lineTo(cx0 + 70, cy + coreHalf + coreDy);
-          ctx.moveTo(cx0 + 70, cy - coreHalf + coreDy);
-          ctx.lineTo(cx0, cy + coreHalf + coreDy);
+          ctx.moveTo(cx0, cy - coreHalf);
+          ctx.lineTo(cx0 + 70, cy + coreHalf);
+          ctx.moveTo(cx0 + 70, cy - coreHalf);
+          ctx.lineTo(cx0, cy + coreHalf);
           ctx.stroke();
         }
         ctx.restore();
 
         ctx.strokeStyle = coreActive ? '#005A9C' : '#1C262D';
         ctx.lineWidth = coreActive ? 3.5 : 2.5;
-        ctx.strokeRect(coreX, cy - coreHalf + coreDy, coreW, coreHalf * 2);
+        ctx.strokeRect(coreX, cy - coreHalf, coreW, coreHalf * 2);
+
+        // Crisp horizontal double-headed arrow centered on tungsten core when Step 1 is active
+        if (coreActive) {
+          const axMid = coreX + coreW * 0.5;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.fillRect(axMid - 36, cy - 12, 72, 24);
+          ctx.strokeStyle = '#005A9C';
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(axMid - 28, cy);
+          ctx.lineTo(axMid + 28, cy);
+          ctx.moveTo(axMid - 19, cy - 6);
+          ctx.lineTo(axMid - 28, cy);
+          ctx.lineTo(axMid - 19, cy + 6);
+          ctx.moveTo(axMid + 19, cy - 6);
+          ctx.lineTo(axMid + 28, cy);
+          ctx.lineTo(axMid + 19, cy + 6);
+          ctx.stroke();
+        }
         ctx.restore();
 
         // Axial Pushrod + Thrust Bearing + Preload Screw (Step 4 highlight)
@@ -925,7 +947,7 @@
         ctx.restore();
 
         // Component-Name-Only Persian Callouts (Progressive Step 1 -> 5, zero numbers)
-        drawLeader(198, 128, coreX + coreW * 0.45, cy - coreHalf + coreDy, 'هسته تنگستن', step === 1, step >= 1);
+        drawLeader(198, 128, coreX + coreW * 0.45, cy - coreHalf, 'هسته تنگستن', step === 1, step >= 1);
         drawLeader(224, 552, cavX0 + 24, cy + 36, 'روغن سیلیکون و آب‌بند', step === 2, step >= 2);
         drawLeader(465, 128, cavX1 - 63, cy - cavHalf + 8, 'بوش راهنما', step === 3, step >= 3);
         drawLeader(735, 552, cavX1 + 318, cy + 24, 'پیچ پیش‌بار', step === 4, step >= 4);

@@ -84,7 +84,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 - **Typography:** Title `56px` (`Anjoman Black 900`); 5 bullets `40px` (`Anjoman 500`); Layer 2 hairline rows `>= 32px`; Canvas labels `28–30px` bold `Anjoman`; Persian numerals everywhere (`۶`, `۸`, `۶۴۰`, `۲,۰۹۸`, footer `۰۳ / ۱۲`).
 - **True Progressive Choreography (`Step 0` → `Step 8`, Zero Redundancy):**
   - `Step 0` (Slide Entry): Title `مسئله: چتر در تراشکاری طویل` only — clean blank canvas.
-  - `Step 1`: Bullet 1 (`چتر در شفت‌های طویل (طول به قطر ≥ ۶)`) + Upper Canvas elevation (clamped `۶۴۰ میلی‌متر` bar vs `شفت پله‌دار`) centered smoothly.
+  - `Step 1`: Bullet 1 (`چتر در شفت‌های طویل (طول به قطر ≥ ۶)`) + Upper Canvas elevation (clamped `۶۴۰ میلی‌متر` bar vibrating axially parallel to bar axis vs `شفت پله‌دار`) centered smoothly.
   - `Step 2`: Bullet 2 (`شکست سریع اینسرت و افت صافی سطح`) + Upper elevation glides up while lower `برش پایدار` vs `چتر بازتولیدی` comparison fades in (no redundant caption).
   - `Step 3`: Bullet 3 (`کاهش اجباری عمق برش و بهره‌وری`).
   - `Step 4`: Concise bridge bullet (`نارسایی راه‌حل‌های فعلی در کارگاه`) + Layer 2 crossfade (`چرا راه‌حل‌های موجود پاسخگو نیستند؟` + Row 1 `پسیو وارداتی`).
@@ -102,7 +102,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 - **Font Sizes:** Title `56px` (`Anjoman Black 900`), Bullets `40px`, Controls `32px`, Canvas labels & ticks `28–30px` `Anjoman`; Persian numerals everywhere (`۲.۹۸۶`, `۸۰`, `۱۰,۰۰۰`, `۰.۷۵`, `۱۳۰–۲۱۰`, `۷۸.۲٪-`, `۴.۸×`, footer `ا. نویدی • ۰۴ / ۱۲`).
 - **True Progressive Choreography (`Step 0` → `Step 6`, Zero Redundancy):**
   - `Step 0`: Title `راه‌حل: میراگر هوشمند میراسا` only.
-  - `Step 1`: `هسته تنگستن ۲.۹۸۶ کیلوگرم (قطر ۸۰ م.م)` → highlights `هسته تنگستن` on cutaway.
+  - `Step 1`: `هسته تنگستن ۲.۹۸۶ کیلوگرم (قطر ۸۰ م.م)` → highlights `هسته تنگستن` oscillating axially parallel to bar axis.
   - `Step 2`: `روغن سیلیکون ۱۰,۰۰۰ و آب‌بند الاستومری` → highlights `روغن سیلیکون و آب‌بند`.
   - `Step 3`: `لقی ۰.۷۵ میلی‌متر تفلونی، ایمنی ≥ ۱.۵` → highlights `بوش راهنما`.
   - `Step 4`: `تنظیم ۱۳۰ تا ۲۱۰ هرتز با پیچ پیش‌بار` → highlights `پیچ پیش‌بار` with axial pushrod animation.
