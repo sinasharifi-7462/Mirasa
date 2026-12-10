@@ -82,8 +82,8 @@ Do not copy binary assets, engineering models, or reference documents across pha
 
 ### Submission Assembly Manifests (Assembled on Demand via `_rar_staging/`)
 - **`Deliverables_RAR/Startup_Sharifi_Ph1.rar`**:
-  - `01_گزارش_موضوع_Report/` <- `Phase 1/Deliverables/Startup_Navidi_Ph1_Report.{pdf,docx,tex,md}`, `.sty`, required `figures/`
-  - `02_درخواست_پروپوزال_RFP/` <- `Phase 1/Deliverables/Startup_Navidi_Ph1_RFP.{pdf,docx,tex,md}`, `.sty`, required `figures/`
+  - `01_گزارش_موضوع_Report/` <- `Phase 1/Deliverables/Startup_Sharifi_Ph1_Report.{pdf,docx,tex,md}`, `.sty`, required `figures/`
+  - `02_درخواست_پروپوزال_RFP/` <- `Phase 1/Deliverables/Startup_Sharifi_Ph1_RFP.{pdf,docx,tex,md}`, `.sty`, required `figures/`
   - `03_مستندات_پشتیبان_References/` <- `Phase 1/References/*`, `Phase 2/CAD/*`, `Phase 2/Simulations/*`, `Phase 2/References/Engineering_Validation_Status.md`, `Phase 2/References/Supplier_RFQ_Requests.md`, `Phase 2/References/فهرست منابع پژوهش.pdf`
 - **`Deliverables_RAR/Startup_Sharifi_Ph2.rar`**:
   - `Market_Analysis/` <- `Phase 2/Deliverables/Market_Analysis/*`
@@ -98,6 +98,7 @@ Do not copy binary assets, engineering models, or reference documents across pha
 
 ## 5. File Hygiene, Naming Conventions & Archival Rules
 
+- **Deliverable Naming (Team Lead Surname):** All active deliverables and `.rar` archives across every phase must use the current Team Lead surname **`Sharifi`** (`Startup_Sharifi_Ph<N>_*` / `Startup_Sharifi_Ph<N>.rar`), never legacy `Navidi` prefixes (which belong strictly to historical `Archive/` snapshots).
 - **Dates:** Use `YYYY/MM/DD` in Persian/English prose and tables (Jalali `۱۴۰۵/۰۹/۱۲`); use `YYYY-MM-DD` in filenames where applicable.
 - **Documentation Sync:** Whenever a file or directory is added, moved, renamed, or archived, update the relevant `README.md` (and `Deliverables_RAR/README.md` if an archive changed) in the same commit.
 - **Clean Working Tree:** Delete LaTeX auxiliaries (`*.aux`, `*.log`, `*.out`) and Python `__pycache__/` folders after builds; never leave temporary scratch files in phase directories.

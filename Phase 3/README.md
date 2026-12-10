@@ -35,7 +35,7 @@ Phase 3 is the culmination of the startup simulation project. The **Mirasa** tea
    - Includes `100%` Iran import model (`924.84 MT` Batch-10 COGS), locked **`20% COO` contingency (`4,210.99 MT` 9-month cash; `11,438.28 MT` Ph3 Pilot-10)**, locked **Row 6 (`0.00 MT` 9-mo; `41.63 MT` Ph3 `OHD-010`)**, **`FKM` mold tooling excluded from base Ph1+2 budget (`0.00 MT`)**, `1,260.00 / 1,638.00 MT` Y1/Y2 fixed OpEx (`۱۴۰۵/۰۹/۱۷` review), **12-Month Year-1 Monthly Cash Flow (`Y1_Monthly_CashFlow`)**, and 3-level Break-Even. Remaining before final submission: replace `[برآورد مهندسی]` lines with written supplier quotes (incl. pre-Phase-3 `FKM` mold quote) and attach signed OpEx lease/payroll contracts.
 
 5. **Integrated Historical Archive (`تلفیق کامل سوابق از ابتدای ترم`) — `[Pending final assembly]`**
-   - Phase 1 (`Startup_Navidi_Ph1_Report` Set B + `RFP-SAVD-1405-01-R2` + `Deliverables_RAR/Startup_Sharifi_Ph1.rar` + `۱۴۰۵/۰۹/۰۲` `PZT` archive), Phase 2 (`Phase 2/Deliverables/` + `Phase 2/References/`), Business Plan, Financials, Presentations, and References.
+   - Phase 1 (`Startup_Sharifi_Ph1_Report` Set B + `RFP-SAVD-1405-01-R2` + `Deliverables_RAR/Startup_Sharifi_Ph1.rar` + `۱۴۰۵/۰۹/۰۲` `PZT` archive), Phase 2 (`Phase 2/Deliverables/` + `Phase 2/References/`), Business Plan, Financials, Presentations, and References.
 
 ---
 

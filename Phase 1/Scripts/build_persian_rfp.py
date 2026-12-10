@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Build unified Phase 1 RFP Document (.docx) for Mirasa SAVD (RFP-SAVD-1405-01-R2)
-100% synchronized with Startup_Navidi_Ph1_RFP.tex and SPEC.md:
+100% synchronized with Startup_Sharifi_Ph1_RFP.tex and SPEC.md:
 - Pure black (#000000) ink across all text, headings, captions, and rules
 - Fonts strictly B Nazanin (Persian) + Times New Roman (Latin/numbers/units)
 - A4, 2.50 cm margins on all 4 sides, 1.25 cm header/footer distance
@@ -1189,8 +1189,8 @@ def main():
             add_mixed(p, segs, size_pt=8.5)
 
     normalize_ooxml_order(doc)
-    out1 = os.path.abspath("Phase 1/Deliverables/Startup_Navidi_Ph1_RFP.docx")
-    out2 = os.path.abspath("Phase 2/References/Startup_Navidi_Ph1_RFP_Mirasa_SAVD.docx")
+    out1 = os.path.abspath("Phase 1/Deliverables/Startup_Sharifi_Ph1_RFP.docx")
+    out2 = os.path.abspath("Phase 2/References/Startup_Sharifi_Ph1_RFP_Mirasa_SAVD.docx")
     os.makedirs(os.path.dirname(out1), exist_ok=True)
     os.makedirs(os.path.dirname(out2), exist_ok=True)
     doc.save(out1)

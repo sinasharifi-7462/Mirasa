@@ -1037,7 +1037,7 @@ def main():
         add_ltr_run(pr, ref_txt, size_pt=7.8)
 
     normalize_ooxml_order(doc)
-    out_path = os.path.abspath("Phase 1/Deliverables/Startup_Navidi_Ph1_Report.docx")
+    out_path = os.path.abspath("Phase 1/Deliverables/Startup_Sharifi_Ph1_Report.docx")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     doc.save(out_path)
     update_theme_fonts(out_path)

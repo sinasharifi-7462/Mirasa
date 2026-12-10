@@ -51,8 +51,8 @@ These four decisions are **LOCKED** across every spreadsheet, Word report, LaTeX
 
 ### R3. Phase 1 Deliverables (`Milestone M2` + `M6` Assembly)
 - [x] Update `Phase 1/Deliverables/utacademic.sty` & `utcovers.sty` to pure black `#000000`, `B Nazanin` + `Times New Roman`, `1.0 cm` `parindent` + `indentfirst`.
-- [x] Rewrite `Phase 1/Deliverables/Startup_Navidi_Ph1_Report.{tex,docx,pdf,md}` & `Phase 1/Scripts/build_persian_report.py` to **2-page `SAVD Set B (960.0 mm)`** (remove `PZT`, `FPGA`, `Eddy Current`, `[در حال نهایی‌سازی]`, and legacy surname typo -> `تهمینه ابویی`).
-- [x] Unify `Phase 1/Deliverables/Startup_Navidi_Ph1_RFP.{tex,pdf,docx,md}`, `Phase 1/Scripts/build_persian_rfp.py`, and `Phase 2/References/Startup_Navidi_Ph1_RFP_Mirasa_SAVD.{docx,pdf}` across all 9 official RFP sections + §10, adding `حوزه پاسخ‌گویی` (`جدول ۱`), Primary Owner + collaboration scope (`جدول ۲` WBS), `Den Hartog` & `Sims (2007)` + `Altintas & Weck (2004)` (§6), `1.20 MT` MOQ (fixing legacy MOQ typo), `L/D >= 6` in `.md`, locked `4,210.99 MT` (`20% COO`), Row 6 (`0.00 MT` + `41.63 MT` Ph3), FKM mold exclusion, `۱۴۰۵/۰۹/۱۲` baseline, and transparent phone/§9 referee placeholders.
+- [x] Rewrite `Phase 1/Deliverables/Startup_Sharifi_Ph1_Report.{tex,docx,pdf,md}` & `Phase 1/Scripts/build_persian_report.py` to **2-page `SAVD Set B (960.0 mm)`** (remove `PZT`, `FPGA`, `Eddy Current`, `[در حال نهایی‌سازی]`, and legacy surname typo -> `تهمینه ابویی`).
+- [x] Unify `Phase 1/Deliverables/Startup_Sharifi_Ph1_RFP.{tex,pdf,docx,md}`, `Phase 1/Scripts/build_persian_rfp.py`, and `Phase 2/References/Startup_Sharifi_Ph1_RFP_Mirasa_SAVD.{docx,pdf}` across all 9 official RFP sections + §10, adding `حوزه پاسخ‌گویی` (`جدول ۱`), Primary Owner + collaboration scope (`جدول ۲` WBS), `Den Hartog` & `Sims (2007)` + `Altintas & Weck (2004)` (§6), `1.20 MT` MOQ (fixing legacy MOQ typo), `L/D >= 6` in `.md`, locked `4,210.99 MT` (`20% COO`), Row 6 (`0.00 MT` + `41.63 MT` Ph3), FKM mold exclusion, `۱۴۰۵/۰۹/۱۲` baseline, and transparent phone/§9 referee placeholders.
 - [x] Replace `PZT` catalog in `Phase 1/References/README_References_Catalog.md` with `SAVD` references catalog + `REFERENCES_INVENTORY_AND_ACCESS_STATUS.md` (`M2`), link to canonical `Phase 2/CAD/`, `Phase 2/Simulations/`, and `Phase 2/References/` (deduplicated per `DIRECTORY_PROTOCOL.md`), and pack/verify `Deliverables_RAR/Startup_Sharifi_Ph1.rar` (`M6`).
 
 ### R4. Phase 2 Reports, Excel & Technical Files (`Milestones M3 & M4`)
@@ -91,8 +91,8 @@ These items **cannot** be fabricated or simulated as completed inside this repos
    - [ ] Build native parametric `SolidWorks` (`.SLDPRT`/`.SLDASM`) Set B assembly + run 3D FEA (modal, cavity stiffness `< 5%` drop, pushrod `MECH-014` buckling) and `MSC ADAMS` transient cutting shock.
    - [ ] Execute physical lab/workshop tests `TEST-001..012` (`Impact Hammer FRF`, `FKM` compression/hysteresis, `PDMS` thermal sweep `20–60 °C`, 8-hr shaker/seal endurance, rear-flange vs. tip `SNR` `TEST-009`, and matched A/B CNC lathe cutting `TEST-008`) and record measured `Ra` & `b_lim` in `Lab_Test_Logs/`.
 4. **Pending Identity/Administrative Confirmations & Copyrighted PDFs:**
-   - [ ] Insert Sina Sharifi's verified official phone number in `Startup_Navidi_Ph1_RFP.*` (replacing `[شماره تماس رسمی سرگروه: نیازمند درج پیش از ارسال نهایی]`).
-   - [ ] Confirm §9 manufacturing faculty referee name and `مهندس عارف نظری`'s official organization/title/contact info in `Startup_Navidi_Ph1_RFP.*`.
+   - [ ] Insert Sina Sharifi's verified official phone number in `Startup_Sharifi_Ph1_RFP.*` (replacing `[شماره تماس رسمی سرگروه: نیازمند درج پیش از ارسال نهایی]`).
+   - [ ] Confirm §9 manufacturing faculty referee name and `مهندس عارف نظری`'s official organization/title/contact info in `Startup_Sharifi_Ph1_RFP.*`.
    - [ ] Download copyrighted full-text journal PDFs (`Den Hartog 1956`, `Sims 2007`, `Altintas & Weck 2004`) via University of Tehran library access into `References/`.
 5. **Pitch Deck `.pptx` Slide Design (New Chat) & Phase 3 Deliverables:**
    - [ ] Design/rebuild `Phase 2/Deliverables/Pitch_Deck/Pitch_Deck_Mirasa_Ph2.{pptx,pdf}` in a **dedicated new slide-design chat** using `Phase 2/Pitch_Deck_Prep/` (`PITCH_DECK_SLIDE_BY_SLIDE_SPEC.md`, `charts/*.png`, `MEDIA_CLEANUP_MANIFEST.md` to purge `image3.crdownload`).
