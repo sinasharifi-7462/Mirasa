@@ -10,6 +10,7 @@
 | :--- | :---: | :--- | :--- |
 | `Startup_Sharifi_Ph1.rar` | Phase 1 | Active (Set B `960.0 mm`, `RFP-SAVD-1405-01-R2`) | `Phase 1/Deliverables/Startup_Sharifi_Ph1_Report.*`, `Phase 1/Deliverables/Startup_Sharifi_Ph1_RFP.*`, `Phase 2/References/` & `Phase 2/CAD/` & `Phase 2/Simulations/` |
 | `Startup_Sharifi_Ph2.rar` | Phase 2 | Active (`RFB-SAVD-1405-02`, `Market_Analysis`, `Financials.xlsx`) | `Phase 2/Deliverables/` (`Market_Analysis/`, `RFB/`, `Financials/`, `Pitch_Deck/`) + `Phase 2/References/` + `Phase 2/CAD/` + `Phase 2/Simulations/` |
+| `Startup_Sharifi_Ph2_PitchDeck.rar` | Phase 2 | Active (Pitch Deck Only — Standalone HTML for Team Sharing) | `Phase 2/Pitch_Deck_HTML/presentation/` (`index.html`, `css/`, `js/`, `assets/images/`) |
 | `Startup_Sharifi_Ph3.rar` | Phase 3 | Planned (Final Defense & Business Plan) | `Phase 1/`, `Phase 2/`, `Phase 3/Deliverables/` (`Business_Plan/`, `Financials/`, `Presentations/`), `Phase 2/References/` |
 
 ---
