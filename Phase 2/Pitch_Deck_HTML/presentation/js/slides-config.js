@@ -257,18 +257,18 @@ window.MIRASA_SLIDES = [
     role: 'CEO',
     timeBudget: 60,
     window: '16:30–17:30',
-    status: 'placeholder',
-    archetype: '.layout-matrix (Booktabs)',
-    asset: '6-Member Accountability Table w/ UT Student IDs',
+    status: 'built',
+    archetype: '.team-table (Option A Pure-Persian Booktabs 6x4)',
+    asset: '6-Row x 4-Col Pure-Persian Founding Team Matrix (Step 0 -> Step 6)',
     hideLogos: false,
     hideFooter: false,
     plannedBullets: [
-      'سینا شریفی (810603264 · CEO): راهبری، جذب سرمایه، قرارداد (RFB)',
-      'امیرعلی نویدی (810603319 · CTO): طراحی CAD/FEA، شبیه‌سازی و FFT',
-      'محمد بشارت (810602279 · COO): تامین، ساخت و مدل Financials.xlsx',
-      'ساقی اسدی (810603211 · CPO): سند RFP، ارگونومی و برنامه تست',
-      'تهمینه ابویی (810603204 · CMO): بازار TAM/SAM/SOM، برند و پیچ‌دک',
-      'آناهیتا کاکاوند (810603291 · CBDO): مشتری هدف، رقبا و قیف B2B'
+      'سینا شریفی (۸۱۰۶۰۳۲۶۴ · مدیرعامل): راهبری، جذب سرمایه و درخواست بودجه',
+      'امیرعلی نویدی (۸۱۰۶۰۳۳۱۹ · مدیر فنی): طراحی مکانیکی، شبیه‌سازی و تحلیل بسامدی',
+      'محمد بشارت (۸۱۰۶۰۲۲۷۹ · مدیر عملیات): تامین، ساخت و مدل مالی پروژه',
+      'ساقی اسدی (۸۱۰۶۰۳۲۱۱ · مدیر محصول): سند نیازسنجی، ارگونومی و برنامه آزمون',
+      'تهمینه ابویی (۸۱۰۶۰۳۲۰۴ · مدیر بازاریابی): اندازه بازار، هویت برند و طراحی ارائه',
+      'آناهیتا کاکاوند (۸۱۰۶۰۳۲۹۱ · توسعه کسب‌وکار): مشتری هدف، تحلیل رقبا و قیف فروش'
     ],
     notes:
       'Beat 1 (16:30-17:10): Map 5 official startup functions across 6 accountable owners.\n' +

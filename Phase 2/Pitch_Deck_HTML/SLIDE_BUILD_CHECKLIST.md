@@ -60,7 +60,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-08`** | `آ. کاکاوند` | `۸۵ s` (`۱۲:۰۵–۱۳:۳۰`) | `[x]` | **Option A 100% Pure-Persian COGS Canvas (`۹۲۵` → `۴۸۵` م.ت، `-۴۷.۵٪`)** + جهش حاشیه سود (`۳۰٪ ← ۶۱.۸٪`) |
 | **`SLIDE-09`** | `م. بشارت` | `۹۵ s` (`۱۳:۳۰–۱۵:۰۵`) | `[x]` | **Option A 100% Pure-Persian Stacked Allocation Bar (`۴.۲۱ میلیارد تومان`)** + فازهای پرداخت + خطوط قرمز بودجه |
 | **`SLIDE-10`** | `م. بشارت` | `۸۵ s` (`۱۵:۰۵–۱۶:۳۰`) | `[x]` | **Option A 100% Pure-Persian 4-Stage RTL Gate Timeline** + نوار کنترل سرمایه و نقدینگی (`منفی ۱.۰۱ میلیارد تومان`) |
-| **`SLIDE-11`** | `س. شریفی` | `60 s` (`16:30–17:30`) | `[ ]` | 6-Row Booktabs Founding Team Accountability Matrix (w/ Student IDs) |
+| **`SLIDE-11`** | `س. شریفی` | `۶۰ s` (`۱۶:۳۰–۱۷:۳۰`) | `[x]` | **Option A 6×4 Pure-Persian Booktabs Accountability Matrix (`>= 32px`)** |
 | **`SLIDE-12`** | `س. شریفی` | `30 s` (`17:30–18:00`) | `[x]` | Closing + `mirasa-mark.svg` + `UT/ENG` strip + Smooth Footer Fadeout |
 
 ---
@@ -207,21 +207,17 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - [x] Verify `Step 0`, `Step 1`, `Step 5` screenshots at `1920×1080`
   - [x] Set `status: 'built'` in `slides-config.js` & push to `feat/pitch-deck-html`
 
-### `SLIDE-11` — Section 9/9: Team Summary (`[ ]` To Build)
-- **Owner & Window:** `س. شریفی` (`CEO`) · `16:30–17:30` (`60 s`)
-- **Layout & Positioning:** `.layout-matrix` (6-row Booktabs Accountability Table).
-- **Typography:** Title `56px`; Header & all 6 rows **`32px`** (compact 3–5 word deliverable cells so all 6 rows fit comfortably inside `720px` vertical height).
-- **Exact 6 Rows (Full Names + UT IDs + Roles + Deliverables):**
-  - `سینا شریفی (سرگروه)` | `810603264` | `CEO` | `راهبری، جذب سرمایه، قرارداد (RFB)`
-  - `امیرعلی نویدی` | `810603319` | `CTO` | `طراحی CAD/FEA، شبیه‌سازی و FFT`
-  - `محمد بشارت` | `810602279` | `COO` | `تامین، ساخت و مدل Financials.xlsx`
-  - `ساقی اسدی` | `810603211` | `CPO` | `سند RFP، ارگونومی و برنامه تست`
-  - `تهمینه ابویی` | `810603204` | `CMO` | `بازار TAM/SAM/SOM، برند و پیچ‌دک`
-  - `آناهیتا کاکاوند` | `810603291` | `CBDO` | `مشتری هدف، رقبا و قیف B2B`
+### `SLIDE-11` — Section 9/9: Team Summary (`[x]` Built & Verified — Option A Pure Persian)
+- **Owner & Window:** `س. شریفی` (`مدیرعامل`) · `۱۶:۳۰–۱۷:۳۰` (`۶۰` ثانیه)
+- **Layout & Positioning:** `.team-wrap` → `.team-table` (Full-width 6-row × 4-column Booktabs accountability matrix, zero vertical borders).
+- **Typography:** Title `56px` (`Anjoman Black 900`); Table header `33px`; All body cells `32px` (`var(--fs-min)`); Persian student IDs (`۸۱۰۶۰۳۲۶۴`, `۸۱۰۶۰۳۳۱۹`, `۸۱۰۶۰۲۲۷۹`, `۸۱۰۶۰۳۲۱۱`, `۸۱۰۶۰۳۲۰۴`, `۸۱۰۶۰۳۲۹۱`, footer `س. شریفی • ۱۱ / ۱۲`).
+- **True Progressive Choreography (`Step 0` → `Step 6`, 100% Pure Persian):**
+  1. `Step 0`: Title `تیم بنیان‌گذار و مسئولیت پاسخ‌گویی` only.
+  2. `Step 1` → `Step 6`: Table header + 6 rows revealing one member at a time (`سینا شریفی`, `امیرعلی نویدی`, `محمد بشارت`, `ساقی اسدی`, `تهمینه ابویی`, `آناهیتا کاکاوند`).
 - **Done Checklist:**
-  - [ ] Build 6-row `.booktabs-table` in `index.html` (`>= 32px`)
-  - [ ] Verify every student ID matches `Mirasa_Guidelines.md` §4
-  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+  - [x] Build 6-row `.team-table` in `index.html` & `style.css` (`>= 32px`, 100% Pure Persian)
+  - [x] Verify every student ID matches `Mirasa_Guidelines.md` §4 (`۸۱۰۶۰...`)
+  - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (`Step 0`, `Step 1`, `Step 6`)
 
 ### `SLIDE-12` — Closing (`[x]` Built & Verified)
 - **Layout:** `.layout-closing` (`mirasa-mark.svg`, centered `76px` closing title, `38px` contact/lab lines, UT/ENG strip, `hideFooter: true`).
