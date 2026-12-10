@@ -91,6 +91,17 @@
       this.frfBound = false;
       this.currentTurns = freqHzToTurns(getSetBDynamics().fdSims);
       this.tweenRaf = null;
+      this.problemStep = 0;
+      this.problemLowerAlpha = 0;
+    }
+
+    onStep(slideId, stepNum, instant = false) {
+      if (slideId === 'SLIDE-03') {
+        this.problemStep = stepNum;
+        if (instant) {
+          this.problemLowerAlpha = stepNum >= 2 ? 1 : 0;
+        }
+      }
     }
 
     stopAnimations() {
@@ -277,10 +288,9 @@
       ];
 
       list.innerHTML = '';
-      rows.forEach((r, idx) => {
+      rows.forEach((r) => {
         const row = document.createElement('div');
         row.className = 'agenda-row step';
-        if (idx === 0) row.dataset.stepInitial = 'true';
 
         row.innerHTML = `
           <span class="agenda-num">${r.num}</span>
@@ -308,11 +318,21 @@
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
         const w = canvas.clientWidth || 946;
-        const h = canvas.clientHeight || 640;
+        const h = canvas.clientHeight || 680;
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
           canvas.width = Math.round(w * dpr);
           canvas.height = Math.round(h * dpr);
         }
+
+        // Smooth stage transition: Step 1 = upper elevation centered; Step 2+ = lower comparison fades in
+        const lowerTarget = this.problemStep >= 2 ? 1 : 0;
+        if (Math.abs(lowerTarget - this.problemLowerAlpha) < 0.005) {
+          this.problemLowerAlpha = lowerTarget;
+        } else {
+          this.problemLowerAlpha += (lowerTarget - this.problemLowerAlpha) * 0.14;
+        }
+        const lowerAlpha = this.problemLowerAlpha;
+        const upperShiftY = (1 - lowerAlpha) * 86;
 
         ctx.save();
         ctx.scale(dpr, dpr);
@@ -320,6 +340,8 @@
         ctx.fillRect(0, 0, w, h);
 
         // --- Upper Zone: Cantilever Bar (L/D = 8) vs Stepped Shaft ---
+        ctx.save();
+        ctx.translate(0, upperShiftY);
         const chuckX0 = 24;
         const barStart = 136;
         const barEnd = w * 0.675;
@@ -498,101 +520,111 @@
         ctx.lineTo(arrX + 6, cyBar + 22);
         ctx.stroke();
         ctx.restore();
+        ctx.restore(); // End upperShiftY transform
 
-        // --- Separator ---
-        const sepY = 392;
-        ctx.strokeStyle = '#E6ECF0';
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.moveTo(16, sepY);
-        ctx.lineTo(w - 16, sepY);
-        ctx.stroke();
+        // --- Lower Zone (Fades in cleanly at Step 2+) ---
+        if (lowerAlpha > 0.005) {
+          ctx.save();
+          ctx.globalAlpha = lowerAlpha;
+          ctx.translate(0, (1 - lowerAlpha) * 18);
 
-        // --- Lower Zone: Steady Cut (Right) vs Regenerative Chatter (Left) ---
-        const boxY = 414;
-        const boxH = h - boxY - 12;
-        const gap = 26;
-        const boxW = (w - 32 - gap) / 2;
-        const leftBoxX = 16;
-        const rightBoxX = leftBoxX + boxW + gap;
+          // Separator
+          const sepY = 408;
+          ctx.strokeStyle = '#E6ECF0';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(16, sepY);
+          ctx.lineTo(w - 16, sepY);
+          ctx.stroke();
 
-        // Right Box: Steady Cut (برش پایدار)
-        ctx.save();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#DDE5EA';
-        ctx.lineWidth = 1.6;
-        ctx.strokeRect(rightBoxX, boxY, boxW, boxH);
+          // Steady Cut (Right) vs Regenerative Chatter (Left)
+          const boxY = 432;
+          const boxH = h - boxY - 16;
+          const gap = 26;
+          const boxW = (w - 32 - gap) / 2;
+          const leftBoxX = 16;
+          const rightBoxX = leftBoxX + boxW + gap;
 
-        ctx.direction = 'rtl';
-        ctx.fillStyle = '#005A9C';
-        ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        ctx.fillText('برش پایدار', rightBoxX + boxW / 2, boxY + 18);
+          // Right Box: Steady Cut (برش پایدار)
+          ctx.save();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#DDE5EA';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(rightBoxX, boxY, boxW, boxH);
 
-        const steadyY = boxY + boxH * 0.64;
-        ctx.strokeStyle = '#005A9C';
-        ctx.lineWidth = 4.8;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(rightBoxX + 34, steadyY);
-        ctx.lineTo(rightBoxX + boxW - 34, steadyY);
-        ctx.stroke();
-        ctx.restore();
+          ctx.direction = 'rtl';
+          ctx.fillStyle = '#005A9C';
+          ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText('برش پایدار', rightBoxX + boxW / 2, boxY + 20);
 
-        // Left Box: Regenerative Chatter (چتر بازتولیدی)
-        ctx.save();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#DDE5EA';
-        ctx.lineWidth = 1.6;
-        ctx.strokeRect(leftBoxX, boxY, boxW, boxH);
+          const steadyY = boxY + boxH * 0.64;
+          ctx.strokeStyle = '#005A9C';
+          ctx.lineWidth = 4.8;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(rightBoxX + 34, steadyY);
+          ctx.lineTo(rightBoxX + boxW - 34, steadyY);
+          ctx.stroke();
+          ctx.restore();
 
-        ctx.direction = 'rtl';
-        ctx.fillStyle = '#D55E00';
-        ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        ctx.fillText('چتر بازتولیدی', leftBoxX + boxW / 2, boxY + 18);
+          // Left Box: Regenerative Chatter (چتر بازتولیدی)
+          ctx.save();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#DDE5EA';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(leftBoxX, boxY, boxW, boxH);
 
-        const wx0 = leftBoxX + 34;
-        const wx1 = leftBoxX + boxW - 34;
-        const waveCy = boxY + boxH * 0.64;
-        const prevPts = [];
-        const currPts = [];
-        for (let wx = wx0; wx <= wx1; wx += 2) {
-          const yp = waveCy - 12 + 22 * Math.sin(0.052 * wx - t * 3.8);
-          const yc = waveCy + 12 + 22 * Math.sin(0.052 * wx - t * 3.8 + 1.45);
-          prevPts.push([wx, yp]);
-          currPts.push([wx, yc]);
+          ctx.direction = 'rtl';
+          ctx.fillStyle = '#D55E00';
+          ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText('چتر بازتولیدی', leftBoxX + boxW / 2, boxY + 20);
+
+          const wx0 = leftBoxX + 34;
+          const wx1 = leftBoxX + boxW - 34;
+          const waveCy = boxY + boxH * 0.64;
+          const prevPts = [];
+          const currPts = [];
+          for (let wx = wx0; wx <= wx1; wx += 2) {
+            const yp = waveCy - 12 + 22 * Math.sin(0.052 * wx - t * 3.8);
+            const yc = waveCy + 12 + 22 * Math.sin(0.052 * wx - t * 3.8 + 1.45);
+            prevPts.push([wx, yp]);
+            currPts.push([wx, yc]);
+          }
+
+          // Shaded chip-thickness modulation band
+          ctx.fillStyle = 'rgba(213, 94, 0, 0.13)';
+          ctx.beginPath();
+          prevPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+          for (let i = currPts.length - 1; i >= 0; i -= 1) {
+            ctx.lineTo(currPts[i][0], currPts[i][1]);
+          }
+          ctx.closePath();
+          ctx.fill();
+
+          // Previous pass (dashed)
+          ctx.strokeStyle = 'rgba(213, 94, 0, 0.45)';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          prevPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Current pass (solid vermilion)
+          ctx.strokeStyle = '#D55E00';
+          ctx.lineWidth = 4.4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          currPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.restore();
         }
-
-        // Shaded chip-thickness modulation band
-        ctx.fillStyle = 'rgba(213, 94, 0, 0.13)';
-        ctx.beginPath();
-        prevPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-        for (let i = currPts.length - 1; i >= 0; i -= 1) {
-          ctx.lineTo(currPts[i][0], currPts[i][1]);
-        }
-        ctx.closePath();
-        ctx.fill();
-
-        // Previous pass (dashed)
-        ctx.strokeStyle = 'rgba(213, 94, 0, 0.45)';
-        ctx.lineWidth = 3;
-        ctx.setLineDash([8, 6]);
-        ctx.beginPath();
-        prevPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Current pass (solid vermilion)
-        ctx.strokeStyle = '#D55E00';
-        ctx.lineWidth = 4.4;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        currPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-        ctx.stroke();
-        ctx.restore();
 
         ctx.restore();
         t += 0.028;

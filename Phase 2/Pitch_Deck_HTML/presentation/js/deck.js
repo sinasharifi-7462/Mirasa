@@ -39,7 +39,7 @@ class MirasaStageController {
     this.slides = [];
     this.totalSlides = 0;
     this.currentSlideIndex = 0;
-    this.currentStepIndex = -1;
+    this.currentStep = 0;
 
     this.totalElapsedSec = 0;
     this.slotRemainingSec = 30;
@@ -61,8 +61,13 @@ class MirasaStageController {
     this.startClockLoop();
 
     const initialIdx = this.resolveInitialHashIndex();
-    const revealAll = new URLSearchParams(window.location.search).get('all') === '1';
-    this.goToSlide(initialIdx, { revealAllSteps: revealAll });
+    const params = new URLSearchParams(window.location.search);
+    const revealAll = params.get('all') === '1';
+    const stepParam = params.get('step');
+    const targetStep = stepParam !== null && !Number.isNaN(parseInt(stepParam, 10))
+      ? parseInt(stepParam, 10)
+      : null;
+    this.goToSlide(initialIdx, { revealAllSteps: revealAll, targetStep });
   }
 
   /* ------------------------------------------------------------------------
@@ -181,11 +186,39 @@ class MirasaStageController {
     return idx >= 0 ? idx : 0;
   }
 
-  getSlideSteps(slideEl) {
-    return Array.from(slideEl.querySelectorAll('.step'));
+  getStepGroups(slideEl) {
+    const els = Array.from(slideEl.querySelectorAll('.step'));
+    const groups = new Map();
+    let autoSeq = 1;
+    let minInitialStep = 0;
+
+    els.forEach((el) => {
+      const explicit = el.dataset.step !== undefined ? parseInt(el.dataset.step, 10) : NaN;
+      const stepNum = !Number.isNaN(explicit) && explicit >= 1 ? explicit : autoSeq++;
+      if (!groups.has(stepNum)) groups.set(stepNum, []);
+      groups.get(stepNum).push(el);
+      if (el.dataset.stepInitial === 'true' && stepNum > minInitialStep) {
+        minInitialStep = stepNum;
+      }
+    });
+
+    const orderedSteps = Array.from(groups.keys()).sort((a, b) => a - b);
+    const maxStep = orderedSteps.length ? orderedSteps[orderedSteps.length - 1] : 0;
+    return { groups, orderedSteps, minInitialStep, maxStep };
   }
 
-  goToSlide(targetIndex, { revealAllSteps = false } = {}) {
+  applyStepState(slideEl, stepMeta, { instant = false } = {}) {
+    stepMeta.groups.forEach((els, stepNum) => {
+      const show = stepNum <= this.currentStep;
+      els.forEach((el) => el.classList.toggle('visible', show));
+    });
+    this.syncVisualSwap(slideEl);
+    if (window.MirasaVisuals && typeof window.MirasaVisuals.onStep === 'function') {
+      window.MirasaVisuals.onStep(slideEl.dataset.slideId, this.currentStep, instant);
+    }
+  }
+
+  goToSlide(targetIndex, { revealAllSteps = false, targetStep = null } = {}) {
     if (targetIndex < 0 || targetIndex >= this.totalSlides) return;
 
     this.slides.forEach((s) => s.classList.remove('active'));
@@ -198,22 +231,16 @@ class MirasaStageController {
       window.MirasaVisuals.activate(activeSlide.dataset.slideId);
     }
 
-    const steps = this.getSlideSteps(activeSlide);
+    const stepMeta = this.getStepGroups(activeSlide);
     if (revealAllSteps) {
-      steps.forEach((st) => st.classList.add('visible'));
-      this.currentStepIndex = steps.length - 1;
+      this.currentStep = stepMeta.maxStep;
+    } else if (typeof targetStep === 'number') {
+      this.currentStep = Math.max(0, Math.min(stepMeta.maxStep, targetStep));
     } else {
-      steps.forEach((st) => st.classList.remove('visible'));
-      this.currentStepIndex = -1;
-      steps.forEach((st, idx) => {
-        if (st.dataset.stepInitial === 'true') {
-          st.classList.add('visible');
-          this.currentStepIndex = idx;
-        }
-      });
+      this.currentStep = stepMeta.minInitialStep;
     }
 
-    this.syncVisualSwap(activeSlide);
+    this.applyStepState(activeSlide, stepMeta, { instant: true });
 
     this.slotRemainingSec = parseInt(activeSlide.dataset.timeBudget || '60', 10);
     this.updateFooterAndHud(activeSlide);
@@ -228,8 +255,8 @@ class MirasaStageController {
   syncVisualSwap(slideEl) {
     const layers = Array.from(slideEl.querySelectorAll('.visual-swap > .visual-layer'));
     if (!layers.length) return;
-    const stepNum = this.currentStepIndex + 1;
-    let activeLayer = layers[0];
+    const stepNum = this.currentStep;
+    let activeLayer = null;
     layers.forEach((layer) => {
       const minStep = parseInt(layer.dataset.showFromStep || '0', 10);
       if (stepNum >= minStep) {
@@ -244,11 +271,11 @@ class MirasaStageController {
 
   next() {
     const activeSlide = this.slides[this.currentSlideIndex];
-    const steps = this.getSlideSteps(activeSlide);
-    if (this.currentStepIndex + 1 < steps.length) {
-      this.currentStepIndex += 1;
-      steps[this.currentStepIndex].classList.add('visible');
-      this.syncVisualSwap(activeSlide);
+    const stepMeta = this.getStepGroups(activeSlide);
+    const nextStep = stepMeta.orderedSteps.find((s) => s > this.currentStep);
+    if (nextStep !== undefined) {
+      this.currentStep = nextStep;
+      this.applyStepState(activeSlide, stepMeta, { instant: false });
       return;
     }
     if (this.currentSlideIndex + 1 < this.totalSlides) {
@@ -258,11 +285,12 @@ class MirasaStageController {
 
   prev() {
     const activeSlide = this.slides[this.currentSlideIndex];
-    const steps = this.getSlideSteps(activeSlide);
-    if (this.currentStepIndex >= 0 && steps[this.currentStepIndex]?.dataset.stepInitial !== 'true') {
-      steps[this.currentStepIndex].classList.remove('visible');
-      this.currentStepIndex -= 1;
-      this.syncVisualSwap(activeSlide);
+    const stepMeta = this.getStepGroups(activeSlide);
+    if (this.currentStep > stepMeta.minInitialStep) {
+      const prevSteps = stepMeta.orderedSteps.filter((s) => s < this.currentStep);
+      const prevStep = prevSteps.length ? prevSteps[prevSteps.length - 1] : stepMeta.minInitialStep;
+      this.currentStep = Math.max(stepMeta.minInitialStep, prevStep);
+      this.applyStepState(activeSlide, stepMeta, { instant: false });
       return;
     }
     if (this.currentSlideIndex > 0) {

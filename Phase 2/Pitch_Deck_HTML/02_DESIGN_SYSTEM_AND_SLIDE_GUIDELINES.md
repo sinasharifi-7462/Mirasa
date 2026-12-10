@@ -4,7 +4,7 @@
 
 ---
 
-## 1. The 7 Non-Negotiable Visual & Editorial Invariants
+## 1. The 9 Non-Negotiable Visual & Editorial Invariants
 
 1. **Pure White `#FFFFFF` Canvas & Zero Decorative Clutter:**
    - The browser viewport, `1920×1080` stage, every `<section class="slide">`, and every Canvas/SVG figure background must be strictly **`#FFFFFF`**.
@@ -22,6 +22,10 @@
    - Never include `SAVD` in the startup or product name on slides. Use only **«میراسا»** on Persian slides (or `Mirasa` only in English/code contexts).
 7. **Minimal English Usage on Slides:**
    - Keep slides in natural, clean Persian. Avoid unnecessary English words, duplicate English brand translations (such as `(Mirasa)` next to `میراسا`), English UI labels (`Slides`, `CEO/CTO`), or internal engineering codes (`Set B`) on jury-facing slides. Limit English strictly to unavoidable technical symbols and units (`FFT`, `Hz`, `mm`, `kg`, `M16×1.5`, `FKM`, `PTFE`, `L/D`).
+8. **True Progressive Entry (`Step 0` = Title Only, One-by-One Reveal):**
+   - Every content slide must enter cleanly with **only the title visible** (zero pre-dumped bullets, rows, or full visuals). Text bullets, table rows, and visual sub-stages appear smoothly one-by-one on `←` via `data-step` grouping and `VisualEngine.onStep()`.
+9. **Zero Cross-Panel Redundancy:**
+   - Never duplicate the same bullets, facts, or captions across both the text side and the visual/table panel. Each visual element must carry distinct information, and self-labeled schematics must not carry redundant text captions underneath.
 
 ---
 

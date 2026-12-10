@@ -25,6 +25,8 @@
 6. **Spoken Narrative in `slides-config.js` ONLY:** Never put speaker paragraphs on the canvas; use `notes` in `js/slides-config.js` for Presenter HUD (`H`).
 7. **Startup Naming Rule (No `SAVD` in Name):** Never include `SAVD` in the startup or product name on slides. Use only **«میراسا»** on Persian slides (or `Mirasa` only in English/code contexts).
 8. **Minimal English Usage on Slides:** Write slides in natural, clean Persian. Avoid unnecessary English words, duplicate English brand translations (e.g., `(Mirasa)` next to `میراسا`), English UI labels (`Slides`, `CEO/CTO`), or internal engineering codes (`Set B`) on jury-facing slides. Restrict English strictly to unavoidable technical symbols/units (e.g., `FFT`, `Hz`, `mm`, `kg`, `M16×1.5`, `FKM`, `PTFE`, `L/D`).
+9. **True Progressive Entry (`Step 0` = Title Only, One-by-One Choreography):** Every content slide enters cleanly with **only the title visible** (no pre-dumped bullets, cards, or complete visuals on slide arrival). Elements—both text and visual sub-stages—arrive smoothly one-by-one on `←` via `data-step` grouping in `deck.js` and `VisualEngine.onStep()`.
+10. **Zero Cross-Panel Redundancy:** Never repeat the same bullet copy, numbers, or captions across both the text column and the visual/table panel. Each panel must carry distinct, complementary information (and omit redundant captions below self-labeled diagrams).
 
 ---
 
@@ -37,7 +39,7 @@ Read these 3 files first:
 2. Phase 2/Pitch_Deck_HTML/02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md
 3. Phase 2/Pitch_Deck_HTML/01_PRESENTATION_FRAMEWORK_AND_TIMELINE.md
 
-Keep all global invariants strictly intact (12 slides only, Anjoman font w/ Anjoman Black 900 titles, Persian numerals everywhere including ۰۱ / ۱۲ footer, >=32px 65"@7m floor, pure #FFFFFF, no SAVD in startup name — only میراسا, minimal English on slides, mirasa-mark.svg without text, sharp natural-color footer logos, Persian footer names, swapped Left=Next / Right=Prev RTL controls, zero bottom source / zero top-left kicker).
+Keep all global invariants strictly intact (12 slides only, Anjoman font w/ Anjoman Black 900 titles, Persian numerals everywhere including ۰۱ / ۱۲ footer, >=32px 65"@7m floor, pure #FFFFFF, no SAVD in startup name — only میراسا, minimal English on slides, Step 0 title-only progressive entry one-by-one, zero cross-panel redundancy, mirasa-mark.svg without text, sharp natural-color footer logos, Persian footer names, swapped Left=Next / Right=Prev RTL controls, zero bottom source / zero top-left kicker).
 Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md and slides-config.js (status: 'built'), and run a 1920x1080 browser screenshot audit.
 ```
 
@@ -74,24 +76,26 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 ### `SLIDE-02` — Dynamic Agenda (`[x]` Built & Verified — Option A Hairline Rows)
 - **Layout:** `.agenda-list` (6 clean box-free horizontal `.agenda-row` lines separated by `1px #DDE5EA` hairlines on pure `#FFFFFF`).
 - **Font Sizes:** Title `56px` (`Anjoman Black 900`), Sequence `۰۱`–`۰۶` (`34px`), Presenter Full Name (`38px`, `Anjoman 700`), Startup Role (`32px`, `#005A9C`), Topic Presented (`34px`, `#43545F`).
-- **Dynamic Code:** `VisualEngine.mountAgenda()` renders all 6 presenters in speaking order (`سینا شریفی`, `ساقی اسدی`, `امیرعلی نویدی`, `تهمینه ابویی`, `آناهیتا کاکاوند`, `محمد بشارت`) with role and concise topic only (no boxes, no time tags, no slide tags), starting with row `۰۱` (`data-step-initial="true"`) and revealing rows `۰۲`–`۰۶` cleanly on `←`.
+- **Dynamic Code:** `VisualEngine.mountAgenda()` renders all 6 presenters in speaking order (`سینا شریفی`, `ساقی اسدی`, `امیرعلی نویدی`, `تهمینه ابویی`, `آناهیتا کاکاوند`, `محمد بشارت`) with role and concise topic only (no boxes, no time tags, no slide tags). Enters cleanly at `Step 0` (title only) and reveals rows `۰۱`–`۰۶` one-by-one on `←`.
 
-### `SLIDE-03` — Section 1/9: Problem (`[x]` Built & Verified — Option A)
+### `SLIDE-03` — Section 1/9: Problem (`[x]` Built & Verified — Choreographed Option A)
 - **Owner & Window:** `س. اسدی` (`مدیر محصول`) · `۰۱:۳۰–۰۴:۳۰` (`۱۸۰` ثانیه)
-- **Layout & Positioning:** `.layout-split` (`43%` RTL bullets right / `54%` step-synced 2-layer `.visual-swap` left).
-- **Typography:** Title `56px` (`Anjoman Black 900`); 6 bullets `40px` (`Anjoman 500`); Layer 2 hairline rows `>= 32px`; Canvas labels `28–30px` bold `Anjoman`; Persian numerals everywhere (`۶`, `۸`, `۶۴۰`, `۲,۰۹۸`, footer `۰۳ / ۱۲`).
-- **Exact On-Screen Bullets (`.step` progressive reveal):**
-  1. `چتر در شفت‌های طویل (طول به قطر ≥ ۶)` *(initial)*
-  2. `شکست سریع اینسرت و افت صافی سطح` *(initial)*
-  3. `کاهش اجباری عمق برش و بهره‌وری` *(Step 1)*
-  4. `میراگر پسیو وارداتی: گران و تک‌فرکانسه` *(Step 2 — triggers Layer 2 swap)*
-  5. `پیزو فعال: آسیب‌پذیر زیر براده و کولانت` *(Step 3)*
-  6. `وضعیت فعلی: هنوز آزمایشگاهی نشده است` *(Step 4, `.alert-item`)*
-- **Dynamic Coding (`visuals.js`):** `VisualEngine.startProblemChatter()` renders a 60fps Hi-DPI `#FFFFFF` Canvas showing a cantilevered `۶۴۰ میلی‌متر` boring bar bending in its 1st Euler-Bernoulli mode against a `شفت پله‌دار`, paired with side-by-side `برش پایدار` vs `چتر بازتولیدی` chip-modulation strips; clicking to bullet `۴` swaps cleanly to the box-free `.gap-panel` failure map (`پسیو وارداتی`, `پایشگر لرزش`, `فعال پیزو` -> `خلأ بازار: میراگر تنظیم‌پذیر، مقاوم و ریالی`).
+- **Layout & Positioning:** `.layout-split` (`43%` 5 zero-redundancy RTL bullets right / `54%` choreographed 2-layer `.visual-swap` left).
+- **Typography:** Title `56px` (`Anjoman Black 900`); 5 bullets `40px` (`Anjoman 500`); Layer 2 hairline rows `>= 32px`; Canvas labels `28–30px` bold `Anjoman`; Persian numerals everywhere (`۶`, `۸`, `۶۴۰`, `۲,۰۹۸`, footer `۰۳ / ۱۲`).
+- **True Progressive Choreography (`Step 0` → `Step 8`, Zero Redundancy):**
+  - `Step 0` (Slide Entry): Title `مسئله: چتر در تراشکاری طویل` only — clean blank canvas.
+  - `Step 1`: Bullet 1 (`چتر در شفت‌های طویل (طول به قطر ≥ ۶)`) + Upper Canvas elevation (clamped `۶۴۰ میلی‌متر` bar vs `شفت پله‌دار`) centered smoothly.
+  - `Step 2`: Bullet 2 (`شکست سریع اینسرت و افت صافی سطح`) + Upper elevation glides up while lower `برش پایدار` vs `چتر بازتولیدی` comparison fades in (no redundant caption).
+  - `Step 3`: Bullet 3 (`کاهش اجباری عمق برش و بهره‌وری`).
+  - `Step 4`: Concise bridge bullet (`نارسایی راه‌حل‌های فعلی در کارگاه`) + Layer 2 crossfade (`چرا راه‌حل‌های موجود پاسخگو نیستند؟` + Row 1 `پسیو وارداتی`).
+  - `Step 5`: Layer 2 Row 2 (`پایشگر لرزش`).
+  - `Step 6`: Layer 2 Row 3 (`فعال پیزو`).
+  - `Step 7`: Layer 2 highlighted target (`خلأ بازار: میراگر تنظیم‌پذیر، مقاوم و ریالی`).
+  - `Step 8`: Right transparency bullet (`.alert-item` `وضعیت فعلی: هنوز آزمایشگاهی نشده است`).
 - **Done Checklist:**
-  - [x] Replace placeholder in `index.html` + add `startProblemChatter()` in `visuals.js`
-  - [x] Confirm all Canvas/HTML labels `>= 28–32px`, Persian digits everywhere, zero overlap
-  - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (Layer 1 & Layer 2)
+  - [x] True `Step 0` title-only entry & `data-step` choreography in `deck.js` + `VisualEngine.onStep()`
+  - [x] Zero cross-panel redundancy (removed duplicated bullets & redundant Canvas caption)
+  - [x] Verified multi-step `1920×1080` screenshots (`Step 0`, `Step 1`, `Step 2`, `Step 8`)
 
 ### `SLIDE-04` — Section 2/9: Solution (`[x]` Built & Verified)
 - **Layout:** `.layout-split` + `.visual-swap` (`SAVD_Longitudinal_Section.jpg` -> Interactive 2-DOF `M16×1.5` FRF Tuner Canvas).
