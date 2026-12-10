@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirasa (میراسا) — Minimalist White-Mode Pitch Deck Template</title>
+
+  <!-- Typography: Vazirmatn (Persian Sans-Serif) + Inter (Latin/Tabular) + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Mirasa Minimalist White-Mode Stylesheet -->
+  <link rel="stylesheet" href="./css/theme.css">
+</head>
+<body>
+
+  <main id="presentation-viewport">
+    <div id="stage" class="presentation-stage" tabindex="0">
+
+      <!-- ================================================================== -->
+      <!-- ARCHETYPE T1: COVER (.layout-cover)                                -->
+      <!-- ================================================================== -->
+      <section class="slide active layout-cover"
+               data-slide-id="T1-COVER"
+               data-slide-num="01"
+               data-speaker="Sina Sharifi (CEO)"
+               data-time-budget="30"
+               data-hide-chrome="true"
+               data-source=""
+               data-speaker-notes="Beat 1 (0:00-0:15): Greet Dr. Yousefi-Koma, TAs, and jury. Introduce Mirasa SAVD for heavy shaft turning.&#10;Beat 2 (0:15-0:30): State the single synchronized baseline: Set B (960 mm) and pricing anchor 1405/09/12 (299,700 Toman/USD).">
+
+        <div class="cover-top-logos">
+          <img src="../../../Shared Assets/ut_logo.png" alt="University of Tehran" class="cover-logo-ut">
+          <img src="../../../Shared Assets/mirasa-logo.svg" alt="Mirasa" class="cover-logo-mirasa">
+        </div>
+
+        <div class="cover-center">
+          <h1 class="cover-hero">میله هوشمند میراسا (<span dir="ltr" class="en-term">Mirasa SAVD</span>)</h1>
+          <p class="cover-sub">الگوی پایه ارائه سفید مینیمال | مدل <span dir="ltr" class="ltr-num">Set B</span></p>
+          <div class="cover-rule"></div>
+
+          <div class="cover-meta-grid">
+            <div class="cover-meta-item">دانشگاه تهران؛ دانشکده مکانیک؛ مرکز <span dir="ltr" class="en-term">CAST</span></div>
+            <div class="cover-meta-item">مدیرعامل: سینا شریفی، استاد: دکتر یوسفی‌کما</div>
+            <div class="cover-meta-item">سینا شریفی (<span dir="ltr" class="mono">810603264</span>)، امیرعلی نویدی (<span dir="ltr" class="mono">810603319</span>)</div>
+            <div class="cover-meta-item">محمد بشارت (<span dir="ltr" class="mono">810602279</span>)، ساقی اسدی (<span dir="ltr" class="mono">810603211</span>)</div>
+            <div class="cover-meta-item">تهمینه ابویی (<span dir="ltr" class="mono">810603204</span>)، آناهیتا کاکاوند (<span dir="ltr" class="mono">810603291</span>)</div>
+            <div class="cover-meta-item">تاریخ مبنا: ۱۴۰۵/۰۹/۱۲ (<span dir="ltr" class="ltr-num">2026-12-03</span>)</div>
+          </div>
+        </div>
+
+        <div style="font-family: var(--font-en); font-size: 15px; color: var(--ink-muted); direction: ltr;">
+          [Source: Mirasa Ph2 Baseline 1405/09/12 | FX = 299,700 Toman/USD | Press H for Presenter HUD, B for Slide Drawer]
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- ARCHETYPE T2: SPLIT VISUAL WITH PROGRESSIVE SWAP (.layout-split)   -->
+      <!-- ================================================================== -->
+      <section class="slide"
+               data-slide-id="T2-SPLIT"
+               data-slide-num="02"
+               data-speaker="Amirali Navidi (CTO)"
+               data-time-budget="180"
+               data-source="[Source: Phase 2/Simulations/savd_model.py Set B; Sims 2007 — Analytical Design Target, Pending TEST-001..012]"
+               data-speaker-notes="Step 1 (CAD): Explain 80x960 mm AISI 4140 body, 2.986 kg W-Ni-Fe core, 10,000 cSt PDMS, FKM rings, and 0.75 mm PTFE gap.&#10;Step 2 (Sensor): Rear-flange IP67 accelerometer + STM32 harmonic comb filter (1x-12x) removes spindle noise and outputs exact M16x1.5 turns.&#10;Step 3 (FRF): Simulation predicts -78.2% FRF peak (6.06 -> 1.32 um/N) and 4.80x stable depth. Explicitly note: pending TEST-001..012.">
+
+        <header class="slide-head">
+          <h2 class="slide-title">راه‌حل: <span dir="ltr" class="en-term">SAVD</span> با راهنمای <span dir="ltr" class="en-term">FFT</span></h2>
+          <span class="slide-tag">امیرعلی نویدی · <span dir="ltr" class="en-term">CTO</span></span>
+        </header>
+
+        <div class="split-grid">
+          <div class="split-text">
+            <ul class="clean-list">
+              <li class="step" data-step-initial="true">هسته تنگستن <span dir="ltr" class="ltr-num c-blue">2.986 kg</span> (<span dir="ltr" class="ltr-num">D=80mm</span>)</li>
+              <li class="step" data-step-initial="true">روغن <span dir="ltr" class="ltr-num">10,000 cSt</span>؛ آب‌بند <span dir="ltr" class="en-term">FKM</span></li>
+              <li class="step">تنظیم <span dir="ltr" class="ltr-num c-blue">130-210 Hz</span> با پیچ <span dir="ltr" class="mono">M16x1.5</span></li>
+              <li class="step">لقی <span dir="ltr" class="ltr-num">0.75 mm</span> (<span dir="ltr" class="en-term">PTFE</span>)، ضریب <span dir="ltr" class="ltr-num c-green">SF&gt;=1.5</span></li>
+              <li class="step">حسگر فلنج عقبی با فیلتر <span dir="ltr" class="en-term">FFT</span></li>
+              <li class="step pass-item">شبیه‌سازی: <span dir="ltr" class="ltr-num c-green">-78.2% FRF</span> و <span dir="ltr" class="ltr-num c-blue">4.80x</span> عمق</li>
+            </ul>
+          </div>
+
+          <div class="split-visual">
+            <div class="visual-swap">
+              <div class="visual-layer" data-show-from-step="0">
+                <img src="../../CAD/SAVD_Longitudinal_Section.jpg" alt="Mirasa Set B Longitudinal Cutaway">
+                <p class="visual-caption">برش طولی مدل منجمد <span dir="ltr" class="ltr-num">Set B (80 × 960 mm)</span></p>
+              </div>
+              <div class="visual-layer" data-show-from-step="5" style="opacity: 0; pointer-events: none;">
+                <img src="../../Pitch_Deck_Prep/charts/chart_frf_2curve.png" alt="FRF 2-Curve Simulation">
+                <p class="visual-caption">هدف تحلیلی <span dir="ltr" class="en-term">FRF</span>: کاهش <span dir="ltr" class="ltr-num c-green">78.2%</span> قله تشدید</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- ARCHETYPE T3: BUYING TRIAD (.layout-triad)                         -->
+      <!-- ================================================================== -->
+      <section class="slide"
+               data-slide-id="T3-TRIAD"
+               data-slide-num="03"
+               data-speaker="Tahmineh Abouei (CMO)"
+               data-time-budget="90"
+               data-source="[Source: Market_Analysis_Mirasa_Ph2 §2-1 to §2-3; Startup_Guidelines Ph2]"
+               data-speaker-notes="Beat 1: Explain the 3 distinct roles in heavy CNC purchasing: User (operator), Buyer (procurement), Decision-Maker (plant owner).&#10;Beat 2: Beachhead entry starts with agile heavy shops (Teknam Pasargad, Persian Machine Tool), scaling to MAPNA/SADRA after live A/B demos.">
+
+        <header class="slide-head">
+          <h2 class="slide-title">مشتری هدف و سه‌گانه خرید</h2>
+          <span class="slide-tag">تهمینه ابویی · <span dir="ltr" class="en-term">CMO</span></span>
+        </header>
+
+        <div class="triad-grid">
+          <div class="triad-card step" data-step-initial="true">
+            <span class="triad-kicker"><span dir="ltr" class="en-term">01 · End-User</span></span>
+            <h3 class="triad-heading">استفاده‌کننده</h3>
+            <p class="triad-body">اپراتور و سرپرست کارگاه؛ نیازمند تنظیم آسان پیچ و دوام زیر کولانت</p>
+          </div>
+          <div class="triad-card accent-amber step">
+            <span class="triad-kicker"><span dir="ltr" class="en-term">02 · Buyer</span></span>
+            <h3 class="triad-heading">خریدار</h3>
+            <p class="triad-body">واحد تدارکات و بازرگانی؛ نیازمند فاکتور ریالی و تحویل بدون تحریم</p>
+          </div>
+          <div class="triad-card accent-green step">
+            <span class="triad-kicker"><span dir="ltr" class="en-term">03 · Decision-Maker</span></span>
+            <h3 class="triad-heading">تصمیم‌گیر</h3>
+            <p class="triad-body">مدیر تولید یا مالک کارخانه؛ متمرکز بر کاهش ضایعات و بازگشت سرمایه</p>
+          </div>
+        </div>
+
+        <div class="triad-footer-list step">
+          <div class="triad-footer-item">اولویت ورود: <span class="c-blue">کارگاه‌های چابک سنگین</span></div>
+          <div class="triad-footer-item">تمایل پرداخت: کاهش ضایعات و توقف</div>
+          <div class="triad-footer-item">مانع خرید: <span class="c-amber">نیاز به دمو <span dir="ltr" class="en-term">A/B</span></span></div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- ARCHETYPE T4: BOOKTABS MATRIX (.layout-matrix)                     -->
+      <!-- ================================================================== -->
+      <section class="slide"
+               data-slide-id="T4-MATRIX"
+               data-slide-num="04"
+               data-speaker="Anahita Kakavand (CBDO)"
+               data-time-budget="95"
+               data-source="[Source: Financials.xlsx!Pricing_BreakEven_Scenarios; Market_Analysis Table 1-1; US3447402A/KM4X63 FTO]"
+               data-speaker-notes="Highlight the 2.00x landed import burden: even a used Ø60 Sandvik lands at 2,097.89 MT (23.4% above Mirasa Ø80 List and 52% above Direct-B2B).&#10;State Limitation row transparently: not yet workshop-tested.">
+
+        <header class="slide-head">
+          <h2 class="slide-title">مقایسه رقبا و مزیت رقابتی</h2>
+          <span class="slide-tag">آناهیتا کاکاوند · <span dir="ltr" class="en-term">CBDO</span></span>
+        </header>
+
+        <div class="matrix-wrap">
+          <table class="booktabs-table">
+            <thead>
+              <tr>
+                <th>معیار</th>
+                <th class="col-mirasa">میراسا (<span dir="ltr" class="en-term">SAVD Set B</span>)</th>
+                <th>پسیو (<span dir="ltr" class="en-term">Sandvik / Seco</span>)</th>
+                <th>تنظیم‌پذیر (<span dir="ltr" class="en-term">MAQ / KM4X63</span>)</th>
+                <th>فعال (<span dir="ltr" class="en-term">PZT</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="step" data-step-initial="true">
+                <th>قیمت</th>
+                <td class="col-mirasa"><span dir="ltr" class="ltr-num c-blue">1,380.36 / 1,700.08 MT</span></td>
+                <td><span dir="ltr" class="ltr-num">2,097.89</span> کارکرده <span dir="ltr" class="ltr-num">Ø60</span>؛ <span dir="ltr" class="ltr-num">13,665</span> نو</td>
+                <td><span dir="ltr" class="ltr-num">688-770 MT</span> کوچک؛ <span dir="ltr" class="ltr-num">Ø80</span> نامشخص</td>
+                <td>بسیار بالا (<span dir="ltr" class="en-term">FPGA</span> و آمپلیفایر)</td>
+              </tr>
+              <tr class="step">
+                <th>کارایی</th>
+                <td class="col-mirasa"><span dir="ltr" class="ltr-num">130-210 Hz</span> و راهنمای <span dir="ltr" class="en-term">FFT</span></td>
+                <td>فرکانس ثابت؛ فاقد حسگر چتر</td>
+                <td><span dir="ltr" class="en-term">MAQ</span> جعبه سیاه؛ بی‌نمایشگر</td>
+                <td>پهنای باند وسیع آزمایشگاهی</td>
+              </tr>
+              <tr class="step">
+                <th>خدمات</th>
+                <td class="col-mirasa">شارژ <span dir="ltr" class="en-term">PDMS</span> و کالیبراسیون داخلی</td>
+                <td>محفظه پلمب؛ بدون تعمیر داخلی</td>
+                <td>فاقد گارانتی و پشتیبانی ایران</td>
+                <td>نیازمند نگهداری تخصصی آزمایشگاهی</td>
+              </tr>
+              <tr class="step">
+                <th>محدودیت‌ها</th>
+                <td class="col-mirasa c-amber">هنوز در کارگاه تست نشده</td>
+                <td>افت کارایی با تغییر اورهنگ</td>
+                <td><span dir="ltr" class="ltr-num">MAQ &lt;= 60mm</span>؛ واردات تحریمی</td>
+                <td>شکننده زیر براده و کولانت</td>
+              </tr>
+              <tr class="step">
+                <th>دسترسی</th>
+                <td class="col-mirasa c-green">ساخت و مونتاژ ریالی داخل</td>
+                <td>تحریم و واردات غیررسمی (<span dir="ltr" class="ltr-num">2.00x</span>)</td>
+                <td>فاقد نمایندگی رسمی در ایران</td>
+                <td>غیرقابل تامین در کارگاه</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- ARCHETYPE T5: HORIZONTAL GATE TIMELINE (.layout-timeline)          -->
+      <!-- ================================================================== -->
+      <section class="slide"
+               data-slide-id="T5-TIMELINE"
+               data-slide-num="05"
+               data-speaker="Mohammad Besharat (COO)"
+               data-time-budget="85"
+               data-source="[Source: RFB-SAVD-1405-02 Table 4-1; Financials.xlsx!9Month_Allocation (20% COO Locked)]"
+               data-speaker-notes="Emphasize milestone risk gating: Phase 1 spends only 909.59 MT on SolidWorks/FEA, quotes, and steel PoC FRF before buying tungsten.&#10;Gate 2 validates 8-hr shaker and A/B shop cuts (3,301.41 MT) before Phase 3 Pilot-10 (11,438.28 MT).">
+
+        <header class="slide-head">
+          <h2 class="slide-title">نقشه راه و گیت‌های کنترلی</h2>
+          <span class="slide-tag">محمد بشارت · <span dir="ltr" class="en-term">COO</span></span>
+        </header>
+
+        <div class="timeline-track">
+          <div class="timeline-node gate-highlight step" data-step-initial="true">
+            <span class="timeline-badge"><span dir="ltr" class="ltr-num">M1–M3 · Gate 1</span></span>
+            <h3 class="timeline-node-title">امکان‌سنجی و <span dir="ltr" class="en-term">PoC</span></h3>
+            <p class="timeline-node-meta"><span dir="ltr" class="ltr-num c-blue">909.59 MT</span> · تست <span dir="ltr" class="en-term">FRF</span> پیش از خرید تنگستن</p>
+          </div>
+          <div class="timeline-node step">
+            <span class="timeline-badge"><span dir="ltr" class="ltr-num">M4–M5</span></span>
+            <h3 class="timeline-node-title">ساخت <span dir="ltr" class="ltr-num">2 ENG + 1 IND</span></h3>
+            <p class="timeline-node-meta">تامین شمش <span dir="ltr" class="en-term">WHA</span> و هونینگ <span dir="ltr" class="ltr-num">Ø48×190</span></p>
+          </div>
+          <div class="timeline-node gate-highlight step">
+            <span class="timeline-badge"><span dir="ltr" class="ltr-num">M6–M7 · Gate 2</span></span>
+            <h3 class="timeline-node-title">شیکر و برش <span dir="ltr" class="en-term">A/B</span></h3>
+            <p class="timeline-node-meta"><span dir="ltr" class="ltr-num c-blue">3,301.41 MT</span> (فاز ۲) · آزمون ۸ساعته و میدانی</p>
+          </div>
+          <div class="timeline-node step">
+            <span class="timeline-badge"><span dir="ltr" class="ltr-num">M8–M9 → Ph3</span></span>
+            <h3 class="timeline-node-title">دمو و پایلوت ۱۰عددی</h3>
+            <p class="timeline-node-meta">پایلوت کارگاهی و گیت <span dir="ltr" class="ltr-num c-amber">11,438.28 MT</span></p>
+          </div>
+        </div>
+
+        <ul class="clean-list">
+          <li class="step"><span dir="ltr" class="ltr-num c-blue">M1–M2</span>: <span dir="ltr" class="en-term">SolidWorks/FEA</span> و استعلام (<span dir="ltr" class="en-term">CTO/COO</span>)</li>
+          <li class="step"><span dir="ltr" class="ltr-num c-blue">M3</span>: <span dir="ltr" class="en-term">PoC</span> و <span dir="ltr" class="en-term">FRF</span> (<span dir="ltr" class="ltr-num">909.59 MT</span>)</li>
+          <li class="step"><span dir="ltr" class="ltr-num c-blue">M8–M9</span>: دمو، پایلوت (<span dir="ltr" class="ltr-num">3,301.41 MT</span>) پیش از <span dir="ltr" class="en-term">Ph3</span></li>
+        </ul>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- ARCHETYPE T6: CLOSING (.layout-closing)                            -->
+      <!-- ================================================================== -->
+      <section class="slide layout-closing"
+               data-slide-id="T6-CLOSING"
+               data-slide-num="06"
+               data-speaker="Sina Sharifi (CEO)"
+               data-time-budget="30"
+               data-hide-chrome="true"
+               data-source=""
+               data-speaker-notes="Thank Dr. Yousefi-Koma, mentors, and judges. Repeat every Q&A question aloud and press B to jump directly to B1-B8.">
+
+        <img src="../../../Shared Assets/mirasa-logo.svg" alt="Mirasa" class="closing-logo">
+        <h2 class="closing-title">تشکر و قدردانی</h2>
+        <div class="closing-lines">
+          <p>سپاس از استاد و داوران محترم</p>
+          <p>آماده پاسخ‌گویی به پرسش‌های فنی-مالی</p>
+          <p>ایمیل سرگروه: <span dir="ltr" class="mono c-blue">sharifi.s@ut.ac.ir</span></p>
+          <p>آزمایشگاه: مرکز <span dir="ltr" class="en-term">CAST</span> دانشگاه تهران</p>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- BACKUP DEMO: B5 VALIDATION TRANSPARENCY                            -->
+      <!-- ================================================================== -->
+      <section class="slide"
+               data-slide-id="B5"
+               data-slide-num="B5"
+               data-is-backup="true"
+               data-speaker="Saghi Asadi (CPO)"
+               data-time-budget="30"
+               data-source="[Source: STARTUP_STATUS_AND_ROADMAP_REPORT.md §1; Phase 2/References/Engineering_Validation_Status.md]"
+               data-speaker-notes="Backup B5 Defense (20s): State honestly that 0/12 physical tests and 0/50 interviews are completed as of 1405/09/12. Phase 1 buys down physics via steel PoC FRF before buying imported tungsten.">
+
+        <header class="slide-head">
+          <h2 class="slide-title">پشتیبان <span dir="ltr" class="mono">B5</span>: تفکیک شبیه‌سازی از آزمون واقعی</h2>
+          <span class="slide-tag">ساقی اسدی · <span dir="ltr" class="en-term">CPO</span></span>
+        </header>
+
+        <div class="matrix-wrap">
+          <table class="booktabs-table">
+            <thead>
+              <tr>
+                <th>حوزه اعتبارسنجی</th>
+                <th>وضعیت فعلی (<span dir="ltr" class="ltr-num">1405/09/12</span>)</th>
+                <th>تکمیل‌شده</th>
+                <th>گام بعدی قفل‌شده</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>مدل تحلیلی و دینامیک</th>
+                <td class="c-green">مدل <span dir="ltr" class="en-term">Set B</span> منجمد و تایید شده</td>
+                <td><span dir="ltr" class="ltr-num c-green">100%</span> تحلیلی</td>
+                <td>مدل <span dir="ltr" class="en-term">SolidWorks/FEA/ADAMS</span> (<span dir="ltr" class="ltr-num">M1–M2</span>)</td>
+              </tr>
+              <tr>
+                <th>آزمون‌های آزمایشگاهی و کارگاهی</th>
+                <td class="c-amber">هیچ نمونه فیزیکی ساخته نشده</td>
+                <td><span dir="ltr" class="ltr-num c-amber">0 / 12 TEST</span></td>
+                <td><span dir="ltr" class="mono">TEST-001..004</span> با <span dir="ltr" class="en-term">PoC</span> فولادی در <span dir="ltr" class="en-term">UT</span></td>
+              </tr>
+              <tr>
+                <th>مصاحبه مشتریان صنعتی</th>
+                <td class="c-amber">پرسش‌نامه و لیست هدف آماده</td>
+                <td><span dir="ltr" class="ltr-num c-amber">0 / 50 INT</span></td>
+                <td><span dir="ltr" class="ltr-num">15</span> تماس غربالگری در <span dir="ltr" class="ltr-num">30</span> روز اول</td>
+              </tr>
+              <tr>
+                <th>پیش‌فاکتور کتبی تامین‌کنندگان</th>
+                <td class="c-amber">نرخ مدل‌شده از کاتالوگ/استعلام باز</td>
+                <td>در حال اخذ</td>
+                <td>اخذ <span dir="ltr" class="ltr-num">&gt;= 5</span> پیش‌فاکتور کتبی (<span dir="ltr" class="en-term">COO</span>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Subtle Floating Corner Chrome (Hidden on Cover & Closing) -->
+    <div id="deck-logos" class="deck-logos is-hidden" aria-hidden="true">
+      <img src="../../../Shared Assets/ut_logo.png" alt="UT">
+      <img src="../../../Shared Assets/mirasa-logo.svg" alt="Mirasa">
+    </div>
+
+    <div id="deck-source" class="deck-source is-hidden"></div>
+
+    <div id="deck-status" class="deck-status is-hidden">
+      <span id="speaker-badge"></span>
+      <span>·</span>
+      <input id="slide-num-input" type="text" maxlength="3" value="01" aria-label="Jump to slide">
+      <span>/</span>
+      <span id="slide-total">6</span>
+    </div>
+  </main>
+
+  <!-- Hidden Rehearsal Presenter HUD (Toggle with 'H') -->
+  <aside id="presenter-hud" class="hud-hidden" aria-hidden="true">
+    <div class="hud-grid">
+      <div><span class="hud-label">Slide</span><span id="hud-slide" class="hud-val">-</span></div>
+      <div><span class="hud-label">Speaker</span><span id="hud-speaker" class="hud-val">-</span></div>
+      <div><span class="hud-label">Total Elapsed</span><span id="hud-elapsed" class="hud-val">00:00 / 18:00</span></div>
+      <div><span class="hud-label">Slot Remaining</span><span id="hud-remain" class="hud-val">00:30</span></div>
+    </div>
+    <div id="hud-notes" class="hud-notes"></div>
+    <div class="hud-shortcuts">
+      Keys: [Space / →] Next · [←] Back · [H] HUD · [B] Slide/Backup Drawer · [R] Reset Timer · [F] Fullscreen
+    </div>
+  </aside>
+
+  <!-- Slide & Backup Q&A Drawer (Toggle with 'B') -->
+  <div id="backup-drawer" class="drawer-hidden" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-title">
+        <span>Slide &amp; Q&amp;A Backup Navigator</span>
+        <button id="drawer-close" type="button" class="drawer-btn" style="padding: 4px 12px;">Close (Esc)</button>
+      </div>
+      <div id="drawer-grid" class="drawer-grid"></div>
+    </div>
+  </div>
+
+  <script src="./js/deck.js"></script>
+</body>
+</html>
