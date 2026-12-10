@@ -44,8 +44,8 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 
 | Slide | Owner (`Footer`) | Budget (`Window`) | Status | Primary Visual / Dynamic Element |
 | :---: | :--- | :---: | :---: | :--- |
-| **`SLIDE-01`** | `س. شریفی` | `30 s` (`00:00–00:30`) | `[x]` | Cover + Full-color UT/ENG + `mirasa-mark.svg` + **Live 60fps Damping Wave Canvas** |
-| **`SLIDE-02`** | `س. شریفی` | `60 s` (`00:30–01:30`) | `[x]` | **Dynamic Manifest-Driven 6-Card Agenda** (`MIRASA_SLIDES`) |
+| **`SLIDE-01`** | `س. شریفی` | `30 s` (`00:00–00:30`) | `[x]` | Option C Centered Cover + UT/ENG + `mirasa-mark.svg` + **Clean Full-Width Horizon Wave** |
+| **`SLIDE-02`** | `س. شریفی` | `60 s` (`00:30–01:30`) | `[x]` | **Dynamic 6-Card Full Presenter Roster & Explained Parts** (`MIRASA_SLIDES`) |
 | **`SLIDE-03`** | `س. اسدی` | `180 s` (`01:30–04:30`) | `[ ]` | Dynamic animated inline SVG Cantilever `L/D=8` Chatter vs Steady Cut + 6 Bullets |
 | **`SLIDE-04`** | `ا. نویدی` | `180 s` (`04:30–07:30`) | `[x]` | `SAVD_Longitudinal_Section.jpg` <-> **Interactive 2-DOF `M16×1.5` FRF Tuner Canvas** |
 | **`SLIDE-05`** | `ت. ابویی` | `90 s` (`07:30–09:00`) | `[ ]` | 3-Column Buying Triad (`استفاده‌کننده / خریدار / تصمیم‌گیر`) + Entry Wedge |
@@ -61,16 +61,16 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 
 ## 4. Detailed Per-Slide Specifications & Verification Gates
 
-### `SLIDE-01` — Cover (`[x]` Built & Verified)
-- **Layout:** `.layout-cover` (Top bar w/ UT + ENG + `mirasa-mark.svg`; 2-column `58% / 40%` grid: hero copy right, `#cover-wave-canvas` left).
-- **Font Sizes:** Hero `72px` (`Anjoman 800`), Subtitle `38px`, Inst header `34px/32px`, Team/Meta `32px`.
-- **Dynamic Code:** `VisualEngine.startCoverWave()` animates incoming `#D55E00` chatter decaying through `#1C262D`/`#D98A36` tungsten core into `#005A9C` calm line at 60fps.
+### `SLIDE-01` — Cover (`[x]` Built & Verified — Option C)
+- **Layout:** `.layout-cover` (Top bar w/ UT + ENG + `mirasa-mark.svg`; `.cover-center-stack` centered hero + subtitle + full-width `#cover-wave-canvas` horizon strip + single advisor/baseline footer line; team roster moved cleanly to `SLIDE-02`).
+- **Font Sizes:** Hero `76px` (`Anjoman 800`), Subtitle `38px`, Inst header `34px/32px`, Advisor/Baseline `32px` (`.ltr-num` isolated `1405/09/12`).
+- **Dynamic Code:** `VisualEngine.startCoverWave()` animates clean RTL right-to-left `#D55E00` chatter entering a centered anti-phase `#1C262D`/`#D98A36` tungsten core and decaying cleanly into `#005A9C` calm line at 60fps (zero text clutter).
 - **Footer:** Bottom-left logos hidden; bottom-right `س. شریفی • 01 / 12` visible.
 
-### `SLIDE-02` — Dynamic Agenda (`[x]` Built & Verified)
-- **Layout:** `.layout-agenda` (`2 × 3` grid of `.agenda-card` blocks).
-- **Font Sizes:** Title `56px`, Card topic `36px`, Owner / Time Window / Slide range `32px`.
-- **Dynamic Code:** `VisualEngine.mountAgenda()` renders all 6 founder blocks directly from `MIRASA_SLIDES`; reveals progressively in 3 pairs (`Step 0: CPO+CTO`, `Step 1: CMO+CBDO`, `Step 2: COO+CEO`).
+### `SLIDE-02` — Dynamic Agenda (`[x]` Built & Verified — Full Presenter Roster)
+- **Layout:** `.layout-agenda` (`2 × 3` grid of `.agenda-card` blocks ordered by speaking flow).
+- **Font Sizes:** Title `56px`, Presenter Full Name `36px` (`Anjoman 700`) + Role `32px`, Explained Part `32px`, Time Window / Slide range `32px`.
+- **Dynamic Code:** `VisualEngine.mountAgenda()` renders all 6 presenters with full names (`سینا شریفی`, `ساقی اسدی`, `امیرعلی نویدی`, `تهمینه ابویی`, `آناهیتا کاکاوند`, `محمد بشارت`), roles, and concise explained parts directly from `MIRASA_SLIDES`, revealing progressively in 3 pairs (`Step 0: CEO+CPO`, `Step 1: CTO+CMO`, `Step 2: CBDO+COO`).
 
 ### `SLIDE-03` — Section 1/9: Problem (`[ ]` To Build)
 - **Owner & Window:** `س. اسدی` (`CPO`) · `01:30–04:30` (`180 s`)

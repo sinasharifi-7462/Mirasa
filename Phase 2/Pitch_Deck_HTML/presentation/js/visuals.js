@@ -116,7 +116,7 @@
     }
 
     /* --------------------------------------------------------------------
-     * SLIDE 01: Live 60fps Mirasa Damping Wave (High-Contrast 7m Strokes)
+     * SLIDE 01: Clean Full-Width Horizon Damping Wave (RTL Right-to-Left)
      * -------------------------------------------------------------------- */
     startCoverWave() {
       const canvas = document.getElementById('cover-wave-canvas');
@@ -128,8 +128,8 @@
         if (this.activeSlideId !== 'SLIDE-01') return;
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        const w = canvas.clientWidth || 700;
-        const h = canvas.clientHeight || 490;
+        const w = canvas.clientWidth || 1752;
+        const h = canvas.clientHeight || 220;
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
           canvas.width = Math.round(w * dpr);
           canvas.height = Math.round(h * dpr);
@@ -141,50 +141,53 @@
         ctx.fillRect(0, 0, w, h);
 
         const cy = h * 0.5;
-        const coreX = w * 0.56;
-        const leftPad = 20;
-        const rightPad = w - 20;
-        const chamberR = 66;
+        const coreX = w * 0.5;
+        const padX = 48;
+        const ringR = 58;
 
-        // Clean reference axis
-        ctx.strokeStyle = '#E2E8ED';
-        ctx.lineWidth = 2;
+        // Subtle centerline axis
+        ctx.strokeStyle = '#E6ECF0';
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.moveTo(leftPad, cy);
-        ctx.lineTo(rightPad, cy);
+        ctx.moveTo(padX, cy);
+        ctx.lineTo(w - padX, cy);
         ctx.stroke();
 
-        // Incoming regenerative chatter wave (Vermilion #D55E00)
+        // Right incoming regenerative chatter wave (Vermilion #D55E00, right-to-left)
+        const inStart = coreX + ringR + 16;
+        const inEnd = w - padX;
         ctx.save();
         ctx.strokeStyle = '#D55E00';
-        ctx.lineWidth = 5;
+        ctx.lineWidth = 4.6;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        const inEnd = coreX - chamberR - 12;
-        for (let x = leftPad; x <= inEnd; x += 2) {
-          const u = (x - leftPad) / Math.max(1, inEnd - leftPad);
-          const env = (0.38 + 0.62 * Math.sin(Math.PI * Math.min(1, u * 1.1))) * Math.exp(-0.85 * u);
+        for (let x = inStart; x <= inEnd; x += 2) {
+          const u = (x - inStart) / Math.max(1, inEnd - inStart);
+          const edgeTaper = Math.sin(Math.PI * 0.5 * Math.min(1, (1 - u) * 3.5));
+          const approachBoost = 0.55 + 0.45 * (1 - u);
+          const env = edgeTaper * approachBoost;
           const y =
             cy +
             env *
-              82 *
-              (0.75 * Math.sin(0.055 * x - t * 3.8) + 0.25 * Math.sin(0.115 * x - t * 6.2));
-          if (x === leftPad) ctx.moveTo(x, y);
+              66 *
+              (0.72 * Math.sin(0.036 * x + t * 4.2) + 0.28 * Math.sin(0.082 * x + t * 6.8));
+          if (x === inStart) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
         ctx.restore();
 
-        // Outgoing damped stable cut wave (Mirasa Blue #005A9C)
+        // Left outgoing damped stable cut wave (Mirasa Blue #005A9C, right-to-left)
+        const outStart = padX;
+        const outEnd = coreX - ringR - 16;
         ctx.save();
         ctx.strokeStyle = '#005A9C';
-        ctx.lineWidth = 5.2;
+        ctx.lineWidth = 5.0;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        const outStart = coreX + chamberR + 12;
-        for (let x = outStart; x <= rightPad; x += 2) {
-          const u = (x - outStart) / Math.max(1, rightPad - outStart);
-          const residual = 11 * Math.exp(-3.2 * u) * Math.sin(0.045 * x - t * 3.2);
+        for (let x = outStart; x <= outEnd; x += 2) {
+          const d = (outEnd - x) / Math.max(1, outEnd - outStart);
+          const residual = 12 * Math.exp(-4.2 * d) * Math.sin(0.032 * x + t * 3.6);
           const y = cy + residual;
           if (x === outStart) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
@@ -192,27 +195,28 @@
         ctx.stroke();
         ctx.restore();
 
-        const breath = 2.5 * Math.sin(t * 2.4);
-        const coreDy = 7 * Math.sin(t * 3.8 + 1.1);
+        // Anti-phase 2-DOF core kinematics
+        const shellDy = 3 * Math.sin(t * 3.8);
+        const coreDy = 10 * Math.sin(t * 3.8 + Math.PI);
 
-        // Damping chamber ring (#1C262D)
+        // Outer steel bar ring (#1C262D)
         ctx.strokeStyle = '#1C262D';
-        ctx.lineWidth = 7;
+        ctx.lineWidth = 6.5;
         ctx.beginPath();
-        ctx.arc(coreX, cy, chamberR + breath * 0.4, 0, Math.PI * 2);
+        ctx.arc(coreX, cy + shellDy, ringR, 0, Math.PI * 2);
         ctx.stroke();
 
-        // PDMS oil halo
+        // PDMS fluid gap halo
         ctx.strokeStyle = 'rgba(70, 139, 185, 0.24)';
-        ctx.lineWidth = 11;
+        ctx.lineWidth = 10;
         ctx.beginPath();
-        ctx.arc(coreX, cy, chamberR - 15, 0, Math.PI * 2);
+        ctx.arc(coreX, cy + shellDy * 0.5, 44, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Tungsten core (#D98A36)
+        // Tungsten absorber core (#D98A36) oscillating 180 deg out of phase
         ctx.fillStyle = '#D98A36';
         ctx.beginPath();
-        ctx.arc(coreX, cy + coreDy, 33, 0, Math.PI * 2);
+        ctx.arc(coreX, cy + coreDy, 26, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.restore();
@@ -224,7 +228,7 @@
     }
 
     /* --------------------------------------------------------------------
-     * SLIDE 02: Dynamic Manifest-Driven 6-Member Agenda (Persian Names)
+     * SLIDE 02: Dynamic Manifest-Driven 6-Member Agenda (Full Names + Parts)
      * -------------------------------------------------------------------- */
     mountAgenda() {
       const grid = document.getElementById('dynamic-agenda-grid');
@@ -232,45 +236,51 @@
 
       const blocks = [
         {
-          topic: 'مسئله کارگاهی و نارسایی رقبا',
-          owner: 'س. اسدی · CPO',
+          name: 'سینا شریفی',
+          role: 'CEO · سرگروه',
+          part: 'آغاز، معرفی تیم و جمع‌بندی',
+          window: '00:00 + 16:30',
+          slideIds: ['SLIDE-01', 'SLIDE-02', 'SLIDE-11', 'SLIDE-12'],
+          stepGroup: 0
+        },
+        {
+          name: 'ساقی اسدی',
+          role: 'CPO',
+          part: 'مسئله چتر و نارسایی رقبا',
           window: '01:30–04:30',
           slideIds: ['SLIDE-03'],
           stepGroup: 0
         },
         {
-          topic: 'راه‌حل Set B و راهنمای FFT',
-          owner: 'ا. نویدی · CTO',
+          name: 'امیرعلی نویدی',
+          role: 'CTO',
+          part: 'معماری <span dir="ltr" class="en-term">SAVD</span> و راهنمای <span dir="ltr" class="en-term">FFT</span>',
           window: '04:30–07:30',
           slideIds: ['SLIDE-04'],
-          stepGroup: 0
+          stepGroup: 1
         },
         {
-          topic: 'مشتری هدف و اندازه بازار',
-          owner: 'ت. ابویی · CMO',
+          name: 'تهمینه ابویی',
+          role: 'CMO',
+          part: 'مشتری هدف و اندازه بازار',
           window: '07:30–10:30',
           slideIds: ['SLIDE-05', 'SLIDE-06'],
           stepGroup: 1
         },
         {
-          topic: 'رقبا، درآمد و بومی‌سازی',
-          owner: 'آ. کاکاوند · CBDO',
+          name: 'آناهیتا کاکاوند',
+          role: 'CBDO',
+          part: 'مقایسه رقبا، درآمد و <span dir="ltr" class="en-term">COGS</span>',
           window: '10:30–13:30',
           slideIds: ['SLIDE-07', 'SLIDE-08'],
-          stepGroup: 1
-        },
-        {
-          topic: 'سرمایه 4,210.99 MT و نقشه راه',
-          owner: 'م. بشارت · COO',
-          window: '13:30–16:30',
-          slideIds: ['SLIDE-09', 'SLIDE-10'],
           stepGroup: 2
         },
         {
-          topic: 'تیم بنیان‌گذار و جمع‌بندی',
-          owner: 'س. شریفی · CEO',
-          window: '00:00 + 16:30',
-          slideIds: ['SLIDE-01', 'SLIDE-11', 'SLIDE-12'],
+          name: 'محمد بشارت',
+          role: 'COO',
+          part: 'سرمایه <span dir="ltr" class="ltr-num">4,210.99 MT</span> و نقشه راه',
+          window: '13:30–16:30',
+          slideIds: ['SLIDE-09', 'SLIDE-10'],
           stepGroup: 2
         }
       ];
@@ -287,8 +297,11 @@
 
         card.innerHTML = `
           <div class="agenda-left">
-            <div class="agenda-topic">${b.topic}</div>
-            <div class="agenda-owner">${b.owner}</div>
+            <div class="agenda-presenter">
+              <span>${b.name}</span>
+              <span dir="ltr" class="agenda-role en-term">${b.role}</span>
+            </div>
+            <div class="agenda-part">${b.part}</div>
           </div>
           <div class="agenda-right">
             <span class="agenda-window">${b.window}</span>
