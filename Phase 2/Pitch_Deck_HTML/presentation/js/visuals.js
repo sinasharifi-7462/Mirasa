@@ -309,7 +309,7 @@
     }
 
     /* --------------------------------------------------------------------
-     * SLIDE 03: Live 60fps 3D Isometric Chatter + Surface Waviness Canvas
+     * SLIDE 03: Clean 2D Turning Schematic (Perpendicular Bar + Radial Chatter)
      * -------------------------------------------------------------------- */
     startProblemChatter() {
       const canvas = document.getElementById('problem-chatter-canvas');
@@ -335,272 +335,265 @@
           this.problemLowerAlpha += (lowerTarget - this.problemLowerAlpha) * 0.14;
         }
         const lowerAlpha = this.problemLowerAlpha;
-        const upperShiftY = (1 - lowerAlpha) * 78;
+        const upperShiftY = (1 - lowerAlpha) * 84;
 
         ctx.save();
         ctx.scale(dpr, dpr);
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, w, h);
 
-        // --- 3D Axonometric Projection (ex = bar axis right-down, ey = down, ez = depth back-left) ---
-        const ox = 92;
-        const oy = 252 + upperShiftY;
-        const proj = (x, y, z) => [
-          ox + x * 0.93 - z * 0.34,
-          oy + x * 0.09 + y - z * 0.32
-        ];
-
-        // Silhouette angles perpendicular to ex=(0.93, 0.09)
-        const thetaTop = Math.PI - 0.345;
-        const thetaBot = -0.345;
-
-        const draw3DCylinder = (x0, x1, cy, cz, r, gradColors, capColor, strokeW = 2.6, drawCap = true) => {
-          const steps = 36;
-          const pts0 = [];
-          const pts1 = [];
-          for (let i = 0; i <= steps; i += 1) {
-            const th = thetaBot + (i / steps) * (thetaTop - thetaBot);
-            const y = cy + r * Math.cos(th);
-            const z = cz + r * Math.sin(th);
-            pts0.push(proj(x0, y, z));
-            pts1.push(proj(x1, y, z));
-          }
-
-          // Side body with cylindrical metallic shading
-          const [gx0, gy0] = proj((x0 + x1) * 0.5, cy - r, cz + r * 0.25);
-          const [gx1, gy1] = proj((x0 + x1) * 0.5, cy + r, cz - r * 0.25);
-          const grad = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
-          grad.addColorStop(0, gradColors[0]);
-          grad.addColorStop(0.35, gradColors[1]);
-          grad.addColorStop(1, gradColors[2]);
-
-          ctx.save();
-          ctx.fillStyle = grad;
-          ctx.strokeStyle = '#1C262D';
-          ctx.lineWidth = strokeW;
-          ctx.lineJoin = 'round';
-          ctx.beginPath();
-          pts0.forEach(([sx, sy], i) => (i === 0 ? ctx.moveTo(sx, sy) : ctx.lineTo(sx, sy)));
-          for (let i = pts1.length - 1; i >= 0; i -= 1) {
-            ctx.lineTo(pts1[i][0], pts1[i][1]);
-          }
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          // Visible right-end circular cap at x1 (omitted when plugging into a larger step)
-          if (drawCap) {
-            ctx.fillStyle = capColor;
-            ctx.beginPath();
-            for (let i = 0; i <= 40; i += 1) {
-              const th = (i / 40) * Math.PI * 2;
-              const [cx, cy2] = proj(x1, cy + r * Math.cos(th), cz + r * Math.sin(th));
-              if (i === 0) ctx.moveTo(cx, cy2);
-              else ctx.lineTo(cx, cy2);
-            }
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-          }
-          ctx.restore();
-        };
-
-        // Key 3D dimensions
-        const chuckX0 = 0;
-        const chuckX1 = 74;
-        const barLen = 472; // overhang from x=74 to x=546
-        const barEnd = chuckX1 + barLen;
-        const tipDx = 15 * Math.sin((t + 0.4) * 4.8);
-        const curEnd = barEnd + tipDx;
-
-        // 1. Stepped Heavy 3D Shaft (neck first w/o cap, then shoulder on top for genuine 3D step)
-        const shCy = -84;
-        const shCz = 20;
-        const rNeck = 52;
-        const rShoulder = 82;
-        const neckX0 = barEnd - 54;
-        const neckX1 = barEnd + 96;
-        const shX1 = barEnd + 224;
-
-        // Front machined neck (ends cleanly into shoulder step)
-        draw3DCylinder(neckX0, neckX1, shCy, shCz, rNeck, ['#E8EFF4', '#FFFFFF', '#C6D3DD'], '#EDF2F6', 2.6, false);
-
-        // Rotating 3D helical chatter ridges wrapped across visible neck flank
+        // --- Upper Zone: Vertical Turning Bar Perpendicular to Horizontal Stepped Shaft ---
         ctx.save();
-        ctx.lineCap = 'round';
-        const spin = t * 2.2;
-        for (let k = 0; k < 6; k += 1) {
-          const baseTh = -0.3 + ((k * 0.44 + spin * 0.35) % 2.55);
-          if (baseTh < -0.25 || baseTh > 2.35) continue;
-          const edgeFade = Math.min(1, Math.min(baseTh + 0.28, 2.42 - baseTh) * 2.0);
-          ctx.strokeStyle = `rgba(213, 94, 0, ${0.95 * edgeFade})`;
-          ctx.lineWidth = 3.2;
-          ctx.beginPath();
-          let started = false;
-          for (let sx = neckX0 + 6; sx <= neckX1 - 18; sx += 4) {
-            const th = baseTh + 0.14 * Math.sin(0.24 * sx - t * 6.0);
-            const y = shCy + (rNeck + 0.8) * Math.cos(th);
-            const z = shCz + (rNeck + 0.8) * Math.sin(th);
-            const [px, py] = proj(sx, y, z);
-            if (!started) {
-              ctx.moveTo(px, py);
-              started = true;
-            } else {
-              ctx.lineTo(px, py);
-            }
-          }
-          ctx.stroke();
-        }
-        ctx.restore();
+        ctx.translate(0, upperShiftY);
 
-        // Back large forged shoulder (occludes neck intersection naturally)
-        draw3DCylinder(neckX1, shX1, shCy, shCz, rShoulder, ['#E2EAF0', '#FFFFFF', '#BCCAD5'], '#EAF0F5', 2.6, true);
+        const barX = 468;
+        const barHalfW = 19;
+        const turretY0 = 18;
+        const turretY1 = 74;
+        const barBotNom = 228;
+        const tipDy = 10 * Math.sin((t + 0.4) * 5.0); // Radial to shaft = axial to bar
+        const curBot = barBotNom + tipDy;
 
-        // Crisp chamfer ring + label inside stepped shoulder end face
+        // 1. Top Turret / Tool Clamp Block
+        const turX0 = barX - 102;
+        const turW = 204;
         ctx.save();
-        ctx.strokeStyle = '#9BAAB5';
-        ctx.lineWidth = 1.6;
+        ctx.fillStyle = '#F2F6F9';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 3;
+        ctx.fillRect(turX0, turretY0, turW, turretY1 - turretY0);
+        ctx.save();
         ctx.beginPath();
-        for (let i = 0; i <= 36; i += 1) {
-          const th = (i / 36) * Math.PI * 2;
-          const [cx, cy2] = proj(shX1, shCy + 14 * Math.cos(th), shCz + 14 * Math.sin(th));
-          if (i === 0) ctx.moveTo(cx, cy2);
-          else ctx.lineTo(cx, cy2);
-        }
-        ctx.stroke();
-
-        const [lblX, lblY] = proj((neckX1 + shX1) * 0.5, shCy - rShoulder - 18, shCz + 10);
-        ctx.direction = 'rtl';
-        ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
-        ctx.fillStyle = '#43545F';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText('شفت پله‌دار', lblX, lblY);
-        ctx.restore();
-
-        // 2. Left 3D Lathe Chuck (3-jaw stepped cylinder)
-        draw3DCylinder(chuckX0, chuckX1, 0, 0, 74, ['#DCE5EC', '#F4F7FA', '#BAC8D3'], '#E7EEF3', 2.8);
-
-        // 3 chuck jaws gripping bar center on front chuck face
-        [0.45, 2.55, 4.65].forEach((ang) => {
-          const [jx0, jy0] = proj(chuckX1, 22 * Math.cos(ang), 22 * Math.sin(ang));
-          const [jx1, jy1] = proj(chuckX1, 64 * Math.cos(ang), 64 * Math.sin(ang));
-          const nx = -Math.sin(ang) * 8;
-          const ny = Math.cos(ang) * 8;
-          ctx.save();
-          ctx.fillStyle = '#B8C6D1';
-          ctx.strokeStyle = '#1C262D';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(jx0 - nx, jy0 - ny);
-          ctx.lineTo(jx1 - nx, jy1 - ny);
-          ctx.lineTo(jx1 + nx, jy1 + ny);
-          ctx.lineTo(jx0 + nx, jy0 + ny);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-        });
-
-        // 3. 3D Cylindrical Boring Bar (vibrating axially parallel to ex)
-        draw3DCylinder(chuckX1, curEnd, 0, 0, 18, ['#D2DEE7', '#FFFFFF', '#AEBFCC'], '#E4ECF2', 2.8);
-
-        // Equilibrium reference ring on bar near tip
-        ctx.save();
-        ctx.strokeStyle = '#9AAAB5';
-        ctx.setLineDash([4, 4]);
+        ctx.rect(turX0, turretY0, turW, turretY1 - turretY0);
+        ctx.clip();
+        ctx.strokeStyle = '#CFD9E0';
         ctx.lineWidth = 2;
-        ctx.beginPath();
-        for (let i = 0; i <= 20; i += 1) {
-          const th = thetaBot + (i / 20) * (thetaTop - thetaBot);
-          const [rx, ry] = proj(barEnd, 20 * Math.cos(th), 20 * Math.sin(th));
-          if (i === 0) ctx.moveTo(rx, ry);
-          else ctx.lineTo(rx, ry);
+        for (let hx = turX0 - 80; hx < turX0 + turW + 80; hx += 18) {
+          ctx.beginPath();
+          ctx.moveTo(hx, turretY0);
+          ctx.lineTo(hx + 70, turretY1);
+          ctx.stroke();
         }
-        ctx.stroke();
+        ctx.restore();
+        ctx.strokeRect(turX0, turretY0, turW, turretY1 - turretY0);
         ctx.restore();
 
-        // 4. 3D Carbide Insert Tip (#D55E00) moving axially with bar tip
+        // 2. Vertical Turning Bar (perpendicular to horizontal shaft, vibrating vertically/axially)
         ctx.save();
-        const insA = proj(curEnd - 18, -16, -2);
-        const insB = proj(curEnd + 8, -34, -2);
-        const insC = proj(curEnd + 4, -8, -10);
-        const insD = proj(curEnd - 10, -24, 12);
-        ctx.fillStyle = '#D55E00';
-        ctx.strokeStyle = '#8F3C00';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 3;
+        ctx.fillRect(barX - barHalfW, turretY1, barHalfW * 2, curBot - turretY1);
+        ctx.strokeRect(barX - barHalfW, turretY1, barHalfW * 2, curBot - turretY1);
+
+        // Subtle vertical bar centerline
+        ctx.strokeStyle = '#9AAAB5';
+        ctx.setLineDash([6, 6]);
         ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.moveTo(insA[0], insA[1]);
-        ctx.lineTo(insB[0], insB[1]);
-        ctx.lineTo(insC[0], insC[1]);
-        ctx.closePath();
-        ctx.fill();
+        ctx.moveTo(barX, turretY1 + 6);
+        ctx.lineTo(barX, curBot - 4);
         ctx.stroke();
+        ctx.setLineDash([]);
 
-        ctx.fillStyle = '#E8741E';
+        // Carbide Insert Tip (#D55E00) engaging shaft radially
+        ctx.fillStyle = '#D55E00';
+        ctx.strokeStyle = '#9A4000';
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(insA[0], insA[1]);
-        ctx.lineTo(insB[0], insB[1]);
-        ctx.lineTo(insD[0], insD[1]);
+        ctx.moveTo(barX - 14, curBot - 2);
+        ctx.lineTo(barX + 12, curBot - 2);
+        ctx.lineTo(barX - 4, curBot + 18);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
         ctx.restore();
 
-        // 5. Horizontal 3D Vibration Arrow parallel to bar axis (ex)
+        // 3. Radial/Axial Double-Headed Vibration Arrow (↕ parallel to bar, radial to shaft)
         ctx.save();
-        const [aLx, aLy] = proj(barEnd - 48, 44, -8);
-        const [aRx, aRy] = proj(barEnd + 48, 44, -8);
-        const ux = (aRx - aLx) / Math.hypot(aRx - aLx, aRy - aLy);
-        const uy = (aRy - aLy) / Math.hypot(aRx - aLx, aRy - aLy);
-        const px = -uy;
-        const py = ux;
-
+        const arrX = barX + 46;
+        const arrY0 = 148;
+        const arrY1 = 222;
         ctx.strokeStyle = '#D55E00';
         ctx.lineWidth = 3;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(aLx, aLy);
-        ctx.lineTo(aRx, aRy);
-        ctx.moveTo(aLx + ux * 11 + px * 6, aLy + uy * 11 + py * 6);
-        ctx.lineTo(aLx, aLy);
-        ctx.lineTo(aLx + ux * 11 - px * 6, aLy + uy * 11 - py * 6);
-        ctx.moveTo(aRx - ux * 11 + px * 6, aRy - uy * 11 + py * 6);
-        ctx.lineTo(aRx, aRy);
-        ctx.lineTo(aRx - ux * 11 - px * 6, aRy - uy * 11 - py * 6);
+        ctx.moveTo(arrX, arrY0);
+        ctx.lineTo(arrX, arrY1);
+        ctx.moveTo(arrX - 7, arrY0 + 10);
+        ctx.lineTo(arrX, arrY0);
+        ctx.lineTo(arrX + 7, arrY0 + 10);
+        ctx.moveTo(arrX - 7, arrY1 - 10);
+        ctx.lineTo(arrX, arrY1);
+        ctx.lineTo(arrX + 7, arrY1 - 10);
         ctx.stroke();
+
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#D55E00';
+        ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('ارتعاش شعاعی', arrX + 18, (arrY0 + arrY1) * 0.5);
         ctx.restore();
 
-        // 6. Top Overhang Dimension Line parallel to bar axis ("بیرون‌زدگی ۶۴۰ میلی‌متر (نسبت ۸)")
+        // 4. Left Overhang Dimension Bracket ("بیرون‌زدگی ۶۴۰ م.م (نسبت ۸)")
         ctx.save();
-        const [dLx, dLy] = proj(chuckX1, -186, 12);
-        const [dRx, dRy] = proj(barEnd, -186, 12);
+        const dimX = barX - 52;
         ctx.strokeStyle = '#43545F';
         ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.moveTo(dLx, dLy);
-        ctx.lineTo(dRx, dRy);
-        ctx.moveTo(dLx, dLy - 9);
-        ctx.lineTo(dLx, dLy + 9);
-        ctx.moveTo(dRx, dRy - 9);
-        ctx.lineTo(dRx, dRy + 9);
+        ctx.moveTo(dimX, turretY1);
+        ctx.lineTo(dimX, barBotNom);
+        ctx.moveTo(dimX - 9, turretY1);
+        ctx.lineTo(dimX + 9, turretY1);
+        ctx.moveTo(dimX - 9, barBotNom);
+        ctx.lineTo(dimX + 9, barBotNom);
         ctx.stroke();
 
         ctx.direction = 'rtl';
         ctx.fillStyle = '#1C262D';
         ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText('بیرون‌زدگی ۶۴۰ میلی‌متر (نسبت ۸)', (dLx + dRx) * 0.5, Math.min(dLy, dRy) - 10);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('بیرون‌زدگی ۶۴۰ م.م (نسبت ۸)', dimX - 16, (turretY1 + barBotNom) * 0.5);
         ctx.restore();
 
-        // --- Lower Zone (Fades in cleanly at Step 2+ with 3D Curved Surface Ribbons) ---
+        // 5. Horizontal Stepped Heavy Shaft (stepped left/mid/right + tailstock right)
+        const shaftCy = 308;
+        const x0 = 32;
+        const x1 = 198;
+        const x2 = 462;
+        const x3 = 636;
+        const h0 = 76; // Left large shoulder half-height
+        const h1 = 62; // Middle diameter half-height
+        const h2 = 52; // Right machined neck half-height (top edge at y = 256)
+
+        ctx.save();
+        ctx.fillStyle = '#F8FAFB';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x0, shaftCy - h0);
+        ctx.lineTo(x1, shaftCy - h0);
+        ctx.lineTo(x1, shaftCy - h1);
+        ctx.lineTo(x2, shaftCy - h1);
+        ctx.lineTo(x2, shaftCy - h2);
+        ctx.lineTo(x3, shaftCy - h2);
+        ctx.lineTo(x3, shaftCy + h2);
+        ctx.lineTo(x2, shaftCy + h2);
+        ctx.lineTo(x2, shaftCy + h1);
+        ctx.lineTo(x1, shaftCy + h1);
+        ctx.lineTo(x1, shaftCy + h0);
+        ctx.lineTo(x0, shaftCy + h0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Subtle step shoulder vertical lines
+        ctx.strokeStyle = '#B8C5CE';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(x1, shaftCy - h1);
+        ctx.lineTo(x1, shaftCy + h1);
+        ctx.moveTo(x2, shaftCy - h2);
+        ctx.lineTo(x2, shaftCy + h2);
+        ctx.stroke();
+
+        // Horizontal shaft centerline (stops cleanly around label)
+        ctx.strokeStyle = '#B8C5CE';
+        ctx.setLineDash([10, 6, 3, 6]);
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(x0 - 10, shaftCy);
+        ctx.lineTo(240, shaftCy);
+        ctx.moveTo(415, shaftCy);
+        ctx.lineTo(x3, shaftCy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Label inside horizontal stepped shaft
+        ctx.direction = 'rtl';
+        ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
+        ctx.fillStyle = '#43545F';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('شفت پله‌دار', 328, shaftCy);
+        ctx.restore();
+
+        // Radial chatter surface waviness carved along the machined top surface (x2..x3)
+        ctx.save();
+        ctx.strokeStyle = '#D55E00';
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let sx = x2 + 2; sx <= x3 - 4; sx += 2) {
+          const wy = (shaftCy - h2) + 4.5 * Math.sin(0.24 * sx - t * 6.4);
+          if (sx === x2 + 2) ctx.moveTo(sx, wy);
+          else ctx.lineTo(sx, wy);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // 6. Right Live Tailstock Center & Spindle Housing
+        const coneEnd = 742;
+        const tailEnd = w - 24;
+        ctx.save();
+        // Conical live center engaging shaft right center
+        ctx.fillStyle = '#EBF1F5';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(x3, shaftCy);
+        ctx.lineTo(coneEnd, shaftCy - 38);
+        ctx.lineTo(coneEnd, shaftCy + 38);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Collar grooves
+        ctx.fillStyle = '#DCE5EC';
+        ctx.fillRect(coneEnd, shaftCy - 44, 34, 88);
+        ctx.strokeRect(coneEnd, shaftCy - 44, 34, 88);
+        ctx.strokeStyle = '#6C7D88';
+        ctx.lineWidth = 1.6;
+        for (let gx = coneEnd + 8; gx < coneEnd + 30; gx += 7) {
+          ctx.beginPath();
+          ctx.moveTo(gx, shaftCy - 42);
+          ctx.lineTo(gx, shaftCy + 42);
+          ctx.stroke();
+        }
+
+        // Heavy tailstock chuck housing
+        const hX0 = coneEnd + 34;
+        ctx.fillStyle = '#F2F6F9';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 3;
+        ctx.fillRect(hX0, shaftCy - 72, tailEnd - hX0, 144);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(hX0, shaftCy - 72, tailEnd - hX0, 144);
+        ctx.clip();
+        ctx.strokeStyle = '#CFD9E0';
+        ctx.lineWidth = 2;
+        for (let hx = hX0 - 140; hx < tailEnd + 140; hx += 18) {
+          ctx.beginPath();
+          ctx.moveTo(hx, shaftCy - 72);
+          ctx.lineTo(hx + 140, shaftCy + 72);
+          ctx.stroke();
+        }
+        ctx.restore();
+        ctx.strokeRect(hX0, shaftCy - 72, tailEnd - hX0, 144);
+        ctx.restore();
+
+        ctx.restore(); // End upperShiftY transform
+
+        // --- Lower Zone (Fades in cleanly at Step 2+: 2D Steady Cut vs Regenerative Chatter) ---
         if (lowerAlpha > 0.005) {
           ctx.save();
           ctx.globalAlpha = lowerAlpha;
           ctx.translate(0, (1 - lowerAlpha) * 18);
 
-          const sepY = 412;
+          const sepY = 414;
           ctx.strokeStyle = '#E6ECF0';
           ctx.lineWidth = 1.8;
           ctx.beginPath();
@@ -608,90 +601,87 @@
           ctx.lineTo(w - 16, sepY);
           ctx.stroke();
 
-          const boxY = 434;
+          const boxY = 436;
           const boxH = h - boxY - 14;
           const gap = 26;
           const boxW = (w - 32 - gap) / 2;
           const leftBoxX = 16;
           const rightBoxX = leftBoxX + boxW + gap;
 
-          const draw3DSurfacePatch = (bx, isChatter) => {
-            ctx.save();
-            ctx.fillStyle = '#FFFFFF';
-            ctx.strokeStyle = '#DDE5EA';
-            ctx.lineWidth = 1.6;
-            ctx.strokeRect(bx, boxY, boxW, boxH);
+          // Right Box: Steady Cut (برش پایدار)
+          ctx.save();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#DDE5EA';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(rightBoxX, boxY, boxW, boxH);
 
-            ctx.direction = 'rtl';
-            ctx.fillStyle = isChatter ? '#D55E00' : '#005A9C';
-            ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'top';
-            ctx.fillText(isChatter ? 'چتر بازتولیدی' : 'برش پایدار', bx + boxW / 2, boxY + 16);
+          ctx.direction = 'rtl';
+          ctx.fillStyle = '#005A9C';
+          ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText('برش پایدار', rightBoxX + boxW / 2, boxY + 18);
 
-            // 3D isometric curved workpiece surface patch
-            const pOx = bx + 54;
-            const pOy = boxY + boxH * 0.72;
-            const patchPt = (u, v, ripple = 0) => [
-              pOx + u * 276 + v * 72,
-              pOy + u * 16 - v * 46 - ripple
-            ];
+          const steadyY = boxY + boxH * 0.64;
+          ctx.strokeStyle = '#005A9C';
+          ctx.lineWidth = 4.8;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(rightBoxX + 34, steadyY);
+          ctx.lineTo(rightBoxX + boxW - 34, steadyY);
+          ctx.stroke();
+          ctx.restore();
 
-            const uSteps = 44;
-            const vSlices = 7;
-            const rows = [];
-            for (let vi = 0; vi <= vSlices; vi += 1) {
-              const v = vi / vSlices;
-              const row = [];
-              for (let ui = 0; ui <= uSteps; ui += 1) {
-                const u = ui / uSteps;
-                const rip = isChatter
-                  ? 11 * Math.sin(u * Math.PI * 6 - t * 3.6 + v * 1.6)
-                  : 0;
-                row.push(patchPt(u, v, rip));
-              }
-              rows.push(row);
-            }
+          // Left Box: Regenerative Chatter (چتر بازتولیدی)
+          ctx.save();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#DDE5EA';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(leftBoxX, boxY, boxW, boxH);
 
-            // Shaded patch fill
-            ctx.fillStyle = isChatter ? 'rgba(213, 94, 0, 0.10)' : 'rgba(0, 90, 156, 0.08)';
-            ctx.beginPath();
-            rows[0].forEach(([px0, py0], i) => (i === 0 ? ctx.moveTo(px0, py0) : ctx.lineTo(px0, py0)));
-            for (let i = uSteps; i >= 0; i -= 1) {
-              ctx.lineTo(rows[vSlices][i][0], rows[vSlices][i][1]);
-            }
-            ctx.closePath();
-            ctx.fill();
+          ctx.direction = 'rtl';
+          ctx.fillStyle = '#D55E00';
+          ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText('چتر بازتولیدی', leftBoxX + boxW / 2, boxY + 18);
 
-            // Surface feed lines across the 3D surface
-            rows.forEach((row, idx) => {
-              const isFront = idx === 0 || idx === vSlices;
-              ctx.strokeStyle = isChatter
-                ? (isFront ? '#D55E00' : 'rgba(213, 94, 0, 0.55)')
-                : (isFront ? '#005A9C' : 'rgba(0, 90, 156, 0.45)');
-              ctx.lineWidth = isFront ? 3.6 : 2.0;
-              ctx.beginPath();
-              row.forEach(([px0, py0], i) => (i === 0 ? ctx.moveTo(px0, py0) : ctx.lineTo(px0, py0)));
-              ctx.stroke();
-            });
+          const wx0 = leftBoxX + 34;
+          const wx1 = leftBoxX + boxW - 34;
+          const waveCy = boxY + boxH * 0.64;
+          const prevPts = [];
+          const currPts = [];
+          for (let wx = wx0; wx <= wx1; wx += 2) {
+            const yp = waveCy - 12 + 22 * Math.sin(0.052 * wx - t * 3.8);
+            const yc = waveCy + 12 + 22 * Math.sin(0.052 * wx - t * 3.8 + 1.45);
+            prevPts.push([wx, yp]);
+            currPts.push([wx, yc]);
+          }
 
-            // Front & back side borders
-            [0, uSteps].forEach((ui) => {
-              ctx.strokeStyle = isChatter ? '#D55E00' : '#005A9C';
-              ctx.lineWidth = 3.2;
-              ctx.beginPath();
-              for (let vi = 0; vi <= vSlices; vi += 1) {
-                const [px0, py0] = rows[vi][ui];
-                if (vi === 0) ctx.moveTo(px0, py0);
-                else ctx.lineTo(px0, py0);
-              }
-              ctx.stroke();
-            });
-            ctx.restore();
-          };
+          ctx.fillStyle = 'rgba(213, 94, 0, 0.13)';
+          ctx.beginPath();
+          prevPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+          for (let i = currPts.length - 1; i >= 0; i -= 1) {
+            ctx.lineTo(currPts[i][0], currPts[i][1]);
+          }
+          ctx.closePath();
+          ctx.fill();
 
-          draw3DSurfacePatch(rightBoxX, false);
-          draw3DSurfacePatch(leftBoxX, true);
+          ctx.strokeStyle = 'rgba(213, 94, 0, 0.45)';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          prevPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.strokeStyle = '#D55E00';
+          ctx.lineWidth = 4.4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          currPts.forEach(([x, y], idx) => (idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+          ctx.stroke();
+          ctx.restore();
 
           ctx.restore();
         }
