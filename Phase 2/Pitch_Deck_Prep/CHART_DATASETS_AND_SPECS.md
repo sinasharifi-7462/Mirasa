@@ -1,7 +1,7 @@
 # مشخصات نمودارها و دیتاست‌های پیچ‌دک (`CHART_DATASETS_AND_SPECS.md`)
 
 **اسکریپت مولد:** [`generate_pitch_charts.py`](./generate_pitch_charts.py) (قابل اجرا با `Python314`)  
-**منبع داده‌ها:** مدل دینامیکی منجمد [`Phase 2/Simulations/savd_model.py`](../Simulations/savd_model.py) و مدل مالی [`Startup_Sharifi_Ph2/Financials/Financials.xlsx`](../../Startup_Sharifi_Ph2/Financials/Financials.xlsx)  
+**منبع داده‌ها:** مدل دینامیکی منجمد [`Phase 2/Simulations/savd_model.py`](../Simulations/savd_model.py) و مدل مالی [`Phase 2/Deliverables/Financials/Financials.xlsx`](../Deliverables/Financials/Financials.xlsx)  
 **تاریخ مبنای عددی:** `۱۴۰۵/۰۹/۱۲` (`2026-12-03`)
 
 ---

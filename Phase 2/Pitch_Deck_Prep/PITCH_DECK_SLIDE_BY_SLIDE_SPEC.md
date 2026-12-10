@@ -207,7 +207,7 @@
   - حفره داخلی (`Ra <= 0.8 um`): `Ø48.0 x 190.0 mm` (دیواره `16.0 mm`، حفظ `87.04%` ممان اینرسی `I`) + گذرگاه `Ø12.0 mm` (`MECH-014`).
   - هسته `W-Ni-Fe` (`18.0 g/cm^3`): `Ø40.0 x 132.0 mm`، جرم خالص `m_d = 2.986 kg` (`mu = 0.319`, `m1 = 4.85 kg`, `f1 = 140.0 Hz`, `f_d,Sims = 133.82 Hz`).
   - سیال و تعلیق: `121.35 mL PDMS (10,000 cSt)` (`88%` پرشدگی)، دو رینگ `Viton/FKM` (`OD 47/ID 13/t=10 mm`)، لقی `0.75 mm` (`PTFE MECH-008`)، `SF >= 1.5`.
-  - تصویر همراه: `Startup_Sharifi_Ph2/References/CAD/SAVD_Transverse_Section_AA.jpg`
+  - تصویر همراه: `Phase 2/CAD/SAVD_Transverse_Section_AA.jpg`
 
 ### پشتیبان `B2`: تحلیل `BOM`، واردات `100%` و نقشه بومی‌سازی (`Cost-Down`)
 * **مالک پاسخ‌گویی:** محمد بشارت (`COO`)

@@ -1,6 +1,6 @@
 # پژوهش هزینه میله تراش قابل تنظیم (`Phase 2/Cost_Research/`)
 
-> **اطلاعیه مرجعیت مالی (`۱۴۰۵/۰۹/۱۲`):** کارپوشه‌های قدیمی موجود در `Phase 2/Cost_Research/Deliverables/` (`Anti_Vibration_Boring_Bar_Cost_Research_Iran.xlsx`، `Anti_Vibration_Boring_Bar_Cost_Research_US.xlsx` و `بودجه ساده سه فازه بشارت.xlsx`) به عنوان **آرشیو و مبنای پژوهشی اولیه** نگهداری می‌شوند و **به‌طور کامل توسط [`Startup_Sharifi_Ph2/Financials/Financials.xlsx`](../../Startup_Sharifi_Ph2/Financials/Financials.xlsx) جایگزین شده‌اند (Superseded)**.
+> **اطلاعیه مرجعیت مالی (`۱۴۰۵/۰۹/۱۲`):** کارپوشه‌های قدیمی موجود در `Phase 2/Cost_Research/Deliverables/` (`Anti_Vibration_Boring_Bar_Cost_Research_Iran.xlsx`، `Anti_Vibration_Boring_Bar_Cost_Research_US.xlsx` و `بودجه ساده سه فازه بشارت.xlsx`) به عنوان **آرشیو و مبنای پژوهشی اولیه** نگهداری می‌شوند و **به‌طور کامل توسط [`Phase 2/Deliverables/Financials/Financials.xlsx`](../Deliverables/Financials/Financials.xlsx) جایگزین شده‌اند (Superseded)**.
 
 ## تفاوت‌های کلیدی مرجع رسمی فعلی (`Financials.xlsx`) با کارپوشه‌های آرشیوی
 1. **مدل واقعی ۱۰۰٪ واردات تحریمی ایران:** نرخ سربار واقعی واردات از `29%` اسمی به **`100%`** (`15%` حمل + `40%` گمرک CIF + `24%` اسپرد ارز/حواله + `15%` کارگزار) اصلاح شده و نرخ دلار مبنای `۱۴۰۵/۰۹/۱۲` برابر `299,700 Toman/USD` است (`COGS = 924.84 MT` در بچ `10` عددی).
@@ -22,4 +22,4 @@ python Scripts/build_workbooks.py
 python Scripts/validate_workbooks.py
 ```
 
-مرجع رسمی و واحد محاسبات مالی پروژه برای ارزیابی و ارائه نهایی، **منحصراً `Startup_Sharifi_Ph2/Financials/Financials.xlsx`** است.
+مرجع رسمی و واحد محاسبات مالی پروژه برای ارزیابی و ارائه نهایی، **منحصراً `Phase 2/Deliverables/Financials/Financials.xlsx`** است.

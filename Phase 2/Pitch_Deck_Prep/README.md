@@ -1,7 +1,7 @@
 # راهنمای جامع آماده‌سازی پیچ‌دک فاز دوم میراسا (`Phase 2/Pitch_Deck_Prep/`)
 
 **نسخه مرجع:** مبنای مالی و فنی منجمد `۱۴۰۵/۰۹/۱۲` (`2026-12-03` | دلار `299,700 Toman/USD`) و بازبینی `OpEx` در `۱۴۰۵/۰۹/۱۷`  
-**وضعیت فایل‌های اصلی ارائه:** پرونده‌های `Startup_Sharifi_Ph2/Pitch_Deck/Pitch_Deck_Mirasa_Ph2.pptx` و `.pdf` در این فاز **دست‌نخورده (Read-Only)** باقی مانده‌اند. این پوشه بسته‌ی کامل و آماده تحویل برای چت یا جلسه بعدی طراحی اسلایدهای `PPTX/PDF` است.
+**وضعیت فایل‌های اصلی ارائه:** پرونده‌های `Phase 2/Deliverables/Pitch_Deck/Pitch_Deck_Mirasa_Ph2.pptx` و `.pdf` در این فاز **دست‌نخورده (Read-Only)** باقی مانده‌اند. این پوشه بسته‌ی کامل و آماده تحویل برای چت یا جلسه بعدی طراحی اسلایدهای `PPTX/PDF` است.
 
 ---
 
@@ -50,5 +50,5 @@
 1. پاک‌سازی رسانه از فایل `Pitch_Deck_Mirasa_Ph2.pptx` مطابق [`MEDIA_CLEANUP_MANIFEST.md`](./MEDIA_CLEANUP_MANIFEST.md) (حذف `image3.crdownload` و ۱۰ رسانه بلااستفاده + جایگزینی ۵ نمودار قدیمی).
 2. تنظیم اسلاید مستر (`16:9`، `#FFFFFF`، لوگوی `mirasa_ut_eng.png` و `mirasa_brand.png`، قلم `B Roya` + `Calibri`).
 3. ساخت دقیق ۱۲ اسلاید اصلی + ۸ اسلاید پشتیبان طبق [`PITCH_DECK_SLIDE_BY_SLIDE_SPEC.md`](./PITCH_DECK_SLIDE_BY_SLIDE_SPEC.md).
-4. درج ۶ نمودار جدید از پوشه `charts/` و نقشه‌های `Set B` از `Startup_Sharifi_Ph2/References/CAD/`.
+4. درج ۶ نمودار جدید از پوشه `charts/` و نقشه‌های `Set B` از `Phase 2/CAD/`.
 5. خروجی `Pitch_Deck_Mirasa_Ph2.pptx` و `Pitch_Deck_Mirasa_Ph2.pdf` و بازبینی بصری همه ۲۰ اسلاید پیش از تحویل نهایی.

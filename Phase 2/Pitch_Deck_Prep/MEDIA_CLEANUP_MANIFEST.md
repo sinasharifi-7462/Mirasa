@@ -1,7 +1,7 @@
 # ممیزی رسانه‌ها و دستورالعمل پاک‌سازی پیچ‌دک (`MEDIA_CLEANUP_MANIFEST.md`)
 
 **فایل ممیزی‌شده (فقط-خواندنی / Read-Only via `zipfile` + `xml.etree.ElementTree`):**  
-`Startup_Sharifi_Ph2/Pitch_Deck/Pitch_Deck_Mirasa_Ph2.pptx`  
+`Phase 2/Deliverables/Pitch_Deck/Pitch_Deck_Mirasa_Ph2.pptx`  
 **هشدار مرزی:** این فایل در فاز فعلی **تغییر داده نشده است**. دستورالعمل‌های زیر برای اجرای مستقیم در چت بعدی طراحی اسلایدها تدوین شده است.
 
 ---

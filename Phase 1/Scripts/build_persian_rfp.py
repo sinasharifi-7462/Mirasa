@@ -1190,7 +1190,7 @@ def main():
 
     normalize_ooxml_order(doc)
     out1 = os.path.abspath("Phase 1/Deliverables/Startup_Navidi_Ph1_RFP.docx")
-    out2 = os.path.abspath("Startup_Sharifi_Ph2/References/Startup_Navidi_Ph1_RFP_Mirasa_SAVD.docx")
+    out2 = os.path.abspath("Phase 2/References/Startup_Navidi_Ph1_RFP_Mirasa_SAVD.docx")
     os.makedirs(os.path.dirname(out1), exist_ok=True)
     os.makedirs(os.path.dirname(out2), exist_ok=True)
     doc.save(out1)

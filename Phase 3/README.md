@@ -10,7 +10,7 @@
 
 ## Phase Overview & Objectives
 
-Phase 3 is the culmination of the startup simulation project. The **Mirasa** team integrates the technical baseline (updated 2-page Set B Phase 1 report, unified `RFP-SAVD-1405-01-R2`, and `Startup_Sharifi_Ph1.rar`), market, engineering simulation, cost research, and funding analyses (`Startup_Sharifi_Ph2/` and `Phase 2/Pitch_Deck_Prep/`), along with [`../STARTUP_STATUS_AND_ROADMAP_REPORT.md`](../STARTUP_STATUS_AND_ROADMAP_REPORT.md) and [`../CHECKLIST_MIRASA_FIX_AND_COMPLETION.md`](../CHECKLIST_MIRASA_FIX_AND_COMPLETION.md), into a publication-grade **Business Plan (BP)** and the final defense pitch deck.
+Phase 3 is the culmination of the startup simulation project. The **Mirasa** team integrates the technical baseline (updated 2-page Set B Phase 1 report, unified `RFP-SAVD-1405-01-R2`, and locally packaged `Deliverables_RAR/Startup_Sharifi_Ph1.rar`), market, engineering simulation, cost research, and funding analyses (`Phase 2/Deliverables/`, `Phase 2/References/`, and `Phase 2/Pitch_Deck_Prep/`), along with [`../STARTUP_STATUS_AND_ROADMAP_REPORT.md`](../STARTUP_STATUS_AND_ROADMAP_REPORT.md) and [`../CHECKLIST_MIRASA_FIX_AND_COMPLETION.md`](../CHECKLIST_MIRASA_FIX_AND_COMPLETION.md), into a publication-grade **Business Plan (BP)** and the final defense pitch deck.
 
 * **Locked Financial & Baseline Standards (`۱۴۰۵/۰۹/۱۲`, FX `299,700 Toman/USD` | COO OpEx Review `۱۴۰۵/۰۹/۱۷`):** **`20% COO` Contingency (`4,210.99 MT` 9-month cash = `909.59 MT` Ph1 + `3,301.41 MT` Ph2; `4,328.27 MT` Economic NRE; `11,438.28 MT` Ph3 Pilot-10)**, **Row 6 Marketing = `0.00 MT` in 9-month budget (`41.63 MT` `OHD-010` in Phase 3)**, and **custom `FKM` mold tooling (`MECH-006/007`) explicitly excluded (`0.00 MT`) from base Phase 1+2 budget pending pre-Phase-3 proforma**.
 
@@ -31,15 +31,15 @@ Phase 3 is the culmination of the startup simulation project. The **Mirasa** tea
    - Built directly from `Presentation_Plan/` (`12`-slide 3-min or `24`-slide 6-min structure + supporting slides) and the slide-design preparation specs/charts in `../Phase 2/Pitch_Deck_Prep/`, strictly matching final `BP`, `RFB`, and `Financials.xlsx`, with presenter name on every slide and 1 key improvement vs. the midterm deck per presenter.
    - Deliverables: Both `.pptx` and `.pdf`.
 
-4. **Consolidated Financial Model (`Financials.xlsx`) — `[Core Mechanics & R1 Locks Completed in Startup_Sharifi_Ph2/Financials/]`**
+4. **Consolidated Financial Model (`Financials.xlsx`) — `[Core Mechanics & R1 Locks Completed in Phase 2/Deliverables/Financials/]`**
    - Includes `100%` Iran import model (`924.84 MT` Batch-10 COGS), locked **`20% COO` contingency (`4,210.99 MT` 9-month cash; `11,438.28 MT` Ph3 Pilot-10)**, locked **Row 6 (`0.00 MT` 9-mo; `41.63 MT` Ph3 `OHD-010`)**, **`FKM` mold tooling excluded from base Ph1+2 budget (`0.00 MT`)**, `1,260.00 / 1,638.00 MT` Y1/Y2 fixed OpEx (`۱۴۰۵/۰۹/۱۷` review), **12-Month Year-1 Monthly Cash Flow (`Y1_Monthly_CashFlow`)**, and 3-level Break-Even. Remaining before final submission: replace `[برآورد مهندسی]` lines with written supplier quotes (incl. pre-Phase-3 `FKM` mold quote) and attach signed OpEx lease/payroll contracts.
 
 5. **Integrated Historical Archive (`تلفیق کامل سوابق از ابتدای ترم`) — `[Pending final assembly]`**
-   - Phase 1 (`Startup_Navidi_Ph1_Report` Set B + `RFP-SAVD-1405-01-R2` + `Startup_Sharifi_Ph1.rar` + `۱۴۰۵/۰۹/۰۲` `PZT` archive), Phase 2 (`Startup_Sharifi_Ph2/`), Business Plan, Financials, Presentations, and References.
+   - Phase 1 (`Startup_Navidi_Ph1_Report` Set B + `RFP-SAVD-1405-01-R2` + `Deliverables_RAR/Startup_Sharifi_Ph1.rar` + `۱۴۰۵/۰۹/۰۲` `PZT` archive), Phase 2 (`Phase 2/Deliverables/` + `Phase 2/References/`), Business Plan, Financials, Presentations, and References.
 
 ---
 
-## Archive Structure for Final Delivery (`Startup_Sharifi_Ph3.rar`)
+## Archive Structure for Final Delivery (`Deliverables_RAR/Startup_Sharifi_Ph3.rar`, Local-Only / Gitignored)
 
 ```
 Startup_Sharifi_Ph3/

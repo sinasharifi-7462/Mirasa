@@ -41,3 +41,7 @@ ENV/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Compressed Deliverable Archives (stored locally in Deliverables_RAR/, never pushed to GitHub)
+*.rar
+_rar_staging/

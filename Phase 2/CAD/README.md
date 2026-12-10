@@ -1,8 +1,8 @@
 # Phase 2 CAD Working Folder — Frozen Dimension Set B (`960.0 mm` Baseline)
 
-> **تاريخ مبنا:** `۱۴۰۵/۰۹/۱۲` (`2026-12-03`) | **هم‌ترازی کامل:** `Financials.xlsx`, `Startup_Sharifi_Ph2/References/CAD/`, `Simulations/`
+> **تاريخ مبنا:** `۱۴۰۵/۰۹/۱۲` (`2026-12-03`) | **هم‌ترازی کامل:** [`../Deliverables/Financials/Financials.xlsx`](../Deliverables/Financials/Financials.xlsx), [`../Simulations/`](../Simulations/) (مرجع واحد CAD پروژه طبق `DIRECTORY_PROTOCOL.md`)
 
-رندرهای مفهومی پیشین (`Set A`: `900 mm / 260 mm / Ø46 / 17 mm wall / Ø38×122 mm / 2.5 kg`) به پوشه آرشیو [`../Archive/Legacy_CAD_SetA/`](../Archive/Legacy_CAD_SetA/) منتقل شده‌اند. فایل‌های فعال این پوشه (`SAVD_Longitudinal_Section.jpg` با ابعاد `4200×1920` و `SAVD_Transverse_Section_AA.jpg` با ابعاد `3240×2040`) با نسخه منجمدشده **Dimension Set B (`960.0 mm` Baseline)** در [`../../Startup_Sharifi_Ph2/References/CAD/`](../../Startup_Sharifi_Ph2/References/CAD/) یکسان‌سازی شده‌اند.
+رندرهای مفهومی پیشین (`Set A`: `900 mm / 260 mm / Ø46 / 17 mm wall / Ø38×122 mm / 2.5 kg`) به پوشه آرشیو [`../Archive/Legacy_CAD_SetA/`](../Archive/Legacy_CAD_SetA/) منتقل شده‌اند. فایل‌های فعال این پوشه (`SAVD_Longitudinal_Section.jpg` با ابعاد `4200×1920` و `SAVD_Transverse_Section_AA.jpg` با ابعاد `3240×2040`) مرجع واحد نسخه منجمدشده **Dimension Set B (`960.0 mm` Baseline)** در کل مخزن هستند.
 
 ## مشخصات مهندسی منجمدشده Set B برای مدل‌سازی بومی SolidWorks و FEA
 

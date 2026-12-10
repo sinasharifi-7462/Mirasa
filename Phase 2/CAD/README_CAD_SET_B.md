@@ -1,4 +1,4 @@
-# Set B CAD Engineering Notes (`Startup_Sharifi_Ph2/References/CAD/`)
+# Set B CAD Engineering Notes (`Phase 2/CAD/`)
 
 * **Frozen Geometry Baseline:** **Dimension Set B (`960.0 mm` Baseline)** — effective `۱۴۰۵/۰۹/۱۲`.
 * **Canonical Dimensions for Native SolidWorks Build (`.SLDPRT` / `.SLDASM`):**
