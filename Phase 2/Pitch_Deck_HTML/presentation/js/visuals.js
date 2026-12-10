@@ -230,6 +230,11 @@
     /* --------------------------------------------------------------------
      * SLIDE 02: Dynamic Manifest-Driven 6-Member Agenda (Full Names + Parts)
      * -------------------------------------------------------------------- */
+    toFaDigits(val) {
+      const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(val || '').replace(/[0-9]/g, (d) => fa[Number(d)]);
+    }
+
     mountAgenda() {
       const grid = document.getElementById('dynamic-agenda-grid');
       if (!grid || this.agendaMounted || !Array.isArray(window.MIRASA_SLIDES)) return;
@@ -239,7 +244,7 @@
           name: 'سینا شریفی',
           role: 'مدیرعامل (سرگروه)',
           part: 'آغاز، معرفی تیم و جمع‌بندی',
-          window: '00:00 + 16:30',
+          window: '۰۰:۰۰ + ۱۶:۳۰',
           slideIds: ['SLIDE-01', 'SLIDE-02', 'SLIDE-11', 'SLIDE-12'],
           stepGroup: 0
         },
@@ -247,7 +252,7 @@
           name: 'ساقی اسدی',
           role: 'مدیر محصول',
           part: 'مسئله چتر و نارسایی رقبا',
-          window: '01:30–04:30',
+          window: '۰۱:۳۰–۰۴:۳۰',
           slideIds: ['SLIDE-03'],
           stepGroup: 0
         },
@@ -255,7 +260,7 @@
           name: 'امیرعلی نویدی',
           role: 'مدیر فنی',
           part: 'معماری میراگر و راهنمای <span dir="ltr" class="en-term">FFT</span>',
-          window: '04:30–07:30',
+          window: '۰۴:۳۰–۰۷:۳۰',
           slideIds: ['SLIDE-04'],
           stepGroup: 1
         },
@@ -263,7 +268,7 @@
           name: 'تهمینه ابویی',
           role: 'مدیر بازاریابی',
           part: 'مشتری هدف و اندازه بازار',
-          window: '07:30–10:30',
+          window: '۰۷:۳۰–۱۰:۳۰',
           slideIds: ['SLIDE-05', 'SLIDE-06'],
           stepGroup: 1
         },
@@ -271,15 +276,15 @@
           name: 'آناهیتا کاکاوند',
           role: 'توسعه کسب‌وکار',
           part: 'مقایسه رقبا، درآمد و بهای تمام‌شده',
-          window: '10:30–13:30',
+          window: '۱۰:۳۰–۱۳:۳۰',
           slideIds: ['SLIDE-07', 'SLIDE-08'],
           stepGroup: 2
         },
         {
           name: 'محمد بشارت',
           role: 'مدیر عملیات',
-          part: 'بودجه <span dir="ltr" class="ltr-num">4,210.99</span> م.ت و نقشه راه',
-          window: '13:30–16:30',
+          part: 'بودجه <span dir="ltr" class="ltr-num">۴,۲۱۰.۹۹</span> م.ت و نقشه راه',
+          window: '۱۳:۳۰–۱۶:۳۰',
           slideIds: ['SLIDE-09', 'SLIDE-10'],
           stepGroup: 2
         }
@@ -289,7 +294,13 @@
       blocks.forEach((b) => {
         const linked = b.slideIds.map((id) => window.MIRASA_SLIDES.find((s) => s.id === id)).filter(Boolean);
         const allBuilt = linked.every((s) => s.status === 'built');
-        const nums = linked.map((s) => s.num).join(', ');
+        const faNums = linked.map((s) => this.toFaDigits(s.num));
+        const slideTag =
+          faNums.length === 1
+            ? `اسلاید ${faNums[0]}`
+            : faNums.length === 2
+              ? `اسلاید ${faNums[0]} و ${faNums[1]}`
+              : `اسلاید ${faNums.join('، ')}`;
 
         const card = document.createElement('div');
         card.className = `agenda-card step ${allBuilt ? 'is-built' : ''}`;
@@ -305,7 +316,7 @@
           </div>
           <div class="agenda-right">
             <span class="agenda-window">${b.window}</span>
-            <span class="agenda-slides-tag">اسلاید <span dir="ltr" class="ltr-num">${nums}</span></span>
+            <span class="agenda-slides-tag">${slideTag}</span>
           </div>
         `;
         grid.appendChild(card);

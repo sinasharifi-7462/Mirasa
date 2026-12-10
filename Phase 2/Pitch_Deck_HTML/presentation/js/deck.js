@@ -286,6 +286,17 @@ class MirasaStageController {
     }
   }
 
+  toFaDigits(val) {
+    const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    return String(val || '').replace(/[0-9]/g, (d) => fa[Number(d)]);
+  }
+
+  toEnDigits(val) {
+    return String(val || '')
+      .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+      .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  }
+
   updateFooterAndHud(slide) {
     this.syncFooterVisibility(slide);
 
@@ -295,9 +306,9 @@ class MirasaStageController {
 
     if (this.speakerBadge) this.speakerBadge.textContent = speakerShort;
     if (this.slideNumInput && document.activeElement !== this.slideNumInput) {
-      this.slideNumInput.value = currentNum;
+      this.slideNumInput.value = this.toFaDigits(currentNum);
     }
-    if (this.slideTotal) this.slideTotal.textContent = totalNum;
+    if (this.slideTotal) this.slideTotal.textContent = this.toFaDigits(totalNum);
 
     if (this.hud) {
       const slideId = slide.dataset.slideId || `SLIDE-${currentNum}`;
@@ -439,7 +450,7 @@ class MirasaStageController {
   }
 
   jumpByQuery(rawVal) {
-    const q = rawVal.trim().toUpperCase();
+    const q = this.toEnDigits(rawVal).trim().toUpperCase();
     if (!q) return false;
     const parsed = parseInt(q, 10);
     if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= this.totalSlides) {
@@ -459,7 +470,7 @@ class MirasaStageController {
   bindEvents() {
     if (this.slideNumInput) {
       const syncInput = () => {
-        this.slideNumInput.value = String(this.currentSlideIndex + 1).padStart(2, '0');
+        this.slideNumInput.value = this.toFaDigits(String(this.currentSlideIndex + 1).padStart(2, '0'));
       };
 
       const releaseFocus = () => {

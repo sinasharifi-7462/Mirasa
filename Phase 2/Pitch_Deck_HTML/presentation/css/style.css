@@ -110,8 +110,16 @@ body.cursor-hidden * {
   cursor: none !important;
 }
 
-/* BiDi Isolation & Tabular Numerals (Zero U+066B / U+066C) */
-.ltr-num,
+/* BiDi Isolation & Tabular Numerals (Persian digits in Anjoman; English acronyms in Inter) */
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: var(--font-fa);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
 .en-term {
   direction: ltr;
   unicode-bidi: isolate;
@@ -212,7 +220,7 @@ body.cursor-hidden * {
 
 .slide-title {
   font-size: var(--fs-title);
-  font-weight: 800;
+  font-weight: 900;
   line-height: 1.28;
   color: var(--ink-primary);
 }
@@ -315,7 +323,7 @@ body.cursor-hidden * {
 
 .cover-hero {
   font-size: 76px;
-  font-weight: 800;
+  font-weight: 900;
   line-height: 1.24;
   color: var(--ink-primary);
 }
@@ -422,11 +430,13 @@ body.cursor-hidden * {
 }
 
 .agenda-window {
-  font-family: var(--font-mono);
+  font-family: var(--font-fa);
   font-size: var(--fs-min);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-blue);
   direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .agenda-slides-tag {
@@ -603,7 +613,7 @@ input[type="range"].mirasa-range {
 
 .closing-title {
   font-size: 76px;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--ink-primary);
 }
 
@@ -789,7 +799,7 @@ input[type="range"].mirasa-range {
   gap: 0.16em;
   direction: ltr;
   unicode-bidi: isolate;
-  font-family: var(--font-en);
+  font-family: var(--font-fa);
   font-variant-numeric: tabular-nums;
 }
 

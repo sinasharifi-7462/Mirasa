@@ -33,18 +33,18 @@ Because Fontiran `Anjoman` TTFs on Windows declare distinct OpenType subfamily n
 
 | Role | Font Family | Stage Size (`1920×1080`) | Physical Height on 65" TV | Hard Typographic Rules |
 | :--- | :--- | :---: | :---: | :--- |
-| **Cover Hero** | `"Anjoman"` (`800`) | `72–76 px` | `54–57 mm` | **`letter-spacing: 0` strictly** on all Persian text |
-| **Slide Title** | `"Anjoman"` (`800`) | `56 px` | `42 mm` | Clean Persian `<h2>` only; no top-left English kicker |
+| **Cover Hero** | `"Anjoman"` (`900` Black) | `72–76 px` | `54–57 mm` | **`letter-spacing: 0` strictly** on all Persian text |
+| **Slide Title** | `"Anjoman"` (`900` Black) | `56 px` | `42 mm` | Clean Persian `<h2>` only; no top-left English kicker |
 | **Core Bullets** | `"Anjoman"` (`500`) | `40 px` | `30 mm` | `line-height: 1.50`; Rule of 6 |
 | **Card / Agenda Heads** | `"Anjoman"` (`700`) | `36–38 px` | `27–28.5 mm` | Crisp weight separation vs body |
 | **Minimum Floor (All Text)** | `"Anjoman"` / `"Inter"` | **`32 px`** | **`24 mm`** | **Zero visible text `< 32 px`** anywhere on stage |
-| **Numbers / Units / Acronyms** | `"Inter"` (`600–700`) | `>= 32 px` | `>= 24 mm` | Wrap in `.ltr-num` / `.en-term` (`unicode-bidi: isolate`) |
-| **IDs / Specs / Part Codes** | `"JetBrains Mono"` (`500`) | `>= 32 px` | `>= 24 mm` | Wrap in `.mono` (`810603264`, `M16x1.5`, `SLIDE 03 / 12`) |
+| **Persian Numerals / Dates** | `"Anjoman"` (`600–700`) | `>= 32 px` | `>= 24 mm` | All visible numbers & footer (`۰۱ / ۱۲`) in Persian digits (`tabular-nums`), wrapped in `.ltr-num` where multi-segment |
+| **English Acronyms / Specs** | `"Inter"` / `"JetBrains Mono"` | `>= 32 px` | `>= 24 mm` | Wrap unavoidable technical terms (`FFT`, `M16x1.5`) in `.en-term` / `.mono` (`unicode-bidi: isolate`) |
 | **Canvas Ticks & Legends** | `"Inter"` (`600–700`) | `28–30 px` | `21–22.5 mm` | High-contrast `#1C262D` / `#43545F` on `#FFFFFF` |
 
 ### 2.2 BiDi & Numeral Integrity
-1. Wrap every unavoidable technical English symbol, acronym, decimal, unit, and date (`1405/09/12` or `2026-12-03`) inside `<span dir="ltr" class="ltr-num">` (or `.mono`). Do not add English labels or duplicate brand translations where Persian reads naturally.
-2. **Zero `U+066B` / `U+066C` characters:** Always use ASCII `.` for decimals (`4,210.99`) and ASCII `,` for thousands (`10,000 cSt`).
+1. **Persian Numerals Everywhere (`۰–۹`):** Render all visible numbers on slides, charts, and the footer page counter (`۰۱ / ۱۲`) in Persian digits using `Anjoman` (`tabular-nums`). Wrap multi-segment LTR expressions (dates `۱۴۰۵/۰۹/۱۲`, decimals `۴,۲۱۰.۹۹`, time ranges `۰۱:۳۰–۰۴:۳۰`) inside `<span dir="ltr" class="ltr-num">` and unavoidable technical English terms (`FFT`) in `.en-term`. Do not add English labels or duplicate brand translations where Persian reads naturally.
+2. **Zero `U+066B` / `U+066C` characters:** Always use ASCII `.` for decimals (`۴,۲۱۰.۹۹`) and ASCII `,` for thousands (`۱۰,۰۰۰`).
 
 ---
 
@@ -88,7 +88,7 @@ Derived from [`Shared Assets/mirasa-logo.svg`](../../Shared%20Assets/mirasa-logo
    - Displays [`logo_eng_blue.png`](./presentation/assets/images/logo_eng_blue.png), [`logo_ut_blue.png`](./presentation/assets/images/logo_ut_blue.png), and [`mirasa-mark.svg`](./presentation/assets/images/mirasa-mark.svg) at `height: 40px`, `opacity: 0.86`, `filter: contrast(1.06)` in **natural sharp brand colors** (no darkening/grayscale muddying!).
    - Hidden on `SLIDE-01` (Cover header already displays full-size logos) and smoothly faded on `SLIDE-12` (`hideFooter: true`).
 3. **Persian Minimal Footer (`.deck-status-minimal` at `bottom: 24px; right: 44px;`, `32 px`):**
-   - Renders exact Persian member short names: **`س. شریفی`**, **`س. اسدی`**, **`ا. نویدی`**, **`ت. ابویی`**, **`آ. کاکاوند`**, **`م. بشارت`** + `•` + isolated LTR `01 / 12` (`#slide-num-input` clickable jump).
+   - Renders exact Persian member short names: **`س. شریفی`**, **`س. اسدی`**, **`ا. نویدی`**, **`ت. ابویی`**, **`آ. کاکاوند`**, **`م. بشارت`** + `•` + Persian-digit counter `۰۱ / ۱۲` (`#slide-num-input` clickable jump accepting Persian or English digits).
    - **Zero `[Source: ...]` strip** at bottom-center.
 4. **Swapped Persian RTL Navigation (`deck.js`):**
    - **`←` (`ArrowLeft`) / `Space` / `PageDown` / Click:** Next step / next slide (matches RTL reading flow).
