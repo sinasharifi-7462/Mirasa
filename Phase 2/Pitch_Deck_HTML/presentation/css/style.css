@@ -1,0 +1,1712 @@
+/* ==========================================================================
+   MIRASA (میراسا) — MINIMALIST WHITE-MODE PRESENTATION ENGINE
+   Font: Anjoman (Local Windows TTFs) | 65" Screen @ 7m Distance (>= 32px Floor)
+   Canvas: Pure #FFFFFF | Stage: 1920x1080 | Zero Top Kicker | Zero Bottom Source
+   ========================================================================== */
+
+/* Explicit Local OpenType Mapping for Fontiran Anjoman (Verified Name Table) */
+@font-face {
+  font-family: "Anjoman";
+  src: local("Anjoman Regular"), local("Anjoman-Regular");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anjoman";
+  src: local("Anjoman Medium"), local("Anjoman-Medium");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anjoman";
+  src: local("Anjoman SemiBold"), local("Anjoman-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anjoman";
+  src: local("Anjoman Bold"), local("Anjoman-Bold");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anjoman";
+  src: local("Anjoman ExtraBold"), local("Anjoman-ExtraBold");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anjoman";
+  src: local("Anjoman Black"), local("Anjoman-Black");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Typography Stacks */
+  --font-fa: "Anjoman", "Vazirmatn", "Sahel", Tahoma, sans-serif;
+  --font-en: "Inter", "Anjoman", "Calibri", "Arial", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+
+  /* White-Mode Palette (Mirasa Brand + Okabe-Ito High-Contrast) */
+  --bg-canvas: #ffffff;
+  --bg-subtle: #f8fafb;
+  --bg-accent-soft: #f1f6fa;
+  --border-accent-soft: #d2e3ef;
+  --border-hairline: #dde5ea;
+
+  --ink-primary: #1c262d;
+  --ink-secondary: #43545f;
+  --ink-muted: #6c7d88;
+  --ink-footer: rgba(28, 38, 45, 0.58);
+
+  --accent-blue: #005a9c;
+  --brand-blue: #468bb9;
+  --accent-amber: #d55e00;
+  --brand-gold: #d98a36;
+  --ink-gold: #9a5b13;
+  --accent-green: #1b7a4a;
+
+  /* Stage Geometry */
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --pad-x: 84px;
+  --pad-top: 62px;
+  --pad-bottom: 98px;
+
+  /* 65-Inch Screen @ 7-Meter Distance Optical Floor (32px = 24mm physical cap height) */
+  --fs-min: 32px;
+  --fs-body: 40px;
+  --fs-title: 56px;
+  --fs-hero: 72px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-fa);
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.cursor-hidden,
+body.cursor-hidden * {
+  cursor: none !important;
+}
+
+/* BiDi Isolation & Tabular Numerals (Persian digits in Anjoman; English acronyms in Inter) */
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: var(--font-fa);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.en-term {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: var(--font-en);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.mono {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.c-blue { color: var(--accent-blue); font-weight: 700; }
+.c-amber { color: var(--accent-amber); font-weight: 700; }
+.c-gold { color: var(--ink-gold); font-weight: 700; }
+.c-green { color: var(--accent-green); font-weight: 700; }
+.c-muted { color: var(--ink-muted); }
+
+/* ==========================================================================
+   1. Fullscreen Pure-White Viewport & Scaled 1920x1080 Stage
+   ========================================================================== */
+#presentation-viewport {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+#stage.presentation-stage {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  flex-shrink: 0;
+  background-color: var(--bg-canvas);
+  overflow: hidden;
+  outline: none;
+  transform-origin: center center;
+}
+
+/* ==========================================================================
+   2. Slide Transitions & Progressive Steps
+   ========================================================================== */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-canvas);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.step {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step.visible,
+.layout-placeholder .step {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   3. Ultra-Minimal Slide Header (Title Only — Zero Top-Left Section Kicker)
+   ========================================================================== */
+.slide-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  margin-bottom: 34px;
+}
+
+.slide-title {
+  font-size: var(--fs-title);
+  font-weight: 900;
+  line-height: 1.28;
+  color: var(--ink-primary);
+}
+
+/* Clean Bullets (Rule of 6 — >= 38-40px for 7m Distance) */
+.clean-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.clean-list li {
+  position: relative;
+  padding-right: 32px;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.clean-list li::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0.56em;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--brand-blue);
+}
+
+.clean-list li.alert-item::before { background-color: var(--accent-amber); }
+.clean-list li.pass-item::before { background-color: var(--accent-green); }
+
+/* ==========================================================================
+   4. SLIDE 01: COVER (Option C: Centered Hero + Clean Horizon Damping Wave)
+   ========================================================================== */
+.layout-cover {
+  justify-content: space-between;
+}
+
+.cover-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 28px;
+}
+
+.cover-inst-logos {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cover-logo-ut,
+.cover-logo-eng {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+}
+
+.cover-inst-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cover-inst-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
+.cover-inst-sub {
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.cover-logo-mirasa {
+  height: 92px;
+  width: auto;
+  object-fit: contain;
+}
+
+.cover-center-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 22px;
+  width: 100%;
+  min-height: 0;
+  padding-bottom: 18px;
+}
+
+.cover-hero {
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--ink-primary);
+}
+
+.cover-sub {
+  font-size: 38px;
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+.cover-horizon-wrap {
+  width: 100%;
+  height: 220px;
+  margin: 14px 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-meta-footer {
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.meta-sep {
+  color: var(--ink-muted);
+  margin: 0 14px;
+}
+
+.cutaway-canvas-wrap,
+.market-canvas-wrap {
+  width: 100%;
+  height: 680px;
+  position: relative;
+}
+
+#solution-cutaway-canvas,
+#frf-tuner-canvas,
+#market-sizing-canvas,
+#cogs-localization-canvas,
+#budget-alloc-canvas,
+#cover-wave-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  direction: ltr;
+}
+
+/* ==========================================================================
+   5. SLIDE 02: 4-ACT VISUAL STORY ARC (100% Pure Persian)
+   ========================================================================== */
+.story-arc-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  direction: rtl;
+}
+
+.story-arc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.arc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 28px;
+  border-top: 5px solid var(--accent-blue);
+}
+
+.arc-col.arc-mid { border-top-color: var(--brand-blue); }
+.arc-col.arc-amber { border-top-color: var(--accent-amber); }
+.arc-col.arc-green { border-top-color: var(--accent-green); }
+
+.arc-num {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.arc-blue .arc-num { color: var(--accent-blue); }
+.arc-mid .arc-num { color: var(--brand-blue); }
+.arc-amber .arc-num { color: var(--accent-amber); }
+.arc-green .arc-num { color: var(--accent-green); }
+
+.arc-title {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.arc-desc {
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.arc-who {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: var(--fs-min);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   6. SLIDE 04: SPLIT VISUAL & LIVE 2-DOF FRF TUNER (>= 32px Everything)
+   ========================================================================== */
+.split-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 43% 54%;
+  gap: 3%;
+  align-items: center;
+  min-height: 0;
+}
+
+.split-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.split-visual {
+  height: 100%;
+  max-height: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.visual-swap {
+  position: relative;
+  width: 100%;
+  height: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.visual-layer img {
+  width: 100%;
+  max-width: 100%;
+  max-height: 690px;
+  height: auto;
+  object-fit: contain;
+  background-color: var(--bg-canvas);
+}
+
+.visual-caption {
+  font-size: var(--fs-min);
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+/* Interactive 2-DOF FRF Tuner Widget */
+.frf-widget {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.frf-canvas-box {
+  width: 100%;
+  height: 550px;
+  position: relative;
+}
+
+.sim-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 22px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  direction: rtl;
+}
+
+.sim-slider-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sim-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-fa);
+  font-size: var(--fs-min);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+input[type="range"].mirasa-range {
+  width: 100%;
+  accent-color: var(--accent-blue);
+  height: 10px;
+  cursor: pointer;
+  direction: ltr;
+}
+
+.sim-btn {
+  padding: 14px 22px;
+  border: 2px solid var(--accent-blue);
+  background: var(--bg-accent-soft);
+  color: var(--accent-blue);
+  font-family: var(--font-fa);
+  font-size: var(--fs-min);
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sim-btn:hover {
+  background: var(--accent-blue);
+  color: #ffffff;
+}
+
+.sim-readout {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-fa);
+  font-size: var(--fs-min);
+  font-weight: 600;
+  color: var(--ink-secondary);
+  direction: rtl;
+}
+
+.sim-model-note {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   6B. SLIDE 03: PROBLEM — LIVE CHATTER CANVAS & HAIRLINE GAP MAP
+   ========================================================================== */
+.problem-canvas-wrap {
+  width: 100%;
+  height: 680px;
+  position: relative;
+}
+
+#problem-chatter-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  direction: ltr;
+}
+
+.gap-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 12px 6px;
+}
+
+.gap-head {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink-primary);
+}
+
+.gap-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.gap-row {
+  display: grid;
+  grid-template-columns: 42px 230px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 26px 4px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.gap-mark {
+  font-size: 34px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.gap-mark.is-fail { color: var(--accent-amber); }
+.gap-mark.is-warn { color: var(--ink-muted); }
+
+.gap-name {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.gap-desc {
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.gap-target {
+  margin-top: 8px;
+  padding: 24px 28px;
+  background-color: var(--bg-accent-soft);
+  border-right: 5px solid var(--accent-blue);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
+/* ==========================================================================
+   6C. SLIDE 05: CUSTOMER & BUYING TRIAD (Option A Box-Free 3-Col + Strip)
+   ========================================================================== */
+.triad-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 64px;
+  width: 100%;
+}
+
+.triad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  width: 100%;
+}
+
+.triad-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 4px 8px;
+  border-top: 5px solid var(--brand-blue);
+  background: transparent;
+}
+
+.triad-col.accent-blue { border-top-color: var(--brand-blue); }
+.triad-col.accent-amber { border-top-color: var(--accent-amber); }
+.triad-col.accent-green { border-top-color: var(--accent-green); }
+
+.triad-role {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.triad-who {
+  font-size: var(--fs-min);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.triad-col.accent-blue .triad-who { color: var(--accent-blue); }
+.triad-col.accent-amber .triad-who { color: var(--accent-amber); }
+.triad-col.accent-green .triad-who { color: var(--accent-green); }
+
+.triad-need {
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.triad-footer-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  width: 100%;
+}
+
+.triad-takeaway {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.tk-label {
+  font-size: var(--fs-min);
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
+.tk-val {
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+.triad-takeaway.is-alert {
+  border-top-color: var(--accent-amber);
+}
+
+.triad-takeaway.is-alert .tk-label {
+  color: var(--accent-amber);
+}
+
+/* ==========================================================================
+   6D. SLIDE 07: COMPETITOR BOOKTABS MATRIX (100% Pure Persian, >= 32px)
+   ========================================================================== */
+.matrix-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+
+.matrix-table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+}
+
+.matrix-row {
+  display: grid;
+  grid-template-columns: 185px 1.12fr 1.06fr 1.08fr 0.88fr;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.matrix-row.matrix-head {
+  border-top: 2.5px solid var(--ink-primary);
+  border-bottom: 2px solid var(--ink-primary);
+}
+
+.matrix-row:last-child {
+  border-bottom: 2.5px solid var(--ink-primary);
+}
+
+.m-cell {
+  padding: 28px 18px;
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.38;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: right;
+}
+
+.matrix-head .m-cell {
+  padding: 24px 18px;
+  font-size: 33px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.m-cell.m-crit {
+  font-weight: 700;
+  color: var(--ink-primary);
+  padding-right: 8px;
+}
+
+.m-cell.m-mirasa {
+  background-color: var(--bg-accent-soft);
+  color: var(--ink-primary);
+  font-weight: 700;
+  padding-right: 22px;
+  padding-left: 22px;
+}
+
+.matrix-head .m-cell.m-mirasa {
+  color: var(--accent-blue);
+  border-top: 4px solid var(--accent-blue);
+  margin-top: -2.5px;
+}
+
+.m-cell.m-mirasa.is-alert {
+  color: var(--accent-amber);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   6E. SLIDE 08: REVENUE MODEL & COGS LOCALIZATION (100% Pure Persian)
+   ========================================================================== */
+.cogs-panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.cogs-canvas-wrap {
+  width: 100%;
+  height: 590px;
+  position: relative;
+}
+
+.cogs-margin-bar {
+  padding: 18px 26px;
+  background-color: #EEF7F2;
+  border-right: 5px solid var(--accent-green);
+  font-size: var(--fs-min);
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-align: right;
+  direction: rtl;
+}
+
+/* ==========================================================================
+   6F. SLIDE 09: CAPITAL NEED & USE OF FUNDS (100% Pure Persian)
+   ========================================================================== */
+.budget-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  direction: rtl;
+}
+
+.budget-hero-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.budget-hero-num {
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--accent-blue);
+  line-height: 1.2;
+}
+
+.budget-hero-sub {
+  font-size: var(--fs-min);
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.budget-canvas-wrap {
+  width: 100%;
+  height: 78px;
+  position: relative;
+}
+
+.budget-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+
+.bl-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-min);
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.bl-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.sw-blue { background-color: var(--accent-blue); }
+.sw-amber { background-color: var(--accent-amber); }
+.sw-mid { background-color: var(--brand-blue); }
+.sw-slate { background-color: #8FA3B0; }
+
+.budget-tranches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 6px;
+}
+
+.bt-col {
+  padding-top: 20px;
+  border-top: 4px solid var(--accent-blue);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bt-col.bt-ph2 {
+  border-top-color: var(--accent-green);
+}
+
+.bt-label {
+  font-size: var(--fs-min);
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.bt-val {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.bt-col.bt-ph1 .bt-val { color: var(--accent-blue); }
+.bt-col.bt-ph2 .bt-val { color: var(--accent-green); }
+
+/* ==========================================================================
+   6G. SLIDE 10: ROADMAP & CONTROL GATES (100% Pure Persian Timeline)
+   ========================================================================== */
+.roadmap-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 54px;
+  width: 100%;
+  direction: rtl;
+}
+
+.roadmap-track-block {
+  position: relative;
+  width: 100%;
+}
+
+.roadmap-rail-bg {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background-color: #E2E9EE;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.roadmap-rail-fill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(270deg, #005A9C 0%, #468BB9 38%, #D55E00 70%, #1B7A4A 100%);
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.roadmap-rail-fill.is-instant {
+  transition: none;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 34px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.rm-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rm-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--accent-blue);
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 0 0 2px var(--accent-blue);
+  margin-bottom: 10px;
+}
+
+.rm-mid .rm-dot { background-color: var(--brand-blue); box-shadow: 0 0 0 2px var(--brand-blue); }
+.rm-amber .rm-dot { background-color: var(--accent-amber); box-shadow: 0 0 0 2px var(--accent-amber); }
+.rm-green .rm-dot { background-color: var(--accent-green); box-shadow: 0 0 0 2px var(--accent-green); }
+
+.rm-period-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.rm-period {
+  font-size: var(--fs-min);
+  font-weight: 700;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.rm-badge {
+  font-size: var(--fs-min);
+  font-weight: 800;
+  padding: 2px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.rm-blue .rm-badge { color: var(--accent-blue); background-color: var(--bg-accent-soft); }
+.rm-amber .rm-badge { color: var(--accent-amber); background-color: #FDF2EB; }
+.rm-green .rm-badge { color: var(--accent-green); background-color: #EEF7F2; }
+
+.rm-title {
+  font-size: 35px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.rm-desc {
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.rm-val {
+  font-size: 34px;
+  font-weight: 800;
+  margin-top: 6px;
+  line-height: 1.3;
+}
+
+.rm-blue .rm-val { color: var(--accent-blue); }
+.rm-mid .rm-val { color: var(--brand-blue); }
+.rm-amber .rm-val { color: var(--accent-amber); }
+.rm-green .rm-val { color: var(--accent-green); }
+
+.roadmap-guardrails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  width: 100%;
+}
+
+.rg-item {
+  padding-top: 22px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rg-item.rg-blue { border-top: 3px solid var(--accent-blue); }
+.rg-item.rg-green { border-top: 3px solid var(--accent-green); }
+
+.rg-label {
+  font-size: var(--fs-min);
+  font-weight: 700;
+}
+
+.rg-blue .rg-label { color: var(--accent-blue); }
+.rg-green .rg-label { color: var(--accent-green); }
+
+.rg-val {
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   6H. SLIDE 11: EXECUTIVE SYNTHESIS & 3-PILLAR TEAM OWNERSHIP
+   ========================================================================== */
+.exec-team-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 44px;
+  width: 100%;
+  direction: rtl;
+}
+
+.exec-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+  width: 100%;
+}
+
+.ek-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ek-num {
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.ek-num.is-toman {
+  font-size: 46px;
+}
+
+.ek-blue .ek-num { color: var(--accent-blue); }
+.ek-green .ek-num { color: var(--accent-green); }
+.ek-amber .ek-num { color: var(--accent-amber); }
+
+.ek-label {
+  font-size: var(--fs-min);
+  font-weight: 600;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+  width: 100%;
+}
+
+.pl-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 4px solid var(--accent-blue);
+}
+
+.pl-col.pl-amber { border-top-color: var(--accent-amber); }
+.pl-col.pl-green { border-top-color: var(--accent-green); }
+
+.pl-head {
+  font-size: 35px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.pl-blue .pl-head { color: var(--accent-blue); }
+.pl-amber .pl-head { color: var(--accent-amber); }
+.pl-green .pl-head { color: var(--accent-green); }
+
+.pl-member {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.pl-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--fs-min);
+}
+
+.pl-name {
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.pl-role {
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+.pl-id {
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-task {
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.42;
+}
+
+/* ==========================================================================
+   7. SLIDE 12: CLOSING (Pure Minimalist Editorial Stillness)
+   ========================================================================== */
+.layout-closing {
+  align-items: center;
+  justify-content: center;
+}
+
+.closing-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding-bottom: 18px;
+}
+
+.closing-title {
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--ink-primary);
+  margin-bottom: 18px;
+}
+
+.closing-sub {
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-blue);
+  margin-bottom: 44px;
+}
+
+.closing-horizon {
+  display: block;
+  width: 640px;
+  height: 52px;
+  margin-bottom: 38px;
+  overflow: visible;
+}
+
+.closing-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closing-email {
+  font-family: var(--font-en);
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   8. Auto-Generated Architectural Placeholder Slides (>= 32px Floor)
+   ========================================================================== */
+.layout-placeholder {
+  justify-content: space-between;
+}
+
+.placeholder-frame {
+  flex: 1;
+  border: 2px dashed #c8d4dc;
+  background-color: var(--bg-subtle);
+  border-radius: 12px;
+  padding: 42px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 48px;
+}
+
+.placeholder-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 18px;
+}
+
+.placeholder-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 6px;
+  background-color: #fff5ec;
+  border: 1px solid #ecc09a;
+  color: var(--accent-amber);
+  font-family: var(--font-mono);
+  font-size: var(--fs-min);
+  font-weight: 700;
+  direction: ltr;
+}
+
+.placeholder-meta-info {
+  font-size: var(--fs-min);
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.placeholder-body {
+  display: grid;
+  grid-template-columns: 60% 37%;
+  gap: 3%;
+  align-items: start;
+}
+
+.placeholder-body .clean-list {
+  gap: 18px;
+}
+
+.placeholder-body .clean-list li {
+  font-size: 34px;
+  line-height: 1.45;
+}
+
+.placeholder-spec-box {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.placeholder-spec-label {
+  font-family: var(--font-en);
+  font-size: var(--fs-min);
+  font-weight: 700;
+  color: var(--accent-blue);
+  direction: ltr;
+}
+
+.placeholder-spec-val {
+  font-family: var(--font-mono);
+  font-size: var(--fs-min);
+  color: var(--ink-secondary);
+  direction: ltr;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   9. Sharp Corner Logos & Persian Minimal Footer (65"@7m, Zero Source Strip)
+   ========================================================================== */
+.deck-logos-minimal {
+  position: absolute;
+  bottom: 24px;
+  left: 44px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 1;
+  user-select: none;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  transition: opacity 0.35s ease;
+}
+
+.deck-logos-minimal img {
+  display: block;
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.deck-logos-minimal img.footer-logo-inst {
+  filter: url(#footer-ink-blue);
+}
+
+.deck-logos-minimal img.footer-logo-mark {
+  filter: grayscale(1) contrast(1.18) brightness(1.04);
+  opacity: 0.66;
+}
+
+.deck-logos-minimal.is-hidden,
+.deck-logos-minimal.footer-faded,
+.deck-status-minimal.footer-faded {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.deck-status-minimal.footer-faded #slide-num-input {
+  pointer-events: none;
+}
+
+.deck-status-minimal {
+  position: absolute;
+  bottom: 24px;
+  right: 44px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  direction: rtl;
+  color: var(--ink-footer);
+  font-family: var(--font-fa);
+  font-size: var(--fs-min);
+  font-weight: 600;
+  user-select: none;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  transition: opacity 0.35s ease;
+}
+
+#speaker-badge {
+  color: rgba(28, 38, 45, 0.72);
+}
+
+#slide-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.16em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-fa);
+  font-variant-numeric: tabular-nums;
+}
+
+#slide-num-input {
+  width: 2.3ch;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  caret-color: var(--accent-blue);
+  pointer-events: auto;
+  cursor: text;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#slide-num-input:hover,
+#slide-num-input:focus {
+  color: var(--ink-primary);
+  border-bottom-color: rgba(0, 90, 156, 0.55);
+}
+
+/* ==========================================================================
+   10. Hidden Rehearsal Presenter HUD ('H') & Slide Navigator Drawer ('B')
+   ========================================================================== */
+#presenter-hud {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 120;
+  width: 480px;
+  max-width: calc(100vw - 36px);
+  background: rgba(28, 38, 45, 0.95);
+  color: #f8fafb;
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-family: var(--font-en);
+  font-size: 13px;
+  line-height: 1.5;
+  direction: ltr;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#presenter-hud.hud-hidden {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.hud-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hud-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9cb0bc;
+  display: block;
+}
+
+.hud-val {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.hud-val.warn { color: #ffb703; }
+.hud-val.over { color: #ff6b6b; }
+
+.hud-notes {
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 13px;
+  color: #e4ebf0;
+  white-space: pre-line;
+}
+
+.hud-shortcuts {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  color: #9cb0bc;
+}
+
+#backup-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(28, 38, 45, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+#backup-drawer.drawer-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drawer-panel {
+  width: 860px;
+  max-width: 94vw;
+  max-height: 84vh;
+  overflow-y: auto;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  padding: 26px 30px;
+  direction: ltr;
+  text-align: left;
+  font-family: var(--font-en);
+}
+
+.drawer-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drawer-btn {
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font-en);
+  font-size: 13px;
+  color: var(--ink-primary);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.drawer-btn:hover,
+.drawer-btn.is-current {
+  border-color: var(--accent-blue);
+  background: var(--bg-accent-soft);
+}
+
+.drawer-btn .tag-status {
+  float: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.drawer-btn .tag-status.built {
+  background: #e6f4ec;
+  color: var(--accent-green);
+}
+
+.drawer-btn .tag-status.placeholder {
+  background: #fff4eb;
+  color: var(--accent-amber);
+}
+
+.drawer-btn small {
+  display: block;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   11. Print-to-PDF Rules (16:9 Landscape, All Steps Revealed)
+   ========================================================================== */
+@media print {
+  @page {
+    size: 13.333in 7.5in landscape;
+    margin: 0;
+  }
+
+  html, body {
+    width: auto;
+    height: auto;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  #presentation-viewport {
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  #stage.presentation-stage {
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  .slide {
+    position: relative !important;
+    width: 13.333in !important;
+    height: 7.5in !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    page-break-after: always;
+    break-after: page;
+    zoom: 0.66667;
+  }
+
+  .step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #presenter-hud,
+  #backup-drawer,
+  .sim-controls {
+    display: none !important;
+  }
+}

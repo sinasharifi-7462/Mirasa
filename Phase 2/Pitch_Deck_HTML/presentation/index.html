@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirasa (میراسا) — Phase 2 Pitch Deck | University of Tehran</title>
+
+  <!-- Latin/Math Webfonts (Persian uses local Anjoman font via @font-face in style.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- KaTeX Equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Minimalist White-Mode Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <main id="presentation-viewport">
+    <div id="stage" class="presentation-stage" tabindex="-1">
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 01: COVER (Option C: Centered Hero + Clean Horizon Wave)     -->
+      <!-- ================================================================== -->
+      <section class="slide active layout-cover" data-slide-id="SLIDE-01">
+        <div class="cover-top-bar">
+          <div class="cover-inst-logos">
+            <img src="./assets/images/logo_ut_blue.png" alt="University of Tehran" class="cover-logo-ut">
+            <img src="./assets/images/logo_eng_blue.png" alt="Faculty of Engineering" class="cover-logo-eng">
+            <div class="cover-inst-text">
+              <div class="cover-inst-title">دانشگاه تهران — دانشکده مهندسی مکانیک</div>
+              <div class="cover-inst-sub">مرکز سیستم‌ها و فناوری‌های پیشرفته</div>
+            </div>
+          </div>
+          <img src="./assets/images/mirasa-mark.svg" alt="Mirasa Mark" class="cover-logo-mirasa">
+        </div>
+
+        <div class="cover-center-stack">
+          <h1 class="cover-hero">میله هوشمند میراسا</h1>
+          <p class="cover-sub">ارزیابی فاز دوم | میراگر هوشمند تراشکاری طویل</p>
+
+          <div class="cover-horizon-wrap">
+            <canvas id="cover-wave-canvas" aria-label="Live Mirasa damping wave simulation"></canvas>
+          </div>
+
+          <div class="cover-meta-footer">
+            استاد راهنما: دکتر عقیل یوسفی‌کما <span class="meta-sep">·</span> تاریخ مبنا: <span dir="ltr" class="ltr-num">۱۴۰۵/۰۹/۱۲</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 02: 4-ACT VISUAL STORY ARC (100% Pure Persian)               -->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-02">
+        <header class="slide-head">
+          <h2 class="slide-title">مسیر ارائه میراسا</h2>
+        </header>
+
+        <div class="story-arc-wrap">
+          <div class="story-arc-grid">
+            <div class="arc-col arc-blue step" data-step="1">
+              <div class="arc-num">۰۱</div>
+              <div class="arc-title">مسئله و فناوری</div>
+              <div class="arc-desc">چتر تراشکاری طویل و میراگر هوشمند میراسا</div>
+              <div class="arc-who">ساقی اسدی · امیرعلی نویدی</div>
+            </div>
+
+            <div class="arc-col arc-mid step" data-step="2">
+              <div class="arc-num">۰۲</div>
+              <div class="arc-title">بازار و رقابت</div>
+              <div class="arc-desc">سه‌گانه خرید، اندازه بازار ایران و مقایسه رقبا</div>
+              <div class="arc-who">تهمینه ابویی · آناهیتا کاکاوند</div>
+            </div>
+
+            <div class="arc-col arc-amber step" data-step="3">
+              <div class="arc-num">۰۳</div>
+              <div class="arc-title">درآمد و سرمایه</div>
+              <div class="arc-desc">بهای تمام‌شده، بودجه ۹ماهه و گیت‌های اجرا</div>
+              <div class="arc-who">آناهیتا کاکاوند · محمد بشارت</div>
+            </div>
+
+            <div class="arc-col arc-green step" data-step="4">
+              <div class="arc-num">۰۴</div>
+              <div class="arc-title">جمع‌بندی و تیم</div>
+              <div class="arc-desc">ارزش سرمایه‌گذاری، مالکیت تیم و پرسش‌وپاسخ</div>
+              <div class="arc-who">سینا شریفی (سرگروه)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 03: PROBLEM — CHOREOGRAPHED 2-LAYER ZERO-REDUNDANCY FLOW     -->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-03">
+        <header class="slide-head">
+          <h2 class="slide-title">مسئله: چتر در تراشکاری طویل</h2>
+        </header>
+
+        <div class="split-grid">
+          <div class="split-text">
+            <ul class="clean-list">
+              <li class="step" data-step="1">چتر در شفت‌های طویل (طول به قطر ≥ ۶)</li>
+              <li class="step" data-step="2">شکست سریع اینسرت و افت صافی سطح</li>
+              <li class="step" data-step="3">کاهش اجباری عمق برش و بهره‌وری</li>
+              <li class="step" data-step="4">نارسایی راه‌حل‌های فعلی در کارگاه</li>
+              <li class="step alert-item" data-step="8">وضعیت فعلی: هنوز آزمایشگاهی نشده است</li>
+            </ul>
+          </div>
+
+          <div class="split-visual">
+            <div class="visual-swap">
+              <div class="visual-layer" data-show-from-step="1" style="opacity: 0; pointer-events: none;">
+                <div class="problem-canvas-wrap">
+                  <canvas id="problem-chatter-canvas" aria-label="نمودار لرزش میله تراشکاری طویل"></canvas>
+                </div>
+              </div>
+
+              <div class="visual-layer" data-show-from-step="4" style="opacity: 0; pointer-events: none;">
+                <div class="gap-panel">
+                  <div class="gap-head">چرا راه‌حل‌های موجود پاسخگو نیستند؟</div>
+                  <div class="gap-list">
+                    <div class="gap-row step" data-step="4">
+                      <span class="gap-mark is-fail">✕</span>
+                      <span class="gap-name">پسیو وارداتی</span>
+                      <span class="gap-desc">تک‌فرکانسه · بیش از <span dir="ltr" class="ltr-num">۲.۱</span> میلیارد تومان</span>
+                    </div>
+                    <div class="gap-row step" data-step="5">
+                      <span class="gap-mark is-warn">—</span>
+                      <span class="gap-name">پایشگر لرزش</span>
+                      <span class="gap-desc">فقط هشدار · بدون نیروی میرایی</span>
+                    </div>
+                    <div class="gap-row step" data-step="6">
+                      <span class="gap-mark is-fail">✕</span>
+                      <span class="gap-name">فعال پیزو</span>
+                      <span class="gap-desc">آسیب‌پذیر زیر براده و کولانت</span>
+                    </div>
+                  </div>
+                  <div class="gap-target step" data-step="7">خلأ بازار: میراگر تنظیم‌پذیر، مقاوم و ریالی</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 04: SOLUTION — 100% PERSIAN CUTAWAY CANVAS + FRF TUNER       -->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-04">
+        <header class="slide-head">
+          <h2 class="slide-title">راه‌حل: میراگر هوشمند میراسا</h2>
+        </header>
+
+        <div class="split-grid">
+          <div class="split-text">
+            <ul class="clean-list">
+              <li class="step" data-step="1">هسته تنگستن <span dir="ltr" class="ltr-num c-blue">۲.۹۸۶</span> کیلوگرم (قطر <span dir="ltr" class="ltr-num">۸۰</span> م.م)</li>
+              <li class="step" data-step="2">روغن سیلیکون <span dir="ltr" class="ltr-num">۱۰,۰۰۰</span> و آب‌بند الاستومری</li>
+              <li class="step" data-step="3">لقی <span dir="ltr" class="ltr-num">۰.۷۵</span> میلی‌متر تفلونی، ایمنی <span dir="ltr" class="ltr-num c-green">≥ ۱.۵</span></li>
+              <li class="step" data-step="4">تنظیم <span dir="ltr" class="ltr-num c-blue">۱۳۰</span> تا <span dir="ltr" class="ltr-num c-blue">۲۱۰</span> هرتز با پیچ پیش‌بار</li>
+              <li class="step" data-step="5">حسگر فلنج عقبی با پالایش بسامدی</li>
+              <li class="step pass-item" data-step="6">پیش‌بینی مدل: افت <span dir="ltr" class="ltr-num c-green">۷۸.۲٪</span> و <span dir="ltr" class="ltr-num c-blue">۴.۸×</span> عمق</li>
+            </ul>
+          </div>
+
+          <div class="split-visual">
+            <div class="visual-swap">
+              <div class="visual-layer" data-show-from-step="1" style="opacity: 0; pointer-events: none;">
+                <div class="cutaway-canvas-wrap">
+                  <canvas id="solution-cutaway-canvas" aria-label="برش طولی اجزای میراگر هوشمند میراسا"></canvas>
+                </div>
+              </div>
+              <div class="visual-layer" data-show-from-step="6" style="opacity: 0; pointer-events: none;">
+                <div class="frf-widget">
+                  <div class="frf-canvas-box">
+                    <canvas id="frf-tuner-canvas" aria-label="نمودار تعاملی پاسخ فرکانسی میراسا"></canvas>
+                  </div>
+                  <div id="frf-sim-controls" class="sim-controls">
+                    <div class="sim-slider-group">
+                      <div class="sim-slider-label">
+                        <span>پیچ پیش‌بار: <span id="val-turns" class="ltr-num c-blue">۰.۳۵</span> دور</span>
+                        <span>بسامد میراگر: <span id="val-fd" class="ltr-num c-blue">۱۳۳.۸</span> هرتز</span>
+                      </div>
+                      <input id="preload-slider" class="mirasa-range" type="range" min="0" max="4" step="0.01" value="0.35" aria-label="دور پیچ پیش‌بار">
+                      <div class="sim-readout">
+                        <span>افت دامنه پیک: <span id="val-red" class="ltr-num c-green">۷۸.۲٪</span></span>
+                        <span class="sim-model-note">مبنای تحلیلی پیش از آزمون</span>
+                      </div>
+                    </div>
+                    <button id="btn-sims-opt" type="button" class="sim-btn">نقطه بهینه</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 05: CUSTOMER & BUYING TRIAD (Option A Box-Free 3-Col + Strip)-->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-05">
+        <header class="slide-head">
+          <h2 class="slide-title">مشتری هدف و سه‌گانه خرید</h2>
+        </header>
+
+        <div class="triad-layout">
+          <div class="triad-grid">
+            <div class="triad-col accent-blue step" data-step="1">
+              <div class="triad-role">استفاده‌کننده</div>
+              <div class="triad-who">اپراتور و سرپرست کارگاه</div>
+              <div class="triad-need">تنظیم ساده و دوام زیر کولانت</div>
+            </div>
+
+            <div class="triad-col accent-amber step" data-step="2">
+              <div class="triad-role">خریدار</div>
+              <div class="triad-who">واحد تدارکات و بازرگانی</div>
+              <div class="triad-need">قیمت ریالی و تامین بی‌تحریم</div>
+            </div>
+
+            <div class="triad-col accent-green step" data-step="3">
+              <div class="triad-role">تصمیم‌گیر</div>
+              <div class="triad-who">مدیر تولید یا مالک کارگاه</div>
+              <div class="triad-need">کاهش ضایعات و بازگشت سرمایه</div>
+            </div>
+          </div>
+
+          <div class="triad-footer-strip">
+            <div class="triad-takeaway step" data-step="4">
+              <div class="tk-label">اولویت ورود</div>
+              <div class="tk-val">کارگاه‌های چابک سنگین</div>
+            </div>
+
+            <div class="triad-takeaway step" data-step="5">
+              <div class="tk-label">انگیزه پرداخت</div>
+              <div class="tk-val">کاهش ضایعات و توقف</div>
+            </div>
+
+            <div class="triad-takeaway is-alert step" data-step="6">
+              <div class="tk-label">مانع اصلی</div>
+              <div class="tk-val">نیاز به دمو مقایسه‌ای</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 06: MARKET EVIDENCE & SIZING — 100% PURE PERSIAN GROUPED BAR -->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-06">
+        <header class="slide-head">
+          <h2 class="slide-title">شواهد و اندازه بازار ایران</h2>
+        </header>
+
+        <div class="split-grid">
+          <div class="split-text">
+            <ul class="clean-list">
+              <li class="step" data-step="1">بازار کل: <span dir="ltr" class="ltr-num">۸۰</span> تا <span dir="ltr" class="ltr-num">۲۸۰</span> میله سالانه</li>
+              <li class="step" data-step="2">بازار در دسترس: <span dir="ltr" class="ltr-num">۴۰</span> تا <span dir="ltr" class="ltr-num">۷۰</span> کارگاه طویل</li>
+              <li class="step" data-step="3">سهم سه‌ساله: <span dir="ltr" class="ltr-num">۸</span> تا <span dir="ltr" class="ltr-num">۳۰</span> میله تجمعی</li>
+              <li class="step" data-step="4">مبنای پایین‌به‌بالا: <span dir="ltr" class="ltr-num">۵۶۱</span> کارگاه رنتک</li>
+              <li class="alert-item step" data-step="5">مصاحبه میدانی: <span dir="ltr" class="ltr-num">۰</span> از <span dir="ltr" class="ltr-num">۵۰</span> تکمیل‌شده</li>
+            </ul>
+          </div>
+
+          <div class="split-visual">
+            <div class="visual-swap">
+              <div class="visual-layer" data-show-from-step="1" style="opacity: 0; pointer-events: none;">
+                <div class="market-canvas-wrap">
+                  <canvas id="market-sizing-canvas" aria-label="نمودار اندازه بازار ایران"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 07: COMPETITORS & ADVANTAGE MATRIX (100% Pure Persian)       -->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-07">
+        <header class="slide-head">
+          <h2 class="slide-title">مقایسه رقبا و مزیت رقابتی</h2>
+        </header>
+
+        <div class="matrix-wrap">
+          <div class="matrix-table">
+            <div class="matrix-row matrix-head step" data-step="1">
+              <div class="m-cell m-crit"><span>معیار</span></div>
+              <div class="m-cell m-mirasa"><span>میراسا</span></div>
+              <div class="m-cell"><span>پسیو وارداتی</span></div>
+              <div class="m-cell"><span>تنظیم‌پذیر وارداتی</span></div>
+              <div class="m-cell"><span>فعال پیزو</span></div>
+            </div>
+
+            <div class="matrix-row step" data-step="1">
+              <div class="m-cell m-crit"><span>قیمت</span></div>
+              <div class="m-cell m-mirasa"><span><span dir="ltr" class="ltr-num">۱.۳۸</span> تا <span dir="ltr" class="ltr-num">۱.۷</span> میلیارد تومان</span></div>
+              <div class="m-cell"><span><span dir="ltr" class="ltr-num">۲.۱+</span> میلیارد (کارکرده)</span></div>
+              <div class="m-cell"><span>بسیار بالا (ارزی)</span></div>
+              <div class="m-cell"><span>بسیار بالا (ارزی)</span></div>
+            </div>
+
+            <div class="matrix-row step" data-step="2">
+              <div class="m-cell m-crit"><span>کارایی</span></div>
+              <div class="m-cell m-mirasa"><span>تنظیم <span dir="ltr" class="ltr-num">۱۳۰</span> تا <span dir="ltr" class="ltr-num">۲۱۰</span> هرتز</span></div>
+              <div class="m-cell"><span>تک‌فرکانسه ثابت</span></div>
+              <div class="m-cell"><span>محدود (قطر <span dir="ltr" class="ltr-num">≤ ۶۰</span> م.م)</span></div>
+              <div class="m-cell"><span>حساس به کولانت</span></div>
+            </div>
+
+            <div class="matrix-row step" data-step="3">
+              <div class="m-cell m-crit"><span>خدمات</span></div>
+              <div class="m-cell m-mirasa"><span>شارژ و تنظیم داخلی</span></div>
+              <div class="m-cell"><span>پلمب و بی‌خدمات</span></div>
+              <div class="m-cell"><span>قطعه و گارانتی خارجی</span></div>
+              <div class="m-cell"><span>تعمیرات پیچیده</span></div>
+            </div>
+
+            <div class="matrix-row step" data-step="4">
+              <div class="m-cell m-crit"><span>دسترسی</span></div>
+              <div class="m-cell m-mirasa"><span>تامین ریالی داخل</span></div>
+              <div class="m-cell"><span>تحریم (ضریب <span dir="ltr" class="ltr-num">۲×</span>)</span></div>
+              <div class="m-cell"><span>تحریم و تاخیر بالا</span></div>
+              <div class="m-cell"><span>تحریم قطعات خاص</span></div>
+            </div>
+
+            <div class="matrix-row step" data-step="5">
+              <div class="m-cell m-crit"><span>محدودیت</span></div>
+              <div class="m-cell m-mirasa is-alert"><span>تست کارگاهی نشده</span></div>
+              <div class="m-cell"><span>افت با تغییر طول</span></div>
+              <div class="m-cell"><span>بی‌نمایشگر بسامدی</span></div>
+              <div class="m-cell"><span>خرابی زیر براده</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 08: INITIAL REVENUE MODEL & COGS (100% Pure Persian)         -->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-08">
+        <header class="slide-head">
+          <h2 class="slide-title">مدل اولیه درآمد و بهای تمام‌شده</h2>
+        </header>
+
+        <div class="split-grid">
+          <div class="split-text">
+            <ul class="clean-list">
+              <li class="step" data-step="1">فروش مستقیم: <span dir="ltr" class="ltr-num c-blue">۱.۳۸</span> میلیارد تومان</li>
+              <li class="step" data-step="2">نرخ لیست کانال: <span dir="ltr" class="ltr-num">۱.۷</span> میلیارد تومان</li>
+              <li class="step" data-step="3">نخستین درآمد: ماه <span dir="ltr" class="ltr-num">۱۰</span> (فاز سوم)</li>
+              <li class="step" data-step="4">وصول: <span dir="ltr" class="ltr-num">۴۰٪</span> پیش‌پرداخت، <span dir="ltr" class="ltr-num">۶۰٪</span> تحویل</li>
+              <li class="pass-item step" data-step="5">سربه‌سر عملیاتی: <span dir="ltr" class="ltr-num">۴</span> میله (<span dir="ltr" class="ltr-num c-green">۲</span> میله بومی)</li>
+            </ul>
+          </div>
+
+          <div class="split-visual">
+            <div class="visual-swap">
+              <div class="visual-layer" data-show-from-step="1" style="opacity: 0; pointer-events: none;">
+                <div class="cogs-panel">
+                  <div class="cogs-canvas-wrap">
+                    <canvas id="cogs-localization-canvas" aria-label="نمودار کاهش بهای تمام‌شده با بومی‌سازی"></canvas>
+                  </div>
+                  <div class="cogs-margin-bar step" data-step="6">
+                    حاشیه سود فروش مستقیم: <span dir="ltr" class="ltr-num">۳۰٪</span> ← <span dir="ltr" class="ltr-num c-green">۶۱.۸٪</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 09: CAPITAL NEED & USE OF FUNDS (100% Pure Persian)          -->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-09">
+        <header class="slide-head">
+          <h2 class="slide-title">نیاز سرمایه و محل مصرف</h2>
+        </header>
+
+        <div class="split-grid">
+          <div class="split-text">
+            <ul class="clean-list">
+              <li class="step" data-step="1">هزینه مستقیم نقدی: <span dir="ltr" class="ltr-num">۳.۵۱</span> میلیارد تومان</li>
+              <li class="pass-item step" data-step="2">اهرم آزمایشگاه دانشگاه: <span dir="ltr" class="ltr-num c-green">۵.۶۸</span> میلیارد تومان</li>
+              <li class="step" data-step="3">مشارکت غیرنقدی تیم: <span dir="ltr" class="ltr-num">۹۹</span> میلیون تومان</li>
+              <li class="alert-item step" data-step="4">بازاریابی ۹ماهه: صفر (<span dir="ltr" class="ltr-num">۴۲</span> میلیون در فاز <span dir="ltr" class="ltr-num">۳</span>)</li>
+              <li class="alert-item step" data-step="5">قالب آب‌بند لاستیکی: خارج از بودجه پایه</li>
+            </ul>
+          </div>
+
+          <div class="split-visual">
+            <div class="visual-swap">
+              <div class="visual-layer" data-show-from-step="1" style="opacity: 0; pointer-events: none;">
+                <div class="budget-panel">
+                  <div class="budget-hero-head">
+                    <div class="budget-hero-num"><span dir="ltr" class="ltr-num">۴.۲۱</span> میلیارد تومان</div>
+                    <div class="budget-hero-sub">سرمایه قفل‌شده ۹ماهه (با ذخیره <span dir="ltr" class="ltr-num">۲۰٪</span>)</div>
+                  </div>
+
+                  <div class="budget-canvas-wrap">
+                    <canvas id="budget-alloc-canvas" aria-label="نمودار تخصیص بودجه ۹ماهه"></canvas>
+                  </div>
+
+                  <div class="budget-legend-grid">
+                    <div class="bl-item"><span class="bl-swatch sw-blue"></span><span>مواد و واردات: <span dir="ltr" class="ltr-num">۳.۰۱</span> میلیارد</span></div>
+                    <div class="bl-item"><span class="bl-swatch sw-amber"></span><span>ذخیره احتیاطی: <span dir="ltr" class="ltr-num">۷۰۲</span> میلیون</span></div>
+                    <div class="bl-item"><span class="bl-swatch sw-mid"></span><span>ساخت و آزمون: <span dir="ltr" class="ltr-num">۴۲۰</span> میلیون</span></div>
+                    <div class="bl-item"><span class="bl-swatch sw-slate"></span><span>سربار و پژوهش: <span dir="ltr" class="ltr-num">۸۲</span> میلیون</span></div>
+                  </div>
+
+                  <div class="budget-tranches step" data-step="6">
+                    <div class="bt-col bt-ph1">
+                      <div class="bt-label">فاز ۱ (ماه ۱ تا ۳)</div>
+                      <div class="bt-val"><span dir="ltr" class="ltr-num">۹۱۰</span> میلیون تومان</div>
+                    </div>
+                    <div class="bt-col bt-ph2">
+                      <div class="bt-label">فاز ۲ (ماه ۴ تا ۹)</div>
+                      <div class="bt-val"><span dir="ltr" class="ltr-num">۳.۳۰</span> میلیارد تومان</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 10: ROADMAP & CONTROL GATES (100% Pure Persian Timeline)     -->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-10">
+        <header class="slide-head">
+          <h2 class="slide-title">نقشه راه و گیت‌های کنترلی</h2>
+        </header>
+
+        <div class="roadmap-layout">
+          <div class="roadmap-track-block">
+            <div class="roadmap-rail-bg step" data-step="1">
+              <div id="roadmap-rail-fill" class="roadmap-rail-fill"></div>
+            </div>
+
+            <div class="roadmap-grid">
+              <div class="rm-col rm-blue step" data-step="1">
+                <span class="rm-dot" aria-hidden="true"></span>
+                <div class="rm-period-row">
+                  <span class="rm-period">ماه ۱ تا ۳</span>
+                  <span class="rm-badge">گیت ۱</span>
+                </div>
+                <div class="rm-title">اثبات مفهوم و آزمون</div>
+                <div class="rm-desc">طراحی دقیق و آزمون آزمایشگاهی پیش از خرید تنگستن</div>
+                <div class="rm-val"><span dir="ltr" class="ltr-num">۹۱۰</span> میلیون تومان</div>
+              </div>
+
+              <div class="rm-col rm-mid step" data-step="2">
+                <span class="rm-dot" aria-hidden="true"></span>
+                <div class="rm-period-row">
+                  <span class="rm-period">ماه ۴ تا ۵</span>
+                </div>
+                <div class="rm-title">ساخت نمونه‌های اصلی</div>
+                <div class="rm-desc">تامین تنگستن، هونینگ بدنه و مونتاژ دقیق</div>
+                <div class="rm-val"><span dir="ltr" class="ltr-num">۲</span> مهندسی + <span dir="ltr" class="ltr-num">۱</span> صنعتی</div>
+              </div>
+
+              <div class="rm-col rm-amber step" data-step="3">
+                <span class="rm-dot" aria-hidden="true"></span>
+                <div class="rm-period-row">
+                  <span class="rm-period">ماه ۶ تا ۹</span>
+                  <span class="rm-badge">گیت ۲</span>
+                </div>
+                <div class="rm-title">دوام و دمو کارگاهی</div>
+                <div class="rm-desc">شیکر ۸ساعته، برش مقایسه‌ای و ۳ دمو میدانی</div>
+                <div class="rm-val"><span dir="ltr" class="ltr-num">۳.۳۰</span> میلیارد تومان</div>
+              </div>
+
+              <div class="rm-col rm-green step" data-step="4">
+                <span class="rm-dot" aria-hidden="true"></span>
+                <div class="rm-period-row">
+                  <span class="rm-period">ماه ۱۰ به بعد</span>
+                  <span class="rm-badge">فاز ۳</span>
+                </div>
+                <div class="rm-title">پایلوت ۱۰ دستگاه</div>
+                <div class="rm-desc">تولید و فروش اولیه با پیش‌پرداخت ۴۰٪</div>
+                <div class="rm-val"><span dir="ltr" class="ltr-num">۱۱.۴۴</span> میلیارد تومان</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="roadmap-guardrails step" data-step="5">
+            <div class="rg-item rg-blue">
+              <div class="rg-label">دروازه ایمنی سرمایه</div>
+              <div class="rg-val">خرید تنگستن مشروط به قبولی آزمون ماه ۳</div>
+            </div>
+            <div class="rg-item rg-green">
+              <div class="rg-label">کنترل نقدینگی سال اول</div>
+              <div class="rg-val">کف جریان نقد: منفی <span dir="ltr" class="ltr-num">۱.۰۱</span> میلیارد تومان (با <span dir="ltr" class="ltr-num">۴۰٪</span> پیش‌پرداخت)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 11: EXECUTIVE SYNTHESIS & 3-PILLAR TEAM OWNERSHIP            -->
+      <!-- ================================================================== -->
+      <section class="slide" data-slide-id="SLIDE-11">
+        <header class="slide-head">
+          <h2 class="slide-title">جمع‌بندی و مالکیت تیم بنیان‌گذار</h2>
+        </header>
+
+        <div class="exec-team-layout">
+          <div class="exec-kpi-grid">
+            <div class="ek-col ek-blue step" data-step="1">
+              <div class="ek-num"><span dir="ltr" class="ltr-num">۷۸.۲٪</span></div>
+              <div class="ek-label">افت دامنه لرزش در مدل تحلیلی</div>
+            </div>
+            <div class="ek-col ek-green step" data-step="2">
+              <div class="ek-num"><span dir="ltr" class="ltr-num">۴۷.۵٪</span></div>
+              <div class="ek-label">کاهش بهای تمام‌شده با بومی‌سازی</div>
+            </div>
+            <div class="ek-col ek-amber step" data-step="3">
+              <div class="ek-num is-toman"><span dir="ltr" class="ltr-num">۹۱۰</span> میلیون تومان</div>
+              <div class="ek-label">فاز ۱ پیش از تعهد خرید تنگستن</div>
+            </div>
+          </div>
+
+          <div class="pillar-grid">
+            <div class="pl-col pl-blue step" data-step="4">
+              <div class="pl-head">راهبری و عملیات</div>
+              <div class="pl-member">
+                <div class="pl-top">
+                  <span class="pl-name">سینا شریفی <span class="pl-role">· مدیرعامل</span></span>
+                  <span dir="ltr" class="ltr-num pl-id">۸۱۰۶۰۳۲۶۴</span>
+                </div>
+                <div class="pl-task">راهبری، جذب سرمایه و درخواست بودجه</div>
+              </div>
+              <div class="pl-member">
+                <div class="pl-top">
+                  <span class="pl-name">محمد بشارت <span class="pl-role">· عملیات</span></span>
+                  <span dir="ltr" class="ltr-num pl-id">۸۱۰۶۰۲۲۷۹</span>
+                </div>
+                <div class="pl-task">تامین، ساخت و مدل مالی پروژه</div>
+              </div>
+            </div>
+
+            <div class="pl-col pl-amber step" data-step="5">
+              <div class="pl-head">فنی و محصول</div>
+              <div class="pl-member">
+                <div class="pl-top">
+                  <span class="pl-name">امیرعلی نویدی <span class="pl-role">· فنی</span></span>
+                  <span dir="ltr" class="ltr-num pl-id">۸۱۰۶۰۳۳۱۹</span>
+                </div>
+                <div class="pl-task">طراحی مکانیکی، شبیه‌سازی و بسامد</div>
+              </div>
+              <div class="pl-member">
+                <div class="pl-top">
+                  <span class="pl-name">ساقی اسدی <span class="pl-role">· محصول</span></span>
+                  <span dir="ltr" class="ltr-num pl-id">۸۱۰۶۰۳۲۱۱</span>
+                </div>
+                <div class="pl-task">سند نیازسنجی، ارگونومی و برنامه آزمون</div>
+              </div>
+            </div>
+
+            <div class="pl-col pl-green step" data-step="6">
+              <div class="pl-head">بازار و فروش</div>
+              <div class="pl-member">
+                <div class="pl-top">
+                  <span class="pl-name">تهمینه ابویی <span class="pl-role">· بازاریابی</span></span>
+                  <span dir="ltr" class="ltr-num pl-id">۸۱۰۶۰۳۲۰۴</span>
+                </div>
+                <div class="pl-task">اندازه بازار، هویت برند و طراحی ارائه</div>
+              </div>
+              <div class="pl-member">
+                <div class="pl-top">
+                  <span class="pl-name">آناهیتا کاکاوند <span class="pl-role">· کسب‌وکار</span></span>
+                  <span dir="ltr" class="ltr-num pl-id">۸۱۰۶۰۳۲۹۱</span>
+                </div>
+                <div class="pl-task">مشتری هدف، تحلیل رقبا و قیف فروش</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 12: CLOSING (Pure Minimalist Editorial Stillness)            -->
+      <!-- ================================================================== -->
+      <section class="slide layout-closing" data-slide-id="SLIDE-12">
+        <div class="closing-stage">
+          <h2 class="closing-title">با سپاس از توجه شما</h2>
+          <p class="closing-sub">آماده پاسخ‌گویی به پرسش‌های شما</p>
+          <svg class="closing-horizon" viewBox="0 0 640 52" width="640" height="52" aria-hidden="true">
+            <line x1="0" y1="26" x2="288" y2="26" stroke="#DDE5EA" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="352" y1="26" x2="640" y2="26" stroke="#DDE5EA" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="320" cy="26" r="21" fill="none" stroke="#1C262D" stroke-width="3.2" />
+            <circle cx="320" cy="26" r="15" fill="none" stroke="rgba(70, 139, 185, 0.24)" stroke-width="4.2" />
+            <circle cx="320" cy="26" r="8.5" fill="#D98A36" />
+          </svg>
+          <div class="closing-contact">
+            <span dir="ltr" class="closing-email">sharifi.s@ut.ac.ir</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- All 12 slides (SLIDE-01..12) are statically built and verified -->
+
+      <!-- SVG Filter to recolor institutional footer PNGs cleanly into slate ink -->
+      <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+        <defs>
+          <filter id="footer-ink-blue" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="
+              0.587 0 0 0 0.413
+              0.562 0 0 0 0.438
+              0.544 0 0 0 0.456
+              0     0 0 1 0" />
+          </filter>
+        </defs>
+      </svg>
+
+      <!-- ================================================================== -->
+      <!-- SHARP CORNER LOGOS & PERSIAN MINIMAL FOOTER (No Bottom Source)     -->
+      <!-- ================================================================== -->
+      <div id="deck-logos" class="deck-logos-minimal is-hidden" aria-hidden="true">
+        <img src="./assets/images/logo_eng_blue.png" alt="Faculty of Engineering" class="footer-logo-inst">
+        <img src="./assets/images/logo_ut_blue.png" alt="University of Tehran" class="footer-logo-inst">
+        <img src="./assets/images/mirasa-mark.svg" alt="Mirasa" class="footer-logo-mark">
+      </div>
+
+      <div id="deck-status" class="deck-status-minimal">
+        <span id="speaker-badge">س. شریفی</span>
+        <span>•</span>
+        <span id="slide-counter">
+          <input id="slide-num-input" type="text" inputmode="numeric" maxlength="2" value="۰۱" aria-label="Slide number (type 1-12 and press Enter)">
+          <span>/</span>
+          <span id="slide-total">۱۲</span>
+        </span>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Hidden Rehearsal Presenter HUD ('H' key) -->
+  <aside id="presenter-hud" class="hud-hidden" aria-hidden="true">
+    <div class="hud-grid">
+      <div><span class="hud-label">Slide</span><span id="hud-slide" class="hud-val">-</span></div>
+      <div><span class="hud-label">Speaker</span><span id="hud-speaker" class="hud-val">-</span></div>
+      <div><span class="hud-label">Total Elapsed</span><span id="hud-elapsed" class="hud-val">00:00 / 18:00</span></div>
+      <div><span class="hud-label">Slot Remaining</span><span id="hud-remain" class="hud-val">00:30</span></div>
+    </div>
+    <div id="hud-notes" class="hud-notes"></div>
+    <div class="hud-shortcuts">
+      [Space / ←] Next · [→] Back · [H] HUD · [B] Slide Drawer · [R] Reset Timer · [F] Fullscreen
+    </div>
+  </aside>
+
+  <!-- 12-Slide Navigator Drawer ('B' key) -->
+  <div id="backup-drawer" class="drawer-hidden" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-title">
+        <span>Mirasa 12-Slide Navigator</span>
+        <button id="drawer-close" type="button" class="drawer-btn" style="padding: 4px 12px;">Close (Esc)</button>
+      </div>
+      <div id="drawer-grid" class="drawer-grid"></div>
+    </div>
+  </div>
+
+  <!-- Presentation Manifest, Dynamic Physics Engine & Stage Controller -->
+  <script src="./js/slides-config.js"></script>
+  <script src="./js/visuals.js"></script>
+  <script src="./js/deck.js"></script>
+</body>
+</html>
