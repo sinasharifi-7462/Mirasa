@@ -27,6 +27,7 @@
 8. **Minimal English Usage on Slides:** Write slides in natural, clean Persian. Avoid unnecessary English words, duplicate English brand translations (e.g., `(Mirasa)` next to `میراسا`), English UI labels (`Slides`, `CEO/CTO`), or internal engineering codes (`Set B`) on jury-facing slides. Restrict English strictly to unavoidable technical symbols/units (e.g., `FFT`, `Hz`, `mm`, `kg`, `M16×1.5`, `FKM`, `PTFE`, `L/D`).
 9. **True Progressive Entry (`Step 0` = Title Only, One-by-One Choreography):** Every content slide enters cleanly with **only the title visible** (no pre-dumped bullets, cards, or complete visuals on slide arrival). Elements—both text and visual sub-stages—arrive smoothly one-by-one on `←` via `data-step` grouping in `deck.js` and `VisualEngine.onStep()`.
 10. **Zero Cross-Panel Redundancy:** Never repeat the same bullet copy, numbers, or captions across both the text column and the visual/table panel. Each panel must carry distinct, complementary information (and omit redundant captions below self-labeled diagrams).
+11. **Unambiguous Currency Units (No `م.ت` above 1 Billion Toman):** Never use ambiguous `م.ت` for values ≥ 1 billion Toman — always write explicit **`میلیارد تومان`** (or **`میلیارد`** when context is repeated), and explicit **`میلیون تومان`** for values under 1 billion Toman.
 
 ---
 
@@ -81,7 +82,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 ### `SLIDE-03` — Section 1/9: Problem (`[x]` Built & Verified — Choreographed Option A)
 - **Owner & Window:** `س. اسدی` (`مدیر محصول`) · `۰۱:۳۰–۰۴:۳۰` (`۱۸۰` ثانیه)
 - **Layout & Positioning:** `.layout-split` (`43%` 5 zero-redundancy RTL bullets right / `54%` choreographed 2-layer `.visual-swap` left).
-- **Typography:** Title `56px` (`Anjoman Black 900`); 5 bullets `40px` (`Anjoman 500`); Layer 2 hairline rows `>= 32px`; Canvas labels `28–30px` bold `Anjoman`; Persian numerals everywhere (`۶`, `۸`, `۶۴۰`, `۲,۰۹۸`, footer `۰۳ / ۱۲`).
+- **Typography:** Title `56px` (`Anjoman Black 900`); 5 bullets `40px` (`Anjoman 500`); Layer 2 hairline rows `>= 32px`; Canvas labels `28–30px` bold `Anjoman`; Persian numerals everywhere (`۶`, `۸`, `۶۴۰`, `۲.۱ میلیارد تومان`, footer `۰۳ / ۱۲`).
 - **True Progressive Choreography (`Step 0` → `Step 8`, Zero Redundancy):**
   - `Step 0` (Slide Entry): Title `مسئله: چتر در تراشکاری طویل` only — clean blank canvas.
   - `Step 1`: Bullet 1 (`چتر در شفت‌های طویل (طول به قطر ≥ ۶)`) + Upper 2D lathe schematic: vertical turning bar perpendicular to horizontal `شفت پله‌دار` + live tailstock center, vibrating in the radial shaft direction (`↕`, parallel to bar axis).
@@ -143,7 +144,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 ### `SLIDE-07` — Section 5/9: Competitors & Advantage Matrix (`[x]` Built & Verified — Option A Pure Persian)
 - **Owner & Window:** `آ. کاکاوند` (`توسعه کسب‌وکار`) · `۱۰:۳۰–۱۲:۰۵` (`۹۵` ثانیه)
 - **Layout & Positioning:** `.matrix-wrap` → `.matrix-table` (Full-width Booktabs matrix, zero vertical borders, continuous `#F1F6FA` `#005A9C`-topped `میراسا` column).
-- **Typography:** Title `56px` (`Anjoman Black 900`); Table header `33px`; All body cells `32px` (`var(--fs-min)`); Persian numerals everywhere (`۱,۳۸۰`, `۱,۷۰۰`, `۲,۰۹۸+`, `۱۳۰`, `۲۱۰`, `۶۰`, `۲×`, footer `آ. کاکاوند • ۰۷ / ۱۲`).
+- **Typography:** Title `56px` (`Anjoman Black 900`); Table header `33px`; All body cells `32px` (`var(--fs-min)`); Persian numerals everywhere (`۱.۳۸`, `۱.۷`, `۲.۱+` میلیارد تومان، `۱۳۰`, `۲۱۰`, `۶۰`, `۲×`, footer `آ. کاکاوند • ۰۷ / ۱۲`).
 - **True Progressive Choreography (`Step 0` → `Step 5`, 100% Pure Persian):**
   1. `Step 0`: Title `مقایسه رقبا و مزیت رقابتی` only.
   2. `Step 1`: Table Header + Row 1 (`قیمت`).
