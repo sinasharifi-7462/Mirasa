@@ -1,0 +1,314 @@
+\documentclass[10pt,a4paper]{article}
+
+% Load longtable, placeins, xurl BEFORE utacademic (which loads xepersian at the end)
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage{utacademic}
+\usepackage{utcovers}
+
+% Section-scoped table and figure numbering matching the base RFB (0-1, 0-2, 2-1, 3-1, 3-2, 4-1, 5-1)
+\renewcommand{\thetable}{\thesection-\arabic{table}}
+\renewcommand{\thefigure}{\thesection-\arabic{figure}}
+
+% Pamphlet Rule 11: Use B Titr (already bold-weight TTF, so no \textbf wrapper to avoid font shape warnings)
+\newcommand{\rfpintro}[1]{%
+  \setcounter{section}{0}\setcounter{table}{0}\setcounter{figure}{0}%
+  \par\vspace{2.0mm}\noindent%
+  {\large\titr\textcolor{utblue}{#1}}%
+  \par\vspace{0.8mm}%
+}
+\newcommand{\rfpmainsec}[2]{%
+  \setcounter{section}{#1}\setcounter{table}{0}\setcounter{figure}{0}%
+  \par\vspace{3.0mm}\noindent%
+  {\large\titr\textcolor{utblue}{#1. #2}}%
+  \par\vspace{1.0mm}%
+}
+\newcommand{\rfpsubsec}[2]{%
+  \par\vspace{2.0mm}\noindent%
+  {\normalsize\textbf{\textcolor{utblue}{#1. #2}}}%
+  \par\vspace{0.6mm}%
+}
+
+% Running Headers & Footers (Pamphlet Section 6-1-2)
+\utrunninghead{برنامه تأمین سرمایه (\lr{RFB-MIRASA-1405-09}): استارت‌آپ میراسا}{دانشگاه تهران $\cdot$ دانشکده مهندسی مکانیک}
+
+% Cover Page Metadata (Pamphlet Section 6-1-1, NO Basmalah on cover)
+\utuniv{دانشگاه تهران}
+\utfaculty{دانشکدگان فنی $\cdot$ دانشکده مهندسی مکانیک}
+\utdept{مرکز سیستم‌ها و فناوری‌های پیشرفته (\lr{CAST})}
+\utcourse{درس ارتعاشات مکانیکی $\cdot$ نیم‌سال اول تحصیلی ۱۴۰۶\lr{--}۱۴۰۵}
+\utdoctype{پروژه شبیه‌سازی طرح کسب‌وکار استارت‌آپی $\cdot$ فاز دوم (برنامه تأمین سرمایه \lr{---} \lr{RFB})}
+\utdocnum{RFB-MIRASA-1405-09}
+\uttitle{سند درخواست تأمین بودجه و برنامه سرمایه‌گذاری (\lr{RFB})}
+\utsubtitle{طراحی، تحلیل دینامیکی و تجاری‌سازی میله بورینگ و تراشکاری ساکن با جاذب ارتعاش مکانیکی-الاستومری قابل تنظیم و راهنمای حسگری (\lr{Mirasa})}
+\utlatintitle{Request for Funding Brief (RFB): Mirasa Tunable Vibration-Damped Boring and Turning Bar}
+\utcompany{استارت‌آپ میراسا (\lr{Mirasa})}
+
+\utauthorsblock{%
+\begin{tabular}{c c c c}
+\textbf{سینا شریفی} (سرگروه) & مدیرعامل (\lr{CEO}) & \lr{810603264} & \lr{Sharifi.Sina@ut.ac.ir}\\
+\multicolumn{4}{c}{\small تلفن تماس سرگروه: \lr{+98 9139171345}}\\
+\textbf{امیرعلی نویدی} & مدیر ارشد فناوری (\lr{CTO}) & \lr{810603319} & \lr{navidi.amirali@ut.ac.ir}\\
+\textbf{محمد بشارت} & مدیر ارشد عملیات و مالی (\lr{COO}) & \lr{810602279} & \lr{besharat.m@ut.ac.ir}\\
+\textbf{ساقی اسدی} & مدیر ارشد محصول (\lr{CPO}) & \lr{810603211} & \lr{asadi.s@ut.ac.ir}\\
+\textbf{تهمینه ابویی} & مدیر ارشد بازاریابی (\lr{CMO}) & \lr{810603204} & \lr{abouei.t@ut.ac.ir}\\
+\textbf{آناهیتا کاکاوند} & مدیر توسعه کسب‌وکار (\lr{CBDO}) & \lr{810603291} & \lr{kakavand.a@ut.ac.ir}
+\end{tabular}%
+}
+
+\utsupervisor{جناب آقای دکتر عقیل یوسفی‌کما}
+\utadvisor{مهندس مجردی $\cdot$ مهندس پورمند}
+\utdate{تاریخ مبنای قیمت‌گذاری: ۱۴۰۵/۰۹/۱۲ $\vert$ بازبینی عملیاتی: ۱۴۰۵/۰۹/۱۷}
+\utlogo{figures/UT-ENG-logo.png}
+
+\begin{document}
+
+% =========================================================================
+% COVER PAGE (Canonical UT Cover, NO Basmalah)
+% =========================================================================
+\makeutcover
+
+% =========================================================================
+% BODY PAGE 1 (Centered Basmalah at top per Pamphlet Rule 14)
+% =========================================================================
+\begin{center}
+\vspace*{-4mm}
+{\normalsize\textbf{بسمه تعالی}}
+\vspace{-1mm}
+\end{center}
+
+\renewcommand{\arraystretch}{1.10}
+
+\rfpintro{شناسنامه مالی سند تأمین سرمایه و ساختار تیم بنیان‌گذار میراسا (\lr{Mirasa})}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{پارامترهای مرجع بودجه و کنترل نسخه سند \lr{RFB}}
+\label{tab:rfb-meta}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{2.55cm} >{\centering\arraybackslash}p{2.65cm} >{\centering\arraybackslash}p{1.75cm} >{\centering\arraybackslash}p{1.85cm} >{\centering\arraybackslash}p{2.85cm} X}
+\toprule
+\rowcolor{headgray}
+\textbf{شناسه سند} & \textbf{تاریخ مبنا (بازبینی \lr{OpEx})} & \textbf{نرخ دلار آزاد} & \textbf{واحد مالی} & \textbf{درخواست قطعی ۹ماهه (قفل \lr{20\% COO})} & \textbf{مرجع محاسبات} \\
+\midrule
+\lr{RFB-MIRASA-1405-09} & ۱۴۰۵/۰۹/۱۲ (بازبینی ۱۴۰۵/۰۹/۱۷) & \lr{299,700} تومان & میلیون تومان (\lr{MT}) & \lr{4,210.99 MT} (\lr{\$14,050.69}) & \lr{Financials.xlsx} (محمد بشارت، \lr{COO}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{ساختار تیم بنیان‌گذار، مشخصات دانشجویی و تقسیم وظایف رسمی میراسا}
+\label{tab:team}
+\begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}p{1.9cm} >{\centering\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}p{2.45cm} >{\centering\arraybackslash}p{1.45cm} X >{\raggedleft\arraybackslash}p{2.05cm} >{\raggedleft\arraybackslash}p{2.15cm}}
+\toprule
+\rowcolor{headgray}
+\textbf{نام و نام خانوادگی} & \textbf{شماره دانشجویی} & \textbf{رایانامه دانشگاهی / تماس} & \textbf{سمت سازمانی} & \textbf{شرح وظایف کلیدی} & \textbf{حوزه پاسخ‌گویی} & \textbf{خروجی قابل تحویل} \\
+\midrule
+سینا شریفی (سرگروه) & \lr{810603264} & \lr{Sharifi.Sina@ut.ac.ir}\newline\lr{+98 9139171345} & مدیرعامل (\lr{CEO}) & راهبری کلان استارت‌آپ، هماهنگی تیم فنی و تجاری، راهبرد جذب سرمایه و مذاکره صنعتی & چشم‌انداز کسب‌وکار، جذب سرمایه و تصمیم نهایی & سند نهایی \lr{RFB}، نقشه راه کلان و گزارش مذاکره صنعت \\
+\rowcolor{rowgray}
+امیرعلی نویدی & \lr{810603319} & \lr{navidi.amirali@ut.ac.ir} & مدیر ارشد فناوری (\lr{CTO}) & طراحی \lr{CAD} و تحلیل دینامیکی جاذب تنگستن-الاستومر، شبیه‌سازی \lr{ADAMS/MATLAB} و الگوریتم \lr{FFT} & عملکرد فنی سیستم، دقت تنظیم و کیفیت میرایی & مدل \lr{SolidWorks}، نتایج شبیه‌سازی و الگوریتم سیگنال \\
+محمد بشارت & \lr{810602279} & \lr{besharat.m@ut.ac.ir} & مدیر ارشد عملیات و مالی (\lr{COO}) & مدیریت ساخت مکانیکی، تأمین مواد ویژه، تدوین مدل مالی (\lr{Financials.xlsx}) و آزمون‌های کارگاهی & زنجیره تأمین، برنامه‌ریزی مالی و آزمون میدانی & فایل \lr{Financials.xlsx}، برآورد \lr{BOM} و برنامه آزمون \\
+\rowcolor{rowgray}
+ساقی اسدی & \lr{810603211} & \lr{asadi.s@ut.ac.ir} & مدیر ارشد محصول (\lr{CPO}) & به‌روزرسانی فرم \lr{RFP} فاز اول، ارزیابی ارگونومی تنظیم، بنچمارک فنی رقبا و ثبت فرض‌های باز & تطابق محصول با نیاز کارگاه و مشخصات فنی & فرم به‌روزشده \lr{RFP}، مقایسه رقبا و فهرست فرض‌ها \\
+تهمینه ابویی & \lr{810603204} & \lr{abouei.t@ut.ac.ir} & مدیر ارشد بازاریابی (\lr{CMO}) & تحلیل بخش‌بندی و اندازه بازار، طراحی هویت بصری و لوگوی میراسا، بروشور و اسلایدهای پیچ‌دک & هویت برند، ارتباطات بازاریابی و داده بازار & گزارش تحلیل بازار (بخش بازار)، لوگو و پیچ‌دک \\
+\rowcolor{rowgray}
+آناهیتا کاکاوند & \lr{810603291} & \lr{kakavand.a@ut.ac.ir} & مدیر توسعه کسب‌وکار (\lr{CBDO}) & شناسایی مشتریان هدف (مپنا، صدرا)، تحلیل رقبا، قیمت‌گذاری رقابتی و کانال فروش \lr{B2B} & توسعه بازار، مدل قیمت‌گذاری و ارتباط صنعتی & بخش رقبا و مشتریان اولویت‌دار و فهرست پایلوت \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\rfpmainsec{1}{خلاصه اجرایی و درخواست سرمایه توسعه ۹ماهه}
+
+استارت‌آپ «میراسا» (\lr{Mirasa}) محصول خود را به‌عنوان یک «میله بورینگ و تراشکاری ساکن با جاذب دینامیکی غیرفعال تنظیم‌پذیر مکانیکی و راهنمای حسگر \lr{FFT}» توسعه می‌دهد. این ابزار مشکل مخرب ارتعاشات خودبرانگیخته چتر (\lr{Chatter}) را در عملیات تراشکاری و داخل‌تراشی سنگین با نسبت طول آزاد به قطر بالا ($L/D \ge 6$ و پیکربندی مرجع منجمدشده: قطر $D = 80.0\,\mathrm{mm}$، طول کل $L_{\mathrm{total}} = 960.0\,\mathrm{mm}$، طول آزاد $640.0\,\mathrm{mm}$ معادل $L/D = 8$ و شفت گیربند $320.0\,\mathrm{mm}$ معادل $4D$) هدف قرار داده است [۱].
+
+بر پایه مدل مالی یکپارچه در \lr{Financials.xlsx} (واحد پول: میلیون تومان؛ تاریخ مبنای قیمت‌گذاری: ۱۴۰۵/۰۹/۱۲؛ بازبینی عملیاتی \lr{OpEx}: ۱۴۰۵/۰۹/۱۷؛ نرخ دلار آزاد پایه: \lr{299,700} تومان و مدل واقعی \lr{100\%} تعرفه، ارز موازی و واسطه‌گری واردات بر اقلام خارجی)، کل هزینه مستقیم نقدی توسعه در افق ۹ماهه (فاز اول ساخت نمونه اثبات مفهوم و فاز دوم ساخت دو نمونه مهندسی به علاوه یک نمونه صنعتی و آزمون برش کارگاهی) برابر \lr{3,509.36 MT} است [۲]. با قفل‌کردن ذخیره احتیاطی مهندسی و ریسک واردات در سطح \lr{20\% COO} (\lr{701.63 MT})، سرمایه نقدی درخواستی ۹ماهه به‌طور قطعی و تک‌رقمی برابر \lr{4,210.99 MT} (\lr{\$14,050.69}؛ شامل \lr{909.59 MT} در فاز اول و \lr{3,301.41 MT} در فاز دوم) تثبیت شده است. بودجه اقتصادی کل معادل \lr{4,328.27 MT} (شامل \lr{98.74 MT} آورده غیرنقدی \lr{35\%} کار تیم و \lr{1.20 MT} ذخیره حداقل سفارش \lr{MOQ Buffer}) و بودجه فاز سوم (ساخت پایلوت ۱۰عددی) برابر \lr{11,438.28 MT} است. ردیف ۶ بازاریابی ۹ماهه روی \lr{0.00 MT} قفل شده است (مصاحبه‌ها و دموهای ماه‌های هشتم تا نهم از محل آورده تیم و پایلوت‌ها اجرا می‌شود و \lr{41.63 MT} کد \lr{OHD-010} در فاز سوم تخصیص یافته است) و قالب سفارشی \lr{FKM} به‌عنوان قلم خارج از بودجه پایه فازهای اول و دوم (\lr{0.00 MT}) لحاظ گردیده است.
+
+بهای تمام‌شده تولید (\lr{COGS}) هر میله صنعتی $D = 80.0\,\mathrm{mm}$ در ساخت سری ۱۰عددی تحت مدل \lr{100\%} واردات معادل \lr{924.84 MT} (\lr{\$3,085.89}) و در ساخت تک‌واحدی \lr{938.95 MT} (\lr{\$3,132.95}) است (\lr{47.9\%} معادل \lr{443.45 MT} شامل \lr{442.43 MT} سربار \lr{100\%} واردات و \lr{1.02 MT} حمل و بسته‌بندی داخلی) [۲]. در سناریوی توصیه‌شده با حاشیه سود خالص \lr{30\%}، قیمت لیست کانال (با \lr{18\%} تخفیف توزیع‌کننده و \lr{3\%} گارانتی) برابر \lr{1,700.08 MT} و قیمت فروش مستقیم \lr{B2B} (\lr{0\%} کمیسیون توزیع‌کننده) برابر \lr{1,380.36 MT} به دست می‌آید که هر دو بازیافت سرمایه توسعه ۹ماهه را پیش از کسر \lr{OpEx} با فروش ۱۱ میله (یا ۶ میله در فروش مستقیم با نرخ لیست) محقق می‌سازند؛ علاوه بر این، با اجرای برنامه بومی‌سازی (زینتر نزدیک‌خالص تنگستن و ماژول \lr{ADXL1002})، \lr{COGS} به \lr{485.28 MT} و نقطه سربه‌سر پیش از \lr{OpEx} به ۶ میله کاهش می‌یابد. از منظر زمان تقریبی رسیدن به درآمد، در بازه ۹ماهه توسعه (ماه‌های ۱ تا ۹) فروش تجاری صفر بوده و زمان تقریبی رسیدن به درآمد از ماه دهم (آغاز سال اول تجاری‌سازی در فاز سوم) با تحویل نخستین سفارش‌های سری پایلوت و دریافت \lr{40\%} پیش‌پرداخت هم‌زمان با ثبت سفارش (\lr{PO}) آغاز می‌شود. برآورد ثانویه پایگاه داده \lr{Rentech Digital} (نیازمند تأیید میدانی؛ مصاحبه‌های کارگاهی در وضعیت صفر از ۵۰ قرار دارند) در گزارش تحلیل بازار [۳]، [۷] حجم کل بازار سالانه ایران (\lr{TAM}) را \lr{110.4--476.0} میلیارد تومان (\lr{136.0--476.0} در نرخ لیست و \lr{110.4--386.5} در فروش مستقیم \lr{B2B})، بازار قابل خدمت سالانه (\lr{SAM}) را \lr{55.2--238.0} میلیارد تومان (\lr{68.0--238.0} در نرخ لیست و \lr{55.2--193.3} در \lr{B2B}) و سهم قابل دستیابی ۳ساله (\lr{SOM}) را \lr{11.0--51.0} میلیارد تومان (\lr{13.6--51.0} در نرخ لیست و \lr{11.0--41.4} در \lr{B2B}، معادل ۸ تا ۳۰ دستگاه) نشان می‌دهد.
+
+\rfpmainsec{2}{وضعیت فعلی معماری فنی و فرض‌های مهندسی نیازمند راستی‌آزمایی}
+
+بر خلاف ابزارهای وارداتی فرکانس‌ثابت (\lr{Sandvik Silent Tools} [۸]، \lr{Seco Steadyline} [۹]، \lr{ISCAR Whisperline} [۱۰]) یا سامانه‌های فعال آزمایشگاهی آسیب‌پذیر [۵]، معماری میراسا چهار مزیت ساختاری را ترکیب می‌کند: (۱) هسته چگال تنگستنی \lr{W-Ni-Fe} (استاندارد \lr{ASTM B777} [۱۱] با چگالی $18.0\,\mathrm{g/cm^3}$، جرم خالص $2.986\,\mathrm{kg}$ در ابعاد $\varnothing 40.0 \times 132.0\,\mathrm{mm}$ درون حفره $\varnothing 48.0 \times 190.0\,\mathrm{mm}$ با دیواره $16.0\,\mathrm{mm}$ و زبری $R_a \le 0.8\,\mu\mathrm{m}$)، (۲) محفظه روغن سیلیکونی \lr{PDMS} با ویسکوزیته $10{,}000\,\mathrm{cSt}$ به حجم $121.35\,\mathrm{mL}$ و فنرهای الاستومری \lr{Viton/FKM} با لقی شعاعی فعال $0.75\,\mathrm{mm}$ (پله حفره و بوش راهنمای \lr{PTFE}) و ضریب اطمینان $\mathrm{SF} \ge 1.5$، (۳) پیچ پیش‌بارگذاری محوری $\mathrm{M}16 \times 1.5$ همراه بلبرینگ کف‌گرد \lr{51102} و میله فشار $\varnothing 12.0\,\mathrm{mm}$ (\lr{MECH-014}) برای پوشش \lr{130--210~Hz} در کارگاه مطابق تنظیم بهینه سیمز (\lr{Sims}) [۴]، و (۴) شتاب‌سنج صنعتی فلنج انتهایی با پردازشگر \lr{FFT} دارای فیلتر شانه‌ای حذف هارمونیک‌های اسپیندل [۳]، [۶].
+
+\noindent\textbf{تأکید ممیزی فنی:} تا تاریخ ۱۴۰۵/۰۹/۱۲، مشخصات ابعادی مرجع ($L_{\mathrm{total}} = 960.0\,\mathrm{mm}$، شفت $320.0\,\mathrm{mm}$، حفره $\varnothing 48.0 \times 190.0\,\mathrm{mm}$، هسته $\varnothing 40.0 \times 132.0\,\mathrm{mm}$ با جرم $2.986\,\mathrm{kg}$ و لقی $0.75\,\mathrm{mm}$ با بوش \lr{PTFE}) منجمد شده و شبیه‌سازی‌های عددی بازسازی‌شده (شکل \mbox{۲}-\mbox{۱}) پوشش کامل \lr{300--1,200~RPM} با $N_{\mathrm{lobes}} = 80$، طیف واقعی \lr{FFT} با فیلتر هارمونیک، زبری فیزیکی \lr{CNMG120408}، بسامد طبیعی $f_1 = 140.0\,\mathrm{Hz}$ با انعطاف تارت، پسماند \lr{Viton} و ضریب اطمینان $\mathrm{SF} = 1.5$ را در سطح مدل تحلیلی تأیید می‌کنند. با این حال، هنوز هیچ نمونه فیزیکی ساخته نشده و مصاحبه‌های میدانی در وضعیت صفر از ۵۰ باقی مانده‌اند؛ بنابراین گیت‌های زیر پیش از خرید فازهای اول و دوم الزامی‌اند: (الف) ترسیم فایل بومی \lr{SolidWorks} بر پایه ابعاد منجمدشده همراه میله انتقال پیش‌بار $\varnothing 12.0\,\mathrm{mm}$ (\lr{MECH-014}) و بوش لقی $0.75\,\mathrm{mm}$؛ (ب) تحلیل \lr{FEA} سه‌بعدی و آزمون مودال دو محوره \lr{X/Y} روی تارت واقعی؛ و (ج) آزمون‌های تجربی کوپن \lr{FKM}، سه گرید \lr{PDMS} و برش کارگاهی \lr{A/B} (\lr{TEST-001..012}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_sld_mirasa.png}
+\caption{نمودار تحلیلی لوب‌های پایداری (\lr{SLD}) بازسازی‌شده بر مبنای پیکربندی منجمد میراسا ($N_{\mathrm{lobes}} = 80$ با پوشش کامل $300$ تا $1{,}200\,\mathrm{RPM}$ بدون شکاف). با لحاظ انعطاف تارت، پسماند $\pm 4\%$ \lr{Viton}، تغییرات دمایی $20$ تا $60\,^\circ\mathrm{C}$ روغن \lr{PDMS} و ضریب اطمینان $\mathrm{SF} = 1.5$، عمق برش پایدار ایمن به $0.45\,\mathrm{mm}$ ($4.8$ برابر میله استاندارد $0.09\,\mathrm{mm}$) می‌رسد. اعداد نمودار هدف طراحی تحلیلی هستند و تحقق آن‌ها به تأیید آزمون کارگاهی وابسته است.}
+\label{fig:sld}
+\end{figure}
+
+\FloatBarrier
+
+\rfpmainsec{3}{میزان سرمایه درخواستی، جدول محل مصرف سرمایه و اقتصاد واحد}
+
+\rfpsubsec{۳-۱}{جدول ۱: محل مصرف سرمایه ۹ماهه (تطبیق \lr{100\%} با برگ \lr{9Month\_Allocation} در \lr{Financials.xlsx})}
+
+جدول \mbox{۳}-\mbox{۱} سرفصل‌های هفت‌گانه مصوب \lr{Mirasa\_Guidelines.md} [۱] را دقیقاً بر اساس داده‌های برگ \lr{9Month\_Allocation} فایل \lr{Financials.xlsx} (در نرخ \lr{299,700} تومان/دلار، تاریخ مبنای ۱۴۰۵/۰۹/۱۲) [۲] نمایش می‌دهد. بر پایه تصمیم نهایی تیم و نیاز واقعی پوشش ریسک واردات (\lr{71.4\%} کل بودجه نقدی متکی بر واردات \lr{W-Ni-Fe} و سنسور)، ذخیره احتیاطی مهندسی در سطح \lr{20\% COO} قفل شده و سرمایه نقدی درخواستی ۹ماهه برابر \lr{4,210.99 MT} (\lr{909.59 MT} فاز ۱ + \lr{3,301.41 MT} فاز ۲) تثبیت گردیده است. همچنین ردیف ۶ (بازاریابی ۹ماهه) در مبلغ \lr{0.00 MT} قطعی شده (اجرای مصاحبه‌ها و دموهای \lr{M8--M9} با کار غیرنقدی ردیف ۴ و واحدهای پایلوت ردیف‌های ۲ و ۵، و تخصیص \lr{41.63 MT} کد \lr{OHD-010} در فاز سوم) و قالب اختصاصی \lr{FKM} به‌طور کامل خارج از بودجه پایه فازهای ۱ و ۲ قرار داده شده است.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{تخصیص سرمایه ۹ماهه پروژه میراسا بر مبنای \lr{Financials.xlsx} (قفل \lr{20\% COO} \lr{---} میلیون تومان)}
+\label{tab:alloc}
+\begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}p{2.75cm} >{\centering\arraybackslash}p{1.25cm} >{\centering\arraybackslash}p{1.05cm} >{\centering\arraybackslash}p{1.55cm} >{\raggedleft\arraybackslash}p{3.25cm} X}
+\toprule
+\rowcolor{headgray}
+\textbf{ردیف سرفصل مصرف سرمایه} & \textbf{نقدی ۹ماهه (\lr{MT})} & \textbf{سهم از \lr{4,210.99}} & \textbf{فاز ۳ پایلوت ۱۰ (\lr{MT})} & \textbf{زمان مصرف و مبنای برآورد} & \textbf{خروجی قابل تحویل و وضعیت استعلام} \\
+\midrule
+۱. تحقیق، توسعه و طراحی مهندسی (\lr{R\&D} ابزار و مشاوره) & \lr{82.26} & \lr{2.0\%} & \lr{159.79} & ماه‌های ۱\lr{--}۷ $\vert$ \lr{EQP-001..003 + OHD-001..006} & فریز \lr{CAD/FEA}، فیکسچر مودال و مشاوره متالورژی/پتنت (ساعت تیم در ردیف ۴) \\
+\rowcolor{rowgray}
+۲. مواد ویژه، الاستومرها، حسگرها و واردات \lr{100\%} & \lr{3,006.75} & \lr{71.4\%} & \lr{9,056.58} & ماه‌های ۲\lr{--}۵ $\vert$ فولاد \lr{4140}، \lr{W-Ni-Fe / FKM / PDMS}، سنسور و \lr{100\%} واردات & تأمین ۱ \lr{PoC} + ۲ مهندسی + ۱ صنعتی؛ رینگ کارگاهی \lr{FKM} (قالب سفارشی خارج از بودجه پایه)؛ [مبلغ \lr{WHA/PDMS/FKM}: نیازمند استعلام کتبی] \\
+۳. ساخت مکانیکی و ماشین‌کاری دقیق & \lr{133.12} & \lr{3.2\%} & \lr{192.37} & ماه‌های ۲\lr{--}۶ $\vert$ ستاپ، ماشین‌کاری ۱۲مرحله‌ای، هونینگ و مونتاژ & چهار بدنه هونینگ‌شده میراسا و مجموعه پیش‌بار؛ [تعرفه هونینگ $L = 960\,\mathrm{mm}$ و $\varnothing 48$: نیازمند پیش‌فاکتور] \\
+\rowcolor{rowgray}
+۴. نیروی انسانی و تیم اجرایی (۹ماهه) & \lr{183.36} & \lr{4.4\%} & \lr{79.17} & ماه‌های ۱\lr{--}۹ $\vert$ \lr{65\%} نقدی \lr{806} ساعت فنی (\lr{35\%} آورده = \lr{98.74 MT}) & اجرای مهندسی، مونتاژ و پشتیبانی کشف نیاز ماه‌های ۸ تا ۹ از محل آورده تیم \\
+۵. تست‌های آزمایشگاهی و کارگاهی (پایلوت) & \lr{103.87} & \lr{2.5\%} & \lr{44.07} & ماه‌های ۳\lr{--}۸ $\vert$ \lr{TEST-001..012} (\lr{FRF}، سختی \lr{FKM}، روغن و برش \lr{A/B}) & گزارش \lr{FRF} و زبری $R_a$؛ [تعرفه آزمایشگاه \lr{CAST}/مدرس: نیازمند استعلام کتبی] \\
+\rowcolor{rowgray}
+۶. بازاریابی، فروش و تجاری‌سازی (۹ماهه) & \lr{0.00} & \lr{0.0\%} & \lr{41.63} (\lr{OHD-010}) در ردیف ۱ & ماه‌های ۸ تا ۹ $\vert$ قفل‌شده در \lr{0.00 MT} نقدی؛ اجرا با ردیف ۲، ۴ و ۵ & تخصیص قطعی \lr{41.63 MT} (\lr{\$138.89}) برای دمو و تجاری‌سازی در فاز ۳؛ قالب سفارشی \lr{FKM} خارج از بودجه پایه (\lr{0.00 MT}) \\
+\midrule
+\textbf{جمع مستقیم نقدی هزینه‌های ۱ تا ۶ (پیش از ذخیره)} & \textbf{\lr{3,509.36}} & \textbf{\lr{83.3\%}} & \textbf{\lr{9,531.98}} & \textbf{تطبیق \lr{100\%} با جمع مستقیم نقدی \lr{Ph1+Ph2} در \lr{Financials.xlsx}} & \textbf{پوشش کامل ۱ \lr{PoC} + ۲ نمونه مهندسی + ۱ نمونه صنعتی با \lr{100\%} تعرفه واردات} \\
+\rowcolor{rowgray}
+۷. ذخیره احتیاطی مهندسی و ریسک واردات (\lr{20\% COO}) & \lr{701.63} & \lr{16.7\%} & \lr{1,906.30} (\lr{20\%}) & ماه‌های ۱\lr{--}۹ $\vert$ پوشش نوسان ارز، ضایعات شمش \lr{W-Ni-Fe} و تکرار طراحی & ذخیره قطعی \lr{20\%} مصوب \lr{COO} (\lr{20\%} مستقیم اقتصادی \lr{3,606.90 MT} منهای \lr{20\%} آورده تیم \lr{98.74 MT}) \\
+\midrule
+\textbf{جمع کل سرمایه درخواستی ۹ماهه (تک‌رقمی قفل‌شده)*} & \textbf{\lr{4,210.99}} & \textbf{\lr{100.0\%}} & \textbf{\lr{11,438.28}} (کل ۳ فاز: \lr{15,649.27}) & \textbf{افق ۹ماهه (فاز ۱: \lr{909.59 MT} و فاز ۲: \lr{3,301.41 MT})} & \textbf{بودجه اقتصادی کل \lr{Ph1+2} با آورده تیم و \lr{1.20 MT MOQ = 4,328.27 MT} (\lr{\$14,442.02})} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{*پانویس مقایسه:} معیار اداری \lr{5\%} جدول استاندارد \lr{RFB} (\lr{175.47 MT} ذخیره؛ جمع \lr{3,684.83 MT}) در ارزیابی مهندسی بررسی شد و به دلیل سهم \lr{71.4\%} اقلام وارداتی مشمول تحریم و نوسان ارز، با مصوبه قفل‌شده \lr{20\% COO} (\lr{4,210.99 MT}) جایگزین گردید. مبلغ \lr{701.63 MT} در ردیف ۷ دقیقاً حاصل \lr{20\%} جمع مستقیم اقتصادی (\lr{721.38 MT}) منهای \lr{20\%} آورده غیرنقدی تیم (\lr{19.75 MT}) است و ذخیره \lr{1.20 MT MOQ} در ردیف ۲ لحاظ شده است. همچنین ساخت قالب اختصاصی \lr{FKM} (\lr{MECH-006/007}) خارج از بودجه پایه فازهای ۱ و ۲ (\lr{0.00 MT}) بوده و منوط به اخذ پیش‌فاکتور کتبی ثامن‌تجارت پیش از فاز ۳ است.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig_budget_cogs_mirasa.png}
+\caption{توزیع بودجه نقدی ۹ماهه پروژه و ساختار بهای تمام‌شده واحد. نمودار سمت چپ توزیع بودجه نقدی ۹ماهه بر پایه جدول ۱ فایل \lr{Financials.xlsx} در مبنای قفل‌شده \lr{20\% COO} (\lr{4,210.99 MT}؛ ردیف ۶ برابر \lr{0.00 MT} در ۹ماهه و \lr{41.63 MT} در فاز ۳) را نشان می‌دهد. نمودار سمت راست ساختار تفکیکی بهای تمام‌شده هر میله صنعتی $D = 80.0\,\mathrm{mm}$ در بچ ۱۰عددی (\lr{924.84 MT}) را در مقایسه با هدف بومی‌سازی (\lr{485.28 MT}) نمایش می‌دهد.}
+\label{fig:budget}
+\end{figure}
+
+\FloatBarrier
+
+\rfpsubsec{۳-۲}{بهای تمام‌شده تولید (\lr{COGS})، منطق قیمت‌گذاری و تفکیک آورده غیرنقدی}
+
+بر پایه برگ \lr{BOM\_COGS}، هزینه ساخت یک میله $D = 80.0\,\mathrm{mm}$ در ساخت تکی برابر \lr{938.95 MT} (\lr{\$3,132.95}) و در بچ ۱۰عددی برابر \lr{924.84 MT} (\lr{\$3,085.89}) است که \lr{47.9\%} آن (\lr{443.45 MT} شامل \lr{442.43 MT} سربار \lr{100\%} تعرفه، ارز موازی و واسطه‌گری واردات و \lr{1.02 MT} حمل و بسته‌بندی داخلی) را تشکیل می‌دهد (جدول \mbox{۳}-\mbox{۲}) [۲]. همچنین در برگ \lr{InKind\_vs\_Cash}، تیم اجرایی \lr{35\%} از ارزش کار مهندسی خود را به‌صورت غیرنقدی (معادل \lr{98.74 MT} در ۹ماهه اول و \lr{141.36 MT} در کل سه فاز) به‌عنوان آورده مهارتی تأمین می‌کند؛ علاوه بر این، دسترسی به تجهیزات مرجع آزمایشگاه ارتعاشات دانشگاه تهران (شامل چکش مودال \lr{PCB 086C03}، شتاب‌سنج‌های مرجع کالیبره‌شده تحت استاندارد \lr{ISO 16063-21} [۱۲]، کارت \lr{DAQ}، زبری‌سنج و حمام حرارتی) با ارزش خرید \lr{FOB} برابر \lr{\$9,470} (معادل \lr{2,838.16 MT} پایه یا \lr{5,676.32 MT} به بهای جایگزینی $2.00\times$ در ایران) از تحمیل خرید سرمایه‌ای تجهیزات به سرمایه‌گذار جلوگیری می‌کند ([مبلغ رسمی آورده دانشگاه: نیازمند ارزش‌گذاری رسمی آزمایشگاه دانشگاه]).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{خلاصه بهای تمام‌شده بچ ۱۰عددی ($D = 80.0\,\mathrm{mm}$) و سناریوهای قیمت‌گذاری از \lr{Financials.xlsx}}
+\label{tab:cogs}
+\begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{1.85cm} >{\centering\arraybackslash}p{2.45cm} >{\centering\arraybackslash}p{2.05cm} X}
+\toprule
+\rowcolor{headgray}
+\textbf{بخش / سناریوی قیمت} & \textbf{مبلغ دلاری (\lr{USD})} & \textbf{معادل ریالی (\lr{MT})} & \textbf{سهم / حاشیه هدف} & \textbf{نقطه سربه‌سر و وضعیت استعلام} \\
+\midrule
+مکانیک و مواد اولیه (\lr{4140 + W-Ni-Fe FOB + PDMS} + ۲۰ قطعه) & \lr{\$1,062.08} & \lr{318.31} & \lr{34.4\%} از \lr{COGS} & [قیمت \lr{WHA} و \lr{PDMS}: نیازمند پیش‌فاکتور کتبی]؛ رینگ کارگاهی (قالب \lr{FKM} خارج از بودجه پایه) \\
+\rowcolor{rowgray}
+زیرسیستم الکترونیک صنعتی (\lr{IEPE 786A FOB + STM32} + نمایشگر) & \lr{\$483.38} & \lr{144.87} & \lr{15.7\%} از \lr{COGS} & کاهش‌پذیر در گزینه اشتراکی ۱ به ۵ (\lr{851.24 MT}) و بومی‌سازی \lr{ADXL1002} \\
+ماشین‌کاری ۱۲مرحله‌ای و ستاپ (شامل هونینگ عمیق) & \lr{\$58.07} & \lr{17.40} & \lr{1.9\%} از \lr{COGS} & [تعرفه هونینگ $\varnothing 48 \times 190$ و $\varnothing 12$ در $L = 960\,\mathrm{mm}$: نیازمند پیش‌فاکتور پیمانکار] \\
+\rowcolor{rowgray}
+مونتاژ ۶مرحله‌ای و آزمون خط تولید هر واحد & \lr{\$2.72} & \lr{0.82} & \lr{0.1\%} از \lr{COGS} & مبتنی بر نرخ \lr{230} هزار تومان/ساعت تکنسین \\
+مدل واقعی \lr{100\%} واردات (\lr{15\%} حمل + \lr{40\%} گمرک \lr{CIF} + \lr{24\%} ارز + \lr{15\%} کارگزار) + محلی & \lr{\$1,479.64} & \lr{443.45} & \lr{47.9\%} از \lr{COGS} & جایگزین برآورد خوش‌بینانه پیشین؛ گلوگاه اصلی بهای تمام‌شده (\lr{442.43 MT} واردات + \lr{1.02 MT} داخلی) \\
+\midrule
+\textbf{جمع بهای تمام‌شده بچ ۱۰عددی (\lr{COGS} مبنا)} & \textbf{\lr{\$3,085.89}} & \textbf{\lr{924.84}} & \textbf{\lr{100.0\% COGS}} & \textbf{تکی صنعتی برابر \lr{938.95 MT} $\vert$ هدف بومی‌سازی (\lr{Near-Net + ADXL1002}) برابر \lr{485.28 MT}} \\
+\rowcolor{rowgray}
+قیمت لیست (\lr{18\% + 3\%}) \lr{20/30/40/50\%} $\vert$ مستقیم \lr{B2B (30\%)} & \lr{\$4,930--\$8,121}\newline\lr{B2B: \$4,606} & \lr{1,477.38 / 1,700.08}\newline\lr{2,001.82 / 2,433.80}\newline\lr{B2B: 1,380.36} & \lr{21\%} کانال+گارانتی\newline(\lr{3\%} در \lr{B2B}) & سربه‌سر \lr{NRE} (\lr{4,328.27 MT}): ۱۸، ۱۱، ۷ و ۵ میله (و ۱۱ در \lr{B2B 30\%}؛ ۶ در \lr{B2B} لیست/بومی) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+\rfpmainsec{4}{پیش‌بینی مالی، راهبرد تأمین منابع و نقشه راه ۹ماهه}
+
+تأمین سرمایه پروژه در دو مسیر موازی پیگیری می‌شود: طرح اصلی (\lr{Plan A}) جذب سرمایه بذری مرحله‌ای در قبال سهام (\lr{Milestone-Based Seed Equity}) در دو قسط اصلی متناظر با فازهای اول و دوم بر مبنای قفل‌شده \lr{20\% COO} (\lr{4,210.99 MT}) \lr{---} قسط اول برابر \lr{909.59 MT} نقدی در ماه‌های ۱ تا ۳ برای اثبات مفهوم و گزارش \lr{FRF}، و قسط دوم برابر \lr{3,301.41 MT} نقدی در ماه‌های ۴ تا ۹ مشروط به عبور از گیت ماه ۳؛ و طرح جایگزین (\lr{Plan B}) استفاده از گرنت پژوهشی-صنعتی بنیاد ملی علم یا معاونت علمی همراه تسهیلات نمونه‌سازی صندوق نوآوری و شکوفایی.
+
+\begin{sloppypar}
+بر اساس برگ‌های \lr{CashFlow\_9M\_Y1\_Y2}، \lr{Y1\_Monthly\_CashFlow} و \lr{Pricing\_BreakEven\_Scenarios} در \lr{Financials.xlsx} (بازبینی عملیاتی ۱۴۰۵/۰۹/۱۷ بر پایه نرخ‌های ۱۴۰۵/۰۹/۱۲) [۲]، تحلیل نقطه سربه‌سر در سه سطح متمایز تعریف می‌شود: (۱) \textbf{پوشش هزینه ثابت سالانه (\lr{OpEx}):} با اعمال هزینه ثابت سال اول معادل \lr{1,260.00 MT} (\lr{105.00 MT/month} شامل \lr{55.00 MT} اجاره کارگاه و بیمه + \lr{50.00 MT} حقوق و عملیات ثابت؛ [فرض عملیاتی \lr{---} نیازمند قرارداد اجاره و حقوق]) و رشد \lr{30\%} سال دوم به \lr{1,638.00 MT} (و سال سوم \lr{2,129.40 MT})، نقطه پوشش هزینه ثابت در قیمت لیست \lr{30\%} (\lr{1,700.08 MT}؛ مشارکت \lr{418.22 MT}) و فروش مستقیم \lr{B2B 30\%} (\lr{1,380.36 MT}؛ مشارکت \lr{414.11 MT}) برابر ۴ میله در سال (و در فروش مستقیم با نرخ لیست کامل یا بومی‌سازی، تنها ۲ میله در سال) است؛ (۲) \textbf{بازیافت هزینه توسعه ۹ماهه (\lr{NRE = 4,328.27 MT}):} سربه‌سر تعدادی پیش از کسر \lr{OpEx} برابر ۱۱ میله (یا ۶ میله در نرخ لیست مستقیم / بومی‌سازی) است؛ با کسر \lr{OpEx} سال ۱ تا ۳، در سناریوی پایه تجاری‌سازی (۲۴ میله طی ۳ سال: ۴، ۸، ۱۲ دستگاه)، سود عملیاتی تجمعی در سال سوم به \lr{+5,009.86 MT} رسیده و \lr{NRE} را با \lr{+681.59 MT} مازاد خالص به‌طور کامل بازیافت می‌کند، در حالی که با بومی‌سازی \lr{Near-Net WHA + ADXL1002} (\lr{COGS = 485.28 MT}) بازیافت \lr{NRE} در سال دوم (تجمعی \lr{+7,346.11 MT}) محقق می‌شود؛ و (۳) \textbf{نیاز نقدینگی کارکرد ماهانه سال اول (\lr{Y1\_Monthly\_CashFlow}) و زمان تقریبی رسیدن به درآمد:} در طول ۹ماهه توسعه (فاز ۱ و ۲) هیچ فروش تجاری انجام نمی‌شود و زمان تقریبی رسیدن به درآمد تجاری از ماه دهم (ماه اول سال اول تجاری‌سازی در فاز ۳) با فروش پایه ۴ دستگاه طی سال اول (\lr{40\%} پیش‌پرداخت مشتری هم‌زمان با \lr{PO} و \lr{60\%} تسویه هنگام تحویل) آغاز می‌گردد؛ مانده پایان سال اول \lr{+412.88 MT} است، اما کمترین مانده نقد در ماه اول به \lr{-1,011.62 MT} می‌رسد (نیاز سرمایه در گردش برابر \lr{1,011.62 MT}؛ در کف محافظه‌کارانه ۲دستگاهی برابر \lr{-1,538.40 MT} در ماه دهم و در حالت استرس بدون پیش‌پرداخت برابر \lr{-3,854.71 MT} در ماه دوم).
+\end{sloppypar}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{نقشه راه اجرایی ۹ماهه، گیت‌های کنترلی، جریان نقدینگی مرحله‌ای و مسئولیت‌های تفکیکی میراسا}
+\label{tab:roadmap}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.35cm} >{\raggedleft\arraybackslash}p{2.25cm} X >{\raggedleft\arraybackslash}p{2.8cm} >{\raggedleft\arraybackslash}p{3.4cm}}
+\toprule
+\rowcolor{headgray}
+\textbf{بازه زمانی} & \textbf{فاز مالی متناظر} & \textbf{بسته کاری و فعالیت‌های کلیدی} & \textbf{خروجی و شرط عبور از گیت} & \textbf{مسئول اصلی و حدود همکاری} \\
+\midrule
+ماه‌های ۱ تا ۲ & فاز ۱ \lr{---} پیش‌تولید & ترسیم بومی \lr{SolidWorks} بر پایه ابعاد منجمدشده ($960/320/\varnothing 48/\varnothing 40/2.986\,\mathrm{kg}$ + میله $\varnothing 12.0\,\mathrm{mm}$ و بوش لقی $0.75\,\mathrm{mm}$)، تحلیل \lr{FEA} شیار/رزوه، بازبینی \lr{ADAMS} و اخذ پیش‌فاکتور کتبی \lr{WHA/4140} & مدل \lr{SolidWorks} اصلاح‌شده و پیش‌فاکتورهای کتبی (گیت خرید) & \textbf{مسئول اصلی:} امیرعلی نویدی (\lr{CTO}) $\vert$ \textbf{حدود همکاری:} محمد بشارت (\lr{COO} \lr{---} اخذ پیش‌فاکتورهای \lr{WHA/4140} و \lr{BOM}) \\
+\rowcolor{rowgray}
+ماه ۳ & فاز ۱ \lr{---} \lr{PoC} (\lr{909.59 MT} نقدی) & ساخت ۱ نمونه \lr{PoC} با حسگر \lr{ADXL345+ESP32} و اجرای آزمون چکش مودال \lr{FRF} و سختی استاتیک در آزمایشگاه \lr{CAST} & گزارش \lr{FRF} آزمایشگاهی گیت ۱ و تأیید جابه‌جایی بسامد در \lr{130--210~Hz} & \textbf{مسئول اصلی:} امیرعلی نویدی (\lr{CTO}) $\vert$ \textbf{حدود همکاری:} ساقی اسدی (\lr{CPO} \lr{---} پروتکل آزمون و فرض‌های فنی) و محمد بشارت (\lr{COO} \lr{---} تأمین \lr{PoC}) \\
+ماه‌های ۴ تا ۵ & فاز ۲ \lr{---} ساخت ۲ مهندسی + ۱ صنعتی & تأمین شمش \lr{4140} و \lr{W-Ni-Fe}، سوراخ‌کاری عمیق و هونینگ، رینگ‌های \lr{FKM} کارگاهی، شارژ \lr{PDMS} و مونتاژ کانال صنعتی \lr{IEPE+STM32} & تکمیل فیزیکی ۲ نمونه مهندسی و ۱ نمونه حفاظت‌شده صنعتی & \textbf{مسئول اصلی:} محمد بشارت (\lr{COO}) $\vert$ \textbf{حدود همکاری:} امیرعلی نویدی (\lr{CTO} \lr{---} نظارت تلرانس ساخت و مونتاژ کانال حسگر) \\
+\rowcolor{rowgray}
+ماه‌های ۶ تا ۷ & فاز ۲ \lr{---} آزمون (\lr{3,301.41 MT} نقدی) & آزمون پیوسته شیکر و نشتی روغن/\lr{FKM}، نقشه \lr{FRF} در ۳ اورهنگ و دو محور \lr{X/Y}، کالیبراسیون پسماند پیچ و برش مقایسه‌ای \lr{A/B} & گزارش برش مقایسه‌ای \lr{A/B} روی قطعه واقعی و فریز نقشه ساخت صنعتی & \textbf{مسئول اصلی:} محمد بشارت (\lr{COO}) $\vert$ \textbf{حدود همکاری:} امیرعلی نویدی (\lr{CTO} \lr{---} تحلیل \lr{FRF}/پسماند) و ساقی اسدی (\lr{CPO} \lr{---} تطابق معیار پذیرش و ارگونومی) \\
+ماه‌های ۸ تا ۹ & گذار به فاز ۳ (بچ ۱۰ پایلوت: \lr{11,438.28 MT}؛ ردیف ۶ = \lr{0.00 MT}) & تکمیل ۳۰ تا ۵۰ مصاحبه \lr{B2B} [وضعیت فعلی: صفر از ۵۰ مصاحبه انجام‌شده]، ممیزی رایگان ارتعاش و دمو در تکنام/پرشین، انعقاد پیش‌قرارداد پایلوت (درآمد تجاری از ماه ۱۰) & تفاهم‌نامه پایلوت ۱۰عددی و آمادگی تأمین مالی تجاری فاز ۳ & \textbf{مسئول اصلی:} سینا شریفی (\lr{CEO}) $\vert$ \textbf{حدود همکاری:} آناهیتا کاکاوند (\lr{CBDO} \lr{---} مصاحبه‌ها و پیش‌قرارداد پایلوت) و تهمینه ابویی (\lr{CMO} \lr{---} بسته‌های دمو و بروشور) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+\rfpmainsec{5}{ماتریس یکپارچه ریسک‌های فنی، تأمین، بازار و راهکارهای کاهش ریسک}
+
+جدول \mbox{۵}-\mbox{۱} ریسک‌های کلیدی استخراج‌شده از برگ \lr{22\_Risk\_Register} مدل مالی [۲]، تحلیل هشت فرض بحرانی مدیر محصول و برنامه اعتبارسنجی تجاری [۳] را همراه با گیت‌های کنترلی تجمیع می‌کند.
+
+{\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{2.35cm} >{\raggedleft\arraybackslash}p{5.2cm} >{\centering\arraybackslash}p{1.7cm} >{\raggedleft\arraybackslash}p{5.1cm}}
+\caption{ماتریس جامع ریسک‌های فنی، زنجیره تأمین، حقوقی و تجاری میراسا} \label{tab:risks} \\
+\toprule
+\rowcolor{headgray}
+\textbf{حوزه ریسک} & \textbf{شرح ریسک و مبنای فنی/مالی} & \textbf{احتمال / اثر} & \textbf{اقدام کاهنده و شرط عبور از گیت} \\
+\midrule
+\endfirsthead
+\caption[]{ماتریس جامع ریسک‌های فنی، زنجیره تأمین، حقوقی و تجاری میراسا (ادامه)} \\
+\toprule
+\rowcolor{headgray}
+\textbf{حوزه ریسک} & \textbf{شرح ریسک و مبنای فنی/مالی} & \textbf{احتمال / اثر} & \textbf{اقدام کاهنده و شرط عبور از گیت} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+تأمین \lr{W-Ni-Fe} و واردات & ریسک تحریم (\lr{OFAC})، نبود پیش‌فاکتور زینتر/برش برای \lr{W-Ni-Fe} ($\varnothing 40.0 \times 132.0\,\mathrm{mm}$، $2.986\,\mathrm{kg}$ در چگالی $18.0\,\mathrm{g/cm^3}$؛ خام $3.491\,\mathrm{kg}$) و تحمیل سربار \lr{100\%} تعرفه، ارز موازی \lr{24\%} و واسطه‌گری واردات (\lr{47.9\%} کل \lr{COGS}). & زیاد / بحرانی & تأیید کارگزار و مبدأ مجاز پیش از تعهد خرید؛ پوشش ریسک با ذخیره قفل‌شده \lr{20\% COO} (\lr{701.63 MT})؛ گذار فوری به زینتر نزدیک‌خالص تنگستن ($3.02\,\mathrm{kg}$) و ماژول \lr{ADXL1002} برای کاهش \lr{47.5\% COGS} (به \lr{485.28 MT}). \\
+\rowcolor{rowgray}
+عملکرد \lr{Viton} و کورس $6.0\,\mathrm{mm}$ & کرنش \lr{25--35\%} حلقه‌های آب‌بند برای تغییر سختی $2.61\times$، واشدگی ماندگار (\lr{Compression Set})، قفل‌شدگی و پسماند باز/بستن پیچ $\mathrm{M}16 \times 1.5$؛ نبود قالب سفارشی \lr{FKM} در بودجه پایه. & زیاد / بحرانی & آزمون فشار کوپن \lr{FKM} با رینگ‌های ماشین‌کاری‌شده؛ جایگزینی پروفیل فنر الاستومری مهندسی در صورت قفل شدن کورس؛ اخذ پیش‌فاکتور قالب ثامن‌تجارت پیش از فاز ۳؛ الزام دستورالعمل تنظیم یک‌جهته در مسیر سفت کردن. \\
+فرکانس تیر طره‌ای و صلابت بدنه & حساسیت بسامد $L/D = 8$ به انعطاف واقعی تارت (حدود $140.0\,\mathrm{Hz}$ در مدل پله‌ای و تا \lr{100--120~Hz} در تارت نرم‌تر)؛ انحراف سوراخ‌کاری $L = 960.0\,\mathrm{mm}$؛ افت صلابت موضعی حفره $\varnothing 48.0\,\mathrm{mm}$ (\lr{12.96\%}). & متوسط\lr{--}زیاد / زیاد & تحلیل \lr{FEA} سه‌بعدی پیش از برش؛ بازنگری بازه فرکانس طراحی به زیر $130\,\mathrm{Hz}$ در $L/D \ge 8$؛ کنترل گیج حفره و توافق تلرانس مستقیم بودن هونینگ ($R_a \le 0.8\,\mu\mathrm{m}$). \\
+\rowcolor{rowgray}
+میرایی \lr{PDMS}، حرارت و نشتی & بیش‌میرایی قفل‌کننده هسته، افت گرانروی $10{,}000\,\mathrm{cSt}$ با گرم‌شدن محفظه (\lr{20--60}\,$^\circ\mathrm{C}$) و نشتی آب‌بند زیر شوک برش. & متوسط\lr{--}زیاد / زیاد & آزمون \lr{FRF} با سه گرید $1{,}000$، $5{,}000$ و $10{,}000\,\mathrm{cSt}$؛ آزمون ۸ساعته شیکر به همراه چرخه حرارتی و آزمون نشتی پس از شوک مکانیکی (\lr{TEST-005/006}). \\
+محل سنسور، \lr{FFT} و محور متعامد & تضعیف سیگنال در گره مودال فلنج عقب، تداخل هارمونیک اسپیندل و انتقال چتر به محور عمود (کوپلینگ متقاطع تارت). & زیاد / زیاد & آزمون هم‌زمان دو حسگر نوک و فلنج (\lr{TEST-001})؛ آزمون \lr{FRF} در دو محور \lr{X} و \lr{Y} روی تراش واقعی؛ فیلتر هارمونیک دور اسپیندل در کد \lr{FFT}. \\
+\rowcolor{rowgray}
+دامنه کاربرد و مالکیت فکری (\lr{FTO}) & ناکارآمدی در روتراشی شفت‌های طویل با قطعه‌کار منعطف؛ وجود رقبای ثبت‌شده مانند \lr{Kennametal KM4X63} [۱۳] و \lr{MAQ STMD} [۱۴]؛ قطع امانت ابزار شاهد. & متوسط / زیاد & تفکیک مرز کاربرد داخل‌تراشی از روتراشی با آزمون کوپل؛ بررسی آزادی عمل \lr{FTO} پیش از فاز ۳؛ اخذ توافق کتبی امانت ابزار شاهد. \\
+ریسک تجاری، \lr{OpEx} و تقاضا & صفر مصاحبه میدانی تا کنون (\lr{0/50})؛ نامشخص‌بودن \lr{OpEx} ثابت (فرض \lr{1,260.00 MT} سال اول) و احتمال ناکافی‌بودن \lr{SOM} کف ۸عددی برای بازیافت \lr{NRE}. & متوسط / زیاد & حفظ بخش مصاحبه‌ها به‌صورت خالی و غیرجعلی تا اجرای ۳۰\lr{--}۵۰ مصاحبه کشف نیاز در ماه‌های ۱\lr{--}۳؛ کنترل هزینه‌های ثابت پیش از گیت برش ماه ۷؛ پرهیز از هر ادعای تضمینی پیش از پایلوت. \\
+\end{longtable}
+}
+
+\rfpmainsec{6}{فهرست مراجع}
+
+\begin{enumerate}\small
+\item دستورالعمل مرجع و سند جامع مهندسی پروژه استارت‌آپ میراسا (\lr{Mirasa\_Guidelines.md})، دانشکده مهندسی مکانیک دانشگاه تهران، بازبینی ۱۴۰۵/۰۹/۱۲.
+\item بشارت، محمد، «مدل جامع هزینه‌یابی، صورت مواد و تحلیل اقتصادی میله تراش قابل تنظیم میراسا (\lr{Financials.xlsx})»، دانشگاه تهران، تاریخ مبنا: ۱۴۰۵/۰۹/۱۲، بازبینی عملیاتی: ۱۴۰۵/۰۹/۱۷.
+\item ابویی، تهمینه و آناهیتا کاکاوند، «گزارش جامع تحلیل بازار، ارزیابی فنی رقبا و راهبرد ورود به بازار استارت‌آپ میراسا (\lr{Market\_Analysis\_Mirasa\_Ph2})»، دانشگاه تهران، ۱۴۰۵/۰۹/۱۲.
+\item \begin{latin}\sloppy N. D. Sims, ``Vibration absorbers for chatter suppression: A new analytical tuning methodology,'' \textit{J. Sound Vib.}, vol. 301, no. 3--5, pp. 592--607, 2007, doi: 10.1016/j.jsv.2006.10.020.\end{latin}
+\item \begin{latin}\sloppy J. Munoa et al., ``Chatter suppression techniques in metal cutting,'' \textit{CIRP Annals}, vol. 65, no. 2, pp. 785--808, 2016, doi: 10.1016/j.cirp.2016.06.004.\end{latin}
+\item \begin{latin}\sloppy Y. Altintas, \textit{Manufacturing Automation: Metal Cutting Mechanics, Machine Tool Vibrations, and CNC Design}, 2nd ed. Cambridge, U.K.: Cambridge Univ. Press, 2012.\end{latin}
+\item \begin{latin}\sloppy Rentech Digital, ``List of Machine Shops in Iran (Secondary Directory Benchmark, Apr. 2026).'' [Online]. Available: \url{https://rentechdigital.com/smartscraper/business-report-details/list-of-machine-shops-in-iran} [Accessed: Dec. 3, 2026].\end{latin}
+\item \begin{latin}\sloppy Sandvik Coromant, ``Silent Tools \& Silent Tools Plus Application Guide for Turning.'' [Online]. Available: \url{https://www.sandvik.coromant.com/en-gb/tools/silent-tools/what-is-silent-tools/application-guide-silent-tools/turning-appl-guide} [Accessed: Dec. 3, 2026].\end{latin}
+\item \begin{latin}\sloppy Seco Tools, ``Steadyline Vibration Damping System.'' [Online]. Available: \url{https://www.secotools.com/article/seco_offers_new_steadyline__tooling_for_large_diam?language=en} [Accessed: Dec. 3, 2026].\end{latin}
+\item \begin{latin}\sloppy ISCAR Metalworking, ``Whisperline Anti-Vibration Boring Bars User Guide.'' [Online]. Available: \url{https://www.iscar.com/Catalogs/publication-2019/USER_GUIDE_WhisperLine.pdf} [Accessed: Dec. 3, 2026].\end{latin}
+\item \begin{latin}\sloppy ASTM International, ``ASTM B777: Standard Specification for Tungsten Base, High-Density Metal,'' 2020. [Online]. Available: \url{https://www.astm.org/b0777-15r20.html} [Accessed: Dec. 3, 2026].\end{latin}
+\item \begin{latin}\sloppy ISO, ``ISO 16063-21: Methods for the calibration of vibration and shock transducers --- Part 21: Vibration calibration by comparison to a reference transducer,'' 2003. [Online]. Available: \url{https://www.iso.org/standard/33544.html} [Accessed: Dec. 3, 2026].\end{latin}
+\item \begin{latin}\sloppy Kennametal Inc., ``KM4X63 Internal Cutting Units --- Tunable Bars,'' Catalog p. 62. [Online]. Available: \url{https://catalogs.kennametal.com/data/kem17flx/011/html/export/KM4X%20English%20MetricInch.pdf} [Accessed: Dec. 3, 2026].\end{latin}
+\item \begin{latin}\sloppy MAQ AB, ``Self-Tuning Mass Damper (STMD) Technology for Turning.'' [Online]. Available: \url{https://maqab.com/technology/turning/} [Accessed: Dec. 3, 2026].\end{latin}
+\end{enumerate}
+
+\end{document}

@@ -13,7 +13,7 @@
 
 - **`Deliverables/`** — Authoritative submission-ready Phase 2 deliverables:
   - `Market_Analysis/` (`Market_Analysis_Mirasa_Ph2.{docx,pdf,md}`)
-  - `RFB/` (`RFB-SAVD-1405-02.{docx,pdf,md}`)
+  - `RFB/` (`RFB-Mirasa-1405-09.{tex,pdf,md}` — canonical LaTeX-built Mirasa RFB; previous `RFB-SAVD-1405-02.{docx,pdf,md}` preserved alongside)
   - `Financials/` (`Financials.xlsx` + `Financials.md` — 8 live-formula sheets incl. `Y1_Monthly_CashFlow`)
   - `Pitch_Deck/` (`Pitch_Deck_Mirasa_Ph2.{pptx,pdf}` — kept untouched; redesign prep in `Pitch_Deck_Prep/`)
 - **`References/`** — Updated Ph1 RFP (`Startup_Sharifi_Ph1_RFP_Mirasa_SAVD.{docx,pdf,md}`), `Technical_Comparison/Ph2_TechnicalComparison-Assumptions.{md,docx,pdf}` (CPO benchmark & assumptions), `Engineering_Validation_Status.md`, `REFERENCES_INVENTORY_AND_ACCESS_STATUS.md`, `Supplier_RFQ_Requests.md`, `فهرست منابع پژوهش.{pdf,md}`, plus structured `Customer_Interviews/` (`0/50`), `Written_Supplier_Quotes/`, and `Lab_Test_Logs/` (`TEST-001..012`).
