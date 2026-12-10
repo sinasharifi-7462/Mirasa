@@ -1246,46 +1246,63 @@ input[type="range"].mirasa-range {
 }
 
 /* ==========================================================================
-   7. SLIDE 12: CLOSING (Mark-Only Logo + Smooth Footer Fadeout)
+   7. SLIDE 12: CLOSING (Option C — Ultra-Minimal Swiss Editorial)
    ========================================================================== */
 .layout-closing {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 28px;
+  gap: 22px;
 }
 
 .closing-logo {
-  height: 120px;
+  height: 112px;
   width: auto;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .closing-title {
-  font-size: 76px;
+  font-size: 72px;
   font-weight: 900;
   color: var(--ink-primary);
+  line-height: 1.25;
 }
 
-.closing-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+.closing-tagline {
   font-size: 38px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  line-height: 1.4;
+}
+
+.closing-rule {
+  width: 520px;
+  height: 1px;
+  background-color: var(--border-hairline);
+  margin: 14px 0 8px;
+}
+
+.closing-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  font-size: var(--fs-min);
   font-weight: 500;
   color: var(--ink-secondary);
+  direction: rtl;
 }
 
 .closing-inst-strip {
-  margin-top: 24px;
+  margin-top: 22px;
   display: flex;
   align-items: center;
-  gap: 22px;
-  opacity: 0.88;
+  gap: 24px;
+  opacity: 0.92;
 }
 
 .closing-inst-strip img {
-  height: 60px;
+  height: 58px;
   width: auto;
 }
 

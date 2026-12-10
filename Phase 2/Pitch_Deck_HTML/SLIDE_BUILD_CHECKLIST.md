@@ -61,7 +61,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-09`** | `م. بشارت` | `۹۵ s` (`۱۳:۳۰–۱۵:۰۵`) | `[x]` | **Option A 100% Pure-Persian Stacked Allocation Bar (`۴.۲۱ میلیارد تومان`)** + فازهای پرداخت + خطوط قرمز بودجه |
 | **`SLIDE-10`** | `م. بشارت` | `۸۵ s` (`۱۵:۰۵–۱۶:۳۰`) | `[x]` | **Option A 100% Pure-Persian 4-Stage RTL Gate Timeline** + نوار کنترل سرمایه و نقدینگی (`منفی ۱.۰۱ میلیارد تومان`) |
 | **`SLIDE-11`** | `س. شریفی` | `۶۰ s` (`۱۶:۳۰–۱۷:۳۰`) | `[x]` | **3 Executive KPIs + 3-Pillar 6-Member Team Ownership (`>= 32px`)** |
-| **`SLIDE-12`** | `س. شریفی` | `30 s` (`17:30–18:00`) | `[x]` | Closing + `mirasa-mark.svg` + `UT/ENG` strip + Smooth Footer Fadeout |
+| **`SLIDE-12`** | `س. شریفی` | `۳۰ s` (`۱۷:۳۰–۱۸:۰۰`) | `[x]` | **Option C Ultra-Minimal Pure-Persian Editorial Closing** + `mirasa-mark.svg` + `UT/ENG` + Footer Fadeout |
 
 ---
 
@@ -225,6 +225,6 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - [x] Verify every student ID matches `Mirasa_Guidelines.md` §4 (`۸۱۰۶۰...`)
   - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (`Step 3`, `Step 6`)
 
-### `SLIDE-12` — Closing (`[x]` Built & Verified)
-- **Layout:** `.layout-closing` (`mirasa-mark.svg`, centered `76px` closing title, `38px` contact/lab lines, UT/ENG strip, `hideFooter: true`).
-- **Behavior:** Bottom logos and `س. شریفی • 12 / 12` fade out smoothly (`0.65s ease`).
+### `SLIDE-12` — Closing (`[x]` Built & Verified — Option C Editorial)
+- **Layout:** `.layout-closing` (`mirasa-mark.svg`, centered `72px Anjoman Black` closing title, `38px` pure-Persian tagline `برش دقیق، بدون چتر — آماده پرسش‌وپاسخ`, hairline rule, single-line pure-Persian lab + email metadata, natural-color UT/ENG strip, zero `CAST`, `hideFooter: true`).
+- **Behavior:** Bottom logos and `س. شریفی • ۱۲ / ۱۲` fade out smoothly (`0.65s ease`).
