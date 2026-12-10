@@ -155,17 +155,17 @@ window.MIRASA_SLIDES = [
     role: 'CBDO',
     timeBudget: 95,
     window: '10:30–12:05',
-    status: 'placeholder',
-    archetype: '.layout-matrix (Booktabs)',
-    asset: '5-Criterion Matrix (Mirasa vs Passive vs Tunable vs PZT)',
+    status: 'built',
+    archetype: '.matrix-table (Option A Pure-Persian Booktabs 5x5)',
+    asset: '5-Row x 5-Col Pure-Persian Booktabs Matrix (Step 0 -> Step 5)',
     hideLogos: false,
     hideFooter: false,
     plannedBullets: [
-      'قیمت: 1,380.36 B2B / 1,700.08 MT در برابر 2,097.89 کارکرده',
-      'کارایی: 130-210 Hz و FFT در برابر تک‌فرکانسه',
-      'خدمات: شارژ PDMS و کالیبراسیون داخلی',
-      'محدودیت‌ها: هنوز در کارگاه تست نشده',
-      'دسترسی: ساخت ریالی داخل در برابر ضریب 2.00x'
+      'قیمت: ۱,۳۸۰ تا ۱,۷۰۰ م.ت در برابر ۲,۰۹۸+ کارکرده',
+      'کارایی: تنظیم ۱۳۰ تا ۲۱۰ هرتز در برابر تک‌فرکانسه',
+      'خدمات: شارژ و تنظیم داخلی',
+      'دسترسی: تامین ریالی داخل در برابر ضریب ۲×',
+      'محدودیت: تست کارگاهی نشده'
     ],
     notes:
       'Beat 1 (10:30-11:15): 2.00x import multiplier: used Ø60 Sandvik lands at 2,097.89 MT (23.4% above Mirasa Ø80 List and 52% above Direct-B2B).\n' +

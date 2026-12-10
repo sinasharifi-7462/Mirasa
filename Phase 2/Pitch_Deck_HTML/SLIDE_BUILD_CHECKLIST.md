@@ -55,7 +55,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-04`** | `ا. نویدی` | `180 s` (`04:30–07:30`) | `[x]` | **100% Persian Component Cutaway Canvas → Interactive 2-DOF FRF Tuner** |
 | **`SLIDE-05`** | `ت. ابویی` | `90 s` (`07:30–09:00`) | `[x]` | **Option A Box-Free 3-Column Buying Triad + 3-Item Go-to-Market Strip** |
 | **`SLIDE-06`** | `ت. ابویی` | `۹۰ s` (`۰۹:۰۰–۱۰:۳۰`) | `[x]` | **Option A 100% Pure-Persian Grouped Bar Canvas (`بازار کل` / `بازار در دسترس` / `سهم سه‌ساله`)** + `۰ از ۵۰` Alert |
-| **`SLIDE-07`** | `آ. کاکاوند` | `95 s` (`10:30–12:05`) | `[ ]` | 5-Row × 5-Col Booktabs Competitor Matrix (`>= 32px` or cleanly fitted `>= 28px`) |
+| **`SLIDE-07`** | `آ. کاکاوند` | `۹۵ s` (`۱۰:۳۰–۱۲:۰۵`) | `[x]` | **Option A 5×5 Pure-Persian Booktabs Matrix (`>= 32px`)** + `تست کارگاهی نشده` Alert |
 | **`SLIDE-08`** | `آ. کاکاوند` | `85 s` (`12:05–13:30`) | `[ ]` | Dynamic Animated `COGS` Waterfall/Comparison (`924.84 -> 485.28 MT`, `-47.5%`) |
 | **`SLIDE-09`** | `م. بشارت` | `95 s` (`13:30–15:05`) | `[ ]` | Dynamic Animated Stacked Allocation Bar (`4,210.99 MT`) + `Row 6 / FKM` Exclusions |
 | **`SLIDE-10`** | `م. بشارت` | `85 s` (`15:05–16:30`) | `[ ]` | Horizontal 4-Phase Gate Track (`Gate 1 M3: 909.59 MT` -> `Ph3`) + Cash Trough Callout |
@@ -140,16 +140,21 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - [x] Confirm `۰ از ۵۰` honesty bullet stands out in `#D55E00`
   - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (`Step 0`, `Step 1`, `Step 5`)
 
-### `SLIDE-07` — Section 5/9: Competitors & Advantage Matrix (`[ ]` To Build)
-- **Owner & Window:** `آ. کاکاوند` (`CBDO`) · `10:30–12:05` (`95 s`)
-- **Layout & Positioning:** `.layout-matrix` (Full-width Booktabs table, zero vertical borders, Mirasa column tinted `#F1F6FA`).
-- **Typography:** Title `56px`; Table headers & cells **`30–32px`** (tight, punchy 3–5 word cells so 5 columns fit cleanly inside `1752px` content width without cramping).
-- **Exact Matrix Rows (5 Criteria × 4 Competitors):**
-  - `قیمت` | `کارایی` | `خدمات` | `محدودیت‌ها` | `دسترسی` across `میراسا (Set B)` vs `پسیو (Sandvik)` vs `تنظیم‌پذیر (MAQ/KM4X63)` vs `فعال (PZT)` (matching `PITCH_DECK_SLIDE_BY_SLIDE_SPEC.md` Slide 7).
+### `SLIDE-07` — Section 5/9: Competitors & Advantage Matrix (`[x]` Built & Verified — Option A Pure Persian)
+- **Owner & Window:** `آ. کاکاوند` (`توسعه کسب‌وکار`) · `۱۰:۳۰–۱۲:۰۵` (`۹۵` ثانیه)
+- **Layout & Positioning:** `.matrix-wrap` → `.matrix-table` (Full-width Booktabs matrix, zero vertical borders, continuous `#F1F6FA` `#005A9C`-topped `میراسا` column).
+- **Typography:** Title `56px` (`Anjoman Black 900`); Table header `33px`; All body cells `32px` (`var(--fs-min)`); Persian numerals everywhere (`۱,۳۸۰`, `۱,۷۰۰`, `۲,۰۹۸+`, `۱۳۰`, `۲۱۰`, `۶۰`, `۲×`, footer `آ. کاکاوند • ۰۷ / ۱۲`).
+- **True Progressive Choreography (`Step 0` → `Step 5`, 100% Pure Persian):**
+  1. `Step 0`: Title `مقایسه رقبا و مزیت رقابتی` only.
+  2. `Step 1`: Table Header + Row 1 (`قیمت`).
+  3. `Step 2`: Row 2 (`کارایی`).
+  4. `Step 3`: Row 3 (`خدمات`).
+  5. `Step 4`: Row 4 (`دسترسی`).
+  6. `Step 5`: Row 5 (`محدودیت` — `تست کارگاهی نشده` in `#D55E00`).
 - **Done Checklist:**
-  - [ ] Build `.booktabs-table` in `index.html` & verify zero horizontal overflow at `1920×1080`
-  - [ ] Verify cell text stays legible at `7 m` and Mirasa limitation row (`هنوز در کارگاه تست نشده`) is visible
-  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+  - [x] Build `.matrix-table` in `index.html` & `style.css` (100% pure Persian, zero English, `>= 32px`)
+  - [x] Verify row-by-row progressive reveal (`Step 0`, `Step 1`, `Step 5`) and zero overflow at `1920×1080`
+  - [x] Set `status: 'built'` in `slides-config.js` & push to `feat/pitch-deck-html`
 
 ### `SLIDE-08` — Section 6/9: Initial Revenue Model & COGS (`[ ]` To Build)
 - **Owner & Window:** `آ. کاکاوند` (`CBDO`) · `12:05–13:30` (`85 s`)

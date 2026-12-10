@@ -749,6 +749,84 @@ input[type="range"].mirasa-range {
 }
 
 /* ==========================================================================
+   6D. SLIDE 07: COMPETITOR BOOKTABS MATRIX (100% Pure Persian, >= 32px)
+   ========================================================================== */
+.matrix-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+
+.matrix-table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+}
+
+.matrix-row {
+  display: grid;
+  grid-template-columns: 185px 1.12fr 1.06fr 1.08fr 0.88fr;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.matrix-row.matrix-head {
+  border-top: 2.5px solid var(--ink-primary);
+  border-bottom: 2px solid var(--ink-primary);
+}
+
+.matrix-row:last-child {
+  border-bottom: 2.5px solid var(--ink-primary);
+}
+
+.m-cell {
+  padding: 28px 18px;
+  font-size: var(--fs-min);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.38;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: right;
+}
+
+.matrix-head .m-cell {
+  padding: 24px 18px;
+  font-size: 33px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.m-cell.m-crit {
+  font-weight: 700;
+  color: var(--ink-primary);
+  padding-right: 8px;
+}
+
+.m-cell.m-mirasa {
+  background-color: var(--bg-accent-soft);
+  color: var(--ink-primary);
+  font-weight: 700;
+  padding-right: 22px;
+  padding-left: 22px;
+}
+
+.matrix-head .m-cell.m-mirasa {
+  color: var(--accent-blue);
+  border-top: 4px solid var(--accent-blue);
+  margin-top: -2.5px;
+}
+
+.m-cell.m-mirasa.is-alert {
+  color: var(--accent-amber);
+  font-weight: 700;
+}
+
+/* ==========================================================================
    7. SLIDE 12: CLOSING (Mark-Only Logo + Smooth Footer Fadeout)
    ========================================================================== */
 .layout-closing {
