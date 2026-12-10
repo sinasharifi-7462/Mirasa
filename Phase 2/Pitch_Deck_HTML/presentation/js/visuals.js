@@ -158,8 +158,6 @@
 
       if (slideId === 'SLIDE-01') {
         this.startCoverWave();
-      } else if (slideId === 'SLIDE-02') {
-        this.mountAgenda();
       } else if (slideId === 'SLIDE-03') {
         this.startProblemChatter();
       } else if (slideId === 'SLIDE-04') {

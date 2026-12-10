@@ -51,7 +51,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | Slide | Owner (`Footer`) | Budget (`Window`) | Status | Primary Visual / Dynamic Element |
 | :---: | :--- | :---: | :---: | :--- |
 | **`SLIDE-01`** | `س. شریفی` | `30 s` (`00:00–00:30`) | `[x]` | Option C Centered Cover + UT/ENG + `mirasa-mark.svg` + **Clean Full-Width Horizon Wave** |
-| **`SLIDE-02`** | `س. شریفی` | `60 s` (`00:30–01:30`) | `[x]` | **Option A Minimal 6-Row Hairline Roster** (`۰۱`–`۰۶` · Name · Role · Topic) |
+| **`SLIDE-02`** | `س. شریفی` | `۶۰ s` (`۰۰:۳۰–۰۱:۳۰`) | `[x]` | **4-Act Pure-Persian Visual Story Arc (`۰۱`–`۰۴`)** |
 | **`SLIDE-03`** | `س. اسدی` | `180 s` (`01:30–04:30`) | `[x]` | **Live 60fps Cantilever Chatter Canvas → Hairline Competitor Failure Map** |
 | **`SLIDE-04`** | `ا. نویدی` | `180 s` (`04:30–07:30`) | `[x]` | **100% Persian Component Cutaway Canvas → Interactive 2-DOF FRF Tuner** |
 | **`SLIDE-05`** | `ت. ابویی` | `90 s` (`07:30–09:00`) | `[x]` | **Option A Box-Free 3-Column Buying Triad + 3-Item Go-to-Market Strip** |
@@ -60,7 +60,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-08`** | `آ. کاکاوند` | `۸۵ s` (`۱۲:۰۵–۱۳:۳۰`) | `[x]` | **Option A 100% Pure-Persian COGS Canvas (`۹۲۵` → `۴۸۵` م.ت، `-۴۷.۵٪`)** + جهش حاشیه سود (`۳۰٪ ← ۶۱.۸٪`) |
 | **`SLIDE-09`** | `م. بشارت` | `۹۵ s` (`۱۳:۳۰–۱۵:۰۵`) | `[x]` | **Option A 100% Pure-Persian Stacked Allocation Bar (`۴.۲۱ میلیارد تومان`)** + فازهای پرداخت + خطوط قرمز بودجه |
 | **`SLIDE-10`** | `م. بشارت` | `۸۵ s` (`۱۵:۰۵–۱۶:۳۰`) | `[x]` | **Option A 100% Pure-Persian 4-Stage RTL Gate Timeline** + نوار کنترل سرمایه و نقدینگی (`منفی ۱.۰۱ میلیارد تومان`) |
-| **`SLIDE-11`** | `س. شریفی` | `۶۰ s` (`۱۶:۳۰–۱۷:۳۰`) | `[x]` | **Option A 6×4 Pure-Persian Booktabs Accountability Matrix (`>= 32px`)** |
+| **`SLIDE-11`** | `س. شریفی` | `۶۰ s` (`۱۶:۳۰–۱۷:۳۰`) | `[x]` | **3 Executive KPIs + 3-Pillar 6-Member Team Ownership (`>= 32px`)** |
 | **`SLIDE-12`** | `س. شریفی` | `30 s` (`17:30–18:00`) | `[x]` | Closing + `mirasa-mark.svg` + `UT/ENG` strip + Smooth Footer Fadeout |
 
 ---
@@ -74,10 +74,15 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 - **Dynamic Code:** `VisualEngine.startCoverWave()` animates a smooth pure single `#D55E00` sine wave on the left entering the centered anti-phase `#1C262D`/`#D98A36` tungsten core and decaying cleanly into a `#005A9C` calm line on the right at 60fps (matching `mirasa-mark.svg`, zero text clutter).
 - **Footer:** Bottom-left logos hidden; bottom-right `س. شریفی • ۰۱ / ۱۲` visible.
 
-### `SLIDE-02` — Dynamic Agenda (`[x]` Built & Verified — Option A Hairline Rows)
-- **Layout:** `.agenda-list` (6 clean box-free horizontal `.agenda-row` lines separated by `1px #DDE5EA` hairlines on pure `#FFFFFF`).
-- **Font Sizes:** Title `56px` (`Anjoman Black 900`), Sequence `۰۱`–`۰۶` (`34px`), Presenter Full Name (`38px`, `Anjoman 700`), Startup Role (`32px`, `#005A9C`), Topic Presented (`34px`, `#43545F`).
-- **Dynamic Code:** `VisualEngine.mountAgenda()` renders all 6 presenters in speaking order (`سینا شریفی`, `ساقی اسدی`, `امیرعلی نویدی`, `تهمینه ابویی`, `آناهیتا کاکاوند`, `محمد بشارت`) with role and concise topic only (no boxes, no time tags, no slide tags). Enters cleanly at `Step 0` (title only) and reveals rows `۰۱`–`۰۶` one-by-one on `←`.
+### `SLIDE-02` — 4-Act Visual Story Arc (`[x]` Built & Verified — Pure Persian)
+- **Layout:** `.story-arc-wrap` → `.story-arc-grid` (4 box-free vertical story columns with `5px` colored top bars and bottom hairline presenter attribution on pure `#FFFFFF`).
+- **Font Sizes:** Title `56px` (`Anjoman Black 900`), Act numbers `۰۱`–`۰۴` (`46px`), Act titles (`38px`), Story summaries & presenter pairs (`32px`).
+- **True Progressive Choreography (`Step 0` → `Step 4`):**
+  1. `Step 0`: Title `مسیر ارائه میراسا` only.
+  2. `Step 1` (`#005A9C`): `۰۱ · مسئله و فناوری` (`ساقی اسدی · امیرعلی نویدی`)
+  3. `Step 2` (`#468BB9`): `۰۲ · بازار و رقابت` (`تهمینه ابویی · آناهیتا کاکاوند`)
+  4. `Step 3` (`#D55E00`): `۰۳ · درآمد و سرمایه` (`آناهیتا کاکاوند · محمد بشارت`)
+  5. `Step 4` (`#1B7A4A`): `۰۴ · جمع‌بندی و تیم` (`سینا شریفی (سرگروه)`)
 
 ### `SLIDE-03` — Section 1/9: Problem (`[x]` Built & Verified — Choreographed Option A)
 - **Owner & Window:** `س. اسدی` (`مدیر محصول`) · `۰۱:۳۰–۰۴:۳۰` (`۱۸۰` ثانیه)
@@ -207,17 +212,18 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - [x] Verify `Step 0`, `Step 1`, `Step 5` screenshots at `1920×1080`
   - [x] Set `status: 'built'` in `slides-config.js` & push to `feat/pitch-deck-html`
 
-### `SLIDE-11` — Section 9/9: Team Summary (`[x]` Built & Verified — Option A Pure Persian)
+### `SLIDE-11` — Section 9/9: Executive Synthesis & Team Ownership (`[x]` Built & Verified — Pure Persian)
 - **Owner & Window:** `س. شریفی` (`مدیرعامل`) · `۱۶:۳۰–۱۷:۳۰` (`۶۰` ثانیه)
-- **Layout & Positioning:** `.team-wrap` → `.team-table` (Full-width 6-row × 4-column Booktabs accountability matrix, zero vertical borders).
-- **Typography:** Title `56px` (`Anjoman Black 900`); Table header `33px`; All body cells `32px` (`var(--fs-min)`); Persian student IDs (`۸۱۰۶۰۳۲۶۴`, `۸۱۰۶۰۳۳۱۹`, `۸۱۰۶۰۲۲۷۹`, `۸۱۰۶۰۳۲۱۱`, `۸۱۰۶۰۳۲۰۴`, `۸۱۰۶۰۳۲۹۱`, footer `س. شریفی • ۱۱ / ۱۲`).
+- **Layout & Positioning:** `.exec-team-layout` (Top 3 Executive Investment KPIs + Bottom 3-Pillar 6-Member Team Ownership Grid w/ UT student IDs & deliverables, eliminating table duplication with `SLIDE-02`).
+- **Typography:** Title `56px` (`Anjoman Black 900`); KPIs `54px` (`46px` for `۹۱۰ میلیون تومان`); Pillar headings `35px`; Member names, roles, IDs & tasks `32px` (`var(--fs-min)`); Persian numerals everywhere (`۷۸.۲٪`, `۴۷.۵٪`, `۹۱۰`, `۸۱۰۶۰۳۲۶۴`, `۸۱۰۶۰۳۳۱۹`, `۸۱۰۶۰۲۲۷۹`, `۸۱۰۶۰۳۲۱۱`, `۸۱۰۶۰۳۲۰۴`, `۸۱۰۶۰۳۲۹۱`, footer `س. شریفی • ۱۱ / ۱۲`).
 - **True Progressive Choreography (`Step 0` → `Step 6`, 100% Pure Persian):**
-  1. `Step 0`: Title `تیم بنیان‌گذار و مسئولیت پاسخ‌گویی` only.
-  2. `Step 1` → `Step 6`: Table header + 6 rows revealing one member at a time (`سینا شریفی`, `امیرعلی نویدی`, `محمد بشارت`, `ساقی اسدی`, `تهمینه ابویی`, `آناهیتا کاکاوند`).
+  1. `Step 0`: Title `جمع‌بندی و مالکیت تیم بنیان‌گذار` only.
+  2. `Step 1` → `Step 3`: Top 3 KPIs (`۷۸.۲٪` افت دامنه، `۴۷.۵٪` کاهش بهای تمام‌شده، `۹۱۰ میلیون تومان` فاز ۱).
+  3. `Step 4` → `Step 6`: Bottom 3-Pillar Team Ownership columns (`راهبری و عملیات`، `فنی و محصول`، `بازار و فروش`).
 - **Done Checklist:**
-  - [x] Build 6-row `.team-table` in `index.html` & `style.css` (`>= 32px`, 100% Pure Persian)
+  - [x] Build `.exec-team-layout` in `index.html` & `style.css` (`>= 32px`, zero table duplication, 100% Pure Persian)
   - [x] Verify every student ID matches `Mirasa_Guidelines.md` §4 (`۸۱۰۶۰...`)
-  - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (`Step 0`, `Step 1`, `Step 6`)
+  - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (`Step 3`, `Step 6`)
 
 ### `SLIDE-12` — Closing (`[x]` Built & Verified)
 - **Layout:** `.layout-closing` (`mirasa-mark.svg`, centered `76px` closing title, `38px` contact/lab lines, UT/ENG strip, `hideFooter: true`).

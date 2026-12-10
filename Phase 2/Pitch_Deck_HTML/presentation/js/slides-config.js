@@ -29,18 +29,23 @@ window.MIRASA_SLIDES = [
   {
     id: 'SLIDE-02',
     num: '02',
-    titleFa: 'فهرست ارائه و نقش اعضا',
+    titleFa: 'مسیر ارائه میراسا',
     speaker: 'سینا شریفی (CEO)',
     speakerShort: 'س. شریفی',
     role: 'CEO',
     timeBudget: 60,
     window: '00:30–01:30',
     status: 'built',
-    archetype: '.layout-agenda (Option A Hairline Rows)',
-    asset: 'Minimal 6-Row Presenter Roster (Name · Role · Topic)',
+    archetype: '.story-arc-grid (4-Act Visual Story Arc)',
+    asset: '4-Act Box-Free Horizontal Narrative Arc (مسئله -> بازار -> سرمایه -> جمع‌بندی)',
     hideLogos: false,
     hideFooter: false,
-    plannedBullets: [],
+    plannedBullets: [
+      '۰۱ مسئله و فناوری: چتر تراشکاری طویل و میراگر هوشمند میراسا (ساقی اسدی · امیرعلی نویدی)',
+      '۰۲ بازار و رقابت: سه‌گانه خرید، اندازه بازار ایران و مقایسه رقبا (تهمینه ابویی · آناهیتا کاکاوند)',
+      '۰۳ درآمد و سرمایه: بهای تمام‌شده، بودجه ۹ماهه و گیت‌های اجرا (آناهیتا کاکاوند · محمد بشارت)',
+      '۰۴ جمع‌بندی و تیم: ارزش سرمایه‌گذاری، مالکیت تیم و پرسش‌وپاسخ (سینا شریفی)'
+    ],
     notes:
       'Beat 1 (0:30-0:55): Frame 40% technical (س. اسدی + ا. نویدی) and 60% commercial/financial narrative.\n' +
       'Beat 2 (0:55-1:22): Introduce ت. ابویی (CMO), آ. کاکاوند (CBDO), م. بشارت (COO), and س. شریفی (CEO) closing.\n' +
@@ -251,15 +256,15 @@ window.MIRASA_SLIDES = [
   {
     id: 'SLIDE-11',
     num: '11',
-    titleFa: 'تیم بنیان‌گذار و مسئولیت پاسخ‌گویی',
+    titleFa: 'جمع‌بندی و مالکیت تیم بنیان‌گذار',
     speaker: 'سینا شریفی (CEO)',
     speakerShort: 'س. شریفی',
     role: 'CEO',
     timeBudget: 60,
     window: '16:30–17:30',
     status: 'built',
-    archetype: '.team-table (Option A Pure-Persian Booktabs 6x4)',
-    asset: '6-Row x 4-Col Pure-Persian Founding Team Matrix (Step 0 -> Step 6)',
+    archetype: '.exec-team-layout (3 KPIs + 3-Pillar Ownership)',
+    asset: 'Top 3 Executive Metrics + 3-Pillar 6-Member Team Ownership w/ UT Student IDs',
     hideLogos: false,
     hideFooter: false,
     plannedBullets: [
