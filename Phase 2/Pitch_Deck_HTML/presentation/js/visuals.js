@@ -93,6 +93,7 @@
       this.tweenRaf = null;
       this.problemStep = 0;
       this.problemLowerAlpha = 0;
+      this.solutionStep = 0;
     }
 
     onStep(slideId, stepNum, instant = false) {
@@ -101,6 +102,8 @@
         if (instant) {
           this.problemLowerAlpha = stepNum >= 2 ? 1 : 0;
         }
+      } else if (slideId === 'SLIDE-04') {
+        this.solutionStep = stepNum;
       }
     }
 
@@ -124,6 +127,7 @@
       } else if (slideId === 'SLIDE-03') {
         this.startProblemChatter();
       } else if (slideId === 'SLIDE-04') {
+        this.startSolutionCutaway();
         this.mountFrfTuner();
       }
     }
@@ -635,7 +639,308 @@
     }
 
     /* --------------------------------------------------------------------
-     * SLIDE 04: Interactive 2-DOF SAVD FRF & M16x1.5 Preload Tuner
+     * SLIDE 04 (Layer 1): 100% Persian Component-Only Longitudinal Cutaway
+     * -------------------------------------------------------------------- */
+    startSolutionCutaway() {
+      const canvas = document.getElementById('solution-cutaway-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let t = 0;
+
+      const drawLeader = (x1, y1, x2, y2, text, active, revealed) => {
+        if (!revealed) return;
+        const ink = active ? '#005A9C' : '#43545F';
+        ctx.save();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = active ? 2.6 : 1.8;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        // Dot at component target
+        ctx.fillStyle = ink;
+        ctx.beginPath();
+        ctx.arc(x2, y2, active ? 5.5 : 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Clean component name label (>= 28-30px bold Anjoman)
+        ctx.direction = 'rtl';
+        ctx.font = active ? '800 30px Anjoman, Tahoma, sans-serif' : '700 28px Anjoman, Tahoma, sans-serif';
+        const tw = ctx.measureText(text).width;
+        const textY = y1 < y2 ? y1 - 14 : y1 + 14;
+        if (active) {
+          ctx.fillStyle = '#F1F6FA';
+          ctx.fillRect(x1 - tw / 2 - 14, textY - (y1 < y2 ? 32 : 8), tw + 28, 42);
+        }
+        ctx.fillStyle = ink;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = y1 < y2 ? 'bottom' : 'top';
+        ctx.fillText(text, x1, textY);
+        ctx.restore();
+      };
+
+      const draw = () => {
+        if (this.activeSlideId !== 'SLIDE-04') return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = canvas.clientWidth || 946;
+        const h = canvas.clientHeight || 680;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+
+        const step = this.solutionStep;
+        const cy = h * 0.5;
+        const barX0 = 56;
+        const barX1 = w - 92;
+        const barHalf = 86;
+        const barTop = cy - barHalf;
+        const barBot = cy + barHalf;
+
+        // Cavity geometry
+        const cavX0 = 122;
+        const cavX1 = 412;
+        const cavHalf = 54;
+
+        // Steel housing outer body + cross-hatch walls (Path2D keeps outer stroke intact)
+        const outerPath = new Path2D();
+        outerPath.moveTo(barX0 + 26, barTop);
+        outerPath.lineTo(barX1, barTop);
+        outerPath.lineTo(barX1, barBot);
+        outerPath.lineTo(barX0 + 26, barBot);
+        outerPath.lineTo(barX0, barBot - 24);
+        outerPath.lineTo(barX0, barTop + 24);
+        outerPath.closePath();
+
+        ctx.save();
+        ctx.fillStyle = '#F3F6F9';
+        ctx.fill(outerPath);
+
+        ctx.save();
+        ctx.clip(outerPath);
+        ctx.strokeStyle = '#D0DAE1';
+        ctx.lineWidth = 2;
+        for (let hx = barX0 - 200; hx < barX1 + 200; hx += 18) {
+          ctx.beginPath();
+          ctx.moveTo(hx, barTop);
+          ctx.lineTo(hx + 180, barBot);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 3;
+        ctx.stroke(outerPath);
+        ctx.restore();
+
+        // Front nose cutting insert (#D55E00)
+        ctx.save();
+        ctx.fillStyle = '#D55E00';
+        ctx.beginPath();
+        ctx.moveTo(barX0 + 28, barTop + 2);
+        ctx.lineTo(barX0 + 54, barTop + 2);
+        ctx.lineTo(barX0 + 48, barTop + 28);
+        ctx.lineTo(barX0 + 22, barTop + 24);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Rear shank bore channel for pushrod & thrust bearing
+        ctx.save();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 2.4;
+        // Front damper cavity
+        ctx.fillRect(cavX0, cy - cavHalf, cavX1 - cavX0, cavHalf * 2);
+        ctx.strokeRect(cavX0, cy - cavHalf, cavX1 - cavX0, cavHalf * 2);
+        // Pushrod bore
+        ctx.fillRect(cavX1, cy - 15, 250, 30);
+        ctx.strokeRect(cavX1, cy - 15, 250, 30);
+        // Rear screw & thrust chamber
+        ctx.fillRect(cavX1 + 250, cy - 38, barX1 - (cavX1 + 250), 76);
+        ctx.strokeRect(cavX1 + 250, cy - 38, barX1 - (cavX1 + 250), 76);
+        ctx.restore();
+
+        // Clamping plane indicator (subtle dashed vertical line)
+        const clampX = 568;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(213, 94, 0, 0.55)';
+        ctx.setLineDash([8, 6]);
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(clampX, barTop - 22);
+        ctx.lineTo(clampX, barBot + 22);
+        ctx.stroke();
+        ctx.restore();
+
+        // Silicone fluid layer inside front cavity (Step 2 highlight)
+        const fluidActive = step === 2;
+        ctx.save();
+        ctx.fillStyle = fluidActive ? 'rgba(0, 90, 156, 0.24)' : 'rgba(70, 139, 185, 0.16)';
+        ctx.fillRect(cavX0 + 2, cy - cavHalf + 2, cavX1 - cavX0 - 4, cavHalf * 2 - 4);
+        ctx.restore();
+
+        // PTFE guide sleeve pads at top & bottom cavity walls (Step 3 highlight)
+        const ptfeActive = step === 3;
+        const padCoords = [
+          [cavX0 + 36, cy - cavHalf + 2, 54, 11],
+          [cavX1 - 90, cy - cavHalf + 2, 54, 11],
+          [cavX0 + 36, cy + cavHalf - 13, 54, 11],
+          [cavX1 - 90, cy + cavHalf - 13, 54, 11]
+        ];
+        ctx.save();
+        ctx.fillStyle = ptfeActive ? '#005A9C' : '#D98A36';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 1.6;
+        padCoords.forEach(([px, py, pw, ph]) => {
+          ctx.fillRect(px, py, pw, ph);
+          ctx.strokeRect(px, py, pw, ph);
+        });
+        ctx.restore();
+
+        // Elastomer FKM rings flanking the tungsten core (Step 2 highlight)
+        const fkmStroke = fluidActive ? '#005A9C' : '#1C262D';
+        const fkmFill = fluidActive ? '#468BB9' : '#2E3B44';
+        const ringPositions = [
+          [cavX0 + 14, cy - 40, 20, 22],
+          [cavX0 + 14, cy + 18, 20, 22],
+          [cavX1 - 36, cy - 40, 20, 22],
+          [cavX1 - 36, cy + 18, 20, 22]
+        ];
+        ctx.save();
+        ctx.fillStyle = fkmFill;
+        ctx.strokeStyle = fkmStroke;
+        ctx.lineWidth = 2;
+        ringPositions.forEach(([rx, ry, rw, rh]) => {
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeRect(rx, ry, rw, rh);
+        });
+        ctx.restore();
+
+        // Heavy Tungsten Core W-Ni-Fe (Step 1 highlight)
+        const coreActive = step === 1;
+        const coreX = cavX0 + 46;
+        const coreW = cavX1 - cavX0 - 94;
+        const coreHalf = 34;
+        const coreDy = step === 1 ? 3 * Math.sin(t * 3.4) : 0;
+        ctx.save();
+        ctx.fillStyle = coreActive ? '#D98A36' : '#586873';
+        ctx.beginPath();
+        ctx.rect(coreX, cy - coreHalf + coreDy, coreW, coreHalf * 2);
+        ctx.fill();
+
+        // Fine diamond cross-hatch inside tungsten core
+        ctx.save();
+        ctx.clip();
+        ctx.strokeStyle = coreActive ? 'rgba(28, 38, 45, 0.25)' : 'rgba(255, 255, 255, 0.25)';
+        ctx.lineWidth = 1.6;
+        for (let cx0 = coreX - 100; cx0 < coreX + coreW + 100; cx0 += 14) {
+          ctx.beginPath();
+          ctx.moveTo(cx0, cy - coreHalf + coreDy);
+          ctx.lineTo(cx0 + 70, cy + coreHalf + coreDy);
+          ctx.moveTo(cx0 + 70, cy - coreHalf + coreDy);
+          ctx.lineTo(cx0, cy + coreHalf + coreDy);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = coreActive ? '#005A9C' : '#1C262D';
+        ctx.lineWidth = coreActive ? 3.5 : 2.5;
+        ctx.strokeRect(coreX, cy - coreHalf + coreDy, coreW, coreHalf * 2);
+        ctx.restore();
+
+        // Axial Pushrod + Thrust Bearing + Preload Screw (Step 4 highlight)
+        const screwActive = step === 4;
+        const screwStroke = screwActive ? '#005A9C' : '#1C262D';
+        const rodShift = screwActive ? -4 * (0.5 + 0.5 * Math.sin(t * 3.2)) : 0;
+
+        ctx.save();
+        // End plate inside cavity
+        ctx.fillStyle = '#CFD9E0';
+        ctx.strokeStyle = screwStroke;
+        ctx.lineWidth = 2;
+        ctx.fillRect(cavX1 - 14 + rodShift, cy - 42, 12, 84);
+        ctx.strokeRect(cavX1 - 14 + rodShift, cy - 42, 12, 84);
+
+        // Pushrod
+        ctx.fillStyle = screwActive ? '#468BB9' : '#7C8E99';
+        ctx.fillRect(cavX1 - 2 + rodShift, cy - 11, 266, 22);
+        ctx.strokeRect(cavX1 - 2 + rodShift, cy - 11, 266, 22);
+
+        // 51102 Thrust bearing housing
+        const brX = cavX1 + 264;
+        ctx.fillStyle = '#E4EBF0';
+        ctx.fillRect(brX, cy - 33, 28, 66);
+        ctx.strokeRect(brX, cy - 33, 28, 66);
+        ctx.fillStyle = screwStroke;
+        ctx.beginPath();
+        ctx.arc(brX + 14, cy - 20, 7, 0, Math.PI * 2);
+        ctx.arc(brX + 14, cy + 20, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Threaded preload screw
+        const scX = brX + 28;
+        const scW = barX1 - scX - 8;
+        ctx.fillStyle = screwActive ? '#B8D4E8' : '#BDC9D1';
+        ctx.fillRect(scX, cy - 24, scW, 48);
+        ctx.strokeRect(scX, cy - 24, scW, 48);
+        ctx.strokeStyle = screwStroke;
+        ctx.lineWidth = 1.6;
+        for (let tx = scX + 12; tx < scX + scW - 10; tx += 14) {
+          ctx.beginPath();
+          ctx.moveTo(tx, cy - 24);
+          ctx.lineTo(tx - 6, cy + 24);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Rear-Flange Sensor (Step 5 highlight)
+        const sensorActive = step === 5;
+        ctx.save();
+        ctx.fillStyle = sensorActive ? '#005A9C' : '#324B5C';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 2.4;
+        ctx.fillRect(barX1 + 2, cy - 36, 38, 72);
+        ctx.strokeRect(barX1 + 2, cy - 36, 38, 72);
+
+        // Animated sensing wave arcs when Step 5 is active
+        if (sensorActive) {
+          const pulse = (t * 1.4) % 1;
+          for (let k = 0; k < 2; k += 1) {
+            const p = (pulse + k * 0.5) % 1;
+            ctx.strokeStyle = `rgba(0, 90, 156, ${(1 - p) * 0.8})`;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(barX1 + 42, cy, 12 + p * 32, -0.75, 0.75);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // Component-Name-Only Persian Callouts (Progressive Step 1 -> 5, zero numbers)
+        drawLeader(198, 128, coreX + coreW * 0.45, cy - coreHalf + coreDy, 'هسته تنگستن', step === 1, step >= 1);
+        drawLeader(224, 552, cavX0 + 24, cy + 36, 'روغن سیلیکون و آب‌بند', step === 2, step >= 2);
+        drawLeader(465, 128, cavX1 - 63, cy - cavHalf + 8, 'بوش راهنما', step === 3, step >= 3);
+        drawLeader(735, 552, cavX1 + 318, cy + 24, 'پیچ پیش‌بار', step === 4, step >= 4);
+        drawLeader(815, 128, barX1 + 21, cy - 36, 'شتاب‌سنج عقبی', step === 5, step >= 5);
+
+        ctx.restore();
+        t += 0.028;
+        this.rafIds.push(requestAnimationFrame(draw));
+      };
+
+      this.rafIds.push(requestAnimationFrame(draw));
+    }
+
+    /* --------------------------------------------------------------------
+     * SLIDE 04 (Layer 2): Interactive 2-DOF FRF & Preload Tuner (100% Persian)
      * -------------------------------------------------------------------- */
     mountFrfTuner() {
       const canvas = document.getElementById('frf-tuner-canvas');
@@ -710,7 +1015,7 @@
       const fMin = 80;
       const fMax = 240;
       const yMax = 6.8;
-      const pad = { top: 38, right: 26, bottom: 82, left: 102 };
+      const pad = { top: 38, right: 26, bottom: 86, left: 106 };
       const plotW = w - pad.left - pad.right;
       const plotH = h - pad.top - pad.bottom;
 
@@ -739,14 +1044,12 @@
 
       const lblTurns = document.getElementById('val-turns');
       const lblFreq = document.getElementById('val-fd');
-      const lblPeak = document.getElementById('val-peak');
       const lblRed = document.getElementById('val-red');
-      if (lblTurns) lblTurns.textContent = `${turns.toFixed(2)} turns`;
-      if (lblFreq) lblFreq.textContent = `${fdHz.toFixed(1)} Hz`;
-      if (lblPeak) lblPeak.textContent = `${peakSavd.toFixed(2)} um/N`;
+      if (lblTurns) lblTurns.textContent = this.toFaDigits(turns.toFixed(2));
+      if (lblFreq) lblFreq.textContent = this.toFaDigits(fdHz.toFixed(1));
       if (lblRed) {
-        lblRed.textContent = `-${redPct.toFixed(1)}%`;
-        lblRed.className = redPct >= 72 ? 'mono c-green' : 'mono c-amber';
+        lblRed.textContent = `${this.toFaDigits(redPct.toFixed(1))}٪`;
+        lblRed.className = redPct >= 72 ? 'ltr-num c-green' : 'ltr-num c-amber';
       }
 
       ctx.save();
@@ -782,31 +1085,38 @@
       ctx.lineTo(pad.left + plotW, pad.top + plotH);
       ctx.stroke();
 
-      // Axis Ticks (>= 28px crisp font for 65"@7m readability)
+      // Axis Ticks (>= 28px crisp Anjoman Persian digits)
       ctx.fillStyle = '#43545F';
-      ctx.font = '600 28px Inter, Arial, sans-serif';
+      ctx.font = '600 28px Anjoman, Tahoma, sans-serif';
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
       for (let yv = 0; yv <= 6; yv += 2) {
-        ctx.fillText(String(yv), pad.left - 14, yOf(yv));
+        ctx.fillText(this.toFaDigits(yv), pad.left - 14, yOf(yv));
       }
 
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       [80, 120, 160, 200, 240].forEach((fv) => {
-        ctx.fillText(String(fv), xOf(fv), pad.top + plotH + 10);
+        ctx.fillText(this.toFaDigits(fv), xOf(fv), pad.top + plotH + 10);
       });
 
+      // 100% Persian Axis Titles
+      ctx.save();
+      ctx.direction = 'rtl';
       ctx.fillStyle = '#1C262D';
-      ctx.font = '700 30px Inter, Arial, sans-serif';
-      ctx.fillText('Frequency f (Hz)', pad.left + plotW / 2, pad.top + plotH + 46);
+      ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+      ctx.fillText('بسامد (هرتز)', pad.left + plotW / 2, pad.top + plotH + 46);
+      ctx.restore();
 
       ctx.save();
-      ctx.translate(18, pad.top + plotH / 2);
+      ctx.translate(16, pad.top + plotH / 2);
       ctx.rotate(-Math.PI / 2);
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#1C262D';
+      ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      ctx.fillText('|H(f)| (um/N)', 0, 0);
+      ctx.fillText('دامنه پاسخ (میکرومتر بر نیوتن)', 0, 0);
       ctx.restore();
 
       // Vertical marker at tuned absorber frequency f_d
@@ -830,7 +1140,7 @@
       ctx.stroke();
       ctx.restore();
 
-      // Curve 2: Mirasa SAVD Set B (Solid Engineering Blue #005A9C)
+      // Curve 2: Mirasa (Solid Engineering Blue #005A9C)
       ctx.save();
       ctx.strokeStyle = '#005A9C';
       ctx.lineWidth = 5.2;
@@ -839,20 +1149,43 @@
       ctx.stroke();
       ctx.restore();
 
-      // Peak dot on SAVD curve
+      // Peak dot on Mirasa curve
       ctx.fillStyle = '#005A9C';
       ctx.beginPath();
       ctx.arc(xOf(fPeakSavd), yOf(peakSavd), 7.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2-Line Legend (>= 28px)
-      const lx = pad.left + plotW - 14;
+      // 2-Line 100% Persian Legend with explicit canvas line swatches
+      const swatchR = pad.left + plotW - 14;
+      const swatchL = swatchR - 38;
+      const textX = swatchL - 12;
+
+      ctx.save();
+      ctx.strokeStyle = '#D55E00';
+      ctx.lineWidth = 4.5;
+      ctx.setLineDash([10, 6]);
+      ctx.beginPath();
+      ctx.moveTo(swatchL, pad.top + 28);
+      ctx.lineTo(swatchR, pad.top + 28);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = '#005A9C';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(swatchL, pad.top + 64);
+      ctx.lineTo(swatchR, pad.top + 64);
+      ctx.stroke();
+
+      ctx.direction = 'rtl';
       ctx.textAlign = 'right';
-      ctx.font = '700 28px Inter, Arial, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
       ctx.fillStyle = '#D55E00';
-      ctx.fillText(`-- Uncontrolled (${peakUnc.toFixed(2)} um/N)`, lx, pad.top + 14);
+      ctx.fillText(`بدون میراگر (${this.toFaDigits(peakUnc.toFixed(2))})`, textX, pad.top + 28);
       ctx.fillStyle = '#005A9C';
-      ctx.fillText(`— Mirasa SAVD (${peakSavd.toFixed(2)} um/N)`, lx, pad.top + 48);
+      ctx.fillText(`میراسا (${this.toFaDigits(peakSavd.toFixed(2))})`, textX, pad.top + 64);
+      ctx.restore();
 
       ctx.restore();
     }

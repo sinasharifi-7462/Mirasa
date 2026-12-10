@@ -356,6 +356,13 @@ body.cursor-hidden * {
   margin: 0 14px;
 }
 
+.cutaway-canvas-wrap {
+  width: 100%;
+  height: 680px;
+  position: relative;
+}
+
+#solution-cutaway-canvas,
 #frf-tuner-canvas,
 #cover-wave-canvas {
   width: 100%;
@@ -508,7 +515,7 @@ body.cursor-hidden * {
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
   border-radius: 8px;
-  direction: ltr;
+  direction: rtl;
 }
 
 .sim-slider-group {
@@ -521,14 +528,10 @@ body.cursor-hidden * {
 .sim-slider-label {
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-en);
+  font-family: var(--font-fa);
   font-size: var(--fs-min);
   font-weight: 600;
   color: var(--ink-primary);
-}
-
-.sim-slider-label .mono {
-  color: var(--accent-blue);
 }
 
 input[type="range"].mirasa-range {
@@ -536,6 +539,7 @@ input[type="range"].mirasa-range {
   accent-color: var(--accent-blue);
   height: 10px;
   cursor: pointer;
+  direction: ltr;
 }
 
 .sim-btn {
@@ -543,7 +547,7 @@ input[type="range"].mirasa-range {
   border: 2px solid var(--accent-blue);
   background: var(--bg-accent-soft);
   color: var(--accent-blue);
-  font-family: var(--font-en);
+  font-family: var(--font-fa);
   font-size: var(--fs-min);
   font-weight: 700;
   border-radius: 6px;
@@ -560,11 +564,16 @@ input[type="range"].mirasa-range {
 .sim-readout {
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-en);
+  font-family: var(--font-fa);
   font-size: var(--fs-min);
   font-weight: 600;
   color: var(--ink-secondary);
-  direction: ltr;
+  direction: rtl;
+}
+
+.sim-model-note {
+  color: var(--ink-muted);
+  font-weight: 500;
 }
 
 /* ==========================================================================

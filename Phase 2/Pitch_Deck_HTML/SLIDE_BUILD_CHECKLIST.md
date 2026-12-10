@@ -52,7 +52,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-01`** | `س. شریفی` | `30 s` (`00:00–00:30`) | `[x]` | Option C Centered Cover + UT/ENG + `mirasa-mark.svg` + **Clean Full-Width Horizon Wave** |
 | **`SLIDE-02`** | `س. شریفی` | `60 s` (`00:30–01:30`) | `[x]` | **Option A Minimal 6-Row Hairline Roster** (`۰۱`–`۰۶` · Name · Role · Topic) |
 | **`SLIDE-03`** | `س. اسدی` | `180 s` (`01:30–04:30`) | `[x]` | **Live 60fps Cantilever Chatter Canvas → Hairline Competitor Failure Map** |
-| **`SLIDE-04`** | `ا. نویدی` | `180 s` (`04:30–07:30`) | `[x]` | `SAVD_Longitudinal_Section.jpg` <-> **Interactive 2-DOF `M16×1.5` FRF Tuner Canvas** |
+| **`SLIDE-04`** | `ا. نویدی` | `180 s` (`04:30–07:30`) | `[x]` | **100% Persian Component Cutaway Canvas → Interactive 2-DOF FRF Tuner** |
 | **`SLIDE-05`** | `ت. ابویی` | `90 s` (`07:30–09:00`) | `[ ]` | 3-Column Buying Triad (`استفاده‌کننده / خریدار / تصمیم‌گیر`) + Entry Wedge |
 | **`SLIDE-06`** | `ت. ابویی` | `90 s` (`09:00–10:30`) | `[ ]` | Dynamic Canvas/SVG `TAM / SAM / SOM` Grouped Bars (`>= 32px`) + `0/50` Flag |
 | **`SLIDE-07`** | `آ. کاکاوند` | `95 s` (`10:30–12:05`) | `[ ]` | 5-Row × 5-Col Booktabs Competitor Matrix (`>= 32px` or cleanly fitted `>= 28px`) |
@@ -97,10 +97,17 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - [x] Zero cross-panel redundancy (removed duplicated bullets & redundant Canvas caption)
   - [x] Verified multi-step `1920×1080` screenshots (`Step 0`, `Step 1`, `Step 2`, `Step 8`)
 
-### `SLIDE-04` — Section 2/9: Solution (`[x]` Built & Verified)
-- **Layout:** `.layout-split` + `.visual-swap` (`SAVD_Longitudinal_Section.jpg` -> Interactive 2-DOF `M16×1.5` FRF Tuner Canvas).
-- **Font Sizes:** Title `56px`, Bullets `40px`, Caption & Simulator controls `32px`, Canvas axis ticks `28px` / axis labels `30px`.
-- **Dynamic Code:** `VisualEngine.mountFrfTuner()` evaluates exact `savd_model.py` complex receptance across `80–240 Hz`, hitting `-78.2%` (`6.06 -> 1.32 um/N`) at `0.35` turns (`133.8 Hz`).
+### `SLIDE-04` — Section 2/9: Solution (`[x]` Built & Verified — 100% Persian + Step 0)
+- **Layout:** `.layout-split` + choreographed 2-layer `.visual-swap` (Layer 1: 60fps Component-Name-Only Longitudinal Cutaway Canvas → Layer 2: 100% Persian Interactive 2-DOF FRF Tuner).
+- **Font Sizes:** Title `56px` (`Anjoman Black 900`), Bullets `40px`, Controls `32px`, Canvas labels & ticks `28–30px` `Anjoman`; Persian numerals everywhere (`۲.۹۸۶`, `۸۰`, `۱۰,۰۰۰`, `۰.۷۵`, `۱۳۰–۲۱۰`, `۷۸.۲٪-`, `۴.۸×`, footer `ا. نویدی • ۰۴ / ۱۲`).
+- **True Progressive Choreography (`Step 0` → `Step 6`, Zero Redundancy):**
+  - `Step 0`: Title `راه‌حل: میراگر هوشمند میراسا` only.
+  - `Step 1`: `هسته تنگستن ۲.۹۸۶ کیلوگرم (قطر ۸۰ م.م)` → highlights `هسته تنگستن` on cutaway.
+  - `Step 2`: `روغن سیلیکون ۱۰,۰۰۰ و آب‌بند الاستومری` → highlights `روغن سیلیکون و آب‌بند`.
+  - `Step 3`: `لقی ۰.۷۵ میلی‌متر تفلونی، ایمنی ≥ ۱.۵` → highlights `بوش راهنما`.
+  - `Step 4`: `تنظیم ۱۳۰ تا ۲۱۰ هرتز با پیچ پیش‌بار` → highlights `پیچ پیش‌بار` with axial pushrod animation.
+  - `Step 5`: `حسگر فلنج عقبی با پالایش بسامدی` → highlights `شتاب‌سنج عقبی` with sensing arc pulses.
+  - `Step 6`: `پیش‌بینی مدل: افت ۷۸.۲٪ و ۴.۸× عمق` → swaps cleanly to the 100% Persian `savd_model.py` FRF Tuner (`بدون میراگر (۶.۰۶)` vs `میراسا (۱.۳۲)`, `نقطه بهینه` button, `افت دامنه پیک: ۷۸.۲٪`).
 
 ### `SLIDE-05` — Section 3/9: Customer & Buying Triad (`[ ]` To Build)
 - **Owner & Window:** `ت. ابویی` (`CMO`) · `07:30–09:00` (`90 s`)
