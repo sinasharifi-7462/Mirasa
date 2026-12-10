@@ -1246,52 +1246,58 @@ input[type="range"].mirasa-range {
 }
 
 /* ==========================================================================
-   7. SLIDE 12: CLOSING (Bookend Architectural Match to SLIDE 01)
+   7. SLIDE 12: CLOSING (Pure Minimalist Editorial Stillness)
    ========================================================================== */
 .layout-closing {
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
 }
 
-.closing-center-stack {
-  flex: 1;
+.closing-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 24px;
   width: 100%;
-  padding-bottom: 40px;
+  padding-bottom: 18px;
 }
 
-.closing-accent-bar {
-  width: 96px;
-  height: 5px;
-  border-radius: 3px;
-  background-color: var(--accent-blue);
-  margin-bottom: 4px;
+.closing-title {
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--ink-primary);
+  margin-bottom: 18px;
 }
 
-.closing-contact-row {
-  margin-top: 16px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-hairline);
+.closing-sub {
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-blue);
+  margin-bottom: 44px;
+}
+
+.closing-horizon {
+  display: block;
+  width: 640px;
+  height: 52px;
+  margin-bottom: 38px;
+  overflow: visible;
+}
+
+.closing-contact {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  font-family: var(--font-fa);
-  font-size: var(--fs-min);
-  font-weight: 500;
-  color: var(--ink-secondary);
-  direction: rtl;
 }
 
 .closing-email {
   font-family: var(--font-en);
   font-size: var(--fs-min);
-  font-weight: 600;
-  color: var(--accent-blue);
+  font-weight: 500;
+  color: var(--ink-secondary);
   letter-spacing: 0;
 }
 

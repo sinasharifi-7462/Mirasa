@@ -18,7 +18,7 @@
    - **Strict `>= 32px` Optical Floor (`24 mm` cap height on 65" 16:9 TV at `7 m`):** NO visible character on any slide, chart axis, tick, legend, table cell, or footer may drop below `32px` (Canvas ticks `>= 28–30px` bold).
 4. **Logo Handling (`mirasa-mark.svg` — Mark Only, Sharp Brand Colors):**
    - Use [`mirasa-mark.svg`](./presentation/assets/images/mirasa-mark.svg) (badge without `MIRASA` text underneath) on Cover, Footer, and Closing.
-   - Bottom-left `.deck-logos-minimal` renders [`logo_eng_blue.png`](./presentation/assets/images/logo_eng_blue.png), [`logo_ut_blue.png`](./presentation/assets/images/logo_ut_blue.png), and `mirasa-mark.svg` (`height: 40px`) in cool slate grey matching the footer text (`#697074` via SVG `#footer-ink-blue` + crisp grayscale contrast on `mirasa-mark.svg`) so inner marks stay sharp and distinguishable without stealing attention from slide content; Cover (`SLIDE-01`) and Closing (`SLIDE-12`) keep full brand colors. Hidden on `SLIDE-01`; smoothly faded on `SLIDE-12`.
+   - Bottom-left `.deck-logos-minimal` renders [`logo_eng_blue.png`](./presentation/assets/images/logo_eng_blue.png), [`logo_ut_blue.png`](./presentation/assets/images/logo_ut_blue.png), and `mirasa-mark.svg` (`height: 40px`) in cool slate grey matching the footer text (`#697074` via SVG `#footer-ink-blue` + crisp grayscale contrast on `mirasa-mark.svg`) so inner marks stay sharp and distinguishable without stealing attention from slide content; Cover (`SLIDE-01`) keeps full brand colors in the top bar while bottom-left logos are hidden, and `SLIDE-02`..`SLIDE-12` keep continuous quiet slate bottom chrome.
 5. **Persian RTL Footer & Controls:**
    - Bottom-right `.deck-status-minimal` (`32px`) displays exact Persian short names: **`س. شریفی`**, **`س. اسدی`**, **`ا. نویدی`**, **`ت. ابویی`**, **`آ. کاکاوند`**, **`م. بشارت`** + `•` + Persian-digit counter `۰۱ / ۱۲` (`#slide-num-input`).
    - **Swapped RTL Keyboard Arrows:** `←` (`ArrowLeft`) / `Space` / `PageDown` = **Next**; `→` (`ArrowRight`) / `PageUp` / `Backspace` = **Previous**.
@@ -61,7 +61,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-09`** | `م. بشارت` | `۹۵ s` (`۱۳:۳۰–۱۵:۰۵`) | `[x]` | **Option A 100% Pure-Persian Stacked Allocation Bar (`۴.۲۱ میلیارد تومان`)** + فازهای پرداخت + خطوط قرمز بودجه |
 | **`SLIDE-10`** | `م. بشارت` | `۸۵ s` (`۱۵:۰۵–۱۶:۳۰`) | `[x]` | **Option A 100% Pure-Persian 4-Stage RTL Gate Timeline** + نوار کنترل سرمایه و نقدینگی (`منفی ۱.۰۱ میلیارد تومان`) |
 | **`SLIDE-11`** | `س. شریفی` | `۶۰ s` (`۱۶:۳۰–۱۷:۳۰`) | `[x]` | **3 Executive KPIs + 3-Pillar 6-Member Team Ownership (`>= 32px`)** |
-| **`SLIDE-12`** | `س. شریفی` | `۳۰ s` (`۱۷:۳۰–۱۸:۰۰`) | `[x]` | **Bookend Architectural Closing (Matches `SLIDE-01` Top Bar, Fonts & Footer)** |
+| **`SLIDE-12`** | `س. شریفی` | `۳۰ s` (`۱۷:۳۰–۱۸:۰۰`) | `[x]` | **Pure Minimalist Editorial Stillness (Equilibrium Horizon SVG + Clean Contact)** |
 
 ---
 
@@ -225,6 +225,6 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - [x] Verify every student ID matches `Mirasa_Guidelines.md` §4 (`۸۱۰۶۰...`)
   - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (`Step 3`, `Step 6`)
 
-### `SLIDE-12` — Closing (`[x]` Built & Verified — Bookend Match to `SLIDE-01`)
-- **Layout:** `.layout-closing` matching `.layout-cover` (full `.cover-top-bar` w/ UT/ENG + `mirasa-mark.svg`, centered `5px` `#005A9C` accent bar, `.cover-hero` `76px Anjoman Black 900` title `با سپاس از توجه شما`, `.cover-sub` `38px`, hairline-divided contact row in `Anjoman` + clean sans-serif `Inter`, zero monospace).
-- **Footer:** Bottom-left corner logos hidden (since full-color logos sit cleanly in the top bar, mirroring `SLIDE-01`); bottom-right `س. شریفی • ۱۲ / ۱۲` visible cleanly.
+### `SLIDE-12` — Closing (`[x]` Built & Verified — Pure Minimalist Stillness)
+- **Layout:** `.layout-closing` centered `.closing-stage` (`76px Anjoman Black 900` title `با سپاس از توجه شما`, `38px` blue subtitle `آماده پاسخ‌گویی به پرسش‌های شما`, centered inline Mirasa Equilibrium Horizon SVG echoing `SLIDE-01`'s damping core brought to stillness, and clean `32px` `Inter` contact email `sharifi.s@ut.ac.ir`).
+- **Footer:** Continuous quiet slate-grey bottom-left logos (`hideLogos: false`) and bottom-right `س. شریفی • ۱۲ / ۱۲` (`hideFooter: false`) for clean symmetry with `SLIDE-02`..`SLIDE-11`.

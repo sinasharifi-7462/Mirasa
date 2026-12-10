@@ -289,9 +289,9 @@ window.MIRASA_SLIDES = [
     timeBudget: 30,
     window: '17:30–18:00',
     status: 'built',
-    archetype: '.layout-closing (Bookend Match to SLIDE-01)',
-    asset: 'Institutional Top Bar (UT/ENG + Mirasa Mark) + Centered Anjoman Closing Stack',
-    hideLogos: true,
+    archetype: '.layout-closing (Pure Minimalist Editorial Stillness)',
+    asset: 'Centered Anjoman Closing + Mirasa Equilibrium Horizon SVG + Minimal Contact',
+    hideLogos: false,
     hideFooter: false,
     plannedBullets: [],
     notes:
