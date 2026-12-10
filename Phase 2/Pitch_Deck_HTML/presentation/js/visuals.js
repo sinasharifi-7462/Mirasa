@@ -132,6 +132,14 @@
         if (instant) {
           this.budgetProgress = stepNum >= 1 ? 1 : 0;
         }
+      } else if (slideId === 'SLIDE-10') {
+        const fill = document.getElementById('roadmap-rail-fill');
+        if (fill) {
+          const widths = [0, 20, 48, 74, 100];
+          const pct = widths[Math.min(4, Math.max(0, stepNum))];
+          fill.classList.toggle('is-instant', !!instant);
+          fill.style.clipPath = `inset(0 0 0 ${100 - pct}%)`;
+        }
       }
     }
 

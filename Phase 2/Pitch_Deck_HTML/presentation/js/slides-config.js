@@ -231,18 +231,17 @@ window.MIRASA_SLIDES = [
     role: 'COO',
     timeBudget: 85,
     window: '15:05–16:30',
-    status: 'placeholder',
-    archetype: '.layout-timeline',
-    asset: '4-Phase Horizontal Gate Track (Gate 1 M3 -> Gate 2 M7 -> Ph3)',
+    status: 'built',
+    archetype: '.roadmap-layout (Option A Pure-Persian 4-Stage Timeline + Guardrails)',
+    asset: '100% Pure-Persian 4-Stage RTL Gate Timeline (۹۱۰ میلیون -> ۳.۳۰ میلیارد -> ۱۱.۴۴ میلیارد)',
     hideLogos: false,
     hideFooter: false,
     plannedBullets: [
-      'M1-M2: SolidWorks/FEA و استعلام (CTO/COO)',
-      'M3: PoC و FRF (909.59 MT)',
-      'M4-M5: شمش WHA، هونینگ، 2ENG+1IND',
-      'M6-M7: شیکر ۸ساعته و برش A/B',
-      'M8-M9: دمو، پایلوت (3,301.41 MT)',
-      'Ph3: ۱۰ پایلوت (11,438.28 MT)'
+      'ماه ۱ تا ۳ (گیت ۱): اثبات مفهوم و آزمون پیش از خرید تنگستن (۹۱۰ میلیون تومان)',
+      'ماه ۴ تا ۵: ساخت ۲ نمونه مهندسی + ۱ نمونه صنعتی',
+      'ماه ۶ تا ۹ (گیت ۲): دوام و دمو کارگاهی (۳.۳۰ میلیارد تومان)',
+      'ماه ۱۰ به بعد (فاز ۳): پایلوت ۱۰ دستگاه (۱۱.۴۴ میلیارد تومان)',
+      'کنترل ریسک: کف جریان نقد منفی ۱.۰۱ میلیارد تومان با ۴۰٪ پیش‌پرداخت'
     ],
     notes:
       'Beat 1 (15:05-15:45): Phase 1 (M1-M3, 909.59 MT) runs SolidWorks/FEA + steel PoC FRF (TEST-001) BEFORE tungsten spend.\n' +

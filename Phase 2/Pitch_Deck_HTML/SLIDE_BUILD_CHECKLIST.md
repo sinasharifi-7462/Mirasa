@@ -59,7 +59,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-07`** | `آ. کاکاوند` | `۹۵ s` (`۱۰:۳۰–۱۲:۰۵`) | `[x]` | **Option A 5×5 Pure-Persian Booktabs Matrix (`>= 32px`)** + `تست کارگاهی نشده` Alert |
 | **`SLIDE-08`** | `آ. کاکاوند` | `۸۵ s` (`۱۲:۰۵–۱۳:۳۰`) | `[x]` | **Option A 100% Pure-Persian COGS Canvas (`۹۲۵` → `۴۸۵` م.ت، `-۴۷.۵٪`)** + جهش حاشیه سود (`۳۰٪ ← ۶۱.۸٪`) |
 | **`SLIDE-09`** | `م. بشارت` | `۹۵ s` (`۱۳:۳۰–۱۵:۰۵`) | `[x]` | **Option A 100% Pure-Persian Stacked Allocation Bar (`۴.۲۱ میلیارد تومان`)** + فازهای پرداخت + خطوط قرمز بودجه |
-| **`SLIDE-10`** | `م. بشارت` | `85 s` (`15:05–16:30`) | `[ ]` | Horizontal 4-Phase Gate Track (`Gate 1 M3: 909.59 MT` -> `Ph3`) + Cash Trough Callout |
+| **`SLIDE-10`** | `م. بشارت` | `۸۵ s` (`۱۵:۰۵–۱۶:۳۰`) | `[x]` | **Option A 100% Pure-Persian 4-Stage RTL Gate Timeline** + نوار کنترل سرمایه و نقدینگی (`منفی ۱.۰۱ میلیارد تومان`) |
 | **`SLIDE-11`** | `س. شریفی` | `60 s` (`16:30–17:30`) | `[ ]` | 6-Row Booktabs Founding Team Accountability Matrix (w/ Student IDs) |
 | **`SLIDE-12`** | `س. شریفی` | `30 s` (`17:30–18:00`) | `[x]` | Closing + `mirasa-mark.svg` + `UT/ENG` strip + Smooth Footer Fadeout |
 
@@ -191,17 +191,21 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - [x] Confirm `بازاریابی ۹ماهه: صفر` and `قالب آب‌بند لاستیکی: خارج از بودجه پایه` stand out cleanly
   - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (`Step 0`, `Step 1`, `Step 6`)
 
-### `SLIDE-10` — Section 8/9: Roadmap & Control Gates (`[ ]` To Build)
-- **Owner & Window:** `م. بشارت` (`COO`) · `15:05–16:30` (`85 s`)
-- **Layout & Positioning:** `.layout-timeline` (Top horizontal 4-node gate track + 6 concise bullets or 3×2 grid below).
-- **Typography:** Title `56px`; Gate badges & node headings `32–34px`; Roadmap bullets `34–36px`.
-- **Exact On-Screen Content:**
-  - Nodes: `M1–M3 · Gate 1 (909.59 MT PoC+FRF)` -> `M4–M5 (WHA+2ENG+1IND)` -> `M6–M7 · Gate 2 (3,301.41 MT A/B)` -> `M8–M9 -> Ph3 (11,438.28 MT)`
-  - 6 concise lines synced with `PITCH_DECK_SLIDE_BY_SLIDE_SPEC.md` Slide 10.
+### `SLIDE-10` — Section 8/9: Roadmap & Control Gates (`[x]` Built & Verified — Option A Pure Persian)
+- **Owner & Window:** `م. بشارت` (`مدیر عملیات`) · `۱۵:۰۵–۱۶:۳۰` (`۸۵` ثانیه)
+- **Layout & Positioning:** `.roadmap-layout` (Full-width 4-stage RTL horizontal timeline w/ progressive progress rail + 2-column bottom guardrail strip).
+- **Typography:** Title `56px` (`Anjoman Black 900`); Stage titles `35px`; Values & guardrail values `34px`; Periods, badges & descriptions `32px`; explicit `میلیون تومان` / `میلیارد تومان` units; Persian numerals everywhere (`۱–۳`, `۴–۵`, `۶–۹`, `۱۰`, `۹۱۰`, `۳.۳۰`, `۱۱.۴۴`, `منفی ۱.۰۱`, `۴۰٪`, footer `م. بشارت • ۱۰ / ۱۲`).
+- **True Progressive Choreography (`Step 0` → `Step 5`, 100% Pure Persian):**
+  1. `Step 0`: Title `نقشه راه و گیت‌های کنترلی` only.
+  2. `Step 1`: Track rail (`۲۲٪`) + Stage 1 (`ماه ۱ تا ۳ · گیت ۱` — `۹۱۰ میلیون تومان`).
+  3. `Step 2`: Track rail (`۵۰٪`) + Stage 2 (`ماه ۴ تا ۵` — `۲ مهندسی + ۱ صنعتی`).
+  4. `Step 3`: Track rail (`۷۷٪`) + Stage 3 (`ماه ۶ تا ۹ · گیت ۲` — `۳.۳۰ میلیارد تومان`).
+  5. `Step 4`: Track rail (`۱۰۰٪`) + Stage 4 (`ماه ۱۰ به بعد · فاز ۳` — `۱۱.۴۴ میلیارد تومان`).
+  6. `Step 5`: Bottom 2-column guardrail strip (`دروازه ایمنی سرمایه` + `کنترل نقدینگی سال اول: منفی ۱.۰۱ میلیارد تومان`).
 - **Done Checklist:**
-  - [ ] Build `.layout-timeline` in `index.html` with progressive `.step` node highlights
-  - [ ] Confirm all timeline node text is `>= 32px` with zero line wrapping collision
-  - [ ] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshot
+  - [x] Build `.roadmap-layout` in `index.html`, `style.css` & `visuals.js` (`>= 32px`, zero overlap, 100% Pure Persian)
+  - [x] Verify `Step 0`, `Step 1`, `Step 5` screenshots at `1920×1080`
+  - [x] Set `status: 'built'` in `slides-config.js` & push to `feat/pitch-deck-html`
 
 ### `SLIDE-11` — Section 9/9: Team Summary (`[ ]` To Build)
 - **Owner & Window:** `س. شریفی` (`CEO`) · `16:30–17:30` (`60 s`)
