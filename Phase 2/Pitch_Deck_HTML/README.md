@@ -1,6 +1,6 @@
 # Mirasa Phase 2 HTML Pitch Deck (`Phase 2/Pitch_Deck_HTML/`)
 
-**Branch:** `feat/pitch-deck-html` *(isolated parallel workstream; `Phase 2/README.md` will be updated upon merging into `main`)*  
+**Branch:** `main` *(merged from `feat/pitch-deck-html`; indexed in [`../README.md`](../README.md))*  
 **Synced Baseline:** `۱۴۰۵/۰۹/۱۲` (`2026-12-03` | FX `299,700 Toman/USD`) & `۱۴۰۵/۰۹/۱۷` (`OpEx` & presentation pacing review)  
 **Aesthetic Lineage:** Minimalist HTML stage engine modeled after `#Presentations/#Ours` (`AmiraliNotFound/srs_presentation`) on a **Pure `#FFFFFF` White Background** with **`Anjoman`** typography and **`>= 32px` (`65"` TV @ `7 m`)** optical readability.
 
