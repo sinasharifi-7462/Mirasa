@@ -22,6 +22,8 @@
    - Bottom-right `.deck-status-minimal` (`32px`) displays exact Persian short names: **`س. شریفی`**, **`س. اسدی`**, **`ا. نویدی`**, **`ت. ابویی`**, **`آ. کاکاوند`**, **`م. بشارت`** + `•` + isolated LTR `01 / 12` (`#slide-num-input`).
    - **Swapped RTL Keyboard Arrows:** `←` (`ArrowLeft`) / `Space` / `PageDown` = **Next**; `→` (`ArrowRight`) / `PageUp` / `Backspace` = **Previous**.
 6. **Spoken Narrative in `slides-config.js` ONLY:** Never put speaker paragraphs on the canvas; use `notes` in `js/slides-config.js` for Presenter HUD (`H`).
+7. **Startup Naming Rule (No `SAVD` in Name):** Never include `SAVD` in the startup or product name on slides. Use only **«میراسا»** on Persian slides (or `Mirasa` only in English/code contexts).
+8. **Minimal English Usage on Slides:** Write slides in natural, clean Persian. Avoid unnecessary English words, duplicate English brand translations (e.g., `(Mirasa)` next to `میراسا`), English UI labels (`Slides`, `CEO/CTO`), or internal engineering codes (`Set B`) on jury-facing slides. Restrict English strictly to unavoidable technical symbols/units (e.g., `FFT`, `Hz`, `mm`, `kg`, `M16×1.5`, `FKM`, `PTFE`, `L/D`).
 
 ---
 
@@ -34,7 +36,7 @@ Read these 3 files first:
 2. Phase 2/Pitch_Deck_HTML/02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md
 3. Phase 2/Pitch_Deck_HTML/01_PRESENTATION_FRAMEWORK_AND_TIMELINE.md
 
-Keep all global invariants strictly intact (12 slides only, Anjoman font, >=32px 65"@7m floor, pure #FFFFFF, mirasa-mark.svg without text, sharp natural-color footer logos, Persian footer names, swapped Left=Next / Right=Prev RTL controls, zero bottom source / zero top-left kicker).
+Keep all global invariants strictly intact (12 slides only, Anjoman font, >=32px 65"@7m floor, pure #FFFFFF, no SAVD in startup name — only میراسا, minimal English on slides, mirasa-mark.svg without text, sharp natural-color footer logos, Persian footer names, swapped Left=Next / Right=Prev RTL controls, zero bottom source / zero top-left kicker).
 Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md and slides-config.js (status: 'built'), and run a 1920x1080 browser screenshot audit.
 ```
 
@@ -62,15 +64,16 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 ## 4. Detailed Per-Slide Specifications & Verification Gates
 
 ### `SLIDE-01` — Cover (`[x]` Built & Verified — Option C)
-- **Layout:** `.layout-cover` (Top bar w/ UT + ENG + `mirasa-mark.svg`; `.cover-center-stack` centered hero + subtitle + full-width `#cover-wave-canvas` horizon strip + single advisor/baseline footer line; team roster moved cleanly to `SLIDE-02`).
+- **Layout:** `.layout-cover` (Top bar w/ UT + ENG + `mirasa-mark.svg`; `.cover-center-stack` centered hero + pure-Persian subtitle + full-width `#cover-wave-canvas` horizon strip + single advisor/baseline footer line; team roster moved cleanly to `SLIDE-02`).
 - **Font Sizes:** Hero `76px` (`Anjoman 800`), Subtitle `38px`, Inst header `34px/32px`, Advisor/Baseline `32px` (`.ltr-num` isolated `1405/09/12`).
+- **Copy (Mirasa-Only, Minimal English):** Title `میله هوشمند میراسا`; Subtitle `ارزیابی فاز دوم | میراگر هوشمند تراشکاری طویل` (no `SAVD`, no `Mirasa` duplicate, no internal `Set B` code).
 - **Dynamic Code:** `VisualEngine.startCoverWave()` animates clean RTL right-to-left `#D55E00` chatter entering a centered anti-phase `#1C262D`/`#D98A36` tungsten core and decaying cleanly into `#005A9C` calm line at 60fps (zero text clutter).
 - **Footer:** Bottom-left logos hidden; bottom-right `س. شریفی • 01 / 12` visible.
 
 ### `SLIDE-02` — Dynamic Agenda (`[x]` Built & Verified — Full Presenter Roster)
 - **Layout:** `.layout-agenda` (`2 × 3` grid of `.agenda-card` blocks ordered by speaking flow).
-- **Font Sizes:** Title `56px`, Presenter Full Name `36px` (`Anjoman 700`) + Role `32px`, Explained Part `32px`, Time Window / Slide range `32px`.
-- **Dynamic Code:** `VisualEngine.mountAgenda()` renders all 6 presenters with full names (`سینا شریفی`, `ساقی اسدی`, `امیرعلی نویدی`, `تهمینه ابویی`, `آناهیتا کاکاوند`, `محمد بشارت`), roles, and concise explained parts directly from `MIRASA_SLIDES`, revealing progressively in 3 pairs (`Step 0: CEO+CPO`, `Step 1: CTO+CMO`, `Step 2: CBDO+COO`).
+- **Font Sizes:** Title `56px`, Presenter Full Name `36px` (`Anjoman 700`) + Persian Role `32px`, Explained Part `32px`, Time Window / Persian Slide tag (`اسلاید ...`) `32px`.
+- **Dynamic Code:** `VisualEngine.mountAgenda()` renders all 6 presenters with full names (`سینا شریفی`, `ساقی اسدی`, `امیرعلی نویدی`, `تهمینه ابویی`, `آناهیتا کاکاوند`, `محمد بشارت`), Persian roles (`مدیرعامل (سرگروه)`, `مدیر محصول`, `مدیر فنی`, `مدیر بازاریابی`, `توسعه کسب‌وکار`, `مدیر عملیات`), and concise Persian part descriptions directly from `MIRASA_SLIDES`, revealing progressively in 3 pairs (`Step 0: س. شریفی + س. اسدی`, `Step 1: ا. نویدی + ت. ابویی`, `Step 2: آ. کاکاوند + م. بشارت`).
 
 ### `SLIDE-03` — Section 1/9: Problem (`[ ]` To Build)
 - **Owner & Window:** `س. اسدی` (`CPO`) · `01:30–04:30` (`180 s`)

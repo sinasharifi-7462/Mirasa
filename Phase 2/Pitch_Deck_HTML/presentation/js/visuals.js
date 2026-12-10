@@ -237,7 +237,7 @@
       const blocks = [
         {
           name: 'سینا شریفی',
-          role: 'CEO · سرگروه',
+          role: 'مدیرعامل (سرگروه)',
           part: 'آغاز، معرفی تیم و جمع‌بندی',
           window: '00:00 + 16:30',
           slideIds: ['SLIDE-01', 'SLIDE-02', 'SLIDE-11', 'SLIDE-12'],
@@ -245,7 +245,7 @@
         },
         {
           name: 'ساقی اسدی',
-          role: 'CPO',
+          role: 'مدیر محصول',
           part: 'مسئله چتر و نارسایی رقبا',
           window: '01:30–04:30',
           slideIds: ['SLIDE-03'],
@@ -253,15 +253,15 @@
         },
         {
           name: 'امیرعلی نویدی',
-          role: 'CTO',
-          part: 'معماری <span dir="ltr" class="en-term">SAVD</span> و راهنمای <span dir="ltr" class="en-term">FFT</span>',
+          role: 'مدیر فنی',
+          part: 'معماری میراگر و راهنمای <span dir="ltr" class="en-term">FFT</span>',
           window: '04:30–07:30',
           slideIds: ['SLIDE-04'],
           stepGroup: 1
         },
         {
           name: 'تهمینه ابویی',
-          role: 'CMO',
+          role: 'مدیر بازاریابی',
           part: 'مشتری هدف و اندازه بازار',
           window: '07:30–10:30',
           slideIds: ['SLIDE-05', 'SLIDE-06'],
@@ -269,16 +269,16 @@
         },
         {
           name: 'آناهیتا کاکاوند',
-          role: 'CBDO',
-          part: 'مقایسه رقبا، درآمد و <span dir="ltr" class="en-term">COGS</span>',
+          role: 'توسعه کسب‌وکار',
+          part: 'مقایسه رقبا، درآمد و بهای تمام‌شده',
           window: '10:30–13:30',
           slideIds: ['SLIDE-07', 'SLIDE-08'],
           stepGroup: 2
         },
         {
           name: 'محمد بشارت',
-          role: 'COO',
-          part: 'سرمایه <span dir="ltr" class="ltr-num">4,210.99 MT</span> و نقشه راه',
+          role: 'مدیر عملیات',
+          part: 'بودجه <span dir="ltr" class="ltr-num">4,210.99</span> م.ت و نقشه راه',
           window: '13:30–16:30',
           slideIds: ['SLIDE-09', 'SLIDE-10'],
           stepGroup: 2
@@ -299,13 +299,13 @@
           <div class="agenda-left">
             <div class="agenda-presenter">
               <span>${b.name}</span>
-              <span dir="ltr" class="agenda-role en-term">${b.role}</span>
+              <span class="agenda-role">${b.role}</span>
             </div>
             <div class="agenda-part">${b.part}</div>
           </div>
           <div class="agenda-right">
             <span class="agenda-window">${b.window}</span>
-            <span class="agenda-slides-tag">Slides ${nums}</span>
+            <span class="agenda-slides-tag">اسلاید <span dir="ltr" class="ltr-num">${nums}</span></span>
           </div>
         `;
         grid.appendChild(card);

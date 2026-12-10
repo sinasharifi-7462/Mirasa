@@ -430,11 +430,11 @@ body.cursor-hidden * {
 }
 
 .agenda-slides-tag {
-  font-family: var(--font-en);
+  font-family: var(--font-fa);
   font-size: var(--fs-min);
   font-weight: 600;
   color: var(--ink-muted);
-  direction: ltr;
+  direction: rtl;
 }
 
 /* ==========================================================================

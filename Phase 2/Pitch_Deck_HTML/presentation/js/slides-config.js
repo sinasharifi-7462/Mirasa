@@ -10,7 +10,7 @@ window.MIRASA_SLIDES = [
   {
     id: 'SLIDE-01',
     num: '01',
-    titleFa: 'میله هوشمند میراسا (Mirasa SAVD)',
+    titleFa: 'میله هوشمند میراسا',
     speaker: 'سینا شریفی (CEO)',
     speakerShort: 'س. شریفی',
     role: 'CEO',

@@ -4,7 +4,7 @@
 
 ---
 
-## 1. The 5 Non-Negotiable Visual Invariants
+## 1. The 7 Non-Negotiable Visual & Editorial Invariants
 
 1. **Pure White `#FFFFFF` Canvas & Zero Decorative Clutter:**
    - The browser viewport, `1920×1080` stage, every `<section class="slide">`, and every Canvas/SVG figure background must be strictly **`#FFFFFF`**.
@@ -18,6 +18,10 @@
    - Core slides carry **<= 6 lines/bullets**, each **<= 6 words** (or compact tabular cells), revealed progressively with `←` (`ArrowLeft`) or `Space`.
 5. **65-Inch TV @ 7-Meter Distance Optical Floor (`>= 32 px`):**
    - On a `65"` 16:9 display (`1439 mm` wide) viewed from **`7 m`**, `1 px` at `1920×1080` equals `0.75 mm`. Achieving effortless `24 mm+` physical cap height requires a **strict `>= 32 px` (`--fs-min: 32px`) floor across ALL visible characters** (bullets, cards, cover metadata, tables, placeholder details, footer, and interactive controls; Canvas plot ticks/legends `>= 28–30 px`).
+6. **Startup Naming Rule (No `SAVD` in Name):**
+   - Never include `SAVD` in the startup or product name on slides. Use only **«میراسا»** on Persian slides (or `Mirasa` only in English/code contexts).
+7. **Minimal English Usage on Slides:**
+   - Keep slides in natural, clean Persian. Avoid unnecessary English words, duplicate English brand translations (such as `(Mirasa)` next to `میراسا`), English UI labels (`Slides`, `CEO/CTO`), or internal engineering codes (`Set B`) on jury-facing slides. Limit English strictly to unavoidable technical symbols and units (`FFT`, `Hz`, `mm`, `kg`, `M16×1.5`, `FKM`, `PTFE`, `L/D`).
 
 ---
 
@@ -39,8 +43,8 @@ Because Fontiran `Anjoman` TTFs on Windows declare distinct OpenType subfamily n
 | **Canvas Ticks & Legends** | `"Inter"` (`600–700`) | `28–30 px` | `21–22.5 mm` | High-contrast `#1C262D` / `#43545F` on `#FFFFFF` |
 
 ### 2.2 BiDi & Numeral Integrity
-1. Wrap every English term, acronym, decimal, unit, and date (`1405/09/12` or `2026-12-03`) inside `<span dir="ltr" class="ltr-num">` (or `.mono`).
-2. **Zero `U+066B` / `U+066C` characters:** Always use ASCII `.` for decimals (`4,210.99 MT`) and ASCII `,` for thousands (`10,000 cSt`).
+1. Wrap every unavoidable technical English symbol, acronym, decimal, unit, and date (`1405/09/12` or `2026-12-03`) inside `<span dir="ltr" class="ltr-num">` (or `.mono`). Do not add English labels or duplicate brand translations where Persian reads naturally.
+2. **Zero `U+066B` / `U+066C` characters:** Always use ASCII `.` for decimals (`4,210.99`) and ASCII `,` for thousands (`10,000 cSt`).
 
 ---
 
