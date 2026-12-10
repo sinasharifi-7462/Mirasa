@@ -1246,64 +1246,53 @@ input[type="range"].mirasa-range {
 }
 
 /* ==========================================================================
-   7. SLIDE 12: CLOSING (Option C — Ultra-Minimal Swiss Editorial)
+   7. SLIDE 12: CLOSING (Bookend Architectural Match to SLIDE 01)
    ========================================================================== */
 .layout-closing {
+  justify-content: space-between;
+}
+
+.closing-center-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 22px;
+  gap: 24px;
+  width: 100%;
+  padding-bottom: 40px;
 }
 
-.closing-logo {
-  height: 112px;
-  width: auto;
-  margin-bottom: 10px;
+.closing-accent-bar {
+  width: 96px;
+  height: 5px;
+  border-radius: 3px;
+  background-color: var(--accent-blue);
+  margin-bottom: 4px;
 }
 
-.closing-title {
-  font-size: 72px;
-  font-weight: 900;
-  color: var(--ink-primary);
-  line-height: 1.25;
-}
-
-.closing-tagline {
-  font-size: 38px;
-  font-weight: 600;
-  color: var(--accent-blue);
-  line-height: 1.4;
-}
-
-.closing-rule {
-  width: 520px;
-  height: 1px;
-  background-color: var(--border-hairline);
-  margin: 14px 0 8px;
-}
-
-.closing-meta {
+.closing-contact-row {
+  margin-top: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-hairline);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: nowrap;
+  gap: 12px;
+  font-family: var(--font-fa);
   font-size: var(--fs-min);
   font-weight: 500;
   color: var(--ink-secondary);
   direction: rtl;
 }
 
-.closing-inst-strip {
-  margin-top: 22px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  opacity: 0.92;
-}
-
-.closing-inst-strip img {
-  height: 58px;
-  width: auto;
+.closing-email {
+  font-family: var(--font-en);
+  font-size: var(--fs-min);
+  font-weight: 600;
+  color: var(--accent-blue);
+  letter-spacing: 0;
 }
 
 /* ==========================================================================

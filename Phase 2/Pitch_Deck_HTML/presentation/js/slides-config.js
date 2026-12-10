@@ -282,17 +282,17 @@ window.MIRASA_SLIDES = [
   {
     id: 'SLIDE-12',
     num: '12',
-    titleFa: 'با سپاس از استاد و داوران محترم',
+    titleFa: 'با سپاس از توجه شما',
     speaker: 'سینا شریفی (CEO)',
     speakerShort: 'س. شریفی',
     role: 'CEO',
     timeBudget: 30,
     window: '17:30–18:00',
     status: 'built',
-    archetype: '.layout-closing (Option C Ultra-Minimal Editorial)',
-    asset: 'Option C Ultra-Minimal Editorial Closing (Mirasa Mark + Pure Persian + UT/ENG Strip)',
-    hideLogos: false,
-    hideFooter: true,
+    archetype: '.layout-closing (Bookend Match to SLIDE-01)',
+    asset: 'Institutional Top Bar (UT/ENG + Mirasa Mark) + Centered Anjoman Closing Stack',
+    hideLogos: true,
+    hideFooter: false,
     plannedBullets: [],
     notes:
       'Beat 1 (17:30-18:00): Thank Dr. Yousefi-Koma, Eng. Mojarradi, Eng. Pourmand, and jury. Keep JURY_QA_CHEATSHEET.md open for Q1-Q8 defense.'

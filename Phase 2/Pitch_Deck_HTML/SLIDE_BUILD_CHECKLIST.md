@@ -61,7 +61,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | **`SLIDE-09`** | `م. بشارت` | `۹۵ s` (`۱۳:۳۰–۱۵:۰۵`) | `[x]` | **Option A 100% Pure-Persian Stacked Allocation Bar (`۴.۲۱ میلیارد تومان`)** + فازهای پرداخت + خطوط قرمز بودجه |
 | **`SLIDE-10`** | `م. بشارت` | `۸۵ s` (`۱۵:۰۵–۱۶:۳۰`) | `[x]` | **Option A 100% Pure-Persian 4-Stage RTL Gate Timeline** + نوار کنترل سرمایه و نقدینگی (`منفی ۱.۰۱ میلیارد تومان`) |
 | **`SLIDE-11`** | `س. شریفی` | `۶۰ s` (`۱۶:۳۰–۱۷:۳۰`) | `[x]` | **3 Executive KPIs + 3-Pillar 6-Member Team Ownership (`>= 32px`)** |
-| **`SLIDE-12`** | `س. شریفی` | `۳۰ s` (`۱۷:۳۰–۱۸:۰۰`) | `[x]` | **Option C Ultra-Minimal Pure-Persian Editorial Closing** + `mirasa-mark.svg` + `UT/ENG` + Footer Fadeout |
+| **`SLIDE-12`** | `س. شریفی` | `۳۰ s` (`۱۷:۳۰–۱۸:۰۰`) | `[x]` | **Bookend Architectural Closing (Matches `SLIDE-01` Top Bar, Fonts & Footer)** |
 
 ---
 
@@ -225,6 +225,6 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
   - [x] Verify every student ID matches `Mirasa_Guidelines.md` §4 (`۸۱۰۶۰...`)
   - [x] Set `status: 'built'` in `slides-config.js` & verify `1920×1080` screenshots (`Step 3`, `Step 6`)
 
-### `SLIDE-12` — Closing (`[x]` Built & Verified — Option C Editorial)
-- **Layout:** `.layout-closing` (`mirasa-mark.svg`, centered `72px Anjoman Black` closing title, `38px` pure-Persian tagline `برش دقیق، بدون چتر — آماده پرسش‌وپاسخ`, hairline rule, single-line pure-Persian lab + email metadata, natural-color UT/ENG strip, zero `CAST`, `hideFooter: true`).
-- **Behavior:** Bottom logos and `س. شریفی • ۱۲ / ۱۲` fade out smoothly (`0.65s ease`).
+### `SLIDE-12` — Closing (`[x]` Built & Verified — Bookend Match to `SLIDE-01`)
+- **Layout:** `.layout-closing` matching `.layout-cover` (full `.cover-top-bar` w/ UT/ENG + `mirasa-mark.svg`, centered `5px` `#005A9C` accent bar, `.cover-hero` `76px Anjoman Black 900` title `با سپاس از توجه شما`, `.cover-sub` `38px`, hairline-divided contact row in `Anjoman` + clean sans-serif `Inter`, zero monospace).
+- **Footer:** Bottom-left corner logos hidden (since full-color logos sit cleanly in the top bar, mirroring `SLIDE-01`); bottom-right `س. شریفی • ۱۲ / ۱۲` visible cleanly.
