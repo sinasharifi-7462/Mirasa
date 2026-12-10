@@ -48,7 +48,7 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 | Slide | Owner (`Footer`) | Budget (`Window`) | Status | Primary Visual / Dynamic Element |
 | :---: | :--- | :---: | :---: | :--- |
 | **`SLIDE-01`** | `س. شریفی` | `30 s` (`00:00–00:30`) | `[x]` | Option C Centered Cover + UT/ENG + `mirasa-mark.svg` + **Clean Full-Width Horizon Wave** |
-| **`SLIDE-02`** | `س. شریفی` | `60 s` (`00:30–01:30`) | `[x]` | **Dynamic 6-Card Full Presenter Roster & Explained Parts** (`MIRASA_SLIDES`) |
+| **`SLIDE-02`** | `س. شریفی` | `60 s` (`00:30–01:30`) | `[x]` | **Option A Minimal 6-Row Hairline Roster** (`۰۱`–`۰۶` · Name · Role · Topic) |
 | **`SLIDE-03`** | `س. اسدی` | `180 s` (`01:30–04:30`) | `[ ]` | Dynamic animated inline SVG Cantilever `L/D=8` Chatter vs Steady Cut + 6 Bullets |
 | **`SLIDE-04`** | `ا. نویدی` | `180 s` (`04:30–07:30`) | `[x]` | `SAVD_Longitudinal_Section.jpg` <-> **Interactive 2-DOF `M16×1.5` FRF Tuner Canvas** |
 | **`SLIDE-05`** | `ت. ابویی` | `90 s` (`07:30–09:00`) | `[ ]` | 3-Column Buying Triad (`استفاده‌کننده / خریدار / تصمیم‌گیر`) + Entry Wedge |
@@ -71,10 +71,10 @@ Let's build and visually verify SLIDE-XX next, update SLIDE_BUILD_CHECKLIST.md a
 - **Dynamic Code:** `VisualEngine.startCoverWave()` animates clean RTL right-to-left `#D55E00` chatter entering a centered anti-phase `#1C262D`/`#D98A36` tungsten core and decaying cleanly into `#005A9C` calm line at 60fps (zero text clutter).
 - **Footer:** Bottom-left logos hidden; bottom-right `س. شریفی • ۰۱ / ۱۲` visible.
 
-### `SLIDE-02` — Dynamic Agenda (`[x]` Built & Verified — Full Presenter Roster)
-- **Layout:** `.layout-agenda` (`2 × 3` grid of `.agenda-card` blocks ordered by speaking flow).
-- **Font Sizes:** Title `56px` (`Anjoman Black 900`), Presenter Full Name `36px` (`Anjoman 700`) + Persian Role `32px`, Explained Part `32px`, Time Window / Persian Slide tag (`اسلاید ...`) `32px` (all numbers in Persian digits).
-- **Dynamic Code:** `VisualEngine.mountAgenda()` renders all 6 presenters with full names (`سینا شریفی`, `ساقی اسدی`, `امیرعلی نویدی`, `تهمینه ابویی`, `آناهیتا کاکاوند`, `محمد بشارت`), Persian roles (`مدیرعامل (سرگروه)`, `مدیر محصول`, `مدیر فنی`, `مدیر بازاریابی`, `توسعه کسب‌وکار`, `مدیر عملیات`), and concise Persian part descriptions directly from `MIRASA_SLIDES`, revealing progressively in 3 pairs (`Step 0: س. شریفی + س. اسدی`, `Step 1: ا. نویدی + ت. ابویی`, `Step 2: آ. کاکاوند + م. بشارت`).
+### `SLIDE-02` — Dynamic Agenda (`[x]` Built & Verified — Option A Hairline Rows)
+- **Layout:** `.agenda-list` (6 clean box-free horizontal `.agenda-row` lines separated by `1px #DDE5EA` hairlines on pure `#FFFFFF`).
+- **Font Sizes:** Title `56px` (`Anjoman Black 900`), Sequence `۰۱`–`۰۶` (`34px`), Presenter Full Name (`38px`, `Anjoman 700`), Startup Role (`32px`, `#005A9C`), Topic Presented (`34px`, `#43545F`).
+- **Dynamic Code:** `VisualEngine.mountAgenda()` renders all 6 presenters in speaking order (`سینا شریفی`, `ساقی اسدی`, `امیرعلی نویدی`, `تهمینه ابویی`, `آناهیتا کاکاوند`, `محمد بشارت`) with role and concise topic only (no boxes, no time tags, no slide tags), starting with row `۰۱` (`data-step-initial="true"`) and revealing rows `۰۲`–`۰۶` cleanly on `←`.
 
 ### `SLIDE-03` — Section 1/9: Problem (`[ ]` To Build)
 - **Owner & Window:** `س. اسدی` (`CPO`) · `01:30–04:30` (`180 s`)

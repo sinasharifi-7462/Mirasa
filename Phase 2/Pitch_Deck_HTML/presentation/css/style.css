@@ -364,87 +364,58 @@ body.cursor-hidden * {
 }
 
 /* ==========================================================================
-   5. SLIDE 02: DYNAMIC AGENDA (65"@7m — Full Presenters + Explained Parts)
+   5. SLIDE 02: DYNAMIC AGENDA (Option A — Minimal Swiss Hairline Rows)
    ========================================================================== */
-.agenda-grid {
+.agenda-list {
   flex: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 36px;
-  align-content: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
 }
 
-.agenda-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 24px 28px;
-  background-color: var(--bg-subtle);
-  border-right: 5px solid var(--brand-blue);
+.agenda-row {
+  display: grid;
+  grid-template-columns: 76px 340px 330px 1fr;
+  align-items: baseline;
+  gap: 28px;
+  padding: 26px 12px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: transparent;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.agenda-card.is-built {
-  background-color: var(--bg-accent-soft);
-  border-right-color: var(--accent-blue);
+.agenda-row:first-child {
+  border-top: 1px solid var(--border-hairline);
 }
 
-.agenda-left {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
+.agenda-num {
+  font-family: var(--font-fa);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--brand-blue);
+  font-variant-numeric: tabular-nums;
 }
 
-.agenda-presenter {
-  font-size: 36px;
+.agenda-name {
+  font-size: 38px;
   font-weight: 700;
   color: var(--ink-primary);
   line-height: 1.35;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 12px;
 }
 
 .agenda-role {
   font-size: var(--fs-min);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-blue);
+  line-height: 1.35;
 }
 
 .agenda-part {
-  font-size: var(--fs-min);
+  font-size: 34px;
   font-weight: 500;
   color: var(--ink-secondary);
   line-height: 1.4;
-}
-
-.agenda-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.agenda-window {
-  font-family: var(--font-fa);
-  font-size: var(--fs-min);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent-blue);
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
-.agenda-slides-tag {
-  font-family: var(--font-fa);
-  font-size: var(--fs-min);
-  font-weight: 600;
-  color: var(--ink-muted);
-  direction: rtl;
 }
 
 /* ==========================================================================

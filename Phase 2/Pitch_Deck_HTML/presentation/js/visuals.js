@@ -228,7 +228,7 @@
     }
 
     /* --------------------------------------------------------------------
-     * SLIDE 02: Dynamic Manifest-Driven 6-Member Agenda (Full Names + Parts)
+     * SLIDE 02: Minimal 6-Row Presenter Roster (Name · Role · Topic)
      * -------------------------------------------------------------------- */
     toFaDigits(val) {
       const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
@@ -236,90 +236,61 @@
     }
 
     mountAgenda() {
-      const grid = document.getElementById('dynamic-agenda-grid');
-      if (!grid || this.agendaMounted || !Array.isArray(window.MIRASA_SLIDES)) return;
+      const list = document.getElementById('dynamic-agenda-grid');
+      if (!list || this.agendaMounted) return;
 
-      const blocks = [
+      const rows = [
         {
+          num: '۰۱',
           name: 'سینا شریفی',
           role: 'مدیرعامل (سرگروه)',
-          part: 'آغاز، معرفی تیم و جمع‌بندی',
-          window: '۰۰:۰۰ + ۱۶:۳۰',
-          slideIds: ['SLIDE-01', 'SLIDE-02', 'SLIDE-11', 'SLIDE-12'],
-          stepGroup: 0
+          part: 'آغاز، معرفی تیم و جمع‌بندی'
         },
         {
+          num: '۰۲',
           name: 'ساقی اسدی',
           role: 'مدیر محصول',
-          part: 'مسئله چتر و نارسایی رقبا',
-          window: '۰۱:۳۰–۰۴:۳۰',
-          slideIds: ['SLIDE-03'],
-          stepGroup: 0
+          part: 'مسئله چتر و نارسایی رقبا'
         },
         {
+          num: '۰۳',
           name: 'امیرعلی نویدی',
           role: 'مدیر فنی',
-          part: 'معماری میراگر و راهنمای <span dir="ltr" class="en-term">FFT</span>',
-          window: '۰۴:۳۰–۰۷:۳۰',
-          slideIds: ['SLIDE-04'],
-          stepGroup: 1
+          part: 'معماری میراگر و راهنمای <span dir="ltr" class="en-term">FFT</span>'
         },
         {
+          num: '۰۴',
           name: 'تهمینه ابویی',
           role: 'مدیر بازاریابی',
-          part: 'مشتری هدف و اندازه بازار',
-          window: '۰۷:۳۰–۱۰:۳۰',
-          slideIds: ['SLIDE-05', 'SLIDE-06'],
-          stepGroup: 1
+          part: 'مشتری هدف و اندازه بازار'
         },
         {
+          num: '۰۵',
           name: 'آناهیتا کاکاوند',
           role: 'توسعه کسب‌وکار',
-          part: 'مقایسه رقبا، درآمد و بهای تمام‌شده',
-          window: '۱۰:۳۰–۱۳:۳۰',
-          slideIds: ['SLIDE-07', 'SLIDE-08'],
-          stepGroup: 2
+          part: 'رقبا، درآمد و بهای تمام‌شده'
         },
         {
+          num: '۰۶',
           name: 'محمد بشارت',
           role: 'مدیر عملیات',
-          part: 'بودجه <span dir="ltr" class="ltr-num">۴,۲۱۰.۹۹</span> م.ت و نقشه راه',
-          window: '۱۳:۳۰–۱۶:۳۰',
-          slideIds: ['SLIDE-09', 'SLIDE-10'],
-          stepGroup: 2
+          part: 'بودجه و نقشه راه اجرا'
         }
       ];
 
-      grid.innerHTML = '';
-      blocks.forEach((b) => {
-        const linked = b.slideIds.map((id) => window.MIRASA_SLIDES.find((s) => s.id === id)).filter(Boolean);
-        const allBuilt = linked.every((s) => s.status === 'built');
-        const faNums = linked.map((s) => this.toFaDigits(s.num));
-        const slideTag =
-          faNums.length === 1
-            ? `اسلاید ${faNums[0]}`
-            : faNums.length === 2
-              ? `اسلاید ${faNums[0]} و ${faNums[1]}`
-              : `اسلاید ${faNums.join('، ')}`;
+      list.innerHTML = '';
+      rows.forEach((r, idx) => {
+        const row = document.createElement('div');
+        row.className = 'agenda-row step';
+        if (idx === 0) row.dataset.stepInitial = 'true';
 
-        const card = document.createElement('div');
-        card.className = `agenda-card step ${allBuilt ? 'is-built' : ''}`;
-        if (b.stepGroup === 0) card.dataset.stepInitial = 'true';
-
-        card.innerHTML = `
-          <div class="agenda-left">
-            <div class="agenda-presenter">
-              <span>${b.name}</span>
-              <span class="agenda-role">${b.role}</span>
-            </div>
-            <div class="agenda-part">${b.part}</div>
-          </div>
-          <div class="agenda-right">
-            <span class="agenda-window">${b.window}</span>
-            <span class="agenda-slides-tag">${slideTag}</span>
-          </div>
+        row.innerHTML = `
+          <span class="agenda-num">${r.num}</span>
+          <span class="agenda-name">${r.name}</span>
+          <span class="agenda-role">${r.role}</span>
+          <span class="agenda-part">${r.part}</span>
         `;
-        grid.appendChild(card);
+        list.appendChild(row);
       });
 
       this.agendaMounted = true;
