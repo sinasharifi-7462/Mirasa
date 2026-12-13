@@ -9,8 +9,7 @@
 | Archive Filename | Phase | Status | Canonical Source Directories (for Regeneration) |
 | :--- | :---: | :--- | :--- |
 | `Startup_Sharifi_Ph1.rar` | Phase 1 | Active (Set B `960.0 mm`, `RFP-SAVD-1405-01-R2`) | `Phase 1/Deliverables/Startup_Sharifi_Ph1_Report.*`, `Phase 1/Deliverables/Startup_Sharifi_Ph1_RFP.*`, `Phase 1/References/`, `Phase 2/References/`, `Phase 2/CAD/`, `Phase 2/Simulations/` |
-| `Startup_Sharifi_Ph2.rar` | Phase 2 | Active (`RFB-Mirasa-1405-09`, `RFB-SAVD-1405-02`, `Market_Analysis`, `Financials.xlsx`, HTML + PPTX/PDF Pitch Deck) | `Phase 2/Deliverables/` (`Market_Analysis/`, `RFB/`, `Financials/`, `Pitch_Deck/`) + `Phase 2/Pitch_Deck_HTML/presentation/` (`Pitch_Deck/HTML_Pitch_Deck/`) + `Phase 2/References/` + `Phase 2/CAD/` + `Phase 2/Simulations/` |
-| `Startup_Sharifi_Ph2_PitchDeck.rar` | Phase 2 | Active (Pitch Deck Only — Standalone HTML for Team Sharing) | `Phase 2/Pitch_Deck_HTML/presentation/` (`index.html`, `css/`, `js/`, `assets/images/`) |
+| `Startup_Sharifi_Ph2.rar` | Phase 2 | Active (`RFB-Mirasa-1405-09`, `RFB-SAVD-1405-02`, `Market_Analysis`, `Financials.xlsx`, `Mirasa_Pitch_Deck_Ph2.pdf` + `Pitch_Deck_Mirasa_Ph2.pptx` + `HTML_Pitch_Deck/`) | `Phase 2/Deliverables/` (`Market_Analysis/`, `RFB/`, `Financials/`, `Pitch_Deck/Pitch_Deck_Mirasa_Ph2.pptx`) + `Phase 2/Pitch_Deck_HTML/Mirasa_Pitch_Deck_Ph2.pdf` + `Phase 2/Pitch_Deck_HTML/presentation/` (`Pitch_Deck/HTML_Pitch_Deck/`) + `Phase 2/References/` + `Phase 2/CAD/` + `Phase 2/Simulations/` |
 | `Startup_Sharifi_Ph3.rar` | Phase 3 | Planned (Final Defense & Business Plan) | `Phase 1/`, `Phase 2/`, `Phase 3/Deliverables/` (`Business_Plan/`, `Financials/`, `Presentations/`), `Phase 2/References/` |
 
 ---
@@ -19,6 +18,7 @@
 
 | Archive Filename | Historical Snapshot |
 | :--- | :--- |
+| `Startup_Sharifi_Ph2_PitchDeck.rar` | Standalone HTML pitch deck archive for team sharing (now merged into `Startup_Sharifi_Ph2.rar`) |
 | `Startup_Navidi_Ph1_PZT_1405-09-02.rar` | Initial Phase 1 submission (`۱۴۰۵/۰۹/۰۲`) based on the legacy PZT architecture (`1,350 MT`) |
 | `Startup_Navidi_Ph1_PreUpgrade_v1.rar` | Pre-upgrade v1 Persian Phase 1 snapshot (`Phase 1/Archive/Pre_Upgrade_v1/`) |
 | `Startup_Navidi_Ph1_English_v1.rar` | Initial English-language Phase 1 submission snapshot |

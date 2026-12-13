@@ -14,6 +14,7 @@
 | [`02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md`](./02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md) | `Anjoman` typography & BiDi system, white-mode color palette & contrast matrix, sharp corner logo & Persian footer rules, dynamic coding rules |
 | [`SLIDE_BUILD_CHECKLIST.md`](./SLIDE_BUILD_CHECKLIST.md) | **Master cross-chat handoff checklist** (`4/12` built; `8/12` placeholders) with copy-paste resume prompt and per-slide build/verification gates |
 | [`JURY_QA_CHEATSHEET.md`](./JURY_QA_CHEATSHEET.md) | Standalone skimmable Markdown (`Q1–Q8`) for probable jury Q&A challenges (no backup slides cluttering the deck) |
+| [`Mirasa_Pitch_Deck_Ph2.pdf`](./Mirasa_Pitch_Deck_Ph2.pdf) | 12-slide 16:9 PDF export of the HTML deck (`216 DPI`, all progressive steps revealed; bundled into `Deliverables_RAR/Startup_Sharifi_Ph2.rar`) |
 | [`presentation/index.html`](./presentation/index.html) | Canonical 12-slide HTML deck (`SLIDE-01` Live Damping Wave Cover, `SLIDE-02` Dynamic Agenda, `SLIDE-04` Interactive 2-DOF FRF Tuner, `SLIDE-12` Closing + auto-placeholders) |
 | [`presentation/css/style.css`](./presentation/css/style.css) | Pure `#FFFFFF` `1920×1080` stage, local `Anjoman` `@font-face` (`400–900`), `>= 32px` 65"@7m scale, sharp brand-color logos, Persian footer, Presenter HUD, `16:9` Print-to-PDF |
 | [`presentation/js/slides-config.js`](./presentation/js/slides-config.js) | Single-source-of-truth 12-slide manifest (`MIRASA_SLIDES`: timelines, Persian footer names, bullets, and HUD notes) |
