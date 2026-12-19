@@ -1,6 +1,6 @@
 # Mirasa — Mentor Feedback & 13-Slide Implementation Checklist
 
-**Updated:** `2026-12-19` | **Target:** `Phase 2/Pitch_Deck_HTML/` (branch `main`) | **PDF Preview:** `Mirasa_Pitch_Deck_Ph2_Updated.pdf` (`13` pages, `960×540 pts`)
+**Updated:** `2026-12-19` | **Target:** `Phase 2/Pitch_Deck_HTML/` (branch `main`) | **PDF Preview:** `Mirasa_Pitch_Deck_Ph2.pdf` (`13` pages, `960×540 pts`)
 
 ---
 
@@ -32,7 +32,7 @@
 
 ## 2. Verification Summary
 - `[x]` `node --check` passed on `slides-config.js`, `deck.js`, `visuals.js`
-- `[x]` Headless Chrome exported **13-page `960×540 pts` (`13.333×7.5 in`)** PDF (`Mirasa_Pitch_Deck_Ph2_Updated.pdf`)
-- `[x]` Visual pixel inspection performed on all 13 rasterized PNG slides; layout/BiDi fixes verified on re-export (`v4` PNGs — see final report for exact slides re-checked)
+- `[x]` Headless Chrome exported **13-page `960×540 pts` (`13.333×7.5 in`)** PDF directly to canonical `Mirasa_Pitch_Deck_Ph2.pdf` (duplicate `Mirasa_Pitch_Deck_Ph2_Updated.pdf` removed)
+- `[x]` Live interactive headless Chrome CDP verification executed (`HTTP` + `file://`, all 6 Anjoman weights, step swaps on `S03`/`S04`, FRF slider + optimal reset, `←`/`→` RTL keys, `H` HUD RTL notes, `B` drawer layout, jump input, `0` console/image errors, `0` overflow across all 13 slides)
+- `[x]` Visual pixel inspection performed on fresh rasterized PNGs + live Chrome screenshots covering all modified slides & overlays
 - `[ ]` **Follow-up outside HTML scope:** Reconcile `4,640.4 MT` (Row 5 real lab `281.5 MT` + Row 6 ads `180.0 MT`) into `Phase 2/Deliverables/Financials/Financials.xlsx`, `RFB`, and `Market_Analysis` if those Phase 2 docs are ever re-submitted.
-- `[ ]` **File lock note:** Close the viewer holding `Mirasa_Pitch_Deck_Ph2.pdf` if you want to overwrite/remove the legacy 12-slide PDF preview.

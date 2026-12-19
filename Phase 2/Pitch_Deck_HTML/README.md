@@ -15,7 +15,7 @@
 | [`SLIDE_BUILD_CHECKLIST.md`](./SLIDE_BUILD_CHECKLIST.md) | Complete 13-slide audit matrix mapping every mentor comment & user override to its verified slide |
 | [`JURY_QA_CHEATSHEET.md`](./JURY_QA_CHEATSHEET.md) | Standalone skimmable Markdown (`Q1–Q8`) for probable jury Q&A challenges |
 | [`MEDIA_AND_PROMPTS_GUIDE.md`](./MEDIA_AND_PROMPTS_GUIDE.md) | **NEW:** Copy-paste prompts for generating industrial concept images & short videos + verified real YouTube reference demos (`Sandvik` & `MAQ`) |
-| [`Mirasa_Pitch_Deck_Ph2_Updated.pdf`](./Mirasa_Pitch_Deck_Ph2_Updated.pdf) | Fresh **13-slide `16:9` (`960×540 pts`)** PDF preview export of the updated HTML deck *(legacy `Mirasa_Pitch_Deck_Ph2.pdf` remained locked open in a viewer during export; close viewer and rename if replacing)* |
+| [`Mirasa_Pitch_Deck_Ph2.pdf`](./Mirasa_Pitch_Deck_Ph2.pdf) | Fresh **13-slide `16:9` (`960×540 pts`)** PDF preview export of the updated HTML deck (replaces old 12-slide PDF) |
 | [`presentation/index.html`](./presentation/index.html) | Canonical **13-slide** HTML deck (`SLIDE-01` Cover + Slogan .. `SLIDE-09` Gantt Chart .. `SLIDE-10` 7-Row Cost Table .. `SLIDE-11` Investor Deal .. `SLIDE-12` 9-Block BMC .. `SLIDE-13` Closing + Team Roles) |
 | [`presentation/css/style.css`](./presentation/css/style.css) | Pure `#FFFFFF` `1920×1080` stage, local `Anjoman` `@font-face` (`400–900`), Gantt/Table/BMC/Investor components, top-left full-color mark, exact `13.333×7.5in` print stylesheet |
 | [`presentation/js/slides-config.js`](./presentation/js/slides-config.js) | Single-source-of-truth 13-slide manifest (`MIRASA_SLIDES`: `18:00` = `6×180s`, HUD-only speaker names, tone coaching, and spoken handoffs) |

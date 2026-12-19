@@ -66,4 +66,4 @@
 | 7 | ذخیره احتیاطی مهندسی (۲۰٪) | `773.4` | `16.7%` | FX, customs, redesign buffer |
 | **کل** | **جمع کل درخواست نقدی ۹ماهه** | **`4,640.4`** | **`100.0%`** | **`Ph1: 991.4` + `Ph2: 3,649.0 MT`** (`$15,483` @ `299,700 T/USD`) |
 
-*(Note: `Financials.xlsx` itself was NOT modified in this pass per user instruction #2 — HTML deck and related docs reflect the mentor-approved budget adjustments; reconcile back into `Financials.xlsx` when syncing Phase 2/3 financial sheets.)*
+*(Phase Tranche Split Reconciliation: **Phase 1 `M1–M3` = `991.4 MT`** = `[758.04 legacy direct + 23.13 Row 5 lab delta + 45.00 Row 6 content/brochure] × 1.20 = 826.17 × 1.20`; **Phase 2 `M4–M9` = `3,649.0 MT`** = `[2,751.32 legacy direct + 154.50 Row 5 lab delta + 135.00 Row 6 digital/expo/ABM] × 1.20 = 3,040.82 × 1.20`; sum = `4,640.4 MT` exact. Note: `Financials.xlsx` itself was NOT modified in this pass per user instruction #2 — HTML deck and related docs reflect the mentor-approved budget adjustments; reconcile back into `Financials.xlsx` when syncing Phase 2/3 financial sheets.)*

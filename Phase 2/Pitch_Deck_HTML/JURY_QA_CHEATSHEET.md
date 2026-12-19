@@ -47,7 +47,7 @@
 - **Likely Question:** *"How many bars must you sell to break even, and what is your Year-1 cash trough?"*
 - **Crisp Answer:**
   - **Level 1 — Annual Fixed `OpEx` Coverage (`1,260.00 MT` Y1 [`105 MT/mo`: `55` rent + `50` payroll] / `1,638.00 MT` Y2 [`+30%`]):** **`4` bars/year** at List (`1,700.08 MT`) or Direct-B2B (`1,380.36 MT`); drops to **`2` bars/year** after localization.
-  - **Level 2 — Full `NRE` Recovery (`4,328.27 MT`):** **`11` bars** (Month `26` in Base `4 / 8 / 12` List scenario, `+681.59 MT` Y3 surplus after OpEx); drops to **`6` bars** (Year 2) with localized `B2B` or Direct List.
+  - **Level 2 — Full `NRE` Recovery (Updated `4,640.4 MT` 9-Mo Ask; legacy `Financials.xlsx` `4,328.27 MT`):** **`12` bars** imported `Direct-B2B` (`414.11 MT/bar` net @ `30.0%` margin; `11` bars at legacy `4,328.27 MT` List); drops to **`6` bars** (`5.44`) with localized `Direct-B2B` (`853.67 MT/bar` net @ `61.8%` margin, Year 2).
   - **Level 3 — Year-1 Cash Flow Trough (`40%` advance + `60%` on delivery):** **`-1,011.62 MT`** in Base (`4` bars, Y1 ending EBITDA `+412.88 MT`) and **`-1,538.40 MT`** in Conservative (`2` bars). Without customer advances (`0%` upfront), M1 trough deepens to `-3,854.71 MT`—so `>= 40%` PO deposit is mandatory.
 
 ---
@@ -64,7 +64,7 @@
 - **Likely Question:** *"Have you actually cut metal or interviewed 50 workshops yet?"*
 - **Crisp Answer:**
   - **No — and we state that explicitly:** As of `۱۴۰۵/۰۹/۱۲`, **zero (`0`) prototypes** are machined, **`0 / 12` lab/field tests (`TEST-001..012`)** are executed, **`0 / 50` customer interviews (`INT-001..050`)** are logged, and written vendor proformas are pending (`Written_Supplier_Quotes/`).
-  - **Why Phase 1 (`909.59 MT`) Exists:** Before spending on imported tungsten, Phase 1 runs a **steel/brass PoC surrogate** inside UT's Vibrations Lab (`TEST-001` modal hammer FRF, `TEST-002..004` FKM/PDMS coupons, `TEST-009` tip-to-flange SNR) alongside the first `15–30` CNC workshop screening calls (`INT-001..030`).
+  - **Why Phase 1 (`991.4 MT`) Exists:** Before spending on imported tungsten, Phase 1 runs a **steel/brass PoC surrogate** inside a **commercial/LabsNet-priced vibrations lab** (`TEST-001` modal hammer FRF, `TEST-002..004` FKM/PDMS coupons, `TEST-009` tip-to-flange SNR; `34.38 MT` lab direct, zero free UT lab assumption) alongside the first `15–30` CNC workshop screening calls (`INT-001..030`) and content/brochure prep (`45.0 MT`).
 
 ---
 
@@ -79,10 +79,11 @@
 ---
 
 ## `Q7` · Financial Gates (`Ph1+2` vs `Ph3`) & `FKM` Exclusion (`س. شریفی`, CEO)
-- **Likely Question:** *"Why did the `5%` budget (`3,684.83 MT`) increase to `4,210.99 MT`, and why exclude the `FKM` mold?"*
+- **Likely Question:** *"Why did the budget increase from legacy `4,210.99 MT` (`3,684.83 MT` at `5%`) to `4,640.4 MT`, how do `Ph1/Ph2` split, and why exclude the `FKM` mold?"*
 - **Crisp Answer:**
   - **Locked `20%` Reserve (Post-Mentor Revision `2026-12-19`):** Direct Cash (`R1–R6`) = **`3,867.0 MT`** + `20%` reserve (`773.4 MT`) = **`4,640.4 MT` (`~$15,483`)**. Changes vs. legacy `4,211.0 MT` (`Financials.xlsx` baseline): (1) **Row 5 re-priced at commercial/LabsNet lab rates** (`49 hr × 4.50 MT/hr + 43.3 shop-eq + 0.92 hard = 281.5 MT`, `+177.6 MT`) — unconfirmed `5.68 B` free UT lab claim removed; (2) **Row 6 9-month B2B advertising added** (`180.0 MT`: `45` content/brochure + `55` digital + `60` expo/3 demos + `20` ABM).
-  - **Investor Deal (`SLIDE-11`):** **`25%` Preferred Seed Equity** for `4.64 B Toman` (`13.92 B` pre-money / `18.56 B` post-money), milestone-gated (**Phase 1 `M1–M3` = `991.4 MT`** before tungsten spend → Gate 1 → **Phase 2 `M4–M9` = `3,649.0 MT`** → **Phase 3 Pilot-10 = `11,438.3 MT`** funded by `40%` customer advance + knowledge-based facility). Base 3-Yr Localized B2B illustrative return: `~2.7 B` surplus share + `~8.1 B` equity (`4×` Y3 EBITDA) ≈ **`2.3×` MOIC** *(conditional forecast, not guaranteed)*.
+  - **Phase Split (`Ph1 + Ph2 = 4,640.4 MT`):** **Phase 1 (`M1–M3`) = `991.4 MT`** (`758.04` legacy direct + `23.13` extra lab + `45.00` content/brochure = `826.17 × 1.20`) before tungsten spend → Gate 1 → **Phase 2 (`M4–M9`) = `3,649.0 MT`** (`2,751.32` legacy direct + `154.50` extra lab + `135.00` digital/expo/ABM = `3,040.82 × 1.20`) → **Phase 3 Pilot-10 = `11,438.3 MT`** funded by `40%` customer advance (`~5.52 B` @ `1.38 B` B2B = `48%`) + knowledge-based facility (`52%`).
+  - **Investor Deal (`SLIDE-11`):** **`25%` Preferred Seed Equity** for `4.64 B Toman` (`13.92 B` pre-money / `18.56 B` post-money), milestone-gated. Base 3-Yr Localized B2B illustrative return (`4/8/12` = `24` cumulative bars, `3%` warranty reserve, `2,129.4 MT` Y3 OpEx): `~2.7 B` surplus share (`25% × [15.46 − 4.64] B`) + `~8.1 B` equity (`25% × 4 × 8.11 B`) ≈ **`2.3×` MOIC** *(conditional forecast, not guaranteed)*.
   - **Exclusions:** Custom **`FKM` mold (`MECH-006/007`)** remains **`0.00 MT`** in Ph1+2 (machined/stock rings used until written `samentejarat.com` quote before Ph3).
   - **After-Sales (`SLIDE-08`):** `12-mo` mechanical warranty · `6-mo` paid `Viton/PDMS/FRF` service · `24 h` online / `72 h` on-site SLA (Tehran & Alborz) · Free operator training + spare kit.
 

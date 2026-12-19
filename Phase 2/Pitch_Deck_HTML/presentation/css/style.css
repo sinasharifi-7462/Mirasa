@@ -1556,20 +1556,25 @@ input[type="range"].mirasa-range {
 }
 
 .hud-val {
-  font-family: var(--font-mono);
+  font-family: var(--font-fa), var(--font-mono);
   font-size: 14px;
   font-weight: 600;
   color: #ffffff;
+  unicode-bidi: plaintext;
 }
 
 .hud-val.warn { color: #ffb703; }
 .hud-val.over { color: #ff6b6b; }
 
 .hud-notes {
-  max-height: 220px;
+  max-height: 240px;
   overflow-y: auto;
+  font-family: var(--font-fa), var(--font-en);
   font-size: 13px;
+  line-height: 1.65;
   color: #e4ebf0;
+  direction: rtl;
+  text-align: right;
   white-space: pre-line;
 }
 
@@ -1628,6 +1633,9 @@ input[type="range"].mirasa-range {
 }
 
 .drawer-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   text-align: left;
   padding: 10px 14px;
   border: 1px solid var(--border-hairline);
@@ -1646,11 +1654,31 @@ input[type="range"].mirasa-range {
   background: var(--bg-accent-soft);
 }
 
+.drawer-btn-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.drawer-btn-title {
+  font-family: var(--font-fa), var(--font-en);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  direction: rtl;
+  text-align: right;
+  line-height: 1.45;
+  width: 100%;
+}
+
 .drawer-btn .tag-status {
-  float: right;
+  flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
   border-radius: 4px;
 }
 
@@ -1664,10 +1692,15 @@ input[type="range"].mirasa-range {
   color: var(--accent-amber);
 }
 
-.drawer-btn small {
+.drawer-btn small,
+.drawer-btn .drawer-btn-speaker {
   display: block;
+  font-family: var(--font-fa), var(--font-en);
   color: var(--ink-muted);
-  margin-top: 2px;
+  font-size: 12px;
+  direction: rtl;
+  text-align: right;
+  width: 100%;
 }
 
 /* ==========================================================================
@@ -1760,7 +1793,7 @@ input[type="range"].mirasa-range {
   }
 
   .visual-swap.print-grid-2 .concept-photo {
-    max-height: 300px !important;
+    max-height: 325px !important;
     width: auto !important;
     border-radius: 10px !important;
   }
@@ -1866,7 +1899,7 @@ input[type="range"].mirasa-range {
 
 .sales-box {
   padding: 20px 26px;
-  border-radius: 10px;
+  border-radius: 10px 0 0 10px;
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
   border-right: 6px solid var(--accent-blue);
@@ -1959,7 +1992,7 @@ input[type="range"].mirasa-range {
   background-color: #f3f8f5;
   border: 1px solid #cce3d6;
   border-right: 6px solid var(--accent-green);
-  border-radius: 8px;
+  border-radius: 8px 0 0 8px;
 }
 
 .as-head {
@@ -2140,7 +2173,7 @@ input[type="range"].mirasa-range {
 .gb-mid { background-color: var(--brand-blue); }
 .gb-amber { background-color: var(--accent-amber); }
 .gb-slate { background-color: #586873; }
-.gb-green { background-color: var(--accent-green); font-size: 18px; padding: 0 6px; }
+.gb-green { background-color: var(--accent-green); font-size: 16.5px; padding: 0 4px; }
 
 /* S10 Cost Breakdown Table + Visual Allocation Bar */
 .finance-table-layout {
@@ -2409,7 +2442,7 @@ input[type="range"].mirasa-range {
   background-color: #f3f8f5;
   border: 1.5px solid #bfe0ce;
   border-right: 7px solid var(--accent-green);
-  border-radius: 10px;
+  border-radius: 10px 0 0 10px;
   display: flex;
   flex-direction: column;
   gap: 14px;

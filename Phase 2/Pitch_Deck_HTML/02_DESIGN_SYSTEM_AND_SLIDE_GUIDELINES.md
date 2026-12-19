@@ -28,7 +28,8 @@
    - Dense structured slides (`S09` Gantt bars, `S10` 7-row Cost Table, `S11` Funding/Unit Economics, `S12` 9-block Osterwalder BMC): carefully calibrated `20–27px` tabular typography inside `1920×1080` so every cell remains razor-sharp with generous padding and zero wrapping collisions.
 7. **BiDi & Numeral Integrity:**
    - Wrap multi-segment Latin acronyms (`CAD/FEA`, `B2B`, `B2C`, `FRF`, `FFT`, `SLA`, `FKM`) in `<span dir="ltr" class="en-term">`.
-   - Wrap comparison operators (`≤ ۶۰`) inside `<span dir="ltr" class="ltr-num">` so RTL never mirrors `≤` into `≥`!
+   - Prefer unambiguous **Persian comparison wording** (`طول به قطر ۶ یا بیشتر`, `حداقل ۱.۵`, `حداکثر قطر ۶۰ م.م`) or a **complete LTR math expression** (`<span dir="ltr" class="en-term">L/D ≥ 6</span>`) — never bare `≥` inside RTL prose or `<span dir="ltr">≤ ۶۰</span>` detached from a variable!
+   - Use Persian **`تا`** (`۳۵ تا ۴۰٪`, `۱۵ تا ۲۸`, `۶۰ تا ۱۰۰`, `م۱ تا م۳`) instead of en-dashes (`–`) in ranges so RTL/LTR runs never invert endpoint order.
    - Write RTL progression arrows (`۹۲۵ ← ۴۸۵ م.ت`, `۳۰٪ ← ۶۱.۸٪`) directly in `dir="rtl"` (do **NOT** wrap arrow phrases in `dir="ltr"`!).
 8. **Print-to-PDF Preview Standard (`@media print`):**
    - `@page { size: 13.333in 7.5in; margin: 0; }` (note: NO `landscape` keyword after explicit `<length> <length>` — CSS Paged Media rejects that combination!).

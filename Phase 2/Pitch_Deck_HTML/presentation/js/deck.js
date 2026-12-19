@@ -385,7 +385,14 @@ class MirasaStageController {
       const title = slide.querySelector('.slide-title, .cover-hero, .closing-title')?.textContent?.trim() || id;
       const statusBadge = `<span class="tag-status built">BUILT</span>`;
 
-      btn.innerHTML = `${statusBadge}<strong>${num} · ${this.escapeHtml(id)}</strong> — ${this.escapeHtml(title)}<small>${this.escapeHtml(slide.dataset.speakerShort || '')}</small>`;
+      btn.innerHTML = `
+        <span class="drawer-btn-head">
+          <strong>${num} · ${this.escapeHtml(id)}</strong>
+          ${statusBadge}
+        </span>
+        <span class="drawer-btn-title">${this.escapeHtml(title)}</span>
+        <small class="drawer-btn-speaker">${this.escapeHtml(slide.dataset.speakerShort || '')}</small>
+      `;
       btn.addEventListener('click', () => {
         this.goToSlide(idx, { revealAllSteps: false });
         this.toggleDrawer(false);

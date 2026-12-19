@@ -87,7 +87,6 @@
     constructor() {
       this.rafIds = [];
       this.activeSlideId = null;
-      this.agendaMounted = false;
       this.frfBound = false;
       this.currentTurns = freqHzToTurns(getSetBDynamics().fdSims);
       this.tweenRaf = null;
@@ -319,66 +318,6 @@
     toFaDigits(val) {
       const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
       return String(val || '').replace(/[0-9]/g, (d) => fa[Number(d)]);
-    }
-
-    mountAgenda() {
-      const list = document.getElementById('dynamic-agenda-grid');
-      if (!list || this.agendaMounted) return;
-
-      const rows = [
-        {
-          num: '۰۱',
-          name: 'سینا شریفی',
-          role: 'مدیرعامل (سرگروه)',
-          part: 'آغاز، معرفی تیم و جمع‌بندی'
-        },
-        {
-          num: '۰۲',
-          name: 'ساقی اسدی',
-          role: 'مدیر محصول',
-          part: 'مسئله چتر و نارسایی رقبا'
-        },
-        {
-          num: '۰۳',
-          name: 'امیرعلی نویدی',
-          role: 'مدیر فنی',
-          part: 'معماری میراگر و راهنمای <span dir="ltr" class="en-term">FFT</span>'
-        },
-        {
-          num: '۰۴',
-          name: 'تهمینه ابویی',
-          role: 'مدیر بازاریابی',
-          part: 'مشتری هدف و اندازه بازار'
-        },
-        {
-          num: '۰۵',
-          name: 'آناهیتا کاکاوند',
-          role: 'توسعه کسب‌وکار',
-          part: 'رقبا، درآمد و بهای تمام‌شده'
-        },
-        {
-          num: '۰۶',
-          name: 'محمد بشارت',
-          role: 'مدیر عملیات',
-          part: 'بودجه و نقشه راه اجرا'
-        }
-      ];
-
-      list.innerHTML = '';
-      rows.forEach((r) => {
-        const row = document.createElement('div');
-        row.className = 'agenda-row step';
-
-        row.innerHTML = `
-          <span class="agenda-num">${r.num}</span>
-          <span class="agenda-name">${r.name}</span>
-          <span class="agenda-role">${r.role}</span>
-          <span class="agenda-part">${r.part}</span>
-        `;
-        list.appendChild(row);
-      });
-
-      this.agendaMounted = true;
     }
 
     /* --------------------------------------------------------------------
@@ -1858,7 +1797,7 @@
       const slices = [
         { share: 3006.7 / 4640.4, color: '#005A9C', pctTxt: '۶۴.۸٪' },
         { share: 773.4 / 4640.4, color: '#D55E00', pctTxt: '۱۶.۷٪' },
-        { share: 281.5 / 4640.4, color: '#1B7A4A', pctTxt: '۶٪' },
+        { share: 281.5 / 4640.4, color: '#1B7A4A', pctTxt: '۶.۰٪' },
         { share: 183.4 / 4640.4, color: '#586873', pctTxt: '' },
         { share: 180.0 / 4640.4, color: '#D98A36', pctTxt: '' },
         { share: 133.1 / 4640.4, color: '#468BB9', pctTxt: '' },
