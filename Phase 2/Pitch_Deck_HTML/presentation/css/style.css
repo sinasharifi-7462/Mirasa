@@ -1567,7 +1567,7 @@ input[type="range"].mirasa-range {
 .hud-val.over { color: #ff6b6b; }
 
 .hud-notes {
-  max-height: 240px;
+  max-height: 360px;
   overflow-y: auto;
   font-family: var(--font-fa), var(--font-en);
   font-size: 13px;
@@ -2104,6 +2104,32 @@ input[type="range"].mirasa-range {
   position: relative;
 }
 
+.gantt-grid-cols {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 31%;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gantt-grid-cols span {
+  border-left: 1px solid #eef2f5;
+  height: 100%;
+}
+
+.gantt-grid-cols span:last-child {
+  border-left: none;
+}
+
+.gantt-body .gantt-row {
+  position: relative;
+  z-index: 1;
+}
+
 .gantt-gate-line {
   position: absolute;
   top: -58px;
@@ -2143,13 +2169,6 @@ input[type="range"].mirasa-range {
 .gantt-track {
   position: relative;
   height: 76px;
-  background-image: repeating-linear-gradient(
-    to left,
-    transparent,
-    transparent calc(10% - 1px),
-    #eef2f5 calc(10% - 1px),
-    #eef2f5 10%
-  );
 }
 
 .gantt-bar {
@@ -2525,7 +2544,7 @@ input[type="range"].mirasa-range {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: 1fr 1fr 0.64fr;
+  grid-template-rows: 1fr 1fr 0.78fr;
   grid-template-areas:
     "cs cr vp ka kp"
     "cs ch vp kr kp"
