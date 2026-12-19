@@ -1,9 +1,11 @@
 /**
- * MIRASA (میراسا) — Canonical 12-Slide Manifest (Single Source of Truth)
- * Core Deck: 12 Slides (18:00 total = 180s per team member)
- * Probable Jury Q&A data is kept in ../JURY_QA_CHEATSHEET.md (no backup slides in deck).
+ * MIRASA (میراسا) — Canonical 13-Slide Manifest (Single Source of Truth)
+ * Core Deck: 13 Slides (18:00 total = 180s per team member)
+ * Speaker names are HIDDEN from visible slides 01-12 and footer (HUD only!);
+ * all 6 names + roles appear ONLY on Slide 13 (last slide).
+ * Every presenter names the next speaker aloud at the end of their slot.
  *
- * Synced to Baseline 1405/09/12 (299,700 Toman/USD) & 1405/09/17 OpEx Review
+ * Synced to Baseline 1405/09/12 (299,700 Toman/USD) + Mentor Feedback Update
  */
 
 window.MIRASA_SLIDES = [
@@ -17,14 +19,15 @@ window.MIRASA_SLIDES = [
     timeBudget: 30,
     window: '00:00–00:30',
     status: 'built',
-    archetype: '.layout-cover (Option C Centered) + Horizon Wave',
-    asset: 'Clean 60fps Horizon Damping Wave + UT/ENG + Mirasa Mark',
+    archetype: '.layout-cover + Large Full-Color Mirasa Mark + Slogan',
+    asset: 'Live 60fps Horizon Damping Wave + UT/ENG (Right) + 168px Mirasa Mark (Top-Left)',
     hideLogos: true,
     hideFooter: false,
     plannedBullets: [],
     notes:
-      'Beat 1 (0:00-0:15): Greet Dr. Yousefi-Koma, TAs, and jury. Introduce Mirasa: smart turning/boring bar with Semi-Active Tunable Vibration Damper (SAVD).\n' +
-      'Beat 2 (0:15-0:30): State single frozen baseline: Set B (80x960 mm) and pricing anchor 1405/09/12 (299,700 Toman/USD).'
+      '[Tone — Mentor Feedback: Sina MORE ENERGETIC & confident, punchy opening!]\n' +
+      'Beat 1 (0:00-0:16): سلام گرم و پرانرژی به دکتر یوسفی‌کما، دستیاران و داوران محترم! معرفی میراسا با شعار: «تراشکاری پایدار، دقیق و بدون چتر».\n' +
+      'Beat 2 (0:16-0:30): اعلام لنگر مالی/مهندسی (مبنای ۱۴۰۵/۰۹/۱۲، دلار ۲۹۹٬۷۰۰ تومان) و رفتن سریع به مسیر ارائه.'
   },
   {
     id: 'SLIDE-02',
@@ -33,23 +36,18 @@ window.MIRASA_SLIDES = [
     speaker: 'سینا شریفی (CEO)',
     speakerShort: 'س. شریفی',
     role: 'CEO',
-    timeBudget: 60,
-    window: '00:30–01:30',
+    timeBudget: 45,
+    window: '00:30–01:15',
     status: 'built',
-    archetype: '.story-arc-grid (4-Act Visual Story Arc)',
-    asset: '4-Act Box-Free Horizontal Narrative Arc (مسئله -> بازار -> سرمایه -> جمع‌بندی)',
+    archetype: '.story-arc-grid (4-Act, NO Speaker Names)',
+    asset: '4-Act Box-Free Narrative Arc (بدون اسامی روی اسلاید)',
     hideLogos: false,
     hideFooter: false,
-    plannedBullets: [
-      '۰۱ مسئله و فناوری: چتر تراشکاری طویل و میراگر هوشمند میراسا (ساقی اسدی · امیرعلی نویدی)',
-      '۰۲ بازار و رقابت: سه‌گانه خرید، اندازه بازار ایران و مقایسه رقبا (تهمینه ابویی · آناهیتا کاکاوند)',
-      '۰۳ درآمد و سرمایه: بهای تمام‌شده، بودجه ۹ماهه و گیت‌های اجرا (آناهیتا کاکاوند · محمد بشارت)',
-      '۰۴ جمع‌بندی و تیم: ارزش سرمایه‌گذاری، مالکیت تیم و پرسش‌وپاسخ (سینا شریفی)'
-    ],
+    plannedBullets: [],
     notes:
-      'Beat 1 (0:30-0:55): Frame 40% technical (س. اسدی + ا. نویدی) and 60% commercial/financial narrative.\n' +
-      'Beat 2 (0:55-1:22): Introduce ت. ابویی (CMO), آ. کاکاوند (CBDO), م. بشارت (COO), and س. شریفی (CEO) closing.\n' +
-      'Handoff (1:22-1:30): Hand over to Saghi Asadi (س. اسدی) for Slide 03.'
+      '[Tone — Sina: Energetic storytelling, strong eye contact!]\n' +
+      'Beat 1 (0:30-0:55): توضیح ۴ پرده ارائه (مسئله و فناوری ← بازار و رقابت ← درآمد، گانت چارت، جدول هزینه و سرمایه‌گذار ← بوم کسب‌وکار و تیم).\n' +
+      'Handoff (0:55-1:15): «برای اینکه دقیقاً لمس کنیم روی دستگاه تراش چه اتفاقی می‌افتد، ساقی اسدی مسئله را برای شما باز می‌کند.»'
   },
   {
     id: 'SLIDE-03',
@@ -59,24 +57,20 @@ window.MIRASA_SLIDES = [
     speakerShort: 'س. اسدی',
     role: 'CPO',
     timeBudget: 180,
-    window: '01:30–04:30',
+    window: '01:15–04:15',
     status: 'built',
-    archetype: '.layout-split + 2-Layer Visual Swap',
-    asset: 'Live 60fps Cantilever Chatter Canvas -> Hairline Competitor Failure Map',
+    archetype: '.layout-split + 3-Layer Visual Swap (Canvas -> AI Photo -> Gap Map)',
+    asset: 'Live Chatter Canvas -> AI Concept Lathe Photo -> Named Competitor Failure Map',
     hideLogos: false,
     hideFooter: false,
-    plannedBullets: [
-      'چتر در شفت‌های طویل (طول به قطر ≥ ۶)',
-      'شکست سریع اینسرت و افت صافی سطح',
-      'کاهش اجباری عمق برش و بهره‌وری',
-      'نارسایی راه‌حل‌های فعلی در کارگاه',
-      'وضعیت فعلی: هنوز آزمایشگاهی نشده است'
-    ],
+    plannedBullets: [],
     notes:
-      'Step 1 (1:30-2:25): Stepped shafts prevent steady rest use -> L/D >= 6 overhang triggers regenerative chatter, insert fracture, Ra drop, and 10-100B Toman CNC spindle wear.\n' +
-      'Step 2 (2:25-3:40): Passive dampers (Sandvik) detune on L/D change & cost >2,098 MT used; monitoring boxes only alarm; PZT bars fail under hot chips/coolant.\n' +
-      'Step 3 (3:40-4:22): Transparency: TRL 2-3, 0/12 lab tests & 0/50 interviews completed.\n' +
-      'Handoff (4:22-4:30): Hand over to Amirali Navidi (ا. نویدی) for Slide 04.'
+      '[Tone — Mentor Feedback: Saghi LESS monotone, MORE conversational & enthusiastic («عامیانه‌تر و پرانرژی‌تر»)!]\n' +
+      'Step 1-2 (1:15-2:15): با لحن ساده و کارگاهی توضیح بده که وقتی شفت پله‌دار است نمی‌شود لینت زد و میله با طول آزاد زیاد شروع به «لرزش و صدای جیغ‌مانند چتر» می‌کند.\n' +
+      'Step 3 (2:15-2:45): اشاره به تصویرسازی مفهومی هوش مصنوعی از ماشین‌کاری طویل (شفاف بگو عکس مفهومی است نه تست واقعی).\n' +
+      'Step 4-7 (2:45-3:45): سندویک و سکو تک‌فرکانسه‌اند و کارکرده Ø60 بیش از ۲.۱ میلیارد آب می‌خورد؛ پایشگر فقط هشدار می‌دهد؛ پیزو زیر براده و کولانت خراب می‌شود.\n' +
+      'Step 8 (3:45-4:05): شفافیت صادقانه: هنوز تست آزمایشگاهی (۰/۱۲) و مصاحبه میدانی (۰/۵۰) انجام نشده است.\n' +
+      'Handoff (4:05-4:15): «حالا امیرعلی نویدی نشان می‌دهد راه‌حل مکانیکی‌ـ‌الاستومری میراسا چطور این مشکل را جمع می‌کند.»'
   },
   {
     id: 'SLIDE-04',
@@ -86,70 +80,62 @@ window.MIRASA_SLIDES = [
     speakerShort: 'ا. نویدی',
     role: 'CTO',
     timeBudget: 180,
-    window: '04:30–07:30',
+    window: '04:15–07:15',
     status: 'built',
-    archetype: '.layout-split + Choreographed Cutaway & FRF Canvas',
-    asset: '100% Persian Component Cutaway Canvas -> Live 2-DOF FRF Tuner (۸۰–۲۴۰ هرتز)',
+    archetype: '.layout-split + 3-Layer Visual Swap (Cutaway -> 3D Concept -> FRF Tuner)',
+    asset: 'Live Cutaway Canvas -> AI 3D Exploded Concept Render -> Interactive 2-DOF FRF Tuner',
     hideLogos: false,
     hideFooter: false,
     plannedBullets: [],
     notes:
-      'Step 1 (4:30-5:35): Set B cutaway (AISI 4140 D=80x960 mm, 640 mm L/D=8 overhang, Ø48x190 mm bore keeping 87.04% I, 2.986 kg W-Ni-Fe core mu=0.319, 121.35 mL 10,000 cSt PDMS, FKM rings, 0.75 mm PTFE gap, SF>=1.5).\n' +
-      'Step 2 (5:35-6:35): M16x1.5 screw (0-6 mm / 4 turns) tunes 130-210 Hz unidirectionally; rear-flange IP67 sensor + STM32 harmonic comb filter removes 1x-12x noise.\n' +
-      'Step 3 (6:35-7:22): Live FRF tuner at 0.35 turns (133.8 Hz Sims optimum): -78.2% FRF peak (6.06 -> 1.32 um/N) & 4.80x SLD depth. Analytical target pending TEST-001..012.\n' +
-      'Handoff (7:22-7:30): Hand over to Tahmineh Abouei (ت. ابویی) for Slide 05.'
+      '[Tone — Mentor Feedback: Enthusiastic & crisp!]\n' +
+      'Step 1-3 (4:15-5:15): معماری Set B (بدنه ۸۰×۹۶۰ م.م، هسته تنگستن ۲.۹۸۶ کیلوگرم، روغن سیلیکون ۱۰,۰۰۰ سانتی‌استوک، بوش تفلونی با لقی ۰.۷۵ م.م و ضریب ایمنی ≥۱.۵).\n' +
+      'Step 4-5 (5:15-6:10): نمایش طرح مفهومی ۳بعدی هوش مصنوعی (تأکید: «پیش از ساخت CAD نهایی»!)؛ توضیح پیچ پیش‌بار M16×1.5 (۱۳۰–۲۱۰ هرتز) و حسگر مقاوم IP67 فلنج عقب + فیلتر شانه‌ای FFT.\n' +
+      'Step 6 (6:10-7:05): بازی زنده با اسلایدر FRF روی نقطه بهینه ۰.۳۵ دور (۱۳۳.۸ هرتز): افت ۷۸.۲٪ پیک و ۴.۸× عمق برش پایدار (پیش‌بینی تحلیلی، در انتظار آزمون فاز ۱).\n' +
+      'Handoff (7:05-7:15): «این فناوری برای چه کسی ساخته شده و چطور می‌فروشیم؟ تهمینه ابویی بخش مشتری و بازار را توضیح می‌دهد.»'
   },
   {
     id: 'SLIDE-05',
     num: '05',
-    titleFa: 'مشتری هدف و سه‌گانه خرید',
+    titleFa: 'مشتری هدف، سه‌گانه خرید و روش فروش',
     speaker: 'تهمینه ابویی (CMO)',
     speakerShort: 'ت. ابویی',
     role: 'CMO',
     timeBudget: 90,
-    window: '07:30–09:00',
+    window: '07:15–08:45',
     status: 'built',
-    archetype: '.layout-triad (Option A Box-Free 3-Col + Strip)',
-    asset: 'Box-Free 3-Column Buying Triad + 3-Item Go-to-Market Strip (Step 0 -> 6)',
+    archetype: '.layout-triad + B2B/B2C Sales Model Strip',
+    asset: '3-Col Buying Triad + Explicit B2B vs B2C Framing + Entry Strip',
     hideLogos: false,
     hideFooter: false,
-    plannedBullets: [
-      'استفاده‌کننده: اپراتور و سرپرست کارگاه',
-      'خریدار: واحد تدارکات و بازرگانی',
-      'تصمیم‌گیر: مدیر تولید یا مالک کارگاه',
-      'اولویت ورود: کارگاه‌های چابک سنگین',
-      'انگیزه پرداخت: کاهش ضایعات و توقف',
-      'مانع اصلی: نیاز به دمو مقایسه‌ای'
-    ],
+    plannedBullets: [],
     notes:
-      'Beat 1 (7:30-8:15): Separate User (operator ease/IP67), Buyer (Rial invoice, local service), and Decision-Maker (scrap avoidance & ROI).\n' +
-      'Beat 2 (8:15-9:00): Beachhead agile shops (Teknam Pasargad, Persian Machine Tool), scaling to MAPNA TUGA, SADRA, Arak. Barrier: requires live A/B demo.'
+      '[Tone — Mentor Feedback: Tahmineh CALMER & more grounded — LESS overly excited! Measured, confident pitch!]\n' +
+      'Step 1-3 (7:15-7:55): تفکیک آرام و دقیق استفاده‌کننده (اپراتور)، خریدار (تدارکات) و تصمیم‌گیر (مدیر تولید/مالک).\n' +
+      'Step 4-5 (7:55-8:25): شفاف‌سازی روش فروش B2B (فروش مستقیم قراردادی به کارگاه‌های سنگین و صنایع نیروگاهی) در برابر B2C (Ø80 مصرفی عام نیست؛ کانال آنلاین فقط برای قطعات یدکی، کیت آب‌بند و کارگاه‌های تک‌مالک).\n' +
+      'Step 6-7 (8:25-8:45): ورود اول از طریق کارگاه‌های چابک (تکنام و پرشین)؛ مانع اصلی: نیاز به دمو مقایسه‌ای در محل.'
   },
   {
     id: 'SLIDE-06',
     num: '06',
-    titleFa: 'شواهد و اندازه بازار ایران',
+    titleFa: 'شواهد بازار و تمرکز جغرافیایی',
     speaker: 'تهمینه ابویی (CMO)',
     speakerShort: 'ت. ابویی',
     role: 'CMO',
     timeBudget: 90,
-    window: '09:00–10:30',
+    window: '08:45–10:15',
     status: 'built',
-    archetype: '.layout-split + Step-Animated Grouped Bar Canvas',
-    asset: '100% Persian Grouped Bar Canvas (بازار کل / بازار در دسترس / سهم سه‌ساله)',
+    archetype: '.layout-split + Grouped Bar Canvas + Beachhead Strip',
+    asset: 'Iran TAM/SAM/SOM Chart + Tehran/Alborz Beachhead Focus',
     hideLogos: false,
     hideFooter: false,
-    plannedBullets: [
-      'بازار کل: ۸۰ تا ۲۸۰ میله سالانه',
-      'بازار در دسترس: ۴۰ تا ۷۰ کارگاه طویل',
-      'سهم سه‌ساله: ۸ تا ۳۰ میله تجمعی',
-      'مبنای پایین‌به‌بالا: ۵۶۱ کارگاه رنتک',
-      'مصاحبه میدانی: ۰ از ۵۰ تکمیل‌شده'
-    ],
+    plannedBullets: [],
     notes:
-      'Beat 1 (9:00-9:55): Bottom-up from Rentech (561 firms): TAM 110.4-476.0B, SAM 55.2-238.0B, 3-yr SOM 11.0-51.0B (8-30 bars; 24 Base / 8 Cons).\n' +
-      'Beat 2 (9:55-10:22): Transparently state 0/50 interviews completed; INT-001..050 runs in Months 1-3.\n' +
-      'Handoff (10:22-10:30): Hand over to Anahita Kakavand (آ. کاکاوند) for Slide 07.'
+      '[Tone — Tahmineh: Calm, structured, credible executive cadence.]\n' +
+      'Step 1-3 (8:45-9:25): کل بازار ایران ۸۰ تا ۲۸۰ میله سالانه (۱۱۰.۴–۴۷۶ میلیارد)، بازار در دسترس ۴۰–۷۰ کارگاه، سهم سه‌ساله ۸–۳۰ میله.\n' +
+      'Step 4 (9:25-9:55): محدودسازی هوشمند بازار ورود به کریدور تهران و البرز (~۳۵–۴۰٪ کارگاه‌های هدف، معادل ۱۵–۲۸ کارگاه در شمس‌آباد، چهاردانگه، شهر قدس و فردیس — برآورد اولیه بر پایه ۵۶۱ کارگاه رنتک و تمرکز ~۱۷٪ صنعت کشور در آمار صمت). توسعه بعدی: اصفهان، اراک، اهواز.\n' +
+      'Step 5 (9:55-10:07): شفافیت: ۰ از ۵۰ مصاحبه میدانی انجام شده و همه اعداد برآورد اولیه هستند.\n' +
+      'Handoff (10:07-10:15): «حالا آناهیتا کاکاوند رقبا، مدل درآمد و خدمات پس از فروش را ارائه می‌کند.»'
   },
   {
     id: 'SLIDE-07',
@@ -158,143 +144,142 @@ window.MIRASA_SLIDES = [
     speaker: 'آناهیتا کاکاوند (CBDO)',
     speakerShort: 'آ. کاکاوند',
     role: 'CBDO',
-    timeBudget: 95,
-    window: '10:30–12:05',
+    timeBudget: 90,
+    window: '10:15–11:45',
     status: 'built',
-    archetype: '.matrix-table (Option A Pure-Persian Booktabs 5x5)',
-    asset: '5-Row x 5-Col Pure-Persian Booktabs Matrix (Step 0 -> Step 5)',
-    hideLogos: false,
-    hideFooter: false,
-    plannedBullets: [
-      'قیمت: ۱.۳۸ تا ۱.۷ میلیارد تومان در برابر ۲.۱+ میلیارد کارکرده',
-      'کارایی: تنظیم ۱۳۰ تا ۲۱۰ هرتز در برابر تک‌فرکانسه',
-      'خدمات: شارژ و تنظیم داخلی',
-      'دسترسی: تامین ریالی داخل در برابر ضریب ۲×',
-      'محدودیت: تست کارگاهی نشده'
-    ],
-    notes:
-      'Beat 1 (10:30-11:15): 2.00x import multiplier: used Ø60 Sandvik lands at 2,097.89 MT (23.4% above Mirasa Ø80 List and 52% above Direct-B2B).\n' +
-      'Beat 2 (11:15-12:05): Contrast sealed/MAQ<=60mm/PZT fragility vs Mirasa local PDMS service + FFT guide, stating honestly not yet shop-tested.'
-  },
-  {
-    id: 'SLIDE-08',
-    num: '08',
-    titleFa: 'مدل اولیه درآمد و بهای تمام‌شده',
-    speaker: 'آناهیتا کاکاوند (CBDO)',
-    speakerShort: 'آ. کاکاوند',
-    role: 'CBDO',
-    timeBudget: 85,
-    window: '12:05–13:30',
-    status: 'built',
-    archetype: '.layout-split + Step-Animated COGS Localization Canvas',
-    asset: '100% Pure-Persian 2-Bar Stacked COGS Canvas (۹۲۵ -> ۴۸۵ میلیون تومان، ۴۷.۵٪-)',
-    hideLogos: false,
-    hideFooter: false,
-    plannedBullets: [
-      'فروش مستقیم: ۱.۳۸ میلیارد تومان',
-      'نرخ لیست کانال: ۱.۷ میلیارد تومان',
-      'نخستین درآمد: ماه ۱۰ (فاز سوم)',
-      'وصول: ۴۰٪ پیش‌پرداخت، ۶۰٪ تحویل',
-      'سربه‌سر عملیاتی: ۴ میله (۲ میله بومی)'
-    ],
-    notes:
-      'Beat 1 (12:05-12:45): 100% import COGS = 924.84 MT. Direct-B2B 1,380.36 MT, List 1,700.08 MT, first revenue Month 10 (40/60 terms), OpEx BEP = 4 bars/yr.\n' +
-      'Beat 2 (12:45-13:22): Near-net WHA + potted ADXL1002 drops COGS -47.5% to 485.28 MT (61.8% margin, 2 bars/yr BEP).\n' +
-      'Handoff (13:22-13:30): Hand over to Mohammad Besharat (م. بشارت) for Slide 09.'
-  },
-  {
-    id: 'SLIDE-09',
-    num: '09',
-    titleFa: 'نیاز سرمایه و محل مصرف',
-    speaker: 'محمد بشارت (COO)',
-    speakerShort: 'م. بشارت',
-    role: 'COO',
-    timeBudget: 95,
-    window: '13:30–15:05',
-    status: 'built',
-    archetype: '.layout-split + Animated Allocation Bar & Phase Tranches',
-    asset: '100% Pure-Persian Allocation Bar (۴.۲۱ میلیارد تومان = ۹۱۰ میلیون فاز ۱ + ۳.۳۰ میلیارد فاز ۲)',
-    hideLogos: false,
-    hideFooter: false,
-    plannedBullets: [
-      'هزینه مستقیم نقدی: ۳.۵۱ میلیارد تومان',
-      'اهرم آزمایشگاه دانشگاه: ۵.۶۸ میلیارد تومان',
-      'مشارکت غیرنقدی تیم: ۹۹ میلیون تومان',
-      'بازاریابی ۹ماهه: صفر (۴۲ میلیون در فاز ۳)',
-      'قالب آب‌بند لاستیکی: خارج از بودجه پایه'
-    ],
-    notes:
-      'Beat 1 (13:30-14:25): Locked 9-month ask = 4,210.99 MT ($14,050.69) with 20% COO reserve (3,509.36 direct + 701.63 reserve); UT lab saves 5,676.32 MT Capex + 98.74 MT in-kind.\n' +
-      'Beat 2 (14:25-15:05): Row 6 Marketing = 0.00 MT in 9-mo (41.63 MT in Ph3); custom FKM mold explicitly excluded (0.00 MT).'
-  },
-  {
-    id: 'SLIDE-10',
-    num: '10',
-    titleFa: 'نقشه راه و گیت‌های کنترلی',
-    speaker: 'محمد بشارت (COO)',
-    speakerShort: 'م. بشارت',
-    role: 'COO',
-    timeBudget: 85,
-    window: '15:05–16:30',
-    status: 'built',
-    archetype: '.roadmap-layout (Option A Pure-Persian 4-Stage Timeline + Guardrails)',
-    asset: '100% Pure-Persian 4-Stage RTL Gate Timeline (۹۱۰ میلیون -> ۳.۳۰ میلیارد -> ۱۱.۴۴ میلیارد)',
-    hideLogos: false,
-    hideFooter: false,
-    plannedBullets: [
-      'ماه ۱ تا ۳ (گیت ۱): اثبات مفهوم و آزمون پیش از خرید تنگستن (۹۱۰ میلیون تومان)',
-      'ماه ۴ تا ۵: ساخت ۲ نمونه مهندسی + ۱ نمونه صنعتی',
-      'ماه ۶ تا ۹ (گیت ۲): دوام و دمو کارگاهی (۳.۳۰ میلیارد تومان)',
-      'ماه ۱۰ به بعد (فاز ۳): پایلوت ۱۰ دستگاه (۱۱.۴۴ میلیارد تومان)',
-      'کنترل ریسک: کف جریان نقد منفی ۱.۰۱ میلیارد تومان با ۴۰٪ پیش‌پرداخت'
-    ],
-    notes:
-      'Beat 1 (15:05-15:45): Phase 1 (M1-M3, 909.59 MT) runs SolidWorks/FEA + steel PoC FRF (TEST-001) BEFORE tungsten spend.\n' +
-      'Beat 2 (15:45-16:22): Phase 2 (M4-M9, 3,301.41 MT) builds 2 ENG + 1 IND, runs 8-hr shaker & A/B cuts before Ph3 Pilot-10 (11,438.28 MT).\n' +
-      'Handoff (16:22-16:30): Hand over to Sina Sharifi (س. شریفی) for Slide 11.'
-  },
-  {
-    id: 'SLIDE-11',
-    num: '11',
-    titleFa: 'جمع‌بندی و مالکیت تیم بنیان‌گذار',
-    speaker: 'سینا شریفی (CEO)',
-    speakerShort: 'س. شریفی',
-    role: 'CEO',
-    timeBudget: 60,
-    window: '16:30–17:30',
-    status: 'built',
-    archetype: '.exec-team-layout (3 KPIs + 3-Pillar Ownership)',
-    asset: 'Top 3 Executive Metrics + 3-Pillar 6-Member Team Ownership w/ UT Student IDs',
-    hideLogos: false,
-    hideFooter: false,
-    plannedBullets: [
-      'سینا شریفی (۸۱۰۶۰۳۲۶۴ · مدیرعامل): راهبری، جذب سرمایه و درخواست بودجه',
-      'امیرعلی نویدی (۸۱۰۶۰۳۳۱۹ · مدیر فنی): طراحی مکانیکی، شبیه‌سازی و تحلیل بسامدی',
-      'محمد بشارت (۸۱۰۶۰۲۲۷۹ · مدیر عملیات): تامین، ساخت و مدل مالی پروژه',
-      'ساقی اسدی (۸۱۰۶۰۳۲۱۱ · مدیر محصول): سند نیازسنجی، ارگونومی و برنامه آزمون',
-      'تهمینه ابویی (۸۱۰۶۰۳۲۰۴ · مدیر بازاریابی): اندازه بازار، هویت برند و طراحی ارائه',
-      'آناهیتا کاکاوند (۸۱۰۶۰۳۲۹۱ · توسعه کسب‌وکار): مشتری هدف، تحلیل رقبا و قیف فروش'
-    ],
-    notes:
-      'Beat 1 (16:30-17:10): Map 5 official startup functions across 6 accountable owners.\n' +
-      'Beat 2 (17:10-17:30): Highlight capital gating: 909.59 MT Phase 1 validates physics before 3,301.41 MT Phase 2.'
-  },
-  {
-    id: 'SLIDE-12',
-    num: '12',
-    titleFa: 'با سپاس از توجه شما',
-    speaker: 'سینا شریفی (CEO)',
-    speakerShort: 'س. شریفی',
-    role: 'CEO',
-    timeBudget: 30,
-    window: '17:30–18:00',
-    status: 'built',
-    archetype: '.layout-closing (Pure Minimalist Editorial Stillness)',
-    asset: 'Centered Anjoman Closing + Mirasa Equilibrium Horizon SVG + Minimal Contact',
+    archetype: '.matrix-table (Named Global Competitors 5x5)',
+    asset: '5x5 Matrix w/ Explicit Brand Names (Sandvik/Seco/ISCAR/Kennametal/MAQ/PZT)',
     hideLogos: false,
     hideFooter: false,
     plannedBullets: [],
     notes:
-      'Beat 1 (17:30-18:00): Thank Dr. Yousefi-Koma, Eng. Mojarradi, Eng. Pourmand, and jury. Keep JURY_QA_CHEATSHEET.md open for Q1-Q8 defense.'
+      '[Tone — Mentor Feedback: Energetic & sharp!]\n' +
+      'Step 1 (10:15-10:50): نام بردن صریح از رقبا! Sandvik (سندویک)، Seco (سکو)، ISCAR (ایسکار)، Kennametal (کنامتال)، MAQ (ماک) و سامانه‌های PZT. با ضریب ۲× واردات، حتی سندویک کارکرده Ø60 در ایران ۲.۱ میلیارد تومان است (۲۳٪ گران‌تر از لیست میراسا).\n' +
+      'Step 2-4 (10:50-11:30): برتری میراسا در تنظیم ۱۳۰–۲۱۰ هرتز، نمایشگر FFT و سرویس داخلی در برابر ابزارهای پلمب و تحریمی.\n' +
+      'Step 5 (11:30-11:45): صداقت درباره محدودیت: میراسا هنوز در کارگاه تست نشده است.'
+  },
+  {
+    id: 'SLIDE-08',
+    num: '08',
+    titleFa: 'مدل درآمد، بهای تمام‌شده و خدمات پس از فروش',
+    speaker: 'آناهیتا کاکاوند (CBDO)',
+    speakerShort: 'آ. کاکاوند',
+    role: 'CBDO',
+    timeBudget: 90,
+    window: '11:45–13:15',
+    status: 'built',
+    archetype: '.layout-split + COGS Localization Bar + After-Sales Box',
+    asset: '2-Bar COGS Drop (925 -> 485 MT, -47.5%) + After-Sales SLA Package',
+    hideLogos: false,
+    hideFooter: false,
+    plannedBullets: [],
+    notes:
+      '[Tone — Enthusiastic & crisp!]\n' +
+      'Step 1-4 (11:45-12:25): فروش مستقیم B2B به قیمت ۱.۳۸ میلیارد و لیست کانال ۱.۷۰ میلیارد؛ نخستین درآمد ماه ۱۰ با شرایط ۴۰٪ پیش‌پرداخت و ۶۰٪ تحویل.\n' +
+      'Step 5 (12:25-12:50): معرفی بسته خدمات پس از فروش: ۱۲ ماه گارانتی مکانیکی، سرویس دوره‌ای ۶ماهه (تعویض رینگ و شارژ روغن و بازکالیبراسیون)، پاسخ ۲۴ ساعته / اعزام ۷۲ ساعته تهران‌ـ‌البرز و آموزش رایگان اپراتور.\n' +
+      'Step 6 (12:50-13:07): بومی‌سازی تنگستن نزدیک‌خالص و ماژول ADXL1002 بهای تمام‌شده را ۴۷.۵٪ پایین می‌آورد (حاشیه سود ۳۰٪ ← ۶۱.۸٪).\n' +
+      'Handoff (13:07-13:15): «در ادامه محمد بشارت گانت چارت اجرا، جدول هزینه‌ها و پیشنهاد سرمایه‌گذاری را توضیح می‌دهد.»'
+  },
+  {
+    id: 'SLIDE-09',
+    num: '09',
+    titleFa: 'نقشه راه و گانت چارت ۹ماهه',
+    speaker: 'محمد بشارت (COO)',
+    speakerShort: 'م. بشارت',
+    role: 'COO',
+    timeBudget: 55,
+    window: '13:15–14:10',
+    status: 'built',
+    archetype: '.gantt-layout (SWAPPED! Visual RTL Gantt Chart)',
+    asset: 'Animated 6-Track RTL Gantt Chart (M1-M9 + Ph3) w/ Gate 1 & Gate 2',
+    hideLogos: false,
+    hideFooter: false,
+    plannedBullets: [],
+    notes:
+      '[Tone — Mentor Feedback: Mohammad REHEARSE key words cleanly — crisp, energetic, steady pacing, no filler words!]\n' +
+      'Step 1-2 (13:15-13:38): اشاره روی گانت چارت به فاز ۱ (م۱ تا م۳): طراحی CAD/FEA، ساخت PoC و آزمون FRF پیش از خرید تنگستن (۰.۹۹ میلیارد تومان).\n' +
+      'Step 3-4 (13:38-13:58): فاز ۲ (م۴ تا م۹): تامین تنگستن، ساخت ۳ نمونه، شیکر ۸ساعته و ۳ دمو کارگاهی به موازات تبلیغات ۹ماهه، تا ورود به پایلوت ۱۰عددی در ماه ۱۰.\n' +
+      'Step 5 (13:58-14:10): تأکید بر دروازه ایمنی سرمایه و کف نقدینگی منفی ۱.۰۱ میلیارد با ۴۰٪ پیش‌پرداخت.'
+  },
+  {
+    id: 'SLIDE-10',
+    num: '10',
+    titleFa: 'جدول هزینه‌ها و بودجه ۹ماهه',
+    speaker: 'محمد بشارت (COO)',
+    speakerShort: 'م. بشارت',
+    role: 'COO',
+    timeBudget: 65,
+    window: '14:10–15:15',
+    status: 'built',
+    archetype: '.finance-table-layout (SWAPPED! Hero Bar + 7-Row Cost Table)',
+    asset: '7-Row + Total Booktabs Cost Table (Real Lab + 180 MT Ads) + Stacked Bar',
+    hideLogos: false,
+    hideFooter: false,
+    plannedBullets: [],
+    notes:
+      '[Tone — Mohammad: Slow down on numbers, articulate «چهار هزار و ششصد و چهل», «دویست و هشتاد و یک», «صد و هشتاد» cleanly!]\n' +
+      'Step 1 (14:10-14:35): اعلام شفاف بودجه جدید: ۴,۶۴۰.۴ میلیون تومان (شامل ۲۰٪ ذخیره احتیاطی). دو اصلاح کلیدی نسبت به نسخه قبلی!\n' +
+      'Step 2 (14:35-15:15): مرور سریع ردیف‌ها: (۱) ۶۴.۸٪ مواد ویژه و واردات ۱۰۰٪؛ (۲) حذف کامل فرض آزمایشگاه رایگان دانشگاه و قیمت‌گذاری ردیف ۵ با تعرفه آزاد صنعتی (۴۹ ساعت × ۴.۵ م.ت + کارگاه = ۲۸۱.۵ م.ت)؛ (۳) اضافه شدن ۱۸۰ م.ت بودجه تبلیغات و دمو ۹ماهه در ردیف ۶!'
+  },
+  {
+    id: 'SLIDE-11',
+    num: '11',
+    titleFa: 'ساختار تأمین مالی و پیشنهاد سرمایه‌گذاری',
+    speaker: 'محمد بشارت (COO)',
+    speakerShort: 'م. بشارت',
+    role: 'COO',
+    timeBudget: 60,
+    window: '15:15–16:15',
+    status: 'built',
+    archetype: '.investor-layout (Plant X S16-S17 Inspired + Funding Donut)',
+    asset: 'Funding Ring Chart + Deal Card (25% Seed Equity) + Unit Economics Strip',
+    hideLogos: false,
+    hideFooter: false,
+    plannedBullets: [],
+    notes:
+      '[Tone — Mohammad: Confident closing words, clear investor call-to-action!]\n' +
+      'Step 1-2 (15:15-15:38): ساختار سرمایه ۹ماهه: ۲.۱٪ آورده غیرنقدی تیم (۹۸.۷ م.ت) + ۹۷.۹٪ سرمایه دو مرحله‌ای سرمایه‌گذار (۹۹۱.۴ + ۳,۶۴۹.۰ م.ت). فاز ۳ با پیش‌پرداخت مشتری و تسهیلات دانش‌بنیان.\n' +
+      'Step 3-4 (15:38-16:07): پیشنهاد مشخص به سرمایه‌گذار: ۲۵٪ سهام ممتاز بذر در برابر ۴.۶۴ میلیارد (ارزش‌گذاری پیش‌ازسرمایه ۱۳.۹۲ میلیارد) با بازدهی هدف حدود ۲.۳× در سناریوی پایه سال ۳ (مشروط به بومی‌سازی و آزمون میدانی).\n' +
+      'Handoff (16:07-16:15): «در پایان، سینا شریفی بوم مدل کسب‌وکار و معرفی تیم بنیان‌گذار را ارائه می‌دهد.»'
+  },
+  {
+    id: 'SLIDE-12',
+    num: '12',
+    titleFa: 'بوم مدل کسب‌وکار میراسا',
+    speaker: 'سینا شریفی (CEO)',
+    speakerShort: 'س. شریفی',
+    role: 'CEO',
+    timeBudget: 45,
+    window: '16:15–17:00',
+    status: 'built',
+    archetype: '.bmc-grid (Pure-Persian 9-Block Osterwalder BMC)',
+    asset: '9-Block Minimalist White-Mode Business Model Canvas',
+    hideLogos: false,
+    hideFooter: false,
+    plannedBullets: [],
+    notes:
+      '[Tone — Sina: Energetic synthesis tying technology + market + finance into one picture!]\n' +
+      'Beat 1 (16:15-16:45): مرور سریع بلوک‌های کلیدی بوم: بخش مشتری تهران‌ـ‌البرز، ارزش پیشنهادی تنظیم‌پذیر و ریالی، فروش مستقیم B2B، درآمد فروش + سرویس دوره‌ای و شرکای کلیدی پایلوت (تکنام و پرشین).\n' +
+      'Beat 2 (16:45-17:00): جمع‌بندی منطق کاهش ریسک (فاز ۱ فقط ۰.۹۹ میلیارد پیش از خرید تنگستن) و حرکت به اسلاید پایانی.'
+  },
+  {
+    id: 'SLIDE-13',
+    num: '13',
+    titleFa: 'با سپاس از توجه شما',
+    speaker: 'سینا شریفی (CEO)',
+    speakerShort: 'س. شریفی',
+    role: 'CEO',
+    timeBudget: 60,
+    window: '17:00–18:00',
+    status: 'built',
+    archetype: '.layout-closing-team (Merged Closing + ONLY Place for Team Names)',
+    asset: 'Thank You + Slogan + Horizon SVG + 6 Founding Members w/ Roles & IDs',
+    hideLogos: false,
+    hideFooter: false,
+    plannedBullets: [],
+    notes:
+      '[Tone — Sina: Warm, energetic, proud team introduction!]\n' +
+      'Beat 1 (17:00-17:40): معرفی تمام ۶ عضو تیم بنیان‌گذار با سمت و مسئولیت دقیق (سینا شریفی مدیرعامل، محمد بشارت عملیات و مالی، امیرعلی نویدی مدیر فنی، ساقی اسدی مدیر محصول، تهمینه ابویی بازاریابی، آناهیتا کاکاوند توسعه کسب‌وکار).\n' +
+      'Beat 2 (17:40-18:00): سپاس از دکتر یوسفی‌کما، مهندس مجردی، مهندس پورمند و داوران محترم؛ دعوت پرانرژی به پرسش‌وپاسخ (فایل JURY_QA_CHEATSHEET.md باز بماند).'
   }
 ];

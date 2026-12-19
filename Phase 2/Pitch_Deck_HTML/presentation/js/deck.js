@@ -1,13 +1,12 @@
 /**
  * MIRASA (میراسا) — Minimalist White-Mode Stage Controller Engine
- * 12-Slide Persian RTL Engine (ArrowLeft = Next, ArrowRight = Prev)
+ * 13-Slide Persian RTL Engine (ArrowLeft = Next, ArrowRight = Prev)
  *
  * Features:
- *  - Manifest-driven 12-slide assembly (Built slides + Auto-generated Placeholders)
- *  - Zero backup slides in deck (Q&A data kept in JURY_QA_CHEATSHEET.md)
- *  - Zero bottom source strip & zero top-left section kicker
- *  - Sharp bottom-left corner logos (hidden on Slide 01, faded on Slide 12)
- *  - Persian bottom-right footer ("س. شریفی • 01 / 12") w/ inline jump input
+ *  - Manifest-driven 13-slide assembly
+ *  - Zero speaker names on visible chrome (slides 01-12 & footer); HUD-only metadata
+ *  - Bottom-left: UT & Faculty of Engineering logos ONLY (Mirasa mark moved large to top-left!)
+ *  - Bottom-right: Clean Persian counter ("۰۱ / ۱۳") with inline jump input
  *  - Hidden Presenter HUD ('H'), Slide Drawer ('B'), Timers ('R'), Fullscreen ('F')
  */
 
@@ -19,7 +18,6 @@ class MirasaStageController {
     // Footer & Minimal Corner Chrome
     this.deckLogos = document.getElementById('deck-logos');
     this.deckStatus = document.getElementById('deck-status');
-    this.speakerBadge = document.getElementById('speaker-badge');
     this.slideNumInput = document.getElementById('slide-num-input');
     this.slideTotal = document.getElementById('slide-total');
 
@@ -67,12 +65,35 @@ class MirasaStageController {
     const targetStep = stepParam !== null && !Number.isNaN(parseInt(stepParam, 10))
       ? parseInt(stepParam, 10)
       : null;
+
+    if (revealAll && document.body) {
+      document.body.classList.add('reveal-all-mode');
+    }
+
     this.goToSlide(initialIdx, { revealAllSteps: revealAll, targetStep });
+
+    if (revealAll) {
+      const renderAll = () => this.prepareForPrint();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => setTimeout(renderAll, 200));
+      } else {
+        setTimeout(renderAll, 300);
+      }
+    }
+
+    // Ensure print preview reveals canvas visuals cleanly even without ?all=1
+    window.addEventListener('beforeprint', () => this.prepareForPrint());
   }
 
-  /* ------------------------------------------------------------------------
-   * 1. Manifest-Driven 12-Slide Assembly & Auto-Placeholder Generation
-   * ------------------------------------------------------------------------ */
+  prepareForPrint() {
+    this.slides.forEach((s) => {
+      s.querySelectorAll('.step').forEach((el) => el.classList.add('visible'));
+    });
+    if (window.MirasaVisuals && typeof window.MirasaVisuals.renderAllStaticForPrint === 'function') {
+      window.MirasaVisuals.renderAllStaticForPrint();
+    }
+  }
+
   mountSlidesFromManifest() {
     if (!this.stage || !this.manifest.length) {
       this.slides = Array.from(document.querySelectorAll('.slide'));
@@ -120,36 +141,11 @@ class MirasaStageController {
   createPlaceholderSection(meta) {
     const sec = document.createElement('section');
     sec.className = 'slide layout-placeholder';
-
-    const bulletsHtml = (meta.plannedBullets || [])
-      .map((line, i) => `<li class="step${i < 2 ? '" data-step-initial="true' : ''}">${this.escapeHtml(line)}</li>`)
-      .join('');
-
     sec.innerHTML = `
       <header class="slide-head">
         <h2 class="slide-title">${this.escapeHtml(meta.titleFa)}</h2>
       </header>
-      <div class="placeholder-frame">
-        <div class="placeholder-top-meta">
-          <span class="placeholder-badge">PLACEHOLDER · SLIDE ${this.escapeHtml(meta.num)} / ${this.manifest.length}</span>
-          <span class="placeholder-meta-info">${this.escapeHtml(meta.speakerShort)} · <span dir="ltr" class="ltr-num">${this.escapeHtml(meta.window)} (${meta.timeBudget}s)</span></span>
-        </div>
-        <div class="placeholder-body">
-          <ul class="clean-list">
-            ${bulletsHtml || '<li class="step" data-step-initial="true">محتوای این اسلاید بر اساس سند چارچوب در حال تکمیل است.</li>'}
-          </ul>
-          <div class="placeholder-spec-box">
-            <div>
-              <div class="placeholder-spec-label">Planned Archetype</div>
-              <div class="placeholder-spec-val">${this.escapeHtml(meta.archetype)}</div>
-            </div>
-            <div>
-              <div class="placeholder-spec-label">Target Visual / SSOT Asset</div>
-              <div class="placeholder-spec-val">${this.escapeHtml(meta.asset)}</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="placeholder-frame"><p>در حال تکمیل...</p></div>
     `;
     return sec;
   }
@@ -162,9 +158,6 @@ class MirasaStageController {
       .replace(/"/g, '&quot;');
   }
 
-  /* ------------------------------------------------------------------------
-   * 2. Stage Scaling & Navigation
-   * ------------------------------------------------------------------------ */
   scaleStage() {
     if (!this.stage) return;
     const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
@@ -226,7 +219,6 @@ class MirasaStageController {
     const activeSlide = this.slides[targetIndex];
     activeSlide.classList.add('active');
 
-    // Activate dynamic visual builders BEFORE querying .step elements (e.g., Dynamic Agenda)
     if (window.MirasaVisuals && typeof window.MirasaVisuals.activate === 'function') {
       window.MirasaVisuals.activate(activeSlide.dataset.slideId);
     }
@@ -298,9 +290,6 @@ class MirasaStageController {
     }
   }
 
-  /* ------------------------------------------------------------------------
-   * 3. Sharp Corner Logos & Persian Minimal Footer Synchronization
-   * ------------------------------------------------------------------------ */
   syncFooterVisibility(slide) {
     const hideLogos = this.currentSlideIndex === 0 || slide?.dataset.hideLogos === 'true';
     const hideFooter = slide?.dataset.hideFooter === 'true';
@@ -330,9 +319,7 @@ class MirasaStageController {
 
     const currentNum = String(this.currentSlideIndex + 1).padStart(2, '0');
     const totalNum = String(this.totalSlides).padStart(2, '0');
-    const speakerShort = slide.dataset.speakerShort || 'تیم میراسا';
 
-    if (this.speakerBadge) this.speakerBadge.textContent = speakerShort;
     if (this.slideNumInput && document.activeElement !== this.slideNumInput) {
       this.slideNumInput.value = this.toFaDigits(currentNum);
     }
@@ -340,17 +327,13 @@ class MirasaStageController {
 
     if (this.hud) {
       const slideId = slide.dataset.slideId || `SLIDE-${currentNum}`;
-      const statusLabel = slide.dataset.status === 'placeholder' ? ' [Placeholder]' : '';
-      if (this.hudSlide) this.hudSlide.textContent = `${slideId} (${currentNum}/${totalNum})${statusLabel}`;
-      if (this.hudSpeaker) this.hudSpeaker.textContent = slide.dataset.speaker || speakerShort;
+      if (this.hudSlide) this.hudSlide.textContent = `${slideId} (${currentNum}/${totalNum})`;
+      if (this.hudSpeaker) this.hudSpeaker.textContent = slide.dataset.speaker || '-';
       if (this.hudNotes) this.hudNotes.textContent = slide.dataset.speakerNotes || '';
       this.renderTimers();
     }
   }
 
-  /* ------------------------------------------------------------------------
-   * 4. Timers, Drawer & Swapped Persian RTL Keyboard Controls
-   * ------------------------------------------------------------------------ */
   formatClock(sec) {
     const sign = sec < 0 ? '-' : '';
     const abs = Math.abs(sec);
@@ -400,8 +383,7 @@ class MirasaStageController {
       const id = slide.dataset.slideId || `SLIDE-${idx + 1}`;
       const num = String(idx + 1).padStart(2, '0');
       const title = slide.querySelector('.slide-title, .cover-hero, .closing-title')?.textContent?.trim() || id;
-      const isBuilt = slide.dataset.status === 'built';
-      const statusBadge = `<span class="tag-status ${isBuilt ? 'built' : 'placeholder'}">${isBuilt ? 'BUILT' : 'PLACEHOLDER'}</span>`;
+      const statusBadge = `<span class="tag-status built">BUILT</span>`;
 
       btn.innerHTML = `${statusBadge}<strong>${num} · ${this.escapeHtml(id)}</strong> — ${this.escapeHtml(title)}<small>${this.escapeHtml(slide.dataset.speakerShort || '')}</small>`;
       btn.addEventListener('click', () => {

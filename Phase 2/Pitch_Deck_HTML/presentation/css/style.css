@@ -210,13 +210,22 @@ body.cursor-hidden * {
 }
 
 /* ==========================================================================
-   3. Ultra-Minimal Slide Header (Title Only — Zero Top-Left Section Kicker)
+   3. Slide Header (Title Right + LARGE Full-Color Mirasa Mark Top-Left)
    ========================================================================== */
 .slide-head {
   display: flex;
-  align-items: baseline;
-  justify-content: flex-start;
-  margin-bottom: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 26px;
+}
+
+.slide-brand-mark {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
 }
 
 .slide-title {
@@ -304,9 +313,18 @@ body.cursor-hidden * {
 }
 
 .cover-logo-mirasa {
-  height: 92px;
-  width: auto;
+  height: 168px;
+  width: 168px;
   object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cover-slogan {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--ink-gold);
+  line-height: 1.3;
+  letter-spacing: 0;
 }
 
 .cover-center-stack {
@@ -1422,11 +1440,6 @@ input[type="range"].mirasa-range {
   filter: url(#footer-ink-blue);
 }
 
-.deck-logos-minimal img.footer-logo-mark {
-  filter: grayscale(1) contrast(1.18) brightness(1.04);
-  opacity: 0.66;
-}
-
 .deck-logos-minimal.is-hidden,
 .deck-logos-minimal.footer-faded,
 .deck-status-minimal.footer-faded {
@@ -1658,11 +1671,11 @@ input[type="range"].mirasa-range {
 }
 
 /* ==========================================================================
-   11. Print-to-PDF Rules (16:9 Landscape, All Steps Revealed)
+   11. Print-to-PDF Rules (16:9 Landscape, Exact 1920x1080 -> 13.333x7.5in)
    ========================================================================== */
 @media print {
   @page {
-    size: 13.333in 7.5in landscape;
+    size: 13.333in 7.5in;
     margin: 0;
   }
 
@@ -1671,6 +1684,8 @@ input[type="range"].mirasa-range {
     height: auto;
     overflow: visible !important;
     background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   #presentation-viewport {
@@ -1681,22 +1696,29 @@ input[type="range"].mirasa-range {
   }
 
   #stage.presentation-stage {
-    width: 100% !important;
+    width: 1920px !important;
     height: auto !important;
     transform: none !important;
     overflow: visible !important;
+    zoom: 0.66667;
   }
 
   .slide {
     position: relative !important;
-    width: 13.333in !important;
-    height: 7.5in !important;
+    width: 1920px !important;
+    height: 1080px !important;
     opacity: 1 !important;
     transform: none !important;
     pointer-events: auto !important;
     page-break-after: always;
     break-after: page;
-    zoom: 0.66667;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .slide:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
   }
 
   .step {
@@ -1704,9 +1726,914 @@ input[type="range"].mirasa-range {
     transform: none !important;
   }
 
+  /* Ensure single-layer chart swaps (S06, S08) are always visible in PDF */
+  .visual-swap > .visual-layer {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Keep Concept Photo + Gap Map (S03) & 3D Concept + FRF (S04) readable on PDF */
+  .visual-swap.print-grid-2,
+  .visual-swap.print-stack-2 {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    height: 760px !important;
+  }
+
+  .visual-swap.print-grid-2 > .visual-layer,
+  .visual-swap.print-stack-2 > .visual-layer {
+    display: none !important;
+  }
+
+  .visual-swap.print-grid-2 > .visual-layer.print-keep,
+  .visual-swap.print-stack-2 > .visual-layer.print-keep {
+    display: flex !important;
+    position: relative !important;
+    inset: auto !important;
+    opacity: 1 !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    max-height: 375px !important;
+    justify-content: center !important;
+  }
+
+  .visual-swap.print-grid-2 .concept-photo {
+    max-height: 300px !important;
+    width: auto !important;
+    border-radius: 10px !important;
+  }
+
+  .visual-swap.print-grid-2 .gap-panel {
+    gap: 8px !important;
+    padding: 4px !important;
+  }
+
+  .visual-swap.print-grid-2 .gap-head { font-size: 28px !important; padding-bottom: 8px !important; }
+  .visual-swap.print-grid-2 .gap-row { padding: 10px 4px !important; }
+  .visual-swap.print-grid-2 .gap-name,
+  .visual-swap.print-grid-2 .gap-desc,
+  .visual-swap.print-grid-2 .gap-target { font-size: 24px !important; }
+  .visual-swap.print-grid-2 .gap-target { padding: 12px 18px !important; margin-top: 2px !important; }
+
+  .visual-swap.print-stack-2 .concept-render {
+    max-height: 305px !important;
+  }
+
+  .visual-swap.print-stack-2 .frf-canvas-box {
+    height: 355px !important;
+  }
+
+  #deck-logos,
+  #deck-status,
   #presenter-hud,
   #backup-drawer,
   .sim-controls {
     display: none !important;
   }
+}
+
+/* ==========================================================================
+   12. NEW MENTOR-FEEDBACK COMPONENTS (S02-S13 Upgrades)
+   ========================================================================== */
+
+/* S02 tag (replaces speaker names) */
+.arc-tag {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: var(--fs-min);
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
+/* S03 / S04 AI Industrial Concept Renders */
+.concept-figure {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+}
+
+.visual-layer img.concept-photo {
+  width: auto !important;
+  max-width: 100%;
+  max-height: 580px;
+  height: 100%;
+  object-fit: cover !important;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+}
+
+.concept-render {
+  width: 100%;
+  max-height: 590px;
+  object-fit: contain;
+  background-color: #ffffff;
+}
+
+.concept-white-bg {
+  background-color: #ffffff;
+}
+
+.concept-badge {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  padding: 6px 18px;
+  border-radius: 999px;
+  text-align: center;
+}
+
+/* S05 Compact Triad + B2B / B2C Strip */
+.triad-layout.compact-triad {
+  gap: 38px;
+}
+
+.sales-model-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  width: 100%;
+}
+
+.sales-box {
+  padding: 20px 26px;
+  border-radius: 10px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-right: 6px solid var(--accent-blue);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sales-box.is-b2c {
+  border-right-color: var(--ink-gold);
+  background-color: #fcfaf7;
+}
+
+.sales-head {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--accent-blue);
+}
+
+.sales-box.is-b2c .sales-head {
+  color: var(--ink-gold);
+}
+
+.sales-desc {
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+/* S06 Tight List + Beachhead Strip */
+.clean-list.tight-list {
+  gap: 18px;
+}
+
+.clean-list.tight-list li {
+  font-size: 33px;
+  line-height: 1.42;
+}
+
+.clean-list li.sub-note-li {
+  font-size: 25px;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.beachhead-strip {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.bh-badge {
+  background-color: var(--bg-accent-soft);
+  color: var(--accent-blue);
+  border: 1px solid var(--border-accent-soft);
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.bh-badge.is-next {
+  background-color: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border-color: var(--border-hairline);
+}
+
+.bh-text {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* S07 Brand subtitle in matrix header */
+.m-brand {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* S08 After-Sales Services Mini-Panel */
+.aftersales-panel {
+  margin-top: 24px;
+  padding: 18px 22px;
+  background-color: #f3f8f5;
+  border: 1px solid #cce3d6;
+  border-right: 6px solid var(--accent-green);
+  border-radius: 8px;
+}
+
+.as-head {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--accent-green);
+  margin-bottom: 10px;
+}
+
+.as-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+
+.as-item {
+  font-size: 22px;
+  line-height: 1.42;
+  color: var(--ink-primary);
+}
+
+.as-item strong {
+  color: var(--ink-primary);
+  font-weight: 800;
+}
+
+/* S09 Visual RTL Gantt Chart */
+.gantt-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+  width: 100%;
+  direction: rtl;
+}
+
+.gantt-chart {
+  width: 100%;
+  margin-top: 38px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  background-color: #ffffff;
+  overflow: visible;
+}
+
+.gantt-row {
+  display: grid;
+  grid-template-columns: 31% 69%;
+  align-items: center;
+  border-bottom: 1px solid #eef2f5;
+  min-height: 76px;
+}
+
+.gantt-row:last-child {
+  border-bottom: none;
+}
+
+.gantt-row.gantt-head {
+  background-color: var(--bg-subtle);
+  border-bottom: 2px solid var(--ink-primary);
+  min-height: 58px;
+  border-radius: 10px 10px 0 0;
+}
+
+.gantt-label {
+  padding: 12px 22px;
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  border-left: 1px solid var(--border-hairline);
+}
+
+.gantt-head .gantt-label {
+  font-weight: 800;
+  color: var(--ink-secondary);
+}
+
+.gantt-months {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  height: 100%;
+  align-items: center;
+}
+
+.gantt-months span {
+  border-left: 1px dashed #dde5ea;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gantt-months span:last-child {
+  border-left: none;
+}
+
+.gm-ph3 {
+  color: var(--accent-green);
+  background-color: #eef7f2;
+  border-radius: 8px 0 0 0;
+}
+
+.gantt-body {
+  position: relative;
+}
+
+.gantt-gate-line {
+  position: absolute;
+  top: -58px;
+  bottom: 0;
+  width: 0;
+  border-right: 3px dashed var(--accent-amber);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gantt-gate-line.is-g2 {
+  border-right-color: var(--accent-green);
+}
+
+.gantt-gate-pill {
+  position: absolute;
+  top: -42px;
+  right: -54px;
+  background-color: #fdf2eb;
+  color: var(--accent-amber);
+  border: 2px solid var(--accent-amber);
+  font-size: 20px;
+  font-weight: 800;
+  padding: 2px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 6;
+}
+
+.gantt-gate-pill.is-green {
+  background-color: #eef7f2;
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+  right: -58px;
+}
+
+.gantt-track {
+  position: relative;
+  height: 76px;
+  background-image: repeating-linear-gradient(
+    to left,
+    transparent,
+    transparent calc(10% - 1px),
+    #eef2f5 calc(10% - 1px),
+    #eef2f5 10%
+  );
+}
+
+.gantt-bar {
+  position: absolute;
+  top: 15px;
+  height: 46px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  white-space: nowrap;
+  z-index: 5;
+  box-shadow: 0 1px 2px rgba(28, 38, 45, 0.08);
+}
+
+.gb-blue { background-color: var(--accent-blue); }
+.gb-mid { background-color: var(--brand-blue); }
+.gb-amber { background-color: var(--accent-amber); }
+.gb-slate { background-color: #586873; }
+.gb-green { background-color: var(--accent-green); font-size: 18px; padding: 0 6px; }
+
+/* S10 Cost Breakdown Table + Visual Allocation Bar */
+.finance-table-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  direction: rtl;
+}
+
+.fin-hero-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.fin-hero-kpi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.nowrap-tag {
+  white-space: nowrap;
+}
+
+.fin-hero-num {
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--accent-blue);
+  line-height: 1.15;
+}
+
+.fin-hero-sub {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.fin-tranche-pills {
+  display: flex;
+  gap: 14px;
+}
+
+.ftp-pill {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  border: 1.5px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+.ftp-pill.is-ph1 {
+  background-color: var(--bg-accent-soft);
+  border-color: var(--brand-blue);
+  color: var(--accent-blue);
+}
+
+.ftp-pill.is-ph2 {
+  background-color: #eef7f2;
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+.budget-canvas-wrap.fin-bar-wrap {
+  height: 58px;
+}
+
+.cost-table-wrap {
+  width: 100%;
+}
+
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  direction: rtl;
+  font-size: 23px;
+}
+
+.cost-table th,
+.cost-table td {
+  padding: 11px 14px;
+  text-align: right;
+  border-bottom: 1px solid var(--border-hairline);
+  line-height: 1.32;
+}
+
+.cost-table thead th {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  border-top: 2.5px solid var(--ink-primary);
+  border-bottom: 2px solid var(--ink-primary);
+  background-color: var(--bg-subtle);
+}
+
+.cost-table .col-row { width: 64px; text-align: center; font-weight: 700; }
+.cost-table .col-cat { width: 24%; font-weight: 800; color: var(--ink-primary); white-space: nowrap; }
+.cost-table .col-desc { width: 47%; color: var(--ink-secondary); font-weight: 500; }
+.cost-table .col-num { width: 14%; text-align: left; font-weight: 700; color: var(--ink-primary); font-variant-numeric: tabular-nums; }
+.cost-table .col-pct { width: 8%; text-align: left; font-weight: 700; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+
+.ct-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.sw-steel { background-color: #586873; }
+.sw-green { background-color: var(--accent-green); }
+.sw-gold { background-color: var(--brand-gold); }
+
+.cost-table tr.is-highlight-green {
+  background-color: #f2f9f5;
+}
+
+.cost-table tr.is-highlight-gold {
+  background-color: #fdf8f1;
+}
+
+.cost-table tr.is-subtotal {
+  background-color: var(--bg-subtle);
+  border-top: 1.5px solid var(--ink-secondary);
+}
+
+.cost-table tr.is-subtotal td {
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.cost-table tfoot td {
+  background-color: var(--bg-accent-soft);
+  border-top: 2.5px solid var(--accent-blue);
+  border-bottom: 2.5px solid var(--accent-blue);
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--accent-blue);
+  padding: 13px 14px;
+}
+
+/* S11 Investor Deal & Funding Structure */
+.investor-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  direction: rtl;
+}
+
+.inv-top-grid {
+  display: grid;
+  grid-template-columns: 38% 59%;
+  gap: 3%;
+  align-items: stretch;
+}
+
+.inv-visual-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.donut-wrap {
+  width: 100%;
+  height: 390px;
+}
+
+#funding-donut-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ph3-leverage-box {
+  padding: 16px 20px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+}
+
+.ph3-lev-head {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 10px;
+}
+
+.ph3-lev-bar {
+  display: flex;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.ph3-seg-adv {
+  background-color: var(--accent-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ph3-seg-loan {
+  background-color: var(--brand-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inv-info-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.funding-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 25px;
+}
+
+.funding-table th,
+.funding-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: right;
+}
+
+.funding-table thead th {
+  border-top: 2.5px solid var(--ink-primary);
+  border-bottom: 2px solid var(--ink-primary);
+  background-color: var(--bg-subtle);
+  font-weight: 800;
+}
+
+.funding-table .ft-num,
+.funding-table .ft-pct {
+  text-align: left;
+  font-weight: 700;
+}
+
+.funding-table tfoot td {
+  border-top: 2px solid var(--accent-blue);
+  border-bottom: 2.5px solid var(--accent-blue);
+  background-color: var(--bg-accent-soft);
+  font-weight: 900;
+  color: var(--accent-blue);
+}
+
+.deal-card {
+  padding: 20px 26px;
+  background-color: #f3f8f5;
+  border: 1.5px solid #bfe0ce;
+  border-right: 7px solid var(--accent-green);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.deal-head {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.deal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ds-val {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.ds-lbl {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.deal-note {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  border-top: 1px solid #d5e8dd;
+  padding-top: 10px;
+}
+
+.unit-econ-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  padding: 18px 24px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-top: 4px solid var(--accent-blue);
+  border-radius: 10px;
+}
+
+.ue-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.ue-val {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--ink-primary);
+}
+
+.ue-lbl {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* S12 Business Model Canvas (Pure Persian 9-Block Osterwalder Grid) */
+.bmc-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: 1fr 1fr 0.64fr;
+  grid-template-areas:
+    "cs cr vp ka kp"
+    "cs ch vp kr kp"
+    "rs rs rs cost cost";
+  gap: 10px;
+  direction: rtl;
+  width: 100%;
+  min-height: 0;
+}
+
+.bmc-cs { grid-area: cs; }
+.bmc-cr { grid-area: cr; }
+.bmc-ch { grid-area: ch; }
+.bmc-vp { grid-area: vp; background-color: var(--bg-accent-soft) !important; border-color: var(--brand-blue) !important; }
+.bmc-ka { grid-area: ka; }
+.bmc-kr { grid-area: kr; }
+.bmc-kp { grid-area: kp; }
+.bmc-rs { grid-area: rs; background-color: #f2f9f5 !important; border-color: #b7dcc8 !important; }
+.bmc-cost { grid-area: cost; background-color: #fdf8f1 !important; border-color: #e6cca8 !important; }
+
+.bmc-cell {
+  border: 1.8px solid #c9d5de;
+  border-radius: 8px;
+  background-color: #ffffff;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.bmc-head {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--accent-blue);
+  border-bottom: 2px solid #dde5ea;
+  padding-bottom: 6px;
+}
+
+.bmc-rs .bmc-head { color: var(--accent-green); border-bottom-color: #b7dcc8; }
+.bmc-cost .bmc-head { color: var(--ink-gold); border-bottom-color: #e6cca8; }
+
+.bmc-cell ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+}
+
+.bmc-cell li {
+  position: relative;
+  padding-right: 16px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--ink-primary);
+}
+
+.bmc-cell li::before {
+  content: "•";
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--brand-blue);
+  font-weight: 900;
+}
+
+.bmc-rs li::before { color: var(--accent-green); }
+.bmc-cost li::before { color: var(--brand-gold); }
+
+/* S13 Merged Closing + Team Names & Roles */
+.layout-closing-team {
+  justify-content: space-between;
+  position: relative;
+}
+
+.closing-top-brand {
+  position: absolute;
+  top: 52px;
+  left: 84px;
+}
+
+.closing-brand-mark {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+}
+
+.closing-hero-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 26px;
+  gap: 10px;
+}
+
+.layout-closing-team .closing-title {
+  font-size: 68px;
+  margin-bottom: 0;
+}
+
+.layout-closing-team .closing-slogan {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--ink-gold);
+}
+
+.layout-closing-team .closing-sub {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.layout-closing-team .closing-horizon {
+  margin-bottom: 0;
+}
+
+.closing-team-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 12px;
+}
+
+.pillar-grid.compact-pillars {
+  gap: 36px;
+}
+
+.compact-pillars .pl-col {
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.compact-pillars .pl-head {
+  font-size: 30px;
+}
+
+.compact-pillars .pl-member {
+  padding-top: 10px;
+  gap: 3px;
+}
+
+.compact-pillars .pl-top,
+.compact-pillars .pl-name,
+.compact-pillars .pl-id {
+  font-size: 27px;
+}
+
+.compact-pillars .pl-task {
+  font-size: 23px;
 }

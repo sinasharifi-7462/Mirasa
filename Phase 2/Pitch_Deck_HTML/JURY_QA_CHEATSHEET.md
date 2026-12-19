@@ -81,9 +81,10 @@
 ## `Q7` · Financial Gates (`Ph1+2` vs `Ph3`) & `FKM` Exclusion (`س. شریفی`, CEO)
 - **Likely Question:** *"Why did the `5%` budget (`3,684.83 MT`) increase to `4,210.99 MT`, and why exclude the `FKM` mold?"*
 - **Crisp Answer:**
-  - **Locked `20% COO` Reserve:** The `5%` administrative reserve (`3,684.83 MT`) underpriced FX/customs volatility; the team locked **`20% COO` (`4,210.99 MT` = `3,509.36` direct + `701.63` reserve)** across `RFB`, `Financials.xlsx`, `Market_Analysis`, and the Pitch Deck (`$14,050.69`).
-  - **Tranche Discipline:** **Phase 1 (`M1–M3`) = `909.59 MT`** (`1 PoC` + `TEST-001`); **Phase 2 (`M4–M9`) = `3,301.41 MT`** (`2 ENG + 1 IND` + `A/B` trials); **Phase 3 (`M10+`, Pilot-10) = `11,438.28 MT`** (`Gate-7` contingent).
-  - **Exclusions:** `Row 6` 9-mo cash marketing = **`0.00 MT`** (`41.63 MT` `OHD-010` sits in Ph3); **Custom `FKM` mold (`MECH-006/007`)** = **`0.00 MT`** in Ph1+2 (machined/stock rings used until written `samentejarat.com` quote before Ph3).
+  - **Locked `20%` Reserve (Post-Mentor Revision `2026-12-19`):** Direct Cash (`R1–R6`) = **`3,867.0 MT`** + `20%` reserve (`773.4 MT`) = **`4,640.4 MT` (`~$15,483`)**. Changes vs. legacy `4,211.0 MT` (`Financials.xlsx` baseline): (1) **Row 5 re-priced at commercial/LabsNet lab rates** (`49 hr × 4.50 MT/hr + 43.3 shop-eq + 0.92 hard = 281.5 MT`, `+177.6 MT`) — unconfirmed `5.68 B` free UT lab claim removed; (2) **Row 6 9-month B2B advertising added** (`180.0 MT`: `45` content/brochure + `55` digital + `60` expo/3 demos + `20` ABM).
+  - **Investor Deal (`SLIDE-11`):** **`25%` Preferred Seed Equity** for `4.64 B Toman` (`13.92 B` pre-money / `18.56 B` post-money), milestone-gated (**Phase 1 `M1–M3` = `991.4 MT`** before tungsten spend → Gate 1 → **Phase 2 `M4–M9` = `3,649.0 MT`** → **Phase 3 Pilot-10 = `11,438.3 MT`** funded by `40%` customer advance + knowledge-based facility). Base 3-Yr Localized B2B illustrative return: `~2.7 B` surplus share + `~8.1 B` equity (`4×` Y3 EBITDA) ≈ **`2.3×` MOIC** *(conditional forecast, not guaranteed)*.
+  - **Exclusions:** Custom **`FKM` mold (`MECH-006/007`)** remains **`0.00 MT`** in Ph1+2 (machined/stock rings used until written `samentejarat.com` quote before Ph3).
+  - **After-Sales (`SLIDE-08`):** `12-mo` mechanical warranty · `6-mo` paid `Viton/PDMS/FRF` service · `24 h` online / `72 h` on-site SLA (Tehran & Alborz) · Free operator training + spare kit.
 
 ---
 

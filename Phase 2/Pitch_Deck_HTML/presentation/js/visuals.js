@@ -100,6 +100,8 @@
       this.cogsProgress = [0, 0];
       this.budgetStep = 0;
       this.budgetProgress = 0;
+      this.fundingStep = 0;
+      this.fundingProgress = 0;
     }
 
     onStep(slideId, stepNum, instant = false) {
@@ -127,20 +129,48 @@
             stepNum >= 6 ? 1 : 0
           ];
         }
-      } else if (slideId === 'SLIDE-09') {
+      } else if (slideId === 'SLIDE-10') {
         this.budgetStep = stepNum;
         if (instant) {
           this.budgetProgress = stepNum >= 1 ? 1 : 0;
         }
-      } else if (slideId === 'SLIDE-10') {
-        const fill = document.getElementById('roadmap-rail-fill');
-        if (fill) {
-          const widths = [0, 20, 48, 74, 100];
-          const pct = widths[Math.min(4, Math.max(0, stepNum))];
-          fill.classList.toggle('is-instant', !!instant);
-          fill.style.clipPath = `inset(0 0 0 ${100 - pct}%)`;
+      } else if (slideId === 'SLIDE-11') {
+        this.fundingStep = stepNum;
+        if (instant) {
+          this.fundingProgress = stepNum >= 1 ? 1 : 0;
         }
       }
+    }
+
+    renderAllStaticForPrint() {
+      const prevActive = this.activeSlideId;
+      this.problemStep = 8;
+      this.problemLowerAlpha = 1;
+      this.solutionStep = 6;
+      this.marketStep = 5;
+      this.marketProgress = [1, 1, 1];
+      this.cogsStep = 6;
+      this.cogsProgress = [1, 1];
+      this.budgetStep = 2;
+      this.budgetProgress = 1;
+      this.fundingStep = 4;
+      this.fundingProgress = 1;
+
+      const drawOnce = (id, fn) => {
+        this.activeSlideId = id;
+        fn();
+      };
+      drawOnce('SLIDE-01', () => this.startCoverWave(true));
+      drawOnce('SLIDE-03', () => this.startProblemChatter(true));
+      drawOnce('SLIDE-04', () => {
+        this.startSolutionCutaway(true);
+        this.mountFrfTuner();
+      });
+      drawOnce('SLIDE-06', () => this.startMarketChart(true));
+      drawOnce('SLIDE-08', () => this.startCogsChart(true));
+      drawOnce('SLIDE-10', () => this.startBudgetChart(true));
+      drawOnce('SLIDE-11', () => this.startFundingDonut(true));
+      this.activeSlideId = prevActive;
     }
 
     stopAnimations() {
@@ -167,15 +197,17 @@
         this.startMarketChart();
       } else if (slideId === 'SLIDE-08') {
         this.startCogsChart();
-      } else if (slideId === 'SLIDE-09') {
+      } else if (slideId === 'SLIDE-10') {
         this.startBudgetChart();
+      } else if (slideId === 'SLIDE-11') {
+        this.startFundingDonut();
       }
     }
 
     /* --------------------------------------------------------------------
      * SLIDE 01: Clean Smooth Horizon Sine Wave (Left -> Core -> Right, mirasa-mark match)
      * -------------------------------------------------------------------- */
-    startCoverWave() {
+    startCoverWave(once = false) {
       const canvas = document.getElementById('cover-wave-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -274,10 +306,11 @@
 
         ctx.restore();
         t += 0.028;
-        this.rafIds.push(requestAnimationFrame(draw));
+        if (!once) this.rafIds.push(requestAnimationFrame(draw));
       };
 
-      this.rafIds.push(requestAnimationFrame(draw));
+      if (once) draw();
+      else this.rafIds.push(requestAnimationFrame(draw));
     }
 
     /* --------------------------------------------------------------------
@@ -351,7 +384,7 @@
     /* --------------------------------------------------------------------
      * SLIDE 03: Clean 2D Turning Schematic (Perpendicular Bar + Radial Chatter)
      * -------------------------------------------------------------------- */
-    startProblemChatter() {
+    startProblemChatter(once = false) {
       const canvas = document.getElementById('problem-chatter-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -728,16 +761,17 @@
 
         ctx.restore();
         t += 0.028;
-        this.rafIds.push(requestAnimationFrame(draw));
+        if (!once) this.rafIds.push(requestAnimationFrame(draw));
       };
 
-      this.rafIds.push(requestAnimationFrame(draw));
+      if (once) draw();
+      else this.rafIds.push(requestAnimationFrame(draw));
     }
 
     /* --------------------------------------------------------------------
      * SLIDE 04 (Layer 1): 100% Persian Component-Only Longitudinal Cutaway
      * -------------------------------------------------------------------- */
-    startSolutionCutaway() {
+    startSolutionCutaway(once = false) {
       const canvas = document.getElementById('solution-cutaway-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -1053,10 +1087,11 @@
 
         ctx.restore();
         t += 0.028;
-        this.rafIds.push(requestAnimationFrame(draw));
+        if (!once) this.rafIds.push(requestAnimationFrame(draw));
       };
 
-      this.rafIds.push(requestAnimationFrame(draw));
+      if (once) draw();
+      else this.rafIds.push(requestAnimationFrame(draw));
     }
 
     /* --------------------------------------------------------------------
@@ -1313,7 +1348,7 @@
     /* --------------------------------------------------------------------
      * SLIDE 06: 100% Pure Persian Step-Animated Grouped Bar Chart
      * -------------------------------------------------------------------- */
-    startMarketChart() {
+    startMarketChart(once = false) {
       const canvas = document.getElementById('market-sizing-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -1527,16 +1562,17 @@
         });
 
         ctx.restore();
-        this.rafIds.push(requestAnimationFrame(draw));
+        if (!once) this.rafIds.push(requestAnimationFrame(draw));
       };
 
-      this.rafIds.push(requestAnimationFrame(draw));
+      if (once) draw();
+      else this.rafIds.push(requestAnimationFrame(draw));
     }
 
     /* --------------------------------------------------------------------
      * SLIDE 08: 100% Pure Persian COGS Localization Stacked Comparison Chart
      * -------------------------------------------------------------------- */
-    startCogsChart() {
+    startCogsChart(once = false) {
       const canvas = document.getElementById('cogs-localization-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -1804,41 +1840,49 @@
         }
 
         ctx.restore();
-        this.rafIds.push(requestAnimationFrame(draw));
+        if (!once) this.rafIds.push(requestAnimationFrame(draw));
       };
 
-      this.rafIds.push(requestAnimationFrame(draw));
+      if (once) draw();
+      else this.rafIds.push(requestAnimationFrame(draw));
     }
 
     /* --------------------------------------------------------------------
-     * SLIDE 09: 100% Pure Persian 9-Month Capital Allocation Bar
+     * SLIDE 10: 7-Row 9-Month Capital Allocation Bar (4,640.4 MT Total)
      * -------------------------------------------------------------------- */
-    startBudgetChart() {
+    startBudgetChart(once = false) {
       const canvas = document.getElementById('budget-alloc-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
 
       const slices = [
-        { share: 3006.75 / 4210.99, color: '#005A9C', pctTxt: '۷۱٪' },
-        { share: 701.63 / 4210.99, color: '#D55E00', pctTxt: '۱۷٪' },
-        { share: 420.35 / 4210.99, color: '#468BB9', pctTxt: '۱۰٪' },
-        { share: 82.26 / 4210.99, color: '#8FA3B0', pctTxt: '' }
+        { share: 3006.7 / 4640.4, color: '#005A9C', pctTxt: '۶۴.۸٪' },
+        { share: 773.4 / 4640.4, color: '#D55E00', pctTxt: '۱۶.۷٪' },
+        { share: 281.5 / 4640.4, color: '#1B7A4A', pctTxt: '۶٪' },
+        { share: 183.4 / 4640.4, color: '#586873', pctTxt: '' },
+        { share: 180.0 / 4640.4, color: '#D98A36', pctTxt: '' },
+        { share: 133.1 / 4640.4, color: '#468BB9', pctTxt: '' },
+        { share: 82.3 / 4640.4, color: '#9AAAB5', pctTxt: '' }
       ];
 
       const draw = () => {
-        if (this.activeSlideId !== 'SLIDE-09') return;
+        if (this.activeSlideId !== 'SLIDE-10') return;
 
         const target = this.budgetStep >= 1 ? 1 : 0;
-        const diff = target - this.budgetProgress;
-        if (Math.abs(diff) < 0.004) {
-          this.budgetProgress = target;
+        if (once) {
+          this.budgetProgress = 1;
         } else {
-          this.budgetProgress += diff * 0.14;
+          const diff = target - this.budgetProgress;
+          if (Math.abs(diff) < 0.004) {
+            this.budgetProgress = target;
+          } else {
+            this.budgetProgress += diff * 0.14;
+          }
         }
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        const w = canvas.clientWidth || 946;
-        const h = canvas.clientHeight || 78;
+        const w = canvas.clientWidth || 1752;
+        const h = canvas.clientHeight || 58;
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
           canvas.width = Math.round(w * dpr);
           canvas.height = Math.round(h * dpr);
@@ -1850,10 +1894,10 @@
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, w, h);
 
-        const barH = 64;
+        const barH = 46;
         const barY = (h - barH) * 0.5;
         const trackPath = new Path2D();
-        trackPath.roundRect(0, barY, w, barH, 10);
+        trackPath.roundRect(0, barY, w, barH, 8);
 
         ctx.fillStyle = '#F1F5F8';
         ctx.fill(trackPath);
@@ -1881,12 +1925,12 @@
               ctx.fillRect(cursorR - 1.5, barY, 3, barH);
             }
 
-            if (s.pctTxt && drawW >= 68) {
+            if (s.pctTxt && drawW >= 62) {
               ctx.save();
-              ctx.globalAlpha = Math.min(1, ease * 1.25);
+              ctx.globalAlpha = Math.min(1, ease * 1.2);
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
-              ctx.font = '800 28px Anjoman, Tahoma, sans-serif';
+              ctx.font = '800 22px Anjoman, Tahoma, sans-serif';
               ctx.fillStyle = '#FFFFFF';
               ctx.fillText(s.pctTxt, xL + drawW * 0.5, barY + barH * 0.5 + 1);
               ctx.restore();
@@ -1899,10 +1943,115 @@
         }
 
         ctx.restore();
-        this.rafIds.push(requestAnimationFrame(draw));
+        if (!once) this.rafIds.push(requestAnimationFrame(draw));
       };
 
-      this.rafIds.push(requestAnimationFrame(draw));
+      if (once) draw();
+      else this.rafIds.push(requestAnimationFrame(draw));
+    }
+
+    /* --------------------------------------------------------------------
+     * SLIDE 11: Funding Structure Ring Chart (4,739.1 MT Total w/ In-Kind)
+     * -------------------------------------------------------------------- */
+    startFundingDonut(once = false) {
+      const canvas = document.getElementById('funding-donut-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const slices = [
+        { val: 3649.0, color: '#005A9C', label: 'فاز ۲: ۷۷٪' },
+        { val: 991.4, color: '#468BB9', label: 'فاز ۱: ۲۱٪' },
+        { val: 98.7, color: '#D98A36', label: 'تیم: ۲٪' }
+      ];
+      const total = 4739.1;
+
+      const draw = () => {
+        if (this.activeSlideId !== 'SLIDE-11') return;
+
+        if (once) {
+          this.fundingProgress = 1;
+        } else {
+          const target = this.fundingStep >= 1 ? 1 : 0;
+          const diff = target - this.fundingProgress;
+          if (Math.abs(diff) < 0.004) this.fundingProgress = target;
+          else this.fundingProgress += diff * 0.14;
+        }
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = canvas.clientWidth || 620;
+        const h = canvas.clientHeight || 390;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.direction = 'ltr';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.43;
+        const r = Math.min(w, h) * 0.33;
+        const ringW = 42;
+        const ease = 1 - Math.pow(1 - Math.max(0, Math.min(1, this.fundingProgress)), 3);
+
+        ctx.strokeStyle = '#EEF3F6';
+        ctx.lineWidth = ringW;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        let ang = -Math.PI / 2;
+        const sweepMax = Math.PI * 2 * ease;
+        let used = 0;
+        slices.forEach((s) => {
+          const span = (s.val / total) * Math.PI * 2;
+          const drawSpan = Math.min(span, Math.max(0, sweepMax - used));
+          if (drawSpan > 0.005) {
+            ctx.strokeStyle = s.color;
+            ctx.lineWidth = ringW;
+            ctx.lineCap = 'butt';
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, ang + 0.012, ang + drawSpan - 0.012);
+            ctx.stroke();
+          }
+          ang += span;
+          used += span;
+        });
+
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#1C262D';
+        ctx.font = '900 44px Anjoman, Tahoma, sans-serif';
+        ctx.fillText('۴.۷۴', cx, cy - 12);
+        ctx.fillStyle = '#43545F';
+        ctx.font = '600 22px Anjoman, Tahoma, sans-serif';
+        ctx.fillText('میلیارد تومان', cx, cy + 28);
+
+        const legY = h - 30;
+        const items = [
+          { x: w * 0.84, s: slices[0] },
+          { x: w * 0.52, s: slices[1] },
+          { x: w * 0.24, s: slices[2] }
+        ];
+        ctx.font = '700 21px Anjoman, Tahoma, sans-serif';
+        items.forEach(({ x, s }) => {
+          ctx.fillStyle = s.color;
+          ctx.fillRect(x + 8, legY - 8, 16, 16);
+          ctx.fillStyle = '#1C262D';
+          ctx.textAlign = 'right';
+          ctx.fillText(s.label, x, legY + 1);
+        });
+
+        ctx.restore();
+        if (!once) this.rafIds.push(requestAnimationFrame(draw));
+      };
+
+      if (once) draw();
+      else this.rafIds.push(requestAnimationFrame(draw));
     }
   }
 
