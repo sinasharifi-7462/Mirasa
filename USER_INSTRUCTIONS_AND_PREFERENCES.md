@@ -10,7 +10,7 @@
 | :--- | :--- | :--- |
 | **Full Name** | Sina Sharifi (`سینا شریفی`) | Team Lead / CEO |
 | **Student ID** | `810603264` | University of Tehran |
-| **Email** | `Sharifi.Sina@ut.ac.ir` | Authoritative email (replaces legacy `sharifi.s@ut.ac.ir` in older files) |
+| **Email** | `Sharifi.Sina@ut.ac.ir` | Authoritative email (replaces legacy `sharifi.s@ut.ac.ir` in older files; explicit exception: keep `sharifi.s@ut.ac.ir` as-is inside `Phase 2/Pitch_Deck_HTML/` per Section 4) |
 | **Phone** | `+98 9139171345` | Authoritative contact phone |
 
 ---
@@ -35,10 +35,22 @@
 
 ---
 
-## 4. Project Scope, Branch & Exclusion Rules
+## 4. Project Scope, Branch & Pitch Deck Rules (Updated `2026-12-19`)
 
 1. **Active Working Branch:**
-   - Work on the Git branch `phase2-and-ph1-rfp-fixes` for applying fixes to Phase 2 files (excluding the Pitch Deck) and fixing the Phase 1 RFP.
-2. **Pitch Deck Strict Exclusion:**
-   - **Do NOT touch, edit, regenerate, or alter anything related to the Pitch Deck** (`Phase 2/Deliverables/Pitch_Deck/` and `Phase 2/Pitch_Deck_Prep/`).
+   - Work on **`main`** (`phase2-and-ph1-rfp-fixes` and `feat/pitch-deck-html` were merged into `main`).
+2. **Active Pitch Deck Target (HTML Single Source of Truth):**
+   - The earlier Pitch Deck exclusion is lifted for **`Phase 2/Pitch_Deck_HTML/`** and its directly related documents (`01_PRESENTATION_FRAMEWORK_AND_TIMELINE.md`, `02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md`, `JURY_QA_CHEATSHEET.md`, `MEDIA_AND_PROMPTS_GUIDE.md`, `SLIDE_BUILD_CHECKLIST.md`, `README.md`, and preview PDF `Mirasa_Pitch_Deck_Ph2.pdf`).
+   - All edits target the **HTML deck**; the exported PDF (`Mirasa_Pitch_Deck_Ph2.pdf`) is strictly for previewing.
+   - **PPTX Retired / Removed:** Do **not** sync or maintain legacy PowerPoint versions (`Phase 2/Deliverables/Pitch_Deck/Pitch_Deck_Mirasa_Ph2.pptx` was removed per user instruction on `2026-12-19`).
+3. **Team Name, Email Exception & Branding Decisions:**
+   - **Surname:** Tahmineh's surname is **`ابویی`** (fix any `ابوعلی` or alternate spellings).
+   - **Pitch-Deck Email Exception:** Keep **`sharifi.s@ut.ac.ir`** unchanged inside the Pitch Deck (`SLIDE-13`), even though `Sharifi.Sina@ut.ac.ir` remains Sina's authoritative profile email in Section 1.
+   - **Logos:** Keep UT and Faculty of Engineering logos as-is (bottom-left on content slides, top-right on cover). Remove the Mirasa logo from bottom-left and show a **large full-color Mirasa mark** (`mirasa-mark.svg`) at top-left on slides.
+   - **Slogan & Collateral:** Add only the slogan **«تراشکاری پایدار، دقیق و بدون چتر»** (brochure/letterhead/business cards postponed).
+   - **Visual Media:** No CAD is currently available; use AI-generated industrial concept imagery (explicitly labeled as conceptual) and optional reference videos (see `Phase 2/Pitch_Deck_HTML/MEDIA_AND_PROMPTS_GUIDE.md`).
+   - **Hidden Speaker Names:** Do not display presenter names on slides `01–12` or the footer; list all 6 founders + roles exclusively on `SLIDE-13` (names remain in the Presenter HUD).
+4. **Mentor-Revised Deck Budget (Pending Excel Sync):**
+   - The HTML Pitch Deck and its related Markdown docs use the mentor-revised 9-month cash budget of **`4,640.4 MT`** (`Ph1: 991.4 MT` + `Ph2: 3,649.0 MT`, including real commercial/LabsNet lab costs `281.5 MT`, 9-month marketing/ads `180.0 MT`, and `20%` reserve `773.4 MT`, FX `299,700 Toman/USD`).
+   - `Phase 2/Deliverables/Financials/Financials.xlsx` has **not** yet been updated to this figure and remains pending future sync.
 

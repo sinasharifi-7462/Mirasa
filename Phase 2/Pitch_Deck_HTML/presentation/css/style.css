@@ -2396,6 +2396,15 @@ input[type="range"].mirasa-range {
   justify-content: center;
 }
 
+.ph3-lev-note {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+  text-align: center;
+}
+
 .inv-info-col {
   display: flex;
   flex-direction: column;

@@ -21,7 +21,7 @@
 | **Row 6 — 9-Mo Advertising** | **`180.0 MT`** (`45` content/brochure + `55` industrial digital + `60` expo & 3 A/B demos + `20` direct B2B ABM) | Added to 9-month seed budget per mentor feedback |
 | **Total 9-Mo Cash Ask (`20%` Reserve)** | **`4,640.4 MT` (`~$15,483`)** = `3,867.0 MT` direct (`R1–R6`) + `773.4 MT` reserve (`R7`). **Ph1: `991.4 MT`** + **Ph2: `3,649.0 MT`** | Replaces earlier `4,211.0 MT` (`+429.4 MT` = real lab + ads + 20% reserve); `FKM` mold still excluded |
 | **Investor Offer (`Seed Equity`)** | **`25%` Preferred Seed Equity** for **`4.64 B Toman`** (`Pre-money: 13.92 B` / `Post-money: 18.56 B`), milestone-gated (`0.99 B → Gate 1 → 3.65 B`) | Base 3-Yr Localized B2B illustrative target: `~2.7 B` surplus share + `~8.1 B` equity value (`4×` Y3 EBITDA) ≈ **`2.3×` MOIC** *(conditional forecast, not guaranteed)* |
-| **Phase 3 Pilot-10** | `11.44 B Toman` (`40%` customer advance `5.5–6.8 B` + knowledge-based debt facility) | Triggered only after Gate 2 (`M9`) |
+| **Phase 3 Pilot-10** | `11.44 B Toman` (`48%` of budget = `5.52 B` customer advance @ `40%` of `13.8 B` Direct-B2B invoice + `52%` / `5.92 B` knowledge-based debt facility; up to `6.8 B` advance at List) | Triggered only after Gate 2 (`M9`) |
 
 ---
 
