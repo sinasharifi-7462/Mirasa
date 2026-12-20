@@ -47,7 +47,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`SLIDE-10`** | جدول هزینه‌ها و بودجه ۹ماهه — Mohammad (`COO`) | `65s` | `159` *(incl. nums)* | `28px` (`28–30px` table) | Low | `[x] Done & Verified` | `699a08f` |
 | **`SLIDE-11`** | ساختار تأمین مالی و پیشنهاد سرمایه — Mohammad (`COO`) | `60s` | `124` *(incl. nums)* | `28px` (`28–56px` UI) | Low | `[x] Done & Verified` | `adf3c85` |
 | **`SLIDE-12`** | بوم مدل کسب‌وکار میراسا — Sina (`CEO`) | `45s` | `173` *(all 1-line)* | `28px` (`28–29px` BMC) | Low | `[x] Done & Verified` | `909137b` |
-| **`SLIDE-13`** | با سپاس از توجه شما + تیم — Sina (`CEO`) | `60s` | `94` | **`23px`** | Medium–High | `[ ] Pending` | — |
+| **`SLIDE-13`** | با سپاس از توجه شما + تیم — Sina (`CEO`) | `60s` | `87` *(incl. IDs)* | `28px` (`28–74px` AAA) | Low | `[x] Done & Verified` | `6a235db` |
 
 *(Legend: `[ ] Pending` · `[~] In Discussion` · `[x] Done & Verified`)*
 
@@ -154,13 +154,13 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Instant Step 1 entry (`data-step-initial="true"`), **cinematic 5-beat FLIP Hero-to-Grid choreography** (`909137b`): empty white stage at start → active cluster presented **BIG on center stage** (`1.20×–1.48×`) w/ damped-wave progress ribbon + bespoke engineering vector line art (header badges on compact cards, oversized watermarks on tall/bottom cards) → **shrinks smoothly into exact Osterwalder grid slots** and **softly blurs (`blur(4px)`) into the background** as the next cluster blooms → Step 5 unlocks all 9 blocks crisp & unblurred at `100%`; full static parity in PDF Page 12 (`13` pp, `960×540 pts`), zero-scroll HUD (`289/289px`).
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-13` — با سپاس از توجه شما + تیم بنیان‌گذار (`94` words | `1` step | `60s`)
-- **Current Metrics:** `.pl-task` **`23px`**, `.pl-name/.pl-id` **`27px`**, `.pl-head` `30px`, `.closing-email` (`sharifi.s@ut.ac.ir` — **DO NOT CHANGE!**). **Medium–High 7 m risk.**
-- **Critique & Animation Ideas:**
-  - Lift `.pl-name` to **`30–32 px`** and `.pl-task` to **`>= 26–28 px`** by shortening task lines to 2–3 crisp keywords (or making Role the bold visual anchor and keeping Student IDs subtle/clean).
-  - Verify `sharifi.s@ut.ac.ir` contrast & readability at 7 m.
-  - *Animation:* Gentle breathing pulse on the closing Horizon SVG damper ring + clean staggered entrance across the 3 team pillars (`راهبری → فنی → بازار`).
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+### `SLIDE-13` — با سپاس از توجه شما + تیم بنیان‌گذار (`87` tokens incl. IDs | `4` beats | `60s`)
+- **Current Metrics:** Title **`74px`**, slogan **`40px`** (`#854d0e`), sub/pillar-head/email-pill **`34px`**, founder name **`30px`**, pillar-matched role **`29px`**, task & student ID **`28px`** (`#2c3b45` AAA, all 6 `.pl-meta-row` & `.pl-top` strictly 1-line, zero overflow), **`110px` clear above footer**. `sharifi.s@ut.ac.ir` intact! **Low 7 m risk.**
+- **Applied (`A1 + B1 + C1`):**
+  - Tightened all 6 task lines (`تأمین، ساخت و مدل مالی` fixing **`تامین → تأمین`**), paired task + student ID into clean 1-line `.pl-meta-row` (`28px` AAA `#2c3b45`, `77–174px` gap), color-matched roles to pillar accents (`#005a9c` / `#9a3e00` / `#15633b`), lifted email into crisp `34px` pill (`#f4f8fc` / `#c5dcf0`), and squared top pillar borders (`border-radius: 0 0 10px 10px`) for zero corner-hook artifacts.
+  - Upgraded horizon emblem to a **Damped-Wave-to-Calm SVG** (`760×64`, right→left damped `#468BB9` wave → breathing `.s13-ring-pulse` Mirasa ring → calm `#15633B` line).
+  - Instant Step 1 entry (`data-step-initial="true"`), **4-beat** team intro (`Steps 1–3` spotlight each pillar `راهبری → فنی → بازار` with soft tint & `-4px` lift, dimming past pillars to `0.78`; `Step 4` balances all 3 at `100%` and reveals `sharifi.s@ut.ac.ir`), zero-scroll HUD (`236/236px`) w/ `JURY_QA_CHEATSHEET.md` reminder, pixel-identical PDF Page 13 (`13` pp, `960×540 pts`).
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ---
 
@@ -184,6 +184,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | `2026-12-20` | `SLIDE-11` | `A1+B1+C1` exact `Financials.xlsx` sync w/ billion scaling (`۴.۷۴ میلیارد` = `۹۸.۷ میلیون` + `۹۸۵.۳ میلیون` + `۳.۶۵ میلیارد`; Ph3 `۱۱.۵۵ میلیارد` = `۵.۵۲`+`۶.۰۳`; `۲۵٪`/`۱۳.۹۲ B`/`~۲.۳×`), **zero `م.ت`**, **`17 → 28–56px` AAA**, `169 → 124` tokens, removed duplicate donut legend + added **table-row → donut arc hover**, fixed `تأمین`, `.s11-moic-wrap` (`۲.۳×`), and `.ue-val.is-green` (`#15633b`), instant Step 1 + 4 beats (Ph3 RTL wipe, `0.75s` Deal count-ups, staggered UE strip), `73px` clear above footer, zero-scroll HUD (`289/289px`), PDF Page 11 (`13` pp, `960×540 pts`) | `adf3c85` |
 | `2026-12-20` | `SLIDE-12` | `A1+B1+C1` 10-track **`50/50`** Osterwalder BMC, **`21 → 28px` bullets / `25 → 29px` headers** (all **31 bullets 1-line**, all 9 cells `overflowY: false`), `224 → 173` tokens, **zero `م.ت`**, fixed `تأمین` ×2, WCAG AAA fills, instant Step 1 + **5-beat 4-cluster spotlight + Q&A hover**, `54px` clear above footer, zero-scroll HUD (`289/289px`), PDF Page 12 (`13` pp, `960×540 pts`) | `fd890c6` |
 | `2026-12-20` | `SLIDE-12` (FLIP v2) | Upgraded to **cinematic FLIP Hero-to-Grid BMC animation**: empty white background at start → active cluster presented **BIG** (`1.20×–1.48×`) w/ damped-wave ribbon + bespoke SVG engineering art (zero text overlap) → **shrinks smoothly into exact Osterwalder slot & blurs (`blur(4px)`)** as next cluster blooms → Step 5 unlocks all 9 unblurred at `100%`; PDF Page 12 static parity verified (`13` pp, `960×540 pts`) | `909137b` |
+| `2026-12-20` | `SLIDE-13` | `A1+B1+C1` **`13/13 COMPLETE!`** Lifted **`23 → 28–74px` AAA** (all 6 founders' names, pillar-matched roles, 1-line tasks & IDs), fixed **`تامین → تأمین`**, kept `sharifi.s@ut.ac.ir` in crisp `34px` pill & `ابویی` intact, squared top pillar borders, **Damped-Wave-to-Calm horizon SVG** w/ breathing ring, instant Step 1 + **4-beat pillar spotlight intro**, `110px` clear above footer, zero-scroll HUD (`236/236px`), PDF Page 13 (`13` pp, `960×540 pts`) | `6a235db` |
 
 ---
 
