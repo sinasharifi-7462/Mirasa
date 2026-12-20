@@ -39,7 +39,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`SLIDE-02`** | مسیر ارائه میراسا — Sina (`CEO`) | `45s` | `65` | `32px` (`34px` body) | Low | `[x] Done & Verified` | `bf95d74` |
 | **`SLIDE-03`** | مسئله: چتر در تراشکاری طویل — Saghi (`CPO`) | `180s` | `91` | `28px` (`33–40px` body) | Low | `[x] Done & Verified` | `be39283` |
 | **`SLIDE-04`** | راه‌حل: میراگر هوشمند میراسا — Amirali (`CTO`) | `180s` | `75` | `28px` (`30–40px` body) | Low | `[x] Done & Verified` | `7c2f1c4` |
-| **`SLIDE-05`** | مشتری هدف، سه‌گانه خرید و روش فروش — Tahmineh (`CMO`) | `90s` | **`121`** | `25px` | **High** | `[ ] Pending` | — |
+| **`SLIDE-05`** | مشتری هدف، سه‌گانه خرید و روش فروش — Tahmineh (`CMO`) | `90s` | `92` | `29px` (`31–40px` body) | Low | `[x] Done & Verified` | `d4ff78e` |
 | **`SLIDE-06`** | شواهد بازار و تمرکز جغرافیایی — Tahmineh (`CMO`) | `90s` | `91` | `24px` | Medium | `[ ] Pending` | — |
 | **`SLIDE-07`** | مقایسه رقبا و مزیت رقابتی — Anahita (`CBDO`) | `90s` | `107` | **`21px`** | **High** | `[ ] Pending` | — |
 | **`SLIDE-08`** | مدل درآمد، بهای تمام‌شده و خدمات — Anahita (`CBDO`) | `90s` | `91` | **`22px`** | **High** | `[ ] Pending` | — |
@@ -91,13 +91,13 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Instant Step 1 entry (`data-step-initial="true"`), active-bullet focus (`weight: 600`), tightened `28px` Rule #3 badge, and clean PDF Page 4 dual-stack alignment.
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-05` — مشتری هدف، سه‌گانه خرید و روش فروش (`121` words | `7` steps | `90s`)
-- **Current Metrics:** **HIGH CLUTTER.** `.sales-desc` **`25px`**, `.sales-head` `30px`. Long prose sentences in both `B2B` and `B2C` cards + duplicate idea (`کاهش ضایعات`) across Triad & bottom strip.
-- **Critique & Animation Ideas:**
-  - Cut `.sales-desc` from prose paragraphs down to **2 ultra-crisp visual pills / ≤8 words per card** so text jumps to **`30–34 px`**.
-  - Deduplicate bottom takeaway strip vs. Triad row (`تصمیم‌گیر: کاهش ضایعات و بازگشت سرمایه` vs. `انگیزه پرداخت: کاهش ضایعات و توقف خط`).
-  - *Animation:* Animated connector arrows from the 3-column Buying Triad flowing down into the highlighted `B2B` (primary, bold) vs. `B2C` (secondary, compact) cards; subtle step spotlight dimming inactive blocks.
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+### `SLIDE-05` — مشتری هدف، سه‌گانه خرید و روش فروش (`92` words | `5` beats | `90s`)
+- **Current Metrics:** Triad **`40/34/32px`** (AAA `#005a9c` / `#9a3e00` / `#15633b`), `B2B` (`62%`) **`34/31/29px`**, `B2C` (`38%`) **`32/30/29px`**, Action Bar **`32/35px`**, all single-row pills with zero wrapping/overflow, SVG connector aligned within `<= 0.3px`. **Low 7 m risk.**
+- **Applied (`A1 + B1 + C1`):**
+  - Replaced `25px` prose paragraphs with asymmetric **`62% / 38%` `B2B` vs. `B2C`** cards and crisp 1-row `29px` keyword pills (`دمو A/B`, `فاکتور رسمی و ۴۰٪ پیش‌پرداخت`, `سرویس دوره‌ای` vs. `کیت آب‌بند و یدکی`, `کارگاه تک‌مالک`).
+  - Deduplicated bottom strip into a clean 2-column Strategic Action Bar (`اولویت ورود` + `مانع خرید و راهکار: تردید کارگاهی ← اثبات در محل`).
+  - Instant Step 1 entry (`data-step-initial="true"`), `7 → 5` calm executive beats (`4` clicks in `90s`), GPU `clip-path` SVG Triad→`B2B` convergence connector + `70ms`-staggered pill rise + active-step spotlight; zero-scroll HUD (`289/289px`) with Tahmineh calm-cadence cue & bridge to `SLIDE-06`; full print/`?all=1`/reduced-motion parity.
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-06` — شواهد بازار و تمرکز جغرافیایی (`91` words | `5` steps | `90s`)
 - **Current Metrics:** `.bh-badge/.bh-text` **`24px`**, `.sub-note-li` **`25px`**. **Medium 7 m risk.**
@@ -179,6 +179,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | `2026-12-20` | `SLIDE-03` | `A1+B1+C1` 3D horizontal coaxial internal-boring cutaway (matching AI photo) + pulsing shockwave ripple + unclipped 3D rotation arrow, `8 → 6` beats (instant Step 1), `28px` Rule #3 badge, `30px` canvas labels, `33px` AAA Gap Map stagger, active-bullet focus, BiDi/copy polish (1-line `۰ از ۱۲`), zero-scroll HUD, print dual-stack `gap: 26px` / `26px` Gap Map | `be39283` |
 | `2026-12-20` | `SLIDE-03` (3D v2) | Upgraded to studio-grade left-front half-section 3D cutaway (consistent rightward back rims, zero protruding ears, chamfered dark-steel turret + split-clamp collet, 7-stop per-slice bending bar, 48% bore fill, TiN carbide insert w/ Torx screw, 3D chatter ribs, ambient shadows, rounded comparison cards); corrected label `ارتعاش شعاعی → ارتعاش خمشی` | `55a524f` |
 | `2026-12-20` | `SLIDE-04` | `A1+B1+C1` studio brushed-steel cutaway w/ transverse (`↕`) damped tungsten phase lag (`~115°`, NOT rigid `180°`) + radial O-rings + TiN insert; `1.1s` FRF peak-collapse sweep + live `افت ۷۸.۲٪` drop arrow & `۱۳۳.۸ هرتز` pill + `30px` ticks/legend; instant Step 1, 1-line active-bullet focus, `#43545f` `.sim-model-note`, `28px` Rule #3 badge, clean PDF Page 4 | `7c2f1c4` |
+| `2026-12-20` | `SLIDE-05` | `A1+B1+C1` asymmetric `62%/38%` `B2B`/`B2C` split w/ single-row `29px` keyword pills (`121 → 92` words, min `25 → 29px`), deduplicated 2-col Action Bar (`32/35px`), AAA `#9a3e00`/`#15633b` inks, SVG Triad→`B2B` convergence connector (`<= 0.3px` exact) + `clip-path` wipe + `70ms` pill stagger, instant Step 1 (`7 → 5` calm beats), zero-scroll HUD (`289/289px`), PDF re-exported (`13` pp, `960×540 pts`) | `d4ff78e` |
 
 ---
 
