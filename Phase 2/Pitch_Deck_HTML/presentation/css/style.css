@@ -655,6 +655,34 @@ body.reveal-all-mode .arc-col.is-current-step .arc-card {
   transform: none !important;
 }
 
+body.reveal-all-mode .s05-layout .triad-col,
+body.reveal-all-mode .s05-layout .triad-col.step.visible,
+body.reveal-all-mode .s05-layout .triad-col.step.visible.is-past-step,
+body.reveal-all-mode .s05-layout .triad-col.step.visible.is-context-step,
+body.reveal-all-mode .s05-layout .triad-col.step.visible.is-current-step,
+body.reveal-all-mode .s05-sales-strip .sales-box,
+body.reveal-all-mode .s05-sales-strip .sales-box.is-b2b.is-current-step,
+body.reveal-all-mode .s05-sales-strip .sales-pill {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  transition-delay: 0ms !important;
+}
+
+body.reveal-all-mode .s05-layout .triad-col.is-current-step {
+  background-color: transparent !important;
+  border-right-color: transparent !important;
+  border-left-color: transparent !important;
+  border-bottom-color: transparent !important;
+}
+
+body.reveal-all-mode .triad-flow-connector {
+  opacity: 1 !important;
+  clip-path: inset(0 0 0 0) !important;
+  transform: none !important;
+  transition: none !important;
+}
+
 /* ==========================================================================
    6. SLIDE 04: SPLIT VISUAL & LIVE 2-DOF FRF TUNER (>= 32px Everything)
    ========================================================================== */
@@ -1028,6 +1056,95 @@ body.reveal-all-mode .visual-layer img.concept-photo {
 
 .triad-takeaway.is-alert .tk-label {
   color: var(--accent-amber);
+}
+
+.triad-layout.s05-layout {
+  gap: 0;
+  justify-content: center;
+}
+
+.s05-layout .triad-grid {
+  gap: 44px;
+}
+
+.s05-layout .triad-col {
+  gap: 12px;
+  padding: 24px 22px 22px;
+  --triad-accent: #005a9c;
+  --triad-tint: #f4f8fc;
+  --triad-border: #c5dcf0;
+  border-top: 5px solid var(--triad-accent);
+  border-right: 1px solid transparent;
+  border-left: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  border-radius: 0 0 12px 12px;
+  background-color: transparent;
+  transition: opacity var(--dur-step) var(--ease-mirasa),
+              transform var(--dur-step) var(--ease-mirasa),
+              background-color 0.32s var(--ease-mirasa),
+              border-color 0.32s var(--ease-mirasa);
+}
+
+.s05-layout .triad-col.accent-blue {
+  --triad-accent: #005a9c;
+  --triad-tint: #f4f8fc;
+  --triad-border: #c5dcf0;
+}
+
+.s05-layout .triad-col.accent-amber {
+  --triad-accent: #9a3e00;
+  --triad-tint: #fdf7f2;
+  --triad-border: #ead0bc;
+}
+
+.s05-layout .triad-col.accent-green {
+  --triad-accent: #15633b;
+  --triad-tint: #f3faf6;
+  --triad-border: #bfe2ce;
+}
+
+.s05-layout .triad-col.step.visible.is-current-step {
+  opacity: 1;
+  transform: translateY(-4px);
+  background-color: var(--triad-tint);
+  border-right-color: var(--triad-border);
+  border-left-color: var(--triad-border);
+  border-bottom-color: var(--triad-border);
+}
+
+.s05-layout .triad-col.step.visible.is-past-step {
+  opacity: 0.78;
+  transform: translateY(0);
+}
+
+.s05-layout .triad-col.step.visible.is-context-step {
+  opacity: 0.88;
+  transform: translateY(0);
+}
+
+.s05-layout .triad-role {
+  font-size: 40px;
+  font-weight: 800;
+  color: #141c22;
+  line-height: 1.28;
+}
+
+.s05-layout .triad-col .triad-who {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--triad-accent);
+  line-height: 1.38;
+}
+
+.s05-layout .triad-col.accent-blue .triad-who { color: #005a9c; }
+.s05-layout .triad-col.accent-amber .triad-who { color: #9a3e00; }
+.s05-layout .triad-col.accent-green .triad-who { color: #15633b; }
+
+.s05-layout .triad-need {
+  font-size: 32px;
+  font-weight: 500;
+  color: #2c3b45;
+  line-height: 1.46;
 }
 
 /* ==========================================================================
@@ -2044,6 +2161,34 @@ body.reveal-all-mode .visual-layer img.concept-photo {
     transform: none !important;
   }
 
+  .s05-layout .triad-col,
+  .s05-layout .triad-col.step.visible,
+  .s05-layout .triad-col.step.visible.is-past-step,
+  .s05-layout .triad-col.step.visible.is-context-step,
+  .s05-layout .triad-col.step.visible.is-current-step,
+  .s05-sales-strip .sales-box,
+  .s05-sales-strip .sales-box.is-b2b.is-current-step,
+  .s05-sales-strip .sales-pill {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
+  .s05-layout .triad-col.is-current-step {
+    background-color: transparent !important;
+    border-right-color: transparent !important;
+    border-left-color: transparent !important;
+    border-bottom-color: transparent !important;
+  }
+
+  .triad-flow-connector {
+    opacity: 1 !important;
+    clip-path: inset(0 0 0 0) !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
   /* Ensure single-layer chart swaps (S06, S08) are always visible in PDF */
   .visual-swap > .visual-layer {
     opacity: 1 !important;
@@ -2206,6 +2351,27 @@ body.reveal-all-mode .visual-layer img.concept-photo {
   .gap-list .gap-row.step {
     transition-delay: 0ms !important;
   }
+
+  .s05-layout .triad-col,
+  .s05-layout .triad-col.step.visible,
+  .s05-layout .triad-col.step.visible.is-past-step,
+  .s05-layout .triad-col.step.visible.is-context-step,
+  .s05-layout .triad-col.step.visible.is-current-step,
+  .s05-sales-strip .sales-box,
+  .s05-sales-strip .sales-box.is-b2b.is-current-step,
+  .s05-sales-strip .sales-pill {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
+  .triad-flow-connector {
+    opacity: 1 !important;
+    clip-path: inset(0 0 0 0) !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -2262,9 +2428,33 @@ body.reveal-all-mode .visual-layer img.concept-photo {
   text-align: center;
 }
 
-/* S05 Compact Triad + B2B / B2C Strip */
-.triad-layout.compact-triad {
-  gap: 38px;
+/* S05 Compact Triad + SVG Convergence Connector + Asymmetric B2B / B2C Strip */
+.triad-flow-connector {
+  width: 100%;
+  height: 46px;
+  margin: 10px 0 12px;
+  display: block;
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: none;
+  transition: clip-path 0.48s var(--ease-mirasa), opacity 0.24s ease;
+  will-change: clip-path, opacity;
+}
+
+.triad-flow-connector.step {
+  transform: none;
+}
+
+.triad-flow-connector.step.visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: none;
+}
+
+.triad-flow-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .sales-model-strip {
@@ -2274,37 +2464,138 @@ body.reveal-all-mode .visual-layer img.concept-photo {
   width: 100%;
 }
 
-.sales-box {
-  padding: 20px 26px;
-  border-radius: 10px 0 0 10px;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
-  border-right: 6px solid var(--accent-blue);
+.sales-model-strip.s05-sales-strip {
+  grid-template-columns: 62fr 38fr;
+  gap: 32px;
+  margin-bottom: 34px;
+}
+
+.s05-sales-strip .sales-box {
+  padding: 24px 28px;
+  border-radius: 12px 0 0 12px;
+  background-color: #f3f8fc;
+  border: 1.5px solid #c5dcf0;
+  border-right: 6px solid #005a9c;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
+  transition: opacity var(--dur-step) var(--ease-mirasa),
+              transform var(--dur-step) var(--ease-mirasa),
+              border-color 0.32s var(--ease-mirasa);
 }
 
-.sales-box.is-b2c {
-  border-right-color: var(--ink-gold);
-  background-color: #fcfaf7;
+.s05-sales-strip .sales-box.is-b2c {
+  background-color: #faf8f5;
+  border-color: #e4d6c2;
+  border-right: 4px solid #854d0e;
+  padding: 24px 26px;
 }
 
-.sales-head {
-  font-size: 30px;
+.s05-sales-strip .sales-box.is-b2b.is-current-step {
+  transform: translateY(-3px);
+  border-color: #8ebae0;
+}
+
+.s05-sales-strip .sales-head {
+  font-size: 34px;
   font-weight: 800;
-  color: var(--accent-blue);
+  color: #005a9c;
+  line-height: 1.3;
 }
 
-.sales-box.is-b2c .sales-head {
-  color: var(--ink-gold);
+.s05-sales-strip .sales-box.is-b2c .sales-head {
+  font-size: 32px;
+  color: #854d0e;
 }
 
-.sales-desc {
-  font-size: 25px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--ink-secondary);
+.s05-sales-strip .sales-lead {
+  font-size: 31px;
+  font-weight: 600;
+  color: #1c262d;
+  line-height: 1.42;
+}
+
+.s05-sales-strip .sales-box.is-b2c .sales-lead {
+  font-size: 30px;
+  color: #2c3b45;
+}
+
+.sales-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.sales-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1.5px solid #bfd7eb;
+  color: #141c22;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.s05-sales-strip .sales-box.is-b2c .sales-pill {
+  border-color: #dfd0ba;
+}
+
+.s05-sales-strip .sales-box:not(.visible) .sales-pill {
+  opacity: 0;
+  transform: translateY(8px);
+  transition-delay: 0ms;
+}
+
+.s05-sales-strip .sales-box.visible .sales-pill {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.36s var(--ease-mirasa), transform 0.36s var(--ease-mirasa);
+}
+
+.s05-sales-strip .sales-box.visible .sales-pill:nth-child(1) { transition-delay: 80ms; }
+.s05-sales-strip .sales-box.visible .sales-pill:nth-child(2) { transition-delay: 150ms; }
+.s05-sales-strip .sales-box.visible .sales-pill:nth-child(3) { transition-delay: 220ms; }
+
+.triad-footer-strip.s05-action-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px;
+  width: 100%;
+}
+
+.s05-action-bar .triad-takeaway {
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 3px solid #005a9c;
+}
+
+.s05-action-bar .triad-takeaway.is-alert {
+  border-top-color: #9a3e00;
+}
+
+.s05-action-bar .tk-label {
+  font-size: 32px;
+  font-weight: 800;
+  color: #005a9c;
+  line-height: 1.3;
+}
+
+.s05-action-bar .triad-takeaway.is-alert .tk-label {
+  color: #9a3e00;
+}
+
+.s05-action-bar .tk-val {
+  font-size: 35px;
+  font-weight: 700;
+  color: #141c22;
+  line-height: 1.38;
 }
 
 /* S06 Tight List + Beachhead Strip */

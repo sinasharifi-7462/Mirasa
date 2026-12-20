@@ -136,6 +136,8 @@
             }
           }
         }
+      } else if (slideId === 'SLIDE-05') {
+        this.syncBuyingTriad(stepNum);
       } else if (slideId === 'SLIDE-06') {
         this.marketStep = stepNum;
         if (instant) {
@@ -215,6 +217,29 @@
       items.forEach((li, idx) => {
         li.classList.toggle('is-active-bullet', !isRevealAll && idx === activeIdx);
         li.classList.toggle('is-past-bullet', !isRevealAll && idx < activeIdx);
+      });
+    }
+
+    syncBuyingTriad(stepNum) {
+      const slide = document.querySelector('section[data-slide-id="SLIDE-05"]');
+      if (!slide) return;
+      const cols = Array.from(slide.querySelectorAll('.triad-col'));
+      const salesBoxes = Array.from(slide.querySelectorAll('.s05-sales-strip .sales-box'));
+      const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+      const step = isRevealAll ? 5 : Math.max(1, Math.min(5, stepNum || 1));
+
+      cols.forEach((col) => {
+        const colStep = parseInt(col.dataset.step || '0', 10);
+        const isCurrent = !isRevealAll && step <= 3 && colStep === step;
+        const isPast = !isRevealAll && step <= 3 && colStep < step;
+        const isContext = !isRevealAll && step === 4;
+        col.classList.toggle('is-current-step', isCurrent);
+        col.classList.toggle('is-past-step', isPast);
+        col.classList.toggle('is-context-step', isContext);
+      });
+
+      salesBoxes.forEach((box) => {
+        box.classList.toggle('is-current-step', !isRevealAll && step === 4 && box.classList.contains('is-b2b'));
       });
     }
 

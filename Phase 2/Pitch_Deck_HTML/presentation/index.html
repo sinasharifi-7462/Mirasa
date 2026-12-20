@@ -247,18 +247,18 @@
           <img src="./assets/images/mirasa-mark.svg" alt="نشان میراسا" class="slide-brand-mark">
         </header>
 
-        <div class="triad-layout compact-triad">
+        <div class="triad-layout s05-layout">
           <div class="triad-grid">
-            <div class="triad-col accent-blue step" data-step="1">
+            <div class="triad-col accent-blue step" data-step="1" data-step-initial="true">
               <div class="triad-role">استفاده‌کننده</div>
               <div class="triad-who">اپراتور و سرپرست کارگاه</div>
-              <div class="triad-need">تنظیم ساده و دوام زیر کولانت</div>
+              <div class="triad-need">تنظیم ساده، دوام زیر کولانت</div>
             </div>
 
             <div class="triad-col accent-amber step" data-step="2">
               <div class="triad-role">خریدار</div>
               <div class="triad-who">واحد تدارکات و بازرگانی</div>
-              <div class="triad-need">قیمت ریالی و تامین بی‌تحریم</div>
+              <div class="triad-need">قیمت ریالی، تأمین بی‌تحریم</div>
             </div>
 
             <div class="triad-col accent-green step" data-step="3">
@@ -268,31 +268,47 @@
             </div>
           </div>
 
-          <div class="sales-model-strip">
+          <div class="triad-flow-connector step" data-step="4" aria-hidden="true">
+            <svg class="triad-flow-svg" viewBox="0 0 1752 46" preserveAspectRatio="none">
+              <line x1="1475" y1="0" x2="1475" y2="18" stroke="#6f94b0" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="876" y1="0" x2="876" y2="18" stroke="#b07b55" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="277" y1="0" x2="277" y2="18" stroke="#5f997a" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="277" y1="18" x2="1475" y2="18" stroke="#8aa3b4" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="1219" y1="18" x2="1219" y2="39" stroke="#005a9c" stroke-width="3.2" stroke-linecap="round"/>
+              <polyline points="1209,32 1219,43 1229,32" fill="none" stroke="#005a9c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="sales-model-strip s05-sales-strip">
             <div class="sales-box is-b2b step" data-step="4">
-              <div class="sales-head">روش اصلی: فروش <span dir="ltr" class="en-term">B2B</span> (بنگاه به بنگاه)</div>
-              <div class="sales-desc">فروش مستقیم قراردادی به کارگاه‌های سنگین و صنایع نیروگاهی/دریایی، شامل دمو مقایسه‌ای، فاکتور رسمی ریالی، پیش‌پرداخت <span dir="ltr" class="ltr-num">۴۰٪</span> و قرارداد سرویس دوره‌ای.</div>
+              <div class="sales-head">روش اصلی: <span dir="ltr" class="en-term">B2B</span> (بنگاه به بنگاه)</div>
+              <div class="sales-lead">فروش قراردادی به صنایع سنگین، نیروگاهی و دریایی</div>
+              <div class="sales-pills">
+                <span class="sales-pill">دمو <span dir="ltr" class="en-term">A/B</span></span>
+                <span class="sales-pill">فاکتور رسمی و <span dir="ltr" class="ltr-num">۴۰٪</span> پیش‌پرداخت</span>
+                <span class="sales-pill">سرویس دوره‌ای</span>
+              </div>
             </div>
-            <div class="sales-box is-b2c step" data-step="5">
-              <div class="sales-head">تعامل خرد و <span dir="ltr" class="en-term">B2C</span> (مالک‌محور و یدکی)</div>
-              <div class="sales-desc">میله قطر <span dir="ltr" class="ltr-num">۸۰</span> کالای مصرفی عام نیست؛ فروش آنلاین و مستقیم تنها برای کیت آب‌بند، قطعات یدکی و مشاوره تک‌مالک کارگاه‌های کوچک فعال می‌شود.</div>
+
+            <div class="sales-box is-b2c step" data-step="4">
+              <div class="sales-head">کانال خرد و <span dir="ltr" class="en-term">B2C</span></div>
+              <div class="sales-lead"><span dir="ltr" class="en-term">Ø80</span> کالای مصرفی عام نیست</div>
+              <div class="sales-pills">
+                <span class="sales-pill">کیت آب‌بند و یدکی</span>
+                <span class="sales-pill">کارگاه تک‌مالک</span>
+              </div>
             </div>
           </div>
 
-          <div class="triad-footer-strip">
-            <div class="triad-takeaway step" data-step="6">
+          <div class="triad-footer-strip s05-action-bar">
+            <div class="triad-takeaway step" data-step="5">
               <div class="tk-label">اولویت ورود</div>
               <div class="tk-val">تکنام، پرشین و کارگاه‌های چابک</div>
             </div>
 
-            <div class="triad-takeaway step" data-step="6">
-              <div class="tk-label">انگیزه پرداخت</div>
-              <div class="tk-val">کاهش ضایعات و توقف خط</div>
-            </div>
-
-            <div class="triad-takeaway is-alert step" data-step="7">
-              <div class="tk-label">مانع اصلی خرید</div>
-              <div class="tk-val">نیاز به دمو مقایسه‌ای در محل</div>
+            <div class="triad-takeaway is-alert step" data-step="5">
+              <div class="tk-label">مانع خرید و راهکار</div>
+              <div class="tk-val">تردید کارگاهی ← اثبات در محل</div>
             </div>
           </div>
         </div>
