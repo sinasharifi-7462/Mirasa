@@ -40,7 +40,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`SLIDE-03`** | مسئله: چتر در تراشکاری طویل — Saghi (`CPO`) | `180s` | `91` | `28px` (`33–40px` body) | Low | `[x] Done & Verified` | `be39283` |
 | **`SLIDE-04`** | راه‌حل: میراگر هوشمند میراسا — Amirali (`CTO`) | `180s` | `75` | `28px` (`30–40px` body) | Low | `[x] Done & Verified` | `7c2f1c4` |
 | **`SLIDE-05`** | مشتری هدف، سه‌گانه خرید و روش فروش — Tahmineh (`CMO`) | `90s` | `92` | `29px` (`31–40px` body) | Low | `[x] Done & Verified` | `d4ff78e` |
-| **`SLIDE-06`** | شواهد بازار و تمرکز جغرافیایی — Tahmineh (`CMO`) | `90s` | `91` | `24px` | Medium | `[ ] Pending` | — |
+| **`SLIDE-06`** | شواهد بازار و تمرکز جغرافیایی — Tahmineh (`CMO`) | `90s` | `60` | `28px` (`30–35px` body) | Low | `[x] Done & Verified` | `3dd9bbe` |
 | **`SLIDE-07`** | مقایسه رقبا و مزیت رقابتی — Anahita (`CBDO`) | `90s` | `107` | **`21px`** | **High** | `[ ] Pending` | — |
 | **`SLIDE-08`** | مدل درآمد، بهای تمام‌شده و خدمات — Anahita (`CBDO`) | `90s` | `91` | **`22px`** | **High** | `[ ] Pending` | — |
 | **`SLIDE-09`** | نقشه راه و گانت چارت ۹ماهه — Mohammad (`COO`) | `55s` | **`128`** | **`16.5px`** | **CRITICAL** | `[ ] Pending` | — |
@@ -99,13 +99,13 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Instant Step 1 entry (`data-step-initial="true"`), `7 → 5` calm executive beats (`4` clicks in `90s`), GPU `clip-path` SVG Triad→`B2B` convergence connector + `70ms`-staggered pill rise + active-step spotlight; zero-scroll HUD (`289/289px`) with Tahmineh calm-cadence cue & bridge to `SLIDE-06`; full print/`?all=1`/reduced-motion parity.
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-06` — شواهد بازار و تمرکز جغرافیایی (`91` words | `5` steps | `90s`)
-- **Current Metrics:** `.bh-badge/.bh-text` **`24px`**, `.sub-note-li` **`25px`**. **Medium 7 m risk.**
-- **Critique & Animation Ideas:**
-  - Shorten the long `برآورد اولیه (۵۶۱ کارگاه رنتک)...` sub-note line (`25px` → `28–30px` concise anchor, full explanation in HUD notes).
-  - Audit `market-sizing-canvas` axis/bar labels for `7 m` legibility.
-  - *Animation:* Smooth bar growth (`TAM → SAM → SOM`) paired with a clean **animated Iran-to-Tehran/Alborz focus ring or pin badge** visually illustrating the beachhead narrowing (`فاز ۱ و ۲` glowing blue vs. `فاز ۳+` subtle dashed nodes).
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+### `SLIDE-06` — شواهد بازار و تمرکز جغرافیایی (`60` words | `5` beats | `90s`)
+- **Current Metrics:** Bullets **`34–35px`** (all `1`-line, active bold focus), basis note **`28px`**, honesty banner **`32px`** (AAA `#9a3e00`), `#market-sizing-canvas` **`30px`** ticks/unit/legend/values/X-labels (AAA `#9a3e00` & `#005a9c`), `#iran-beachhead-canvas` **`28–30px`** cards/cities. **Low 7 m risk.**
+- **Applied (`A2 + B1 + C1`):**
+  - Reordered DOM cleanly (`Steps 1→4` bullets + `28px` Rentech/MIMT basis line → `Step 5` bottom `۰ از ۵۰` honesty banner, eliminating the old mid-list gap); trimmed **`89 → 60` words** (`min 24 → 28px`).
+  - Built 2-layer visual swap: upgraded `TAM/SAM/SOM` bar chart (`30px` AAA, Steps `1–3`) ↔ **stylized Iran Beachhead Map** (`#iran-beachhead-canvas`, pulsing blue Tehran–Alborz radar, elbow leader to `فاز ۱ و ۲` card, animated dashed `فاز ۳ به بعد` arcs to `اراک`, `اصفهان`, `اهواز`, Steps `4–5`).
+  - Instant Step 1 entry (`data-step-initial="true"`), active-bullet spotlight, zero-scroll HUD (`289/289px`) w/ Anahita handoff, and full `print-stack-2` PDF Page 6 parity (`946×365px` full-width dual stacked canvases, `align-items: stretch`).
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-07` — مقایسه رقبا و مزیت رقابتی (`107` words | `5` steps | `90s`)
 - **Current Metrics:** `.m-brand` **`21px`** (too small at 7 m!). **High 7 m risk.**
@@ -180,6 +180,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | `2026-12-20` | `SLIDE-03` (3D v2) | Upgraded to studio-grade left-front half-section 3D cutaway (consistent rightward back rims, zero protruding ears, chamfered dark-steel turret + split-clamp collet, 7-stop per-slice bending bar, 48% bore fill, TiN carbide insert w/ Torx screw, 3D chatter ribs, ambient shadows, rounded comparison cards); corrected label `ارتعاش شعاعی → ارتعاش خمشی` | `55a524f` |
 | `2026-12-20` | `SLIDE-04` | `A1+B1+C1` studio brushed-steel cutaway w/ transverse (`↕`) damped tungsten phase lag (`~115°`, NOT rigid `180°`) + radial O-rings + TiN insert; `1.1s` FRF peak-collapse sweep + live `افت ۷۸.۲٪` drop arrow & `۱۳۳.۸ هرتز` pill + `30px` ticks/legend; instant Step 1, 1-line active-bullet focus, `#43545f` `.sim-model-note`, `28px` Rule #3 badge, clean PDF Page 4 | `7c2f1c4` |
 | `2026-12-20` | `SLIDE-05` | `A1+B1+C1` asymmetric `62%/38%` `B2B`/`B2C` split w/ single-row `29px` keyword pills (`121 → 92` words, min `25 → 29px`), deduplicated 2-col Action Bar (`32/35px`), AAA `#9a3e00`/`#15633b` inks, SVG Triad→`B2B` convergence connector (`<= 0.3px` exact) + `clip-path` wipe + `70ms` pill stagger, instant Step 1 (`7 → 5` calm beats), zero-scroll HUD (`289/289px`), PDF re-exported (`13` pp, `960×540 pts`) | `d4ff78e` |
+| `2026-12-20` | `SLIDE-06` | `A2+B1+C1` 2-layer swap (`30px` AAA `TAM/SAM/SOM` chart ↔ stylized Iran Beachhead Map w/ pulsing Tehran–Alborz radar, leader cards & animated dashed `اراک`/`اصفهان`/`اهواز` arcs), `89 → 60` words (`min 24 → 28px`, 1-line `34–35px` bullets + `28px` basis note + `32px` bottom `۰ از ۵۰` honesty card), instant Step 1, zero-scroll HUD (`289/289px`), full-width `946×365` `print-stack-2` PDF Page 6 (`13` pp, `960×540 pts`) | `3dd9bbe` |
 
 ---
 
