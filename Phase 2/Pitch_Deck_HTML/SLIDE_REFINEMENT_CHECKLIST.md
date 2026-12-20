@@ -38,7 +38,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`SLIDE-01`** | میله هوشمند میراسا — Sina (`CEO`) | `30s` | `37` | `32px` (`34px+` body) | Low | `[x] Done & Verified` | `8e0d7ca` |
 | **`SLIDE-02`** | مسیر ارائه میراسا — Sina (`CEO`) | `45s` | `65` | `32px` (`34px` body) | Low | `[x] Done & Verified` | `bf95d74` |
 | **`SLIDE-03`** | مسئله: چتر در تراشکاری طویل — Saghi (`CPO`) | `180s` | `91` | `28px` (`33–40px` body) | Low | `[x] Done & Verified` | `be39283` |
-| **`SLIDE-04`** | راه‌حل: میراگر هوشمند میراسا — Amirali (`CTO`) | `180s` | `78` | `24px` | Medium | `[ ] Pending` | — |
+| **`SLIDE-04`** | راه‌حل: میراگر هوشمند میراسا — Amirali (`CTO`) | `180s` | `75` | `28px` (`30–40px` body) | Low | `[x] Done & Verified` | *(pending)* |
 | **`SLIDE-05`** | مشتری هدف، سه‌گانه خرید و روش فروش — Tahmineh (`CMO`) | `90s` | **`121`** | `25px` | **High** | `[ ] Pending` | — |
 | **`SLIDE-06`** | شواهد بازار و تمرکز جغرافیایی — Tahmineh (`CMO`) | `90s` | `91` | `24px` | Medium | `[ ] Pending` | — |
 | **`SLIDE-07`** | مقایسه رقبا و مزیت رقابتی — Anahita (`CBDO`) | `90s` | `107` | **`21px`** | **High** | `[ ] Pending` | — |
@@ -83,13 +83,13 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Consolidated `8 → 6` fluid beats (instant Step 1 entry via `data-step-initial="true"`, 5 clicks total); fixed `+۶` BiDi (`طول به قطر ۶ یا بیشتر`) & honest status (`مرحله فعلی: پیش از آزمون (۰ از ۱۲)`); `28px` Rule #3 badge; active-bullet focus + staggered Gap Map rows (`110ms`) + GPU layer scale/crossfade; zero-scroll concise HUD (`315/315`). Full print/reduced-motion parity.
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-04` — راه‌حل: میراگر هوشمند میراسا (`78` words | `6` steps | `180s`)
-- **Current Metrics:** `.concept-badge` **`24px`**; 3 visual layers (`solution-cutaway-canvas` → `concept_mirasa_exploded.jpg` → interactive `frf-tuner-canvas`). **Medium 7 m risk.**
-- **Critique & Animation Ideas:**
-  - Verify **all FRF Canvas tick labels, legend, axis titles, and slider value readout** are readable at `7 m` (Canvas text often scales smaller than DOM text!).
-  - Consider regenerating `concept_mirasa_exploded.jpg` with Prompt D (`MEDIA_AND_PROMPTS_GUIDE.md`) if Amirali wants spotless cutting-head threads, or adding clean minimal numbered callout dots synchronized to steps 1–5.
-  - *Animation:* Live mass-core anti-phase oscillation in cutaway; animated smooth morph/reveal to 3D concept render; dramatic step-6 FRF peak collapse sweep (`6.06 → 1.32 μm/N`, `-78.2%`) before handing control to the live slider.
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+### `SLIDE-04` — راه‌حل: میراگر هوشمند میراسا (`75` words | `6` steps | `180s`)
+- **Current Metrics:** `.concept-badge` **`28px`** (`#2c3b45`), FRF ticks/legend **`30px`** AAA, controls **`32px`** (`.sim-model-note` darkened to `#43545f`), bullets **`40px`** (all 6 stay `1`-line, `h: 60`). **Low 7 m risk.**
+- **Applied (`A1 + B1 + C1` + Realistic Damped Phase Lag):**
+  - Rebuilt Layer 1 (`solution-cutaway-canvas`) in matching studio brushed-steel aesthetic with **transverse (`↕`)** bar oscillation + **realistic damped tungsten phase lag (`~115°` / `2.0 rad`, NOT rigid `180°`)**, vertical-compressing Viton/FKM O-rings, metallic golden/gunmetal knurled core, TiN carbide insert w/ Torx screw, and ambient studio shadow.
+  - Added `1.1s` Step-6 **FRF peak-collapse sweep** (`6.06 → 1.32 μm/N`, `-78.2%`), live downward reduction arrow + badge (`افت ۷۸.۲٪` / `افت ۵۳.۱٪` tracking slider dynamically!), and clamped tuned-frequency pill (`۱۳۳.۸ هرتز`).
+  - Instant Step 1 entry (`data-step-initial="true"`), active-bullet focus (`weight: 600`), tightened `28px` Rule #3 badge, and clean PDF Page 4 dual-stack alignment.
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-05` — مشتری هدف، سه‌گانه خرید و روش فروش (`121` words | `7` steps | `90s`)
 - **Current Metrics:** **HIGH CLUTTER.** `.sales-desc` **`25px`**, `.sales-head` `30px`. Long prose sentences in both `B2B` and `B2C` cards + duplicate idea (`کاهش ضایعات`) across Triad & bottom strip.
@@ -178,6 +178,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | `2026-12-20` | `SLIDE-02` | `A1` balanced 2-line hooks (`75 → 65` words incl. tags, `54/40/34/32px`, `#156599` Act `۰۲`, `.en-term` `B2B`, color-matched tags), `B1` instant Step 1 entry (3 clicks), `C1` animated RTL progress spine + locked nodes (`deltaPx: 0`) + active card spotlight (`-6px`), dead `.arc-who`/duplicate `.arc-tag` cleanup, HUD rebalanced, PDF re-exported (`13` pp, `960×540 pts`); gradient lock fix `23ab9c8` | `bf95d74` |
 | `2026-12-20` | `SLIDE-03` | `A1+B1+C1` 3D horizontal coaxial internal-boring cutaway (matching AI photo) + pulsing shockwave ripple + unclipped 3D rotation arrow, `8 → 6` beats (instant Step 1), `28px` Rule #3 badge, `30px` canvas labels, `33px` AAA Gap Map stagger, active-bullet focus, BiDi/copy polish (1-line `۰ از ۱۲`), zero-scroll HUD, print dual-stack `gap: 26px` / `26px` Gap Map | `be39283` |
 | `2026-12-20` | `SLIDE-03` (3D v2) | Upgraded to studio-grade left-front half-section 3D cutaway (consistent rightward back rims, zero protruding ears, chamfered dark-steel turret + split-clamp collet, 7-stop per-slice bending bar, 48% bore fill, TiN carbide insert w/ Torx screw, 3D chatter ribs, ambient shadows, rounded comparison cards); corrected label `ارتعاش شعاعی → ارتعاش خمشی` | `55a524f` |
+| `2026-12-20` | `SLIDE-04` | `A1+B1+C1` studio brushed-steel cutaway w/ transverse (`↕`) damped tungsten phase lag (`~115°`, NOT rigid `180°`) + radial O-rings + TiN insert; `1.1s` FRF peak-collapse sweep + live `افت ۷۸.۲٪` drop arrow & `۱۳۳.۸ هرتز` pill + `30px` ticks/legend; instant Step 1, 1-line active-bullet focus, `#43545f` `.sim-model-note`, `28px` Rule #3 badge, clean PDF Page 4 | *(pending)* |
 
 ---
 

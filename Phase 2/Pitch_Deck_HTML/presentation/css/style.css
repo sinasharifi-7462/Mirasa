@@ -807,7 +807,7 @@ input[type="range"].mirasa-range {
 }
 
 .sim-model-note {
-  color: var(--ink-muted);
+  color: #43545f;
   font-weight: 500;
 }
 
@@ -863,7 +863,8 @@ input[type="range"].mirasa-range {
   text-align: center;
 }
 
-section[data-slide-id="SLIDE-03"] .clean-list li.step.visible.is-past-bullet {
+section[data-slide-id="SLIDE-03"] .clean-list li.step.visible.is-past-bullet,
+section[data-slide-id="SLIDE-04"] .clean-list li.step.visible.is-past-bullet {
   opacity: 0.76;
 }
 
@@ -873,19 +874,30 @@ section[data-slide-id="SLIDE-03"] .clean-list li.step.visible.is-active-bullet {
   font-weight: 700;
 }
 
-section[data-slide-id="SLIDE-03"] .clean-list li.is-active-bullet::before {
+section[data-slide-id="SLIDE-04"] .clean-list li.step.visible.is-active-bullet {
+  opacity: 1;
+  color: #141c22;
+  font-weight: 600;
+}
+
+section[data-slide-id="SLIDE-03"] .clean-list li.is-active-bullet::before,
+section[data-slide-id="SLIDE-04"] .clean-list li.is-active-bullet::before {
   transform: scale(1.22);
 }
 
 body.reveal-all-mode section[data-slide-id="SLIDE-03"] .clean-list li.step.visible,
 body.reveal-all-mode section[data-slide-id="SLIDE-03"] .clean-list li.step.visible.is-past-bullet,
-body.reveal-all-mode section[data-slide-id="SLIDE-03"] .clean-list li.step.visible.is-active-bullet {
+body.reveal-all-mode section[data-slide-id="SLIDE-03"] .clean-list li.step.visible.is-active-bullet,
+body.reveal-all-mode section[data-slide-id="SLIDE-04"] .clean-list li.step.visible,
+body.reveal-all-mode section[data-slide-id="SLIDE-04"] .clean-list li.step.visible.is-past-bullet,
+body.reveal-all-mode section[data-slide-id="SLIDE-04"] .clean-list li.step.visible.is-active-bullet {
   opacity: 1 !important;
   color: var(--ink-primary) !important;
   font-weight: 500 !important;
 }
 
-body.reveal-all-mode section[data-slide-id="SLIDE-03"] .clean-list li::before {
+body.reveal-all-mode section[data-slide-id="SLIDE-03"] .clean-list li::before,
+body.reveal-all-mode section[data-slide-id="SLIDE-04"] .clean-list li::before {
   transform: none !important;
 }
 
@@ -2091,14 +2103,18 @@ body.reveal-all-mode .visual-layer img.concept-photo {
 
   .visual-layer,
   .visual-layer img.concept-photo,
-  section[data-slide-id="SLIDE-03"] .clean-list li::before {
+  section[data-slide-id="SLIDE-03"] .clean-list li::before,
+  section[data-slide-id="SLIDE-04"] .clean-list li::before {
     transform: none !important;
     transition: none !important;
   }
 
   section[data-slide-id="SLIDE-03"] .clean-list li.step.visible,
   section[data-slide-id="SLIDE-03"] .clean-list li.step.visible.is-past-bullet,
-  section[data-slide-id="SLIDE-03"] .clean-list li.step.visible.is-active-bullet {
+  section[data-slide-id="SLIDE-03"] .clean-list li.step.visible.is-active-bullet,
+  section[data-slide-id="SLIDE-04"] .clean-list li.step.visible,
+  section[data-slide-id="SLIDE-04"] .clean-list li.step.visible.is-past-bullet,
+  section[data-slide-id="SLIDE-04"] .clean-list li.step.visible.is-active-bullet {
     opacity: 1 !important;
     color: var(--ink-primary) !important;
     font-weight: 500 !important;
@@ -2107,10 +2123,20 @@ body.reveal-all-mode .visual-layer img.concept-photo {
   .gap-list .gap-row.step { transition-delay: 0ms !important; }
 
   .visual-swap.print-stack-2 .concept-render {
-    max-height: 305px !important;
+    max-height: 295px !important;
+  }
+
+  .visual-swap.print-stack-2 .concept-badge {
+    font-size: 24px !important;
+    padding: 5px 16px !important;
+  }
+
+  .visual-swap.print-stack-2 .frf-widget {
+    width: 100% !important;
   }
 
   .visual-swap.print-stack-2 .frf-canvas-box {
+    width: 100% !important;
     height: 355px !important;
   }
 
@@ -2171,7 +2197,8 @@ body.reveal-all-mode .visual-layer img.concept-photo {
 
   .visual-layer,
   .visual-layer img.concept-photo,
-  section[data-slide-id="SLIDE-03"] .clean-list li::before {
+  section[data-slide-id="SLIDE-03"] .clean-list li::before,
+  section[data-slide-id="SLIDE-04"] .clean-list li::before {
     transform: none !important;
     transition: none !important;
   }
