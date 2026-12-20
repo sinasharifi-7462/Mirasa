@@ -66,7 +66,7 @@ All cues live inside the RTL Persian Presenter HUD (`H` key, `slides-config.js`)
    - Use unified physical easing: **`cubic-bezier(0.22, 1, 0.36, 1)`** (firm damped-settle feel echoing Mirasa's physics — zero bouncy gimmicks!).
    - Tie motion to storytelling: damped wave settling on Cover, horizontal wipe on Gantt bars, row-to-slice spotlight sync on Cost Table, ring sweep + count-up on Investor KPIs, progressive cluster zoom/spotlight on BMC, smooth crossfade between schematic/AI concept/FRF curve.
    - **Mandatory Print Parity:** Every animation must degrade instantaneously to a clean, fully visible static frame under `?all=1` and `@media print`.
-6. **BiDi & Numeral Hygiene:** Follow [`02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md §1.7`](./02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md): Persian `تا` instead of en-dash `–` in ranges, Persian words (`حداقل`, `حداکثر`) or complete `<span dir="ltr">` expressions instead of bare `≥`/`≤` inside RTL, RLMs around `۶ / ۱۲`, and RTL arrows (`۹۲۵ ← ۴۸۵`) without `dir="ltr"`.
+6. **BiDi & Numeral Hygiene:** Follow [`02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md §1.7`](./02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md): Persian `تا` instead of en-dash `–` in ranges, Persian words (`حداقل`, `حداکثر`) or complete `<span dir="ltr">` expressions instead of bare `≥`/`≤` inside RTL, RLMs around `۶ / ۱۲`, and RTL arrows (`۹۲۵ ← ۴۸۵`) without `dir="ltr"`. **Never use `م.ت` on slides** — always spell out **`میلیون تومان`** or **`میلیارد`** / **`میلیارد تومان`** explicitly (million vs. billion clarity, per Sina's `2026-12-20` rule).
 
 ---
 

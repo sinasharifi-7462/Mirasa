@@ -962,6 +962,18 @@ body.reveal-all-mode .s08-margin-bar {
   transition-delay: 0ms !important;
 }
 
+body.reveal-all-mode .s09-chart .gantt-bar {
+  clip-path: inset(0 0 0 0) !important;
+  transition: none !important;
+}
+
+body.reveal-all-mode .s09-chart .gantt-ext-callout {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  transition-delay: 0ms !important;
+}
+
 body.reveal-all-mode .s06-basis-note,
 body.reveal-all-mode .s06-honesty-card {
   opacity: 1 !important;
@@ -2411,6 +2423,18 @@ body.reveal-all-mode .visual-layer img.concept-photo {
     transition-delay: 0ms !important;
   }
 
+  .s09-chart .gantt-bar {
+    clip-path: inset(0 0 0 0) !important;
+    transition: none !important;
+  }
+
+  .s09-chart .gantt-ext-callout {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
   #deck-logos,
   #deck-status,
   #presenter-hud,
@@ -2520,6 +2544,18 @@ body.reveal-all-mode .visual-layer img.concept-photo {
   .s08-aftersales,
   .s08-aftersales .as-item,
   .s08-margin-bar {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
+  .s09-chart .gantt-bar {
+    clip-path: inset(0 0 0 0) !important;
+    transition: none !important;
+  }
+
+  .s09-chart .gantt-ext-callout {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -3248,6 +3284,166 @@ body.reveal-all-mode .visual-layer img.concept-photo {
 .gb-amber { background-color: var(--accent-amber); }
 .gb-slate { background-color: #586873; }
 .gb-green { background-color: var(--accent-green); font-size: 16.5px; padding: 0 4px; }
+
+/* S09 Refined Gantt Chart: >=26–28px Bars, Z-Index Fix, Ext Ph3 Callout, RTL Wipe */
+.gantt-layout.s09-layout {
+  gap: 28px;
+  justify-content: center;
+}
+
+.s09-chart {
+  margin-top: 46px;
+}
+
+.s09-chart .gantt-row {
+  min-height: 78px;
+}
+
+.s09-chart .gantt-row.gantt-head {
+  min-height: 62px;
+}
+
+.s09-chart .gantt-body .gantt-row {
+  z-index: 3;
+}
+
+.s09-chart .gantt-label {
+  padding: 12px 20px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #141c22;
+  white-space: nowrap;
+}
+
+.s09-chart .gantt-head .gantt-label {
+  font-weight: 800;
+  color: #2c3b45;
+}
+
+.s09-chart .gantt-months {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1c262d;
+}
+
+.s09-chart .gm-ph3 {
+  color: #15633b;
+  background-color: #eef7f2;
+}
+
+.s09-chart .gantt-gate-line {
+  top: -62px;
+  border-right: 3px dashed #9a3e00;
+  z-index: 2;
+}
+
+.s09-chart .gantt-gate-line.is-g2 {
+  border-right-color: #15633b;
+}
+
+.s09-chart .gantt-gate-pill {
+  top: -50px;
+  right: 0;
+  transform: translateX(50%);
+  background-color: #fdf2eb;
+  color: #9a3e00;
+  border: 2px solid #9a3e00;
+  font-size: 26px;
+  font-weight: 800;
+  padding: 3px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 8;
+}
+
+.s09-chart .gantt-gate-pill.is-green {
+  right: 0;
+  transform: translateX(50%);
+  background-color: #eef7f2;
+  color: #15633b;
+  border-color: #15633b;
+}
+
+.s09-chart .gantt-track {
+  height: 78px;
+}
+
+.s09-chart .gantt-bar {
+  top: 13px;
+  height: 52px;
+  border-radius: 9px;
+  font-size: 28px;
+  font-weight: 800;
+  padding: 0 12px;
+  gap: 6px;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.56s var(--ease-mirasa);
+  will-change: clip-path;
+}
+
+.s09-chart .gantt-row.step.visible .gantt-bar {
+  clip-path: inset(0 0 0 0);
+}
+
+.s09-chart .gb-blue { background-color: #005a9c; }
+.s09-chart .gb-mid { background-color: #0f5a8c; }
+.s09-chart .gb-amber { background-color: #9a3e00; }
+.s09-chart .gb-slate { background-color: #43545f; }
+.s09-chart .gb-green { background-color: #15633b; font-size: 26px; padding: 0 6px; }
+
+.gantt-ext-callout {
+  position: absolute;
+  top: 14px;
+  left: calc(10% + 16px);
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background-color: #eef7f2;
+  border: 2px solid #15633b;
+  color: #15633b;
+  font-size: 28px;
+  font-weight: 800;
+  white-space: nowrap;
+  z-index: 6;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 0.36s var(--ease-mirasa) 0.24s, transform 0.36s var(--ease-mirasa) 0.24s;
+}
+
+.s09-chart .gantt-row.step.visible .gantt-ext-callout {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.s09-guardrails {
+  gap: 44px;
+}
+
+.s09-guardrails .rg-item {
+  padding-top: 16px;
+  gap: 6px;
+}
+
+.s09-guardrails .rg-item.rg-blue { border-top-color: #005a9c; }
+.s09-guardrails .rg-item.rg-green { border-top-color: #15633b; }
+
+.s09-guardrails .rg-label {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.s09-guardrails .rg-blue .rg-label { color: #005a9c; }
+.s09-guardrails .rg-green .rg-label { color: #15633b; }
+
+.s09-guardrails .rg-val {
+  font-size: 31px;
+  font-weight: 700;
+  color: #141c22;
+  line-height: 1.38;
+}
 
 /* S10 Cost Breakdown Table + Visual Allocation Bar */
 .finance-table-layout {
