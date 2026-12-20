@@ -101,6 +101,7 @@
       this.iranMapPulseT0 = 0;
       this.cogsStep = 0;
       this.cogsProgress = [0, 0];
+      this.marginCountRaf = null;
       this.budgetStep = 0;
       this.budgetProgress = 0;
       this.fundingStep = 0;
@@ -162,12 +163,25 @@
       } else if (slideId === 'SLIDE-07') {
         this.syncCompetitorMatrix(stepNum);
       } else if (slideId === 'SLIDE-08') {
+        const prevStep = this.cogsStep;
         this.cogsStep = stepNum;
-        if (instant) {
+        this.syncCogsSlide(stepNum);
+        const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+        const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        if (instant || isRevealAll || reducedMotion) {
           this.cogsProgress = [
             stepNum >= 1 ? 1 : 0,
-            stepNum >= 6 ? 1 : 0
+            stepNum >= 5 ? 1 : 0
           ];
+          this.setMarginDisplay(61.8);
+        } else if (prevStep < 5 && stepNum >= 5) {
+          this.triggerMarginCountUp();
+        } else if (stepNum < 5) {
+          if (this.marginCountRaf) {
+            cancelAnimationFrame(this.marginCountRaf);
+            this.marginCountRaf = null;
+          }
+          this.setMarginDisplay(61.8);
         }
       } else if (slideId === 'SLIDE-10') {
         this.budgetStep = stepNum;
@@ -289,6 +303,59 @@
       }
     }
 
+    syncCogsSlide(stepNum) {
+      const slide = document.querySelector('section[data-slide-id="SLIDE-08"]');
+      if (!slide) return;
+      const items = Array.from(slide.querySelectorAll('.s08-list li'));
+      const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+      const step = isRevealAll ? 5 : Math.max(1, Math.min(5, stepNum || 1));
+      const unlockAll = isRevealAll || step >= 5;
+
+      items.forEach((li) => {
+        const liStep = parseInt(li.dataset.step || '0', 10);
+        const isActive = !unlockAll && step <= 3 && liStep === step;
+        const isPast = !unlockAll && (step === 4 || (step <= 3 && liStep < step));
+        li.classList.toggle('is-active-bullet', isActive);
+        li.classList.toggle('is-past-bullet', isPast);
+      });
+    }
+
+    setMarginDisplay(val) {
+      const el = document.getElementById('s08-margin-target');
+      if (!el) return;
+      el.textContent = `${this.toFaDigits(val.toFixed(1))}٪`;
+    }
+
+    triggerMarginCountUp() {
+      if (this.marginCountRaf) {
+        cancelAnimationFrame(this.marginCountRaf);
+        this.marginCountRaf = null;
+      }
+      const startVal = 30.0;
+      const endVal = 61.8;
+      const dur = 850;
+      const t0 = performance.now();
+      this.setMarginDisplay(startVal);
+
+      const tick = (now) => {
+        if (this.activeSlideId !== 'SLIDE-08' || this.cogsStep < 5) {
+          this.setMarginDisplay(endVal);
+          this.marginCountRaf = null;
+          return;
+        }
+        const u = Math.max(0, Math.min(1, (now - t0) / dur));
+        const ease = 1 - Math.pow(1 - u, 3);
+        this.setMarginDisplay(startVal + (endVal - startVal) * ease);
+        if (u < 1) {
+          this.marginCountRaf = requestAnimationFrame(tick);
+        } else {
+          this.setMarginDisplay(endVal);
+          this.marginCountRaf = null;
+        }
+      };
+      this.marginCountRaf = requestAnimationFrame(tick);
+    }
+
     triggerFrfPeakCollapse() {
       const canvas = document.getElementById('frf-tuner-canvas');
       if (!canvas) {
@@ -298,6 +365,10 @@
       if (this.frfMorphRaf) {
         cancelAnimationFrame(this.frfMorphRaf);
         this.frfMorphRaf = null;
+      }
+      if (this.marginCountRaf) {
+        cancelAnimationFrame(this.marginCountRaf);
+        this.marginCountRaf = null;
       }
       const dyn = getSetBDynamics();
       const t0 = performance.now();
@@ -367,7 +438,14 @@
       this.marketStep = 5;
       this.marketProgress = [1, 1, 1];
       this.iranMapProgress = 1;
-      this.cogsStep = 6;
+      const s08 = document.querySelector('section[data-slide-id="SLIDE-08"]');
+      if (s08) {
+        s08.querySelectorAll('.s08-list li').forEach((li) => {
+          li.classList.remove('is-active-bullet', 'is-past-bullet');
+        });
+      }
+      this.setMarginDisplay(61.8);
+      this.cogsStep = 5;
       this.cogsProgress = [1, 1];
       this.budgetStep = 2;
       this.budgetProgress = 1;
@@ -404,6 +482,10 @@
       if (this.frfMorphRaf) {
         cancelAnimationFrame(this.frfMorphRaf);
         this.frfMorphRaf = null;
+      }
+      if (this.marginCountRaf) {
+        cancelAnimationFrame(this.marginCountRaf);
+        this.marginCountRaf = null;
       }
     }
 
@@ -2749,8 +2831,8 @@
       const ctx = canvas.getContext('2d');
 
       const bars = [
-        { label: 'مبنای واردات کامل', local: 39.98, imp: 884.86, total: 924.84, totalTxt: '۹۲۵', accent: '#1C262D' },
-        { label: 'پس از بومی‌سازی', local: 39.98, imp: 445.30, total: 485.28, totalTxt: '۴۸۵', accent: '#1B7A4A' }
+        { label: 'مبنای واردات کامل', local: 39.98, imp: 884.86, total: 924.84, totalTxt: '۹۲۵', accent: '#141C22' },
+        { label: 'پس از بومی‌سازی', local: 39.98, imp: 445.30, total: 485.28, totalTxt: '۴۸۵', accent: '#15633B' }
       ];
 
       const topRoundedRect = (x, y, width, height, r) => {
@@ -2770,7 +2852,7 @@
       const draw = () => {
         if (this.activeSlideId !== 'SLIDE-08') return;
 
-        const targets = [this.cogsStep >= 1 ? 1 : 0, this.cogsStep >= 6 ? 1 : 0];
+        const targets = [this.cogsStep >= 1 ? 1 : 0, this.cogsStep >= 5 ? 1 : 0];
         for (let i = 0; i < 2; i += 1) {
           const diff = targets[i] - this.cogsProgress[i];
           if (Math.abs(diff) < 0.004) {
@@ -2788,7 +2870,7 @@
           canvas.height = Math.round(h * dpr);
         }
 
-        const pad = { top: 96, right: 36, bottom: 84, left: 104 };
+        const pad = { top: 102, right: 28, bottom: 90, left: 108 };
         const plotW = w - pad.left - pad.right;
         const plotH = h - pad.top - pad.bottom;
         const yMax = 1080;
@@ -2803,19 +2885,19 @@
 
         // Horizontal gridlines & Persian Y ticks
         const yTicks = [0, 200, 400, 600, 800, 1000];
-        ctx.font = '600 26px Anjoman, Tahoma, sans-serif';
+        ctx.font = '600 30px Anjoman, Tahoma, sans-serif';
         ctx.textBaseline = 'middle';
         yTicks.forEach((yv) => {
           const yy = yOf(yv);
           if (yv > 0) {
             ctx.strokeStyle = '#E6ECF0';
-            ctx.lineWidth = 1.4;
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
             ctx.moveTo(pad.left, yy);
             ctx.lineTo(pad.left + plotW, yy);
             ctx.stroke();
           }
-          ctx.fillStyle = '#43545F';
+          ctx.fillStyle = '#2C3B45';
           ctx.textAlign = 'right';
           ctx.fillText(this.toFaDigits(yv.toLocaleString('en-US')), pad.left - 16, yy);
         });
@@ -2834,16 +2916,16 @@
         ctx.direction = 'rtl';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.font = '700 26px Anjoman, Tahoma, sans-serif';
-        ctx.fillStyle = '#43545F';
-        ctx.fillText('میلیون تومان', pad.left - 52, 42);
+        ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+        ctx.fillStyle = '#2C3B45';
+        ctx.fillText('میلیون تومان', 16, 42);
         ctx.restore();
 
         // Top-right 2-series horizontal legend
         const legY = 42;
         const swW = 28;
         const swH = 22;
-        const rightEdge = pad.left + plotW - 8;
+        const rightEdge = pad.left + plotW - 4;
 
         ctx.save();
         ctx.fillStyle = '#005A9C';
@@ -2852,14 +2934,14 @@
         ctx.direction = 'rtl';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
-        ctx.font = '700 26px Anjoman, Tahoma, sans-serif';
-        ctx.fillStyle = '#1C262D';
+        ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+        ctx.fillStyle = '#141C22';
         const lblLocal = 'ساخت داخل';
-        const lblLocalX = rightEdge - swW - 12;
+        const lblLocalX = rightEdge - swW - 10;
         ctx.fillText(lblLocal, lblLocalX, legY);
 
         const lblLocalW = ctx.measureText(lblLocal).width;
-        const sw2Right = lblLocalX - lblLocalW - 38;
+        const sw2Right = lblLocalX - lblLocalW - 30;
         const sw2Left = sw2Right - swW;
         const sw2Top = legY - swH / 2;
 
@@ -2869,8 +2951,8 @@
         ctx.fillStyle = '#FDF2EB';
         ctx.fill(swPath);
         ctx.clip(swPath);
-        ctx.strokeStyle = '#D55E00';
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#C45300';
+        ctx.lineWidth = 2.4;
         for (let hx = sw2Left - swH; hx <= sw2Right + swH; hx += 8) {
           ctx.beginPath();
           ctx.moveTo(hx, sw2Top + swH);
@@ -2878,29 +2960,29 @@
           ctx.stroke();
         }
         ctx.restore();
-        ctx.strokeStyle = '#D55E00';
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#C45300';
+        ctx.lineWidth = 2.4;
         ctx.strokeRect(sw2Left, sw2Top, swW, swH);
 
-        ctx.fillStyle = '#1C262D';
-        ctx.fillText('واردات و سربار', sw2Left - 12, legY);
+        ctx.fillStyle = '#141C22';
+        ctx.fillText('واردات و سربار', sw2Left - 10, legY);
         ctx.restore();
 
         // Two stacked bars (RTL reading order: Right = Baseline 925, Left = Localized 485)
-        const barW = 148;
+        const barW = 152;
         const cxArr = [pad.left + plotW * 0.72, pad.left + plotW * 0.28];
 
         bars.forEach((b, idx) => {
           const cx = cxArr[idx];
           const p = Math.max(0, Math.min(1, this.cogsProgress[idx]));
           const ease = 1 - Math.pow(1 - p, 3);
-          const isRevealed = idx === 0 ? this.cogsStep >= 1 : this.cogsStep >= 6;
+          const isRevealed = idx === 0 ? this.cogsStep >= 1 : this.cogsStep >= 5;
 
           ctx.save();
           ctx.direction = 'rtl';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
-          ctx.font = '700 29px Anjoman, Tahoma, sans-serif';
+          ctx.font = '800 30px Anjoman, Tahoma, sans-serif';
           ctx.fillStyle = isRevealed ? b.accent : '#9AA9B3';
           ctx.fillText(b.label, cx, baseY + 22);
           ctx.restore();
@@ -2917,14 +2999,14 @@
           ctx.fillStyle = '#005A9C';
           ctx.fillRect(xL, yLocalTop, barW, baseY - yLocalTop);
 
-          // Top segment: Imported Material & Surcharge (Hatched #D55E00)
+          // Top segment: Imported Material & Surcharge (Hatched #C45300)
           const impH = yLocalTop - yBarTop;
           const impPath = topRoundedRect(xL, yBarTop, barW, impH, 8);
           ctx.save();
           ctx.fillStyle = '#FDF2EB';
           ctx.fill(impPath);
           ctx.clip(impPath);
-          ctx.strokeStyle = 'rgba(213, 94, 0, 0.55)';
+          ctx.strokeStyle = 'rgba(196, 83, 0, 0.52)';
           ctx.lineWidth = 2.6;
           for (let hy = yLocalTop + barW; hy >= yBarTop - barW; hy -= 16) {
             ctx.beginPath();
@@ -2933,7 +3015,7 @@
             ctx.stroke();
           }
           ctx.restore();
-          ctx.strokeStyle = '#D55E00';
+          ctx.strokeStyle = '#C45300';
           ctx.lineWidth = 2.6;
           ctx.stroke(impPath);
 
@@ -2942,7 +3024,7 @@
           ctx.globalAlpha = Math.min(1, ease * 1.15);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.font = '800 32px Anjoman, Tahoma, sans-serif';
+          ctx.font = '800 34px Anjoman, Tahoma, sans-serif';
           ctx.fillStyle = b.accent;
           ctx.fillText(b.totalTxt, cx, yBarTop - 10);
           ctx.restore();
@@ -2953,16 +3035,16 @@
         const ease2 = 1 - Math.pow(1 - p2, 3);
         if (ease2 > 0.05) {
           const yHigh = yOf(bars[0].total);
-          const yLowLabelTop = yOf(bars[1].total) - 46;
+          const yLowLabelTop = yOf(bars[1].total) - 50;
           const cx0 = cxArr[0];
           const cx1 = cxArr[1];
-          const arrowTipY = yLowLabelTop - 12;
+          const arrowTipY = yLowLabelTop - 10;
 
           ctx.save();
           ctx.globalAlpha = ease2;
 
           // Dashed reference line across from top of 925 bar
-          ctx.strokeStyle = 'rgba(27, 122, 74, 0.65)';
+          ctx.strokeStyle = 'rgba(21, 99, 59, 0.65)';
           ctx.lineWidth = 2.6;
           ctx.setLineDash([8, 6]);
           ctx.beginPath();
@@ -2972,14 +3054,14 @@
           ctx.setLineDash([]);
 
           // Vertical green drop arrow at cx1
-          ctx.strokeStyle = '#1B7A4A';
+          ctx.strokeStyle = '#15633B';
           ctx.lineWidth = 3.4;
           ctx.beginPath();
           ctx.moveTo(cx1, yHigh);
           ctx.lineTo(cx1, arrowTipY - 4);
           ctx.stroke();
 
-          ctx.fillStyle = '#1B7A4A';
+          ctx.fillStyle = '#15633B';
           ctx.beginPath();
           ctx.moveTo(cx1, arrowTipY);
           ctx.lineTo(cx1 - 9, arrowTipY - 14);
@@ -2988,23 +3070,23 @@
           ctx.fill();
 
           // Rounded green badge centered along vertical arrow
-          const pillW = 134;
-          const pillH = 44;
+          const pillW = 166;
+          const pillH = 48;
           const pillY = (yHigh + arrowTipY - 10) / 2 - pillH / 2;
           const pillX = cx1 - pillW / 2;
           const pillPath = new Path2D();
-          pillPath.roundRect(pillX, pillY, pillW, pillH, 22);
+          pillPath.roundRect(pillX, pillY, pillW, pillH, 24);
           ctx.fillStyle = '#EEF7F2';
           ctx.fill(pillPath);
-          ctx.strokeStyle = '#1B7A4A';
-          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = '#15633B';
+          ctx.lineWidth = 2.6;
           ctx.stroke(pillPath);
 
           ctx.direction = 'ltr';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.font = '800 28px Anjoman, Tahoma, sans-serif';
-          ctx.fillStyle = '#1B7A4A';
+          ctx.font = '800 30px Anjoman, Tahoma, sans-serif';
+          ctx.fillStyle = '#15633B';
           ctx.fillText('−۴۷.۵٪', cx1, pillY + pillH / 2 + 1);
 
           ctx.restore();
