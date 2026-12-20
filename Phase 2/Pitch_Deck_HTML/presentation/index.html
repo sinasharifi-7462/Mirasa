@@ -683,93 +683,93 @@
           <img src="./assets/images/mirasa-mark.svg" alt="نشان میراسا" class="slide-brand-mark">
         </header>
 
-        <div class="investor-layout">
-          <div class="inv-top-grid">
-            <!-- Left Visual: Live Funding Donut + Phase 3 Leverage Bar -->
-            <div class="inv-visual-col step" data-step="1">
-              <div class="donut-wrap">
+        <div class="investor-layout s11-layout">
+          <div class="inv-top-grid s11-top-grid">
+            <!-- Right Visual: Live Funding Donut + Phase 3 Leverage Bar -->
+            <div class="inv-visual-col s11-visual-col">
+              <div class="donut-wrap s11-donut-wrap step" data-step="1" data-step-initial="true">
                 <canvas id="funding-donut-canvas" aria-label="نمودار حلقه‌ای ساختار تأمین مالی ۹ماهه"></canvas>
               </div>
-              <div class="ph3-leverage-box">
-                <div class="ph3-lev-head">تامین مالی فاز ۳ (پایلوت ۱۰ دستگاه · ۱۱.۴۴ میلیارد)</div>
-                <div class="ph3-lev-bar">
-                  <div class="ph3-seg-adv" style="width: 48%;" title="۵.۵۲ میلیارد تومان = ۴۸.۳٪ هزینه پایلوت (معادل ۴۰٪ فاکتور فروش ۱۳.۸ میلیارد تومان)">۴۸٪ پیش‌پرداخت مشتری</div>
-                  <div class="ph3-seg-loan" style="width: 52%;" title="۵.۹۲ میلیارد تومان = ۵۱.۷٪ هزینه پایلوت از تسهیلات دانش‌بنیان">۵۲٪ تسهیلات دانش‌بنیان</div>
+              <div class="ph3-leverage-box s11-ph3-box step" data-step="2">
+                <div class="ph3-lev-head">تأمین فاز ۳ (پایلوت <span dir="ltr" class="ltr-num">۱۰</span> دستگاه · <span dir="ltr" class="ltr-num">۱۱.۵۵</span> میلیارد)</div>
+                <div class="ph3-lev-bar s11-ph3-bar">
+                  <div class="ph3-seg-adv" style="width: 48%;">۴۸٪ پیش‌پرداخت</div>
+                  <div class="ph3-seg-loan" style="width: 52%;">۵۲٪ تسهیلات</div>
                 </div>
-                <div class="ph3-lev-note">۴۰٪ فاکتور فروش <span dir="ltr" class="ltr-num">۱۳.۸</span> میلیارد (<span dir="ltr" class="ltr-num">۵.۵۲</span>) + <span dir="ltr" class="ltr-num">۵.۹۲</span> میلیارد تسهیلات = <span dir="ltr" class="ltr-num">۱۱.۴۴</span> میلیارد</div>
+                <div class="ph3-lev-note"><span dir="ltr" class="ltr-num">۵.۵۲</span> میلیارد پیش‌پرداخت + <span dir="ltr" class="ltr-num">۶.۰۳</span> میلیارد تسهیلات</div>
               </div>
             </div>
 
-            <!-- Right Column: Funding Table + Investor Return Deal Card -->
-            <div class="inv-info-col">
-              <table class="funding-table step" data-step="2">
+            <!-- Left Column: Funding Table + Investor Return Deal Card -->
+            <div class="inv-info-col s11-info-col">
+              <table class="funding-table s11-funding-table step" data-step="1" data-step-initial="true">
                 <thead>
                   <tr>
-                    <th>منبع تأمین (دوره ۹ماهه)</th>
-                    <th>مبلغ (م.ت)</th>
-                    <th>سهم</th>
+                    <th>منبع تأمین (۹ماهه)</th>
+                    <th class="ft-num">مبلغ (تومان)</th>
+                    <th class="ft-pct">سهم</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>آورده غیرنقدی تیم (۳۵٪ کار فنی)</td>
-                    <td class="ft-num"><span dir="ltr" class="ltr-num">۹۸.۷</span></td>
+                  <tr data-donut-slice="2">
+                    <td><span class="ct-dot sw-s11-team"></span>آورده غیرنقدی تیم (<span dir="ltr" class="ltr-num">۳۵٪</span>)</td>
+                    <td class="ft-num"><span dir="ltr" class="ltr-num">۹۸.۷</span> میلیون</td>
                     <td class="ft-pct"><span dir="ltr" class="ltr-num">۲.۱٪</span></td>
                   </tr>
-                  <tr>
-                    <td>سرمایه‌گذار — قسط ۱ (فاز ۱، م۱ تا م۳)</td>
-                    <td class="ft-num"><span dir="ltr" class="ltr-num">۹۹۱.۴</span></td>
-                    <td class="ft-pct"><span dir="ltr" class="ltr-num">۲۰.۹٪</span></td>
+                  <tr data-donut-slice="1">
+                    <td><span class="ct-dot sw-s11-ph1"></span>سرمایه‌گذار — فاز ۱ (م۱ تا م۳)</td>
+                    <td class="ft-num"><span dir="ltr" class="ltr-num">۹۸۵.۳</span> میلیون</td>
+                    <td class="ft-pct"><span dir="ltr" class="ltr-num">۲۰.۸٪</span></td>
                   </tr>
-                  <tr>
-                    <td>سرمایه‌گذار — قسط ۲ (فاز ۲، پس از گیت ۱)</td>
-                    <td class="ft-num"><span dir="ltr" class="ltr-num">۳,۶۴۹.۰</span></td>
-                    <td class="ft-pct"><span dir="ltr" class="ltr-num">۷۷.۰٪</span></td>
+                  <tr data-donut-slice="0">
+                    <td><span class="ct-dot sw-s11-ph2"></span>سرمایه‌گذار — فاز ۲ (پس از گیت ۱)</td>
+                    <td class="ft-num"><span dir="ltr" class="ltr-num">۳.۶۵</span> میلیارد</td>
+                    <td class="ft-pct"><span dir="ltr" class="ltr-num">۷۷.۱٪</span></td>
                   </tr>
                 </tbody>
                 <tfoot>
                   <tr>
                     <td>جمع منابع توسعه ۹ماهه</td>
-                    <td class="ft-num"><span dir="ltr" class="ltr-num">۴,۷۳۹.۱</span></td>
-                    <td class="ft-pct"><span dir="ltr" class="ltr-num">۱۰۰٪</span></td>
+                    <td class="ft-num"><span dir="ltr" class="ltr-num">۴.۷۴</span> میلیارد</td>
+                    <td class="ft-pct"><span dir="ltr" class="ltr-num">۱۰۰.۰٪</span></td>
                   </tr>
                 </tfoot>
               </table>
 
-              <div class="deal-card step" data-step="3">
-                <div class="deal-head">آنچه در قبال سرمایه به سرمایه‌گذار می‌رسد</div>
+              <div class="deal-card s11-deal-card step" data-step="3">
+                <div class="deal-head">پیشنهاد سرمایه‌گذاری بذر</div>
                 <div class="deal-grid">
                   <div class="deal-stat">
-                    <div class="ds-val c-blue">۲۵٪ سهام</div>
-                    <div class="ds-lbl">سهام ممتاز بذر (پیش‌ازسرمایه: ۱۳.۹۲ میلیارد تومان)</div>
+                    <div class="ds-val c-blue"><span id="s11-equity-val" class="ltr-num">۲۵٪</span> سهام ممتاز</div>
+                    <div class="ds-lbl">پیش‌ازسرمایه: <span dir="ltr" class="ltr-num">۱۳.۹۲</span> میلیارد</div>
                   </div>
                   <div class="deal-stat">
-                    <div class="ds-val c-green">حدود ۲.۳×</div>
-                    <div class="ds-lbl">سهم سود (۲.۷ میلیارد) + ارزش سهام سال ۳ (۸.۱ میلیارد)</div>
+                    <div class="ds-val c-green">حدود <span class="s11-moic-wrap"><span id="s11-moic-val">۲.۳</span><span aria-hidden="true">×</span></span></div>
+                    <div class="ds-lbl"><span dir="ltr" class="ltr-num">۲.۷۱</span> سود + <span dir="ltr" class="ltr-num">۸.۱۱</span> ارزش سهام سال ۳</div>
                   </div>
                 </div>
-                <div class="deal-note">تذکر شفاف: اعداد بازدهی مبتنی بر سناریوی پایه (۲۴ میله تجمعی طی ۳ سال: ۴، ۸، ۱۲، بومی‌سازی، ضریب ۴× سود سال ۳) و مشروط به موفقیت آزمون میدانی است.</div>
+                <div class="deal-note">سناریوی پایه سال ۳ (<span dir="ltr" class="ltr-num">۲۴</span> میله بومی) · مشروط و غیرتضمینی</div>
               </div>
             </div>
           </div>
 
-          <!-- Bottom Compact Unit Economics Strip (Plant X S17 Style) -->
-          <div class="unit-econ-strip step" data-step="4">
+          <!-- Bottom Compact Unit Economics Strip -->
+          <div class="unit-econ-strip s11-ue-strip step" data-step="4">
             <div class="ue-item">
-              <div class="ue-val">۹۲۵ ← ۴۸۵ م.ت</div>
-              <div class="ue-lbl">بهای تمام‌شده هر میله (بومی)</div>
+              <div class="ue-val">۹۲۵ ← ۴۸۵ میلیون</div>
+              <div class="ue-lbl">بهای تمام‌شده (بومی)</div>
             </div>
             <div class="ue-item">
               <div class="ue-val"><span dir="ltr" class="ltr-num">۱.۳۸</span> میلیارد</div>
-              <div class="ue-lbl">قیمت فروش مستقیم <span dir="ltr" class="en-term">B2B</span></div>
+              <div class="ue-lbl">فروش مستقیم <span dir="ltr" class="en-term">B2B</span></div>
             </div>
             <div class="ue-item">
-              <div class="ue-val c-green">۳۰٪ ← ۶۱.۸٪</div>
-              <div class="ue-lbl">حاشیه سود خالص واحد</div>
+              <div class="ue-val is-green">۳۰٪ ← ۶۱.۸٪</div>
+              <div class="ue-lbl">حاشیه سود خالص</div>
             </div>
             <div class="ue-item">
               <div class="ue-val">۶&rlm; / &rlm;۱۲ میله</div>
-              <div class="ue-lbl">سربه‌سر توسعه (بومی / وارداتی)</div>
+              <div class="ue-lbl">سربه‌سر بومی / وارداتی</div>
             </div>
           </div>
         </div>

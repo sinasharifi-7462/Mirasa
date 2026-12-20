@@ -111,6 +111,10 @@
       this.budgetSliceAlphas = [1, 1, 1, 1, 1, 1, 1];
       this.fundingStep = 0;
       this.fundingProgress = 0;
+      this.fundingDealRaf = null;
+      this.fundingHoverSlice = -1;
+      this.fundingHoverBound = false;
+      this.fundingSliceAlphas = [1, 1, 1];
     }
 
     onStep(slideId, stepNum, instant = false) {
@@ -225,9 +229,26 @@
           }
         }
       } else if (slideId === 'SLIDE-11') {
+        const prevStep = this.fundingStep;
         this.fundingStep = stepNum;
-        if (instant) {
+        const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+        const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        this.bindFundingHover();
+        if (isRevealAll || reducedMotion) {
           this.fundingProgress = stepNum >= 1 ? 1 : 0;
+          this.fundingSliceAlphas = [1, 1, 1];
+          this.setDealDisplays(25, 2.3);
+        } else if (instant) {
+          this.fundingProgress = (stepNum === 1 && prevStep === 0) ? 0 : (stepNum >= 1 ? 1 : 0);
+          this.setDealDisplays(25, 2.3);
+        } else if (prevStep < 3 && stepNum >= 3) {
+          this.triggerDealCountUp();
+        } else if (stepNum < 3) {
+          if (this.fundingDealRaf) {
+            cancelAnimationFrame(this.fundingDealRaf);
+            this.fundingDealRaf = null;
+          }
+          this.setDealDisplays(25, 2.3);
         }
       }
     }
@@ -495,8 +516,17 @@
       this.budgetSpotlightSlice = -1;
       this.budgetHoverSlice = -1;
       this.budgetSliceAlphas = [1, 1, 1, 1, 1, 1, 1];
+      const s11 = document.querySelector('section[data-slide-id="SLIDE-11"]');
+      if (s11) {
+        s11.querySelectorAll('.s11-funding-table tbody tr').forEach((row) => {
+          row.classList.remove('is-hover-row');
+        });
+      }
+      this.setDealDisplays(25, 2.3);
       this.fundingStep = 4;
       this.fundingProgress = 1;
+      this.fundingHoverSlice = -1;
+      this.fundingSliceAlphas = [1, 1, 1];
 
       const drawOnce = (id, fn) => {
         this.activeSlideId = id;
@@ -537,6 +567,10 @@
         cancelAnimationFrame(this.budgetHeroRaf);
         this.budgetHeroRaf = null;
       }
+      if (this.fundingDealRaf) {
+        cancelAnimationFrame(this.fundingDealRaf);
+        this.fundingDealRaf = null;
+      }
     }
 
     activate(slideId) {
@@ -561,6 +595,9 @@
         this.bindBudgetHover();
         this.startBudgetChart();
       } else if (slideId === 'SLIDE-11') {
+        this.fundingStep = 0;
+        this.fundingHoverSlice = -1;
+        this.bindFundingHover();
         this.startFundingDonut();
       }
     }
@@ -3389,24 +3426,83 @@
     }
 
     /* --------------------------------------------------------------------
-     * SLIDE 11: Funding Structure Ring Chart (4,739.1 MT Total w/ In-Kind)
+     * SLIDE 11: Funding Structure Ring Chart (4,738.88 MT Exact Sync)
+     * Radial Sweep + Deal KPI Count-Ups + Table-Row -> Arc Hover Spotlight
      * -------------------------------------------------------------------- */
+    setDealDisplays(eqPct, moicVal) {
+      const eqEl = document.getElementById('s11-equity-val');
+      const mEl = document.getElementById('s11-moic-val');
+      if (eqEl) eqEl.textContent = `${this.toFaDigits(Math.round(eqPct))}٪`;
+      if (mEl) mEl.textContent = this.toFaDigits(moicVal.toFixed(1));
+    }
+
+    triggerDealCountUp() {
+      if (this.fundingDealRaf) {
+        cancelAnimationFrame(this.fundingDealRaf);
+        this.fundingDealRaf = null;
+      }
+      const dur = 750;
+      const t0 = performance.now();
+      this.setDealDisplays(0, 1.0);
+
+      const tick = (now) => {
+        if (this.activeSlideId !== 'SLIDE-11' || this.fundingStep < 3) {
+          this.setDealDisplays(25, 2.3);
+          this.fundingDealRaf = null;
+          return;
+        }
+        const u = Math.max(0, Math.min(1, (now - t0) / dur));
+        const ease = 1 - Math.pow(1 - u, 3);
+        this.setDealDisplays(25 * ease, 1.0 + 1.3 * ease);
+        if (u < 1) {
+          this.fundingDealRaf = requestAnimationFrame(tick);
+        } else {
+          this.setDealDisplays(25, 2.3);
+          this.fundingDealRaf = null;
+        }
+      };
+      this.fundingDealRaf = requestAnimationFrame(tick);
+    }
+
+    bindFundingHover() {
+      if (this.fundingHoverBound) return;
+      const rows = document.querySelectorAll('section[data-slide-id="SLIDE-11"] .s11-funding-table tbody tr[data-donut-slice]');
+      if (!rows.length) return;
+      this.fundingHoverBound = true;
+      rows.forEach((row) => {
+        row.addEventListener('mouseenter', () => {
+          const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+          if (isRevealAll) return;
+          const idx = parseInt(row.dataset.donutSlice || '-1', 10);
+          if (!Number.isNaN(idx) && idx >= 0) {
+            this.fundingHoverSlice = idx;
+            rows.forEach((r) => r.classList.toggle('is-hover-row', r === row));
+          }
+        });
+        row.addEventListener('mouseleave', () => {
+          this.fundingHoverSlice = -1;
+          rows.forEach((r) => r.classList.remove('is-hover-row'));
+        });
+      });
+    }
+
     startFundingDonut(once = false) {
       const canvas = document.getElementById('funding-donut-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
 
       const slices = [
-        { val: 3649.0, color: '#005A9C', label: 'فاز ۲: ۷۷٪' },
-        { val: 991.4, color: '#468BB9', label: 'فاز ۱: ۲۱٪' },
-        { val: 98.7, color: '#D98A36', label: 'تیم: ۲٪' }
+        { val: 3654.8052, color: '#005A9C' }, // slice 0 — Ph2 (77.1%)
+        { val: 985.3369, color: '#3682B5' },  // slice 1 — Ph1 (20.8%)
+        { val: 98.7350, color: '#9A3E00' }    // slice 2 — Team (2.1%)
       ];
-      const total = 4739.1;
+      const total = 4738.8771;
 
       const draw = () => {
         if (this.activeSlideId !== 'SLIDE-11') return;
 
-        if (once) {
+        const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+        if (once || isRevealAll) {
           this.fundingProgress = 1;
         } else {
           const target = this.fundingStep >= 1 ? 1 : 0;
@@ -3415,9 +3511,21 @@
           else this.fundingProgress += diff * 0.14;
         }
 
+        const activeHover = (once || isRevealAll) ? -1 : this.fundingHoverSlice;
+        for (let i = 0; i < slices.length; i += 1) {
+          const aTarget = (activeHover === -1 || activeHover === i) ? 1.0 : 0.32;
+          if (once || isRevealAll) {
+            this.fundingSliceAlphas[i] = aTarget;
+          } else {
+            const ad = aTarget - this.fundingSliceAlphas[i];
+            if (Math.abs(ad) < 0.01) this.fundingSliceAlphas[i] = aTarget;
+            else this.fundingSliceAlphas[i] += ad * 0.18;
+          }
+        }
+
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        const w = canvas.clientWidth || 620;
-        const h = canvas.clientHeight || 390;
+        const w = canvas.clientWidth || 700;
+        const h = canvas.clientHeight || 365;
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
           canvas.width = Math.round(w * dpr);
           canvas.height = Math.round(h * dpr);
@@ -3430,9 +3538,9 @@
         ctx.fillRect(0, 0, w, h);
 
         const cx = w * 0.5;
-        const cy = h * 0.43;
-        const r = Math.min(w, h) * 0.33;
-        const ringW = 42;
+        const cy = h * 0.50;
+        const r = Math.min(w, h) * 0.37;
+        const ringW = 44;
         const ease = 1 - Math.pow(1 - Math.max(0, Math.min(1, this.fundingProgress)), 3);
 
         ctx.strokeStyle = '#EEF3F6';
@@ -3444,16 +3552,19 @@
         let ang = -Math.PI / 2;
         const sweepMax = Math.PI * 2 * ease;
         let used = 0;
-        slices.forEach((s) => {
+        slices.forEach((s, idx) => {
           const span = (s.val / total) * Math.PI * 2;
           const drawSpan = Math.min(span, Math.max(0, sweepMax - used));
           if (drawSpan > 0.005) {
+            ctx.save();
+            ctx.globalAlpha = this.fundingSliceAlphas[idx];
             ctx.strokeStyle = s.color;
-            ctx.lineWidth = ringW;
+            ctx.lineWidth = activeHover === idx ? ringW + 5 : ringW;
             ctx.lineCap = 'butt';
             ctx.beginPath();
-            ctx.arc(cx, cy, r, ang + 0.012, ang + drawSpan - 0.012);
+            ctx.arc(cx, cy, r, ang + 0.014, ang + drawSpan - 0.014);
             ctx.stroke();
+            ctx.restore();
           }
           ang += span;
           used += span;
@@ -3462,27 +3573,12 @@
         ctx.direction = 'rtl';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#1C262D';
-        ctx.font = '900 44px Anjoman, Tahoma, sans-serif';
-        ctx.fillText('۴.۷۴', cx, cy - 12);
-        ctx.fillStyle = '#43545F';
-        ctx.font = '600 22px Anjoman, Tahoma, sans-serif';
-        ctx.fillText('میلیارد تومان', cx, cy + 28);
-
-        const legY = h - 30;
-        const items = [
-          { x: w * 0.84, s: slices[0] },
-          { x: w * 0.52, s: slices[1] },
-          { x: w * 0.24, s: slices[2] }
-        ];
-        ctx.font = '700 21px Anjoman, Tahoma, sans-serif';
-        items.forEach(({ x, s }) => {
-          ctx.fillStyle = s.color;
-          ctx.fillRect(x + 8, legY - 8, 16, 16);
-          ctx.fillStyle = '#1C262D';
-          ctx.textAlign = 'right';
-          ctx.fillText(s.label, x, legY + 1);
-        });
+        ctx.fillStyle = '#141C22';
+        ctx.font = '900 56px Anjoman, Tahoma, sans-serif';
+        ctx.fillText(this.toFaDigits((4.74 * ease).toFixed(2)), cx, cy - 16);
+        ctx.fillStyle = '#2C3B45';
+        ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
+        ctx.fillText('میلیارد تومان', cx, cy + 32);
 
         ctx.restore();
         if (!once) this.rafIds.push(requestAnimationFrame(draw));
