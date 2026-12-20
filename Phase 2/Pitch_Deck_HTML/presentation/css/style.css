@@ -984,6 +984,10 @@ body.reveal-all-mode .s10-table tr.step.visible.is-active-row {
   transition: none !important;
 }
 
+body.reveal-all-mode .s10-table tr[data-slice="1"].is-active-row {
+  background-color: transparent !important;
+}
+
 body.reveal-all-mode .s10-table tr.is-active-row td:first-child {
   box-shadow: none !important;
 }
@@ -2463,6 +2467,10 @@ body.reveal-all-mode .visual-layer img.concept-photo {
     transition: none !important;
   }
 
+  .s10-table tr[data-slice="1"].is-active-row {
+    background-color: transparent !important;
+  }
+
   .s10-table tr.is-active-row td:first-child {
     box-shadow: none !important;
   }
@@ -3729,13 +3737,13 @@ body.reveal-all-mode .visual-layer img.concept-photo {
 }
 
 .s10-table .col-cat {
-  width: 29%;
+  width: 27%;
   font-weight: 800;
   color: #141c22;
 }
 
 .s10-table .col-desc {
-  width: 44%;
+  width: 47%;
   font-weight: 500;
   color: #2c3b45;
 }
@@ -3754,7 +3762,7 @@ body.reveal-all-mode .visual-layer img.concept-photo {
 }
 
 .s10-table .col-pct {
-  width: 10%;
+  width: 9%;
   text-align: left;
   font-weight: 700;
   color: #2c3b45;
@@ -3852,6 +3860,10 @@ body.reveal-all-mode .visual-layer img.concept-photo {
 
 .s10-table tr.is-highlight-gold.is-active-row td:first-child {
   box-shadow: inset -5px 0 0 #854d0e;
+}
+
+.s10-table tr[data-slice="1"].is-active-row {
+  background-color: #fdf3ec;
 }
 
 .s10-table tr[data-slice="1"].is-active-row td:first-child {

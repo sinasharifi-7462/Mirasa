@@ -202,6 +202,8 @@
           this.budgetSpotlightSlice = 2;
         } else if (stepNum === 4) {
           this.budgetSpotlightSlice = 4;
+        } else if (stepNum === 5) {
+          this.budgetSpotlightSlice = 1;
         } else {
           this.budgetSpotlightSlice = -1;
         }
@@ -212,14 +214,14 @@
         if (isRevealAll || reducedMotion) {
           this.budgetProgress = stepNum >= 1 ? 1 : 0;
           this.budgetSliceAlphas = [1, 1, 1, 1, 1, 1, 1];
-          this.setBudgetHeroDisplay(4640.1);
+          this.setBudgetHeroDisplay(4.64);
         } else if (instant) {
           this.budgetProgress = (stepNum === 1 && prevStep === 0) ? 0 : (stepNum >= 1 ? 1 : 0);
           this.budgetSliceAlphas = this.budgetSliceAlphas.map((_, idx) => (focus === -1 || focus === idx ? 1 : 0.34));
           if (stepNum === 1 && prevStep === 0) {
             this.triggerBudgetHeroCountUp();
           } else {
-            this.setBudgetHeroDisplay(4640.1);
+            this.setBudgetHeroDisplay(4.64);
           }
         }
       } else if (slideId === 'SLIDE-11') {
@@ -487,8 +489,8 @@
           row.classList.remove('is-active-row', 'is-past-row');
         });
       }
-      this.setBudgetHeroDisplay(4640.1);
-      this.budgetStep = 5;
+      this.setBudgetHeroDisplay(4.64);
+      this.budgetStep = 6;
       this.budgetProgress = 1;
       this.budgetSpotlightSlice = -1;
       this.budgetHoverSlice = -1;
@@ -3158,10 +3160,7 @@
     setBudgetHeroDisplay(val) {
       const el = document.getElementById('s10-hero-val');
       if (!el) return;
-      const fixed = val.toFixed(1);
-      const parts = fixed.split('.');
-      const withCommas = Number(parts[0]).toLocaleString('en-US');
-      el.textContent = this.toFaDigits(`${withCommas}.${parts[1]}`);
+      el.textContent = this.toFaDigits(val.toFixed(2));
     }
 
     triggerBudgetHeroCountUp() {
@@ -3169,7 +3168,7 @@
         cancelAnimationFrame(this.budgetHeroRaf);
         this.budgetHeroRaf = null;
       }
-      const endVal = 4640.1;
+      const endVal = 4.64;
       const dur = 700;
       const t0 = performance.now();
       this.setBudgetHeroDisplay(0);
@@ -3235,12 +3234,12 @@
         return;
       }
 
-      if (stepNum >= 5 || stepNum <= 1) {
+      if (stepNum >= 6 || stepNum <= 1) {
         rows.forEach((r) => r.classList.remove('is-active-row', 'is-past-row'));
         return;
       }
 
-      const activeSliceByStep = { 2: '0', 3: '2', 4: '4' };
+      const activeSliceByStep = { 2: '0', 3: '2', 4: '4', 5: '1' };
       const activeSlice = activeSliceByStep[stepNum] || '';
       rows.forEach((r) => {
         const rStep = parseInt(r.dataset.step || '0', 10);
