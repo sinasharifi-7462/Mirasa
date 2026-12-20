@@ -44,4 +44,5 @@ desktop.ini
 
 # Compressed Deliverable Archives (stored locally in Deliverables_RAR/, never pushed to GitHub)
 *.rar
+Deliverables_RAR/*.zip
 _rar_staging/
