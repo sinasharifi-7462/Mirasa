@@ -44,7 +44,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`SLIDE-07`** | مقایسه رقبا و مزیت رقابتی — Anahita (`CBDO`) | `90s` | `~99` *(+badges)* | `28px` (`31–36px` body) | Low | `[x] Done & Verified` | `3467e98` |
 | **`SLIDE-08`** | مدل درآمد، بهای تمام‌شده و خدمات — Anahita (`CBDO`) | `90s` | `88` | `28px` (`30–34px` body) | Low | `[x] Done & Verified` | `59e7e6a` |
 | **`SLIDE-09`** | نقشه راه و گانت چارت ۹ماهه — Mohammad (`COO`) | `55s` | `106` | `26px` (`28–31px` body) | Low | `[x] Done & Verified` | `72cf91d` |
-| **`SLIDE-10`** | جدول هزینه‌ها و بودجه ۹ماهه — Mohammad (`COO`) | `65s` | `161` *(incl. nums)* | `28px` (`28–30px` table) | Low | `[x] Done & Verified` | `abe8a0d` |
+| **`SLIDE-10`** | جدول هزینه‌ها و بودجه ۹ماهه — Mohammad (`COO`) | `65s` | `159` *(incl. nums)* | `28px` (`28–30px` table) | Low | `[x] Done & Verified` | `699a08f` |
 | **`SLIDE-11`** | ساختار تأمین مالی و پیشنهاد سرمایه — Mohammad (`COO`) | `60s` | **`171`** | **`17px`** | **CRITICAL** | `[ ] Pending` | — |
 | **`SLIDE-12`** | بوم مدل کسب‌وکار میراسا — Sina (`CEO`) | `45s` | **`230`** | **`21px`** | **CRITICAL** | `[ ] Pending` | — |
 | **`SLIDE-13`** | با سپاس از توجه شما + تیم — Sina (`CEO`) | `60s` | `94` | **`23px`** | Medium–High | `[ ] Pending` | — |
@@ -131,12 +131,12 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Instant Step 1 entry (`data-step-initial="true"`), GPU RTL `clip-path` bar sweep + staggered `.gantt-ext-callout` glide, zero-scroll HUD (`315/315px`) w/ `SLIDE-10` bridge, and clean PDF Page 9 (`13` pp, `960×540 pts`).
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-10` — جدول هزینه‌ها و بودجه ۹ماهه (`161` tokens incl. numbers/dots | `5` beats | `65s`)
-- **Current Metrics:** `.fin-hero-num` **`50px`**, `.fin-hero-sub` / `.ftp-pill` / `#budget-alloc-canvas` `%` / `thead` / `tbody` **`28px`**, `tfoot` **`30px`**, all rows strictly 1-line (`h: 53–62px`), **`87px` clear above footer**. **Zero `م.ت`!** **Low 7 m risk.**
-- **Applied (`A1 + B1 + C1`):**
-  - Synced exact `Financials.xlsx` figures (**`۴,۶۴۰.۱ میلیون تومان`**, `Ph1: ۹۸۵.۳`, `Ph2: ۳,۶۵۴.۸`, Direct **`۳,۸۶۷.۰`**, Reserve **`۷۷۳.۱`** Hamilton-exact sum = `۴,۶۴۰.۱`, `۱۵,۴۸۳` دلار; subgroup shares `83.3% + 16.7% = 100.0%`); eliminated all 4 `م.ت` instances.
-  - Compacted 5-col prose table → crisp **4-col `28–30px` booktabs table** (7 rows + Subtotal + Total, `sw === cw` zero wrap, `201 → 161` tokens incl. nums), WCAG AAA slice/pill fills (`#005a9c` / `#9a3e00` / `#15633b` / `#43545f` / `#854d0e` / `#0f5a8c` / `#6b7d8a`), `border-collapse: separate` live (zero ghost borders on hidden rows) + `collapse` in `@media print`.
-  - Instant Step 1 entry (`data-step-initial="true"`, `0.7s` hero count-up + RTL bar sweep), `5` beats (`Steps 2/3/4` spotlight Row 2 blue / Row 5 green / Row 6 gold w/ `focusRect` border; `Step 5` unlocks all 7 slices), interactive **row-hover → bar slice spotlight** for Q&A, zero-scroll HUD (`236/236px`) w/ `SLIDE-11` bridge, and clean PDF Page 10 (`13` pp, `960×540 pts`).
+### `SLIDE-10` — جدول هزینه‌ها و بودجه ۹ماهه (`159` tokens incl. numbers/dots | `6` beats | `65s`)
+- **Current Metrics:** `.fin-hero-num` **`50px`**, `.fin-hero-sub` / `.ftp-pill` / `#budget-alloc-canvas` `%` / `thead` / `tbody` **`28px`**, `tfoot` **`30px`**, all rows strictly 1-line (`h: 53–62px`), **`87px` clear above footer**. **Zero `م.ت`, zero row numbers, zero UT-lab-access wording!** **Low 7 m risk.**
+- **Applied (`A1 + B1 + C1` + Polish `699a08f`):**
+  - Synced exact `Financials.xlsx` figures using **billion scaling for `>= 1,000` MT** (**`۴.۶۴ میلیارد تومان`**, `Ph1: ۹۸۵.۳ میلیون`, `Ph2: ۳.۶۵ میلیارد`, Materials `۳.۰۱ میلیارد`, Direct **`۳.۸۷ میلیارد`**, Reserve **`۷۷۳.۲ میلیون`**, `۱۵,۴۸۳` دلار; subgroup shares `83.3% + 16.7% = 100.0%`); eliminated all `م.ت`, redundant row numbers (`۱.`–`۷.`, `(۱ تا ۶)`), and UT-lab-access mentions (neutral commercial-rate framing `۴۹ ساعت آزمون مودال و شیکر (تعرفه آزاد) + کارگاه`).
+  - Compact **4-col `28–30px` booktabs table** (`27% / 47% / 17% / 9%`, `sw === cw` zero wrap), WCAG AAA slice/pill fills, `border-collapse: separate` live (zero ghost borders) + `collapse` in `@media print`.
+  - Instant Step 1 entry (`data-step-initial="true"`, `0.7s` `0.00 → 4.64` count-up + RTL bar sweep), **`6` beats** (`Steps 2/3/4/5` spotlight Row 2 blue / Lab green / Ads gold / **`۱۶.۷٪` Reserve orange** w/ `#fdf3ec` tint + `focusRect` border; `Step 6` unlocks all 7 slices w/ Grand Total), interactive **row-hover → bar spotlight**, zero-scroll HUD (`315/315px`) w/ `SLIDE-11` bridge, and clean PDF Page 10 (`13` pp, `960×540 pts`).
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-11` — ساختار تأمین مالی و پیشنهاد سرمایه‌گذاری (`171` words | `4` steps | `60s`) — **CRITICAL 7 m RISK**
@@ -183,6 +183,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | `2026-12-20` | `SLIDE-08` | `A1+B1+C1` rebalanced `34px` bullets + **`28px`** staggered 2×2 After-Sales card (up from `22px`, all 1-line, `#15633b` AAA), `30px` AAA COGS chart (`166px` `−۴۷.۵٪` pill, `34px` totals `۹۲۵`/`۴۸۵`), `پس از ۳٪ گارانتی` net-margin bar (`31px`, 1-line) + live `0.85s` count-up (`۳۰٪ → ۶۱.۸٪`), instant Step 1 (`6 → 5` beats), zero-scroll HUD (`315/315px`), PDF Page 8 (`13` pp, `960×540 pts`) | `59e7e6a` |
 | `2026-12-20` | `SLIDE-09` | `A1+B1+C1` + **no-`م.ت` rule** persisted (`USER_INSTRUCTIONS_AND_PREFERENCES.md` + `MENTOR_GUIDELINES.md`); `۱۱.۴ → ۱۱.۵۵ میلیارد` synced; **`16.5 → 26–28px`** bars/labels/months + external **`۱۱.۵۵ میلیارد ←`** pill; z-index fix (bars over gate lines), AAA fills, `1`-line `30/31px` guardrails, instant Step 1, RTL `clip-path` wipe, zero-scroll HUD (`315/315px`), PDF Page 9 (`13` pp, `960×540 pts`) | `72cf91d` |
 | `2026-12-20` | `SLIDE-10` | `A1+B1+C1` exact `Financials.xlsx` sync (`4,640.1` = `985.3`/`3,654.8`; Direct `3,867.0` + Reserve `773.1`), **zero `م.ت`**, compact 4-col **`28–30px`** AAA booktabs table (`50px` hero, `28px` pills & canvas `%`, `87px` clear above footer, 1-line all rows), live `border-collapse: separate` (no ghost borders), instant Step 1 + `0.7s` count-up + 5-beat bidirectional **Row ↔ Bar spotlight** + Q&A hover, zero-scroll HUD (`236/236px`) w/ `S11` bridge, PDF Page 10 (`13` pp, `960×540 pts`) | `abe8a0d` |
+| `2026-12-20` | `SLIDE-10` (polish) | Added **billion-scaling rule** (`>= 1,000 MT → میلیارد`: `۴.۶۴ میلیارد`, `۳.۶۵ میلیارد`, `۳.۰۱ میلیارد`, `۳.۸۷ میلیارد`, `۷۷۳.۲ میلیون`) & **neutral commercial-lab rule** (`USER_INSTRUCTIONS_AND_PREFERENCES.md` + `MENTOR_GUIDELINES.md`); removed row numbers (`۱.`–`۷.`, `(۱ تا ۶)`) & UT-lab-access wording; added **Step 5 `۱۶.۷٪` orange Reserve spotlight** (`6` beats total), zero-scroll HUD (`315/315px`), PDF Page 10 (`13` pp, `960×540 pts`) | `699a08f` |
 
 ---
 
