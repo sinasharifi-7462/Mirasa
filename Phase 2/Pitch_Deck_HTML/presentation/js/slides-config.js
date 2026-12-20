@@ -286,16 +286,17 @@ window.MIRASA_SLIDES = [
     timeBudget: 60,
     window: '17:00–18:00',
     status: 'built',
-    archetype: '.layout-closing-team (Merged Closing + ONLY Place for Team Names)',
-    asset: 'Thank You + Slogan + Horizon SVG + 6 Founding Members w/ Roles & IDs',
+    archetype: '.layout-closing-team (Living Mirasa Medallion + Founders w/ Emails)',
+    asset: 'Centered Closing Hero -> Team Pillars w/ Roles & UT Emails',
     hideLogos: false,
     hideFooter: false,
     plannedBullets: [],
     notes:
       '[سینا: گرم، پرانرژی و با افتخار در معرفی تیم!]\n' +
-      'گام ۱ (۱۷:۰۰–۱۷:۱۵): راهبری و عملیات — سینا شریفی (مدیرعامل) و محمد بشارت (عملیات و مالی).\n' +
-      'گام ۲ (۱۷:۱۵–۱۷:۲۸): فنی و محصول — امیرعلی نویدی (مدیر فنی) و ساقی اسدی (مدیر محصول).\n' +
-      'گام ۳ (۱۷:۲۸–۱۷:۴۲): بازار و فروش — تهمینه ابویی (بازاریابی) و آناهیتا کاکاوند (توسعه کسب‌وکار).\n' +
-      'گام ۴ (۱۷:۴۲–۱۸:۰۰): سپاس از دکتر یوسفی‌کما، مهندس مجردی، مهندس پورمند و داوران؛ دعوت به پرسش‌وپاسخ (JURY_QA_CHEATSHEET.md).'
+      'گام ۱ (۱۷:۰۰–۱۷:۱۰): مکث روی پیام سپاس، شعار و مدالیون میراسا (میرایی چتر ← پایداری).\n' +
+      'گام ۲ (۱۷:۱۰–۱۷:۲۲): راهبری و عملیات — سینا شریفی و محمد بشارت.\n' +
+      'گام ۳ (۱۷:۲۲–۱۷:۳۴): فنی و محصول — امیرعلی نویدی و ساقی اسدی.\n' +
+      'گام ۴ (۱۷:۳۴–۱۷:۴۶): بازار و فروش — تهمینه ابویی و آناهیتا کاکاوند.\n' +
+      'گام ۵ (۱۷:۴۶–۱۸:۰۰): سپاس از دکتر یوسفی‌کما، مهندس مجردی، مهندس پورمند و داوران؛ پرسش‌وپاسخ (JURY_QA_CHEATSHEET.md).'
   }
 ];

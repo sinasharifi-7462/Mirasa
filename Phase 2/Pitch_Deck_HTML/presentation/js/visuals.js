@@ -330,14 +330,33 @@
     }
 
     syncClosingTeam(stepNum) {
-      const cols = Array.from(document.querySelectorAll('section[data-slide-id="SLIDE-13"] .s13-pillars .pl-col'));
-      if (!cols.length) return;
+      const slide = document.querySelector('section[data-slide-id="SLIDE-13"]');
+      if (!slide) return;
+      const hero = slide.querySelector('.s13-hero');
+      const cols = Array.from(slide.querySelectorAll('.s13-pillars .pl-col'));
+
+      if (hero && slide.clientHeight > 0) {
+        const targetCenterY = (slide.clientHeight - 40) / 2;
+        const currentCenterY = hero.offsetTop + hero.offsetHeight / 2;
+        const deltaY = Math.round(targetCenterY - currentCenterY);
+        slide.style.setProperty('--s13-hero-cy', `${deltaY}px`);
+      }
+
       const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
       const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      if (isRevealAll || reducedMotion || stepNum >= 4 || stepNum <= 0) {
+      if (isRevealAll || reducedMotion || stepNum >= 5 || stepNum <= 0) {
+        slide.classList.remove('is-hero-centered');
         cols.forEach((col) => col.classList.remove('is-current-pillar', 'is-past-pillar'));
         return;
       }
+
+      if (stepNum === 1) {
+        slide.classList.add('is-hero-centered');
+        cols.forEach((col) => col.classList.remove('is-current-pillar', 'is-past-pillar'));
+        return;
+      }
+
+      slide.classList.remove('is-hero-centered');
       cols.forEach((col) => {
         const colStep = parseInt(col.dataset.step || '0', 10);
         col.classList.toggle('is-current-pillar', colStep === stepNum);
@@ -624,9 +643,13 @@
       });
       const s12Ribbon = document.getElementById('s12-cluster-ribbon');
       if (s12Ribbon) s12Ribbon.classList.remove('is-visible', 'is-money');
-      document.querySelectorAll('section[data-slide-id="SLIDE-13"] .s13-pillars .pl-col').forEach((col) => {
-        col.classList.remove('is-current-pillar', 'is-past-pillar');
-      });
+      const s13Slide = document.querySelector('section[data-slide-id="SLIDE-13"]');
+      if (s13Slide) {
+        s13Slide.classList.remove('is-hero-centered');
+        s13Slide.querySelectorAll('.s13-pillars .pl-col').forEach((col) => {
+          col.classList.remove('is-current-pillar', 'is-past-pillar');
+        });
+      }
 
       const drawOnce = (id, fn) => {
         this.activeSlideId = id;
@@ -645,6 +668,7 @@
       drawOnce('SLIDE-08', () => this.startCogsChart(true));
       drawOnce('SLIDE-10', () => this.startBudgetChart(true));
       drawOnce('SLIDE-11', () => this.startFundingDonut(true));
+      drawOnce('SLIDE-13', () => this.startClosingDamper(true));
       this.activeSlideId = prevActive;
     }
 
@@ -701,7 +725,218 @@
         this.startFundingDonut();
       } else if (slideId === 'SLIDE-12') {
         this.computeBmcHeroTransforms();
+      } else if (slideId === 'SLIDE-13') {
+        this.startClosingDamper(false);
       }
+    }
+
+    /* --------------------------------------------------------------------
+     * SLIDE 13: Living Mirasa Damper Medallion (Chatter -> Core -> Calm)
+     * -------------------------------------------------------------------- */
+    startClosingDamper(staticOnly = false) {
+      const canvas = document.getElementById('s13-damper-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = Boolean(
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+      const isStaticMode = staticOnly || reducedMotion || Boolean(
+        document.body && document.body.classList.contains('reveal-all-mode')
+      );
+
+      let phase = 0;
+
+      const draw = () => {
+        if (this.activeSlideId !== 'SLIDE-13') return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = canvas.clientWidth || 1120;
+        const h = canvas.clientHeight || 154;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const leftStart = 20;
+        const leftEnd = cx - 58;
+        const rightStart = cx + 58;
+        const rightEnd = w - 20;
+        const collarR = 59;
+
+        // Subtle calibrated horizontal datum baseline + micro-ticks
+        ctx.strokeStyle = '#DCE5EC';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(leftStart, cy);
+        ctx.lineTo(leftEnd, cy);
+        ctx.moveTo(rightStart, cy);
+        ctx.lineTo(rightEnd, cy);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#CBD8E2';
+        ctx.lineWidth = 1.1;
+        for (let x = leftStart; x <= leftEnd; x += 28) {
+          const tickH = (Math.round((x - leftStart) / 28) % 2 === 0) ? 7 : 4;
+          ctx.beginPath();
+          ctx.moveTo(x, cy - tickH);
+          ctx.lineTo(x, cy + tickH);
+          ctx.stroke();
+        }
+        for (let x = rightStart; x <= rightEnd; x += 28) {
+          const tickH = (Math.round((x - rightStart) / 28) % 2 === 0) ? 7 : 4;
+          ctx.beginPath();
+          ctx.moveTo(x, cy - tickH);
+          ctx.lineTo(x, cy + tickH);
+          ctx.stroke();
+        }
+
+        // Left Wing: Live damped multi-harmonic chatter wave feeding logo's left port
+        const sampleWave = (x, pOffset) => {
+          const u = Math.max(0, Math.min(1, (x - leftStart) / (leftEnd - leftStart)));
+          const entryFade = Math.min(1, u / 0.08);
+          const dampingEnv = Math.pow(1 - u, 1.55) * entryFade;
+          const base = Math.sin(u * 23 - phase * 1.45 + pOffset);
+          const harm = 0.34 * Math.sin(u * 47 - phase * 2.15 + pOffset * 1.4);
+          return cy + (base + harm) * 34 * dampingEnv;
+        };
+
+        // Translucent harmonic echo behind main chatter wave
+        ctx.save();
+        ctx.strokeStyle = 'rgba(70, 139, 185, 0.24)';
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        for (let x = leftStart; x <= leftEnd; x += 2) {
+          const y = sampleWave(x, -0.75);
+          if (x === leftStart) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Main blue damped chatter wave
+        const waveGrad = ctx.createLinearGradient(leftStart, cy, leftEnd, cy);
+        waveGrad.addColorStop(0, 'rgba(70, 139, 185, 0.38)');
+        waveGrad.addColorStop(0.22, '#468BB9');
+        waveGrad.addColorStop(1, '#2D6C99');
+        ctx.strokeStyle = waveGrad;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        for (let x = leftStart; x <= leftEnd; x += 2) {
+          const y = sampleWave(x, 0);
+          if (x === leftStart) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Subtle left input cap dot
+        ctx.fillStyle = '#468BB9';
+        ctx.beginPath();
+        ctx.arc(leftStart, cy, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Center Vernier Frequency Collar + soft breathing damping halo
+        const pulse = isStaticMode ? 0.5 : (0.5 + 0.5 * Math.sin(phase * 0.95));
+        const haloGrad = ctx.createRadialGradient(cx, cy, collarR - 14, cx, cy, collarR + 18 + pulse * 6);
+        haloGrad.addColorStop(0, 'rgba(70, 139, 185, 0.18)');
+        haloGrad.addColorStop(1, 'rgba(70, 139, 185, 0)');
+        ctx.fillStyle = haloGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, collarR + 18 + pulse * 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(20, 28, 34, 0.18)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(cx, cy, collarR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 24 calibrated radial vernier ticks
+        for (let i = 0; i < 24; i += 1) {
+          const ang = (i / 24) * Math.PI * 2;
+          const isMajor = i % 6 === 0;
+          const r0 = collarR - (isMajor ? 2 : 0);
+          const r1 = collarR + (isMajor ? 9 : 4.5);
+          ctx.strokeStyle = isMajor ? 'rgba(20, 28, 34, 0.42)' : 'rgba(20, 28, 34, 0.22)';
+          ctx.lineWidth = isMajor ? 2 : 1.2;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+          ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+          ctx.stroke();
+        }
+
+        // Two opposing #D98A36 precision index needles gently oscillating ±10 deg
+        const needleOsc = isStaticMode ? 0 : Math.sin(phase * 0.72) * (10 * Math.PI / 180);
+        [-Math.PI / 2 + needleOsc, Math.PI / 2 + needleOsc].forEach((ang) => {
+          const nr0 = collarR - 3;
+          const nr1 = collarR + 12;
+          ctx.strokeStyle = '#D98A36';
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * nr0, cy + Math.sin(ang) * nr0);
+          ctx.lineTo(cx + Math.cos(ang) * nr1, cy + Math.sin(ang) * nr1);
+          ctx.stroke();
+        });
+
+        // Right Wing: Calm steady precision green stability line exiting logo's right port
+        const calmGrad = ctx.createLinearGradient(rightStart, cy, rightEnd, cy);
+        calmGrad.addColorStop(0, '#15633B');
+        calmGrad.addColorStop(0.82, '#1A7A49');
+        calmGrad.addColorStop(1, 'rgba(21, 99, 59, 0.48)');
+        ctx.strokeStyle = calmGrad;
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(rightStart, cy);
+        ctx.lineTo(rightEnd, cy);
+        ctx.stroke();
+
+        // Two subtle calm-energy luminous beads gliding smoothly outward
+        const span = rightEnd - rightStart - 16;
+        [0, 0.5].forEach((offset) => {
+          const u = isStaticMode ? (0.28 + offset * 0.85) % 1 : ((phase * 0.14 + offset) % 1);
+          const bx = rightStart + 8 + u * span;
+          const fade = Math.sin(u * Math.PI);
+          const glow = ctx.createRadialGradient(bx, cy, 0, bx, cy, 11);
+          glow.addColorStop(0, `rgba(21, 99, 59, ${(0.55 * fade).toFixed(3)})`);
+          glow.addColorStop(1, 'rgba(21, 99, 59, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(bx, cy, 11, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${(0.92 * fade).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(bx, cy, 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Clean right vertical datum cap
+        ctx.strokeStyle = '#15633B';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(rightEnd, cy - 11);
+        ctx.lineTo(rightEnd, cy + 11);
+        ctx.stroke();
+
+        ctx.restore();
+
+        if (!isStaticMode) {
+          phase += 0.042;
+          const id = requestAnimationFrame(draw);
+          this.rafIds.push(id);
+        }
+      };
+
+      draw();
     }
 
     /* --------------------------------------------------------------------
