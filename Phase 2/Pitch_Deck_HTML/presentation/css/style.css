@@ -482,11 +482,10 @@ body.reveal-all-mode .layout-cover .cover-meta-footer {
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: linear-gradient(270deg, #005a9c 0%, #156599 35%, #c05100 68%, #1b7a4a 100%);
-  transform-origin: right center;
-  transform: scaleX(var(--arc-progress, 0));
-  transition: transform 0.52s var(--ease-mirasa);
-  will-change: transform;
+  background: linear-gradient(270deg, #005a9c 0%, #156599 33.333%, #c05100 66.667%, #1b7a4a 100%);
+  clip-path: inset(0 0 0 calc((1 - var(--arc-progress, 0)) * 100%));
+  transition: clip-path 0.52s var(--ease-mirasa);
+  will-change: clip-path;
 }
 
 .arc-col {
@@ -630,7 +629,7 @@ body.reveal-all-mode .story-arc-grid {
 }
 
 body.reveal-all-mode .arc-spine-fill {
-  transform: scaleX(1) !important;
+  clip-path: inset(0 0 0 0%) !important;
   transition: none !important;
 }
 
@@ -1964,7 +1963,7 @@ input[type="range"].mirasa-range {
   }
 
   .arc-spine-fill {
-    transform: scaleX(1) !important;
+    clip-path: inset(0 0 0 0%) !important;
     transition: none !important;
   }
 
@@ -2082,7 +2081,7 @@ input[type="range"].mirasa-range {
   }
 
   .arc-spine-fill {
-    transform: scaleX(1) !important;
+    clip-path: inset(0 0 0 0%) !important;
     transition: none !important;
   }
 
