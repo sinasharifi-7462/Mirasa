@@ -159,6 +159,8 @@
         } else if (stepNum < 4) {
           this.iranMapProgress = 0;
         }
+      } else if (slideId === 'SLIDE-07') {
+        this.syncCompetitorMatrix(stepNum);
       } else if (slideId === 'SLIDE-08') {
         this.cogsStep = stepNum;
         if (instant) {
@@ -268,6 +270,25 @@
       });
     }
 
+    syncCompetitorMatrix(stepNum) {
+      const slide = document.querySelector('section[data-slide-id="SLIDE-07"]');
+      if (!slide) return;
+      const table = slide.querySelector('.s07-table');
+      const bodyRows = Array.from(slide.querySelectorAll('.s07-table .matrix-row:not(.matrix-head)'));
+      const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+      const step = isRevealAll ? 5 : Math.max(1, Math.min(5, stepNum || 1));
+      const unlockAll = isRevealAll || step >= 5;
+
+      bodyRows.forEach((row) => {
+        const rStep = parseInt(row.dataset.step || '0', 10);
+        row.classList.toggle('is-active-row', !unlockAll && rStep === step);
+        row.classList.toggle('is-past-row', !unlockAll && rStep < step);
+      });
+      if (table) {
+        table.classList.toggle('is-mirasa-locked', unlockAll);
+      }
+    }
+
     triggerFrfPeakCollapse() {
       const canvas = document.getElementById('frf-tuner-canvas');
       if (!canvas) {
@@ -329,6 +350,14 @@
       if (s06) {
         s06.querySelectorAll('.s06-list li').forEach((li) => {
           li.classList.remove('is-active-bullet', 'is-past-bullet');
+        });
+      }
+      const s07 = document.querySelector('section[data-slide-id="SLIDE-07"]');
+      if (s07) {
+        const tbl = s07.querySelector('.s07-table');
+        if (tbl) tbl.classList.add('is-mirasa-locked');
+        s07.querySelectorAll('.matrix-row').forEach((row) => {
+          row.classList.remove('is-active-row', 'is-past-row');
         });
       }
       this.problemStep = 6;

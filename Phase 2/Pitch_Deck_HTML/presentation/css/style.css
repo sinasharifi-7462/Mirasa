@@ -945,6 +945,22 @@ body.reveal-all-mode .s06-honesty-card {
   transition: none !important;
 }
 
+body.reveal-all-mode .s07-table .matrix-row.step,
+body.reveal-all-mode .s07-table .matrix-row.step.visible,
+body.reveal-all-mode .s07-table .matrix-row.step.visible.is-past-row,
+body.reveal-all-mode .s07-table .matrix-row.step.visible.is-active-row {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  background-color: transparent !important;
+}
+
+body.reveal-all-mode .s07-table .m-cell.m-mirasa {
+  background-color: #e7f2fb !important;
+  border-right-color: #468bb9 !important;
+  border-left-color: #468bb9 !important;
+}
+
 body.reveal-all-mode .visual-layer,
 body.reveal-all-mode .visual-layer img.concept-photo {
   transform: none !important;
@@ -2337,6 +2353,22 @@ body.reveal-all-mode .visual-layer img.concept-photo {
     transition: none !important;
   }
 
+  .s07-table .matrix-row.step,
+  .s07-table .matrix-row.step.visible,
+  .s07-table .matrix-row.step.visible.is-past-row,
+  .s07-table .matrix-row.step.visible.is-active-row {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    background-color: transparent !important;
+  }
+
+  .s07-table .m-cell.m-mirasa {
+    background-color: #e7f2fb !important;
+    border-right-color: #468bb9 !important;
+    border-left-color: #468bb9 !important;
+  }
+
   #deck-logos,
   #deck-status,
   #presenter-hud,
@@ -2428,6 +2460,15 @@ body.reveal-all-mode .visual-layer img.concept-photo {
   section[data-slide-id="SLIDE-06"] .clean-list li::before,
   .s06-basis-note,
   .s06-honesty-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .s07-table .matrix-row.step,
+  .s07-table .matrix-row.step.visible,
+  .s07-table .matrix-row.step.visible.is-past-row,
+  .s07-table .matrix-row.step.visible.is-active-row {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -2713,13 +2754,146 @@ body.reveal-all-mode .visual-layer img.concept-photo {
   color: #141c22;
 }
 
-/* S07 Brand subtitle in matrix header */
+/* S07 Refined Competitor Matrix: 28px AAA Brands + Status Marks + Row Spotlight */
 .m-brand {
   font-size: 21px;
   font-weight: 600;
   color: var(--ink-muted);
   display: inline-block;
   margin-top: 4px;
+}
+
+.s07-table .matrix-row {
+  grid-template-columns: 152px 1.15fr 1.18fr 1.05fr 0.87fr;
+}
+
+.s07-table .matrix-row.step {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity var(--dur-step) var(--ease-mirasa),
+              transform var(--dur-step) var(--ease-mirasa),
+              background-color 0.3s var(--ease-mirasa);
+}
+
+.s07-table .matrix-row.step.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.s07-table .matrix-row.step.visible.is-past-row {
+  opacity: 0.78;
+}
+
+.s07-table .matrix-row.step.visible.is-active-row {
+  opacity: 1;
+  background-color: #fafcfd;
+}
+
+.s07-table .m-cell {
+  padding: 24px 16px;
+  font-size: 31px;
+  font-weight: 500;
+  color: #2c3b45;
+  line-height: 1.38;
+  gap: 10px;
+  align-items: center;
+}
+
+.s07-table .matrix-head .m-cell {
+  padding: 22px 16px;
+  font-size: 32px;
+  font-weight: 800;
+  color: #141c22;
+  line-height: 1.32;
+}
+
+.s07-table .matrix-head .m-cell.m-mirasa {
+  font-size: 36px;
+  font-weight: 900;
+  color: #005a9c;
+  border-top: 5px solid #005a9c;
+  margin-top: -2.5px;
+}
+
+.s07-table .m-cell.m-crit {
+  font-weight: 800;
+  color: #141c22;
+  padding-right: 6px;
+}
+
+.s07-table .m-cell.m-mirasa {
+  background-color: #edf5fc;
+  color: #141c22;
+  font-weight: 700;
+  padding-right: 18px;
+  padding-left: 16px;
+  border-right: 1.5px solid #c5dcf0;
+  border-left: 1.5px solid #c5dcf0;
+  transition: background-color 0.35s var(--ease-mirasa),
+              border-color 0.35s var(--ease-mirasa);
+}
+
+.s07-table.is-mirasa-locked .m-cell.m-mirasa {
+  background-color: #e7f2fb;
+  border-right-color: #468bb9;
+  border-left-color: #468bb9;
+}
+
+.s07-table .matrix-row:last-child .m-cell.m-mirasa {
+  border-bottom: 3px solid #005a9c;
+}
+
+.s07-table .m-cell.m-mirasa.is-alert {
+  color: #9a3e00;
+  font-weight: 800;
+}
+
+.s07-table .m-brand {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3b45;
+  display: inline-block;
+  margin-top: 6px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.m-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.m-mark.is-win {
+  background-color: #e3f3ea;
+  color: #15633b;
+  border: 1.5px solid #9fd2b7;
+}
+
+.m-mark.is-loss {
+  background-color: #fcefe6;
+  color: #9a3e00;
+  border: 1.5px solid #e7bfa3;
+}
+
+.m-mark.is-part {
+  background-color: #eef2f5;
+  color: #2c3b45;
+  border: 1.5px solid #c4d0d9;
+}
+
+.m-mark.is-warn {
+  background-color: #fcefe6;
+  color: #9a3e00;
+  border: 1.5px solid #d98c5c;
 }
 
 /* S08 After-Sales Services Mini-Panel */
