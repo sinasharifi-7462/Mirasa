@@ -252,6 +252,8 @@
         }
       } else if (slideId === 'SLIDE-12') {
         this.syncBmcSlide(stepNum);
+      } else if (slideId === 'SLIDE-13') {
+        this.syncClosingTeam(stepNum);
       }
     }
 
@@ -324,6 +326,22 @@
         cell.classList.toggle('is-bmc-future', cluster > stepNum);
         cell.classList.toggle('is-bmc-hero', cluster === stepNum);
         cell.classList.toggle('is-bmc-settled', cluster < stepNum);
+      });
+    }
+
+    syncClosingTeam(stepNum) {
+      const cols = Array.from(document.querySelectorAll('section[data-slide-id="SLIDE-13"] .s13-pillars .pl-col'));
+      if (!cols.length) return;
+      const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (isRevealAll || reducedMotion || stepNum >= 4 || stepNum <= 0) {
+        cols.forEach((col) => col.classList.remove('is-current-pillar', 'is-past-pillar'));
+        return;
+      }
+      cols.forEach((col) => {
+        const colStep = parseInt(col.dataset.step || '0', 10);
+        col.classList.toggle('is-current-pillar', colStep === stepNum);
+        col.classList.toggle('is-past-pillar', colStep < stepNum);
       });
     }
 
@@ -606,6 +624,9 @@
       });
       const s12Ribbon = document.getElementById('s12-cluster-ribbon');
       if (s12Ribbon) s12Ribbon.classList.remove('is-visible', 'is-money');
+      document.querySelectorAll('section[data-slide-id="SLIDE-13"] .s13-pillars .pl-col').forEach((col) => {
+        col.classList.remove('is-current-pillar', 'is-past-pillar');
+      });
 
       const drawOnce = (id, fn) => {
         this.activeSlideId = id;
