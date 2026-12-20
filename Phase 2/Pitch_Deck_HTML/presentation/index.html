@@ -583,100 +583,90 @@
           <img src="./assets/images/mirasa-mark.svg" alt="نشان میراسا" class="slide-brand-mark">
         </header>
 
-        <div class="finance-table-layout">
-          <!-- Top Visual Hero Strip (Keeps Visual Impact + Numbers Together) -->
-          <div class="fin-hero-strip step" data-step="1">
+        <div class="finance-table-layout s10-layout">
+          <!-- Top Visual Hero Strip (Keeps Visual Impact + Exact Financials Sync Together) -->
+          <div class="fin-hero-strip step" data-step="1" data-step-initial="true">
             <div class="fin-hero-kpi">
-              <span class="fin-hero-num"><span dir="ltr" class="ltr-num">۴,۶۴۰.۴</span> میلیون تومان</span>
-              <span class="fin-hero-sub">کل سرمایه نقدی ۹ماهه (ذخیره ۲۰٪ · بدون آزمایشگاه رایگان دانشگاه)</span>
+              <span class="fin-hero-num"><span id="s10-hero-val" dir="ltr" class="ltr-num">۴,۶۴۰.۱</span> میلیون تومان</span>
+              <span class="fin-hero-sub">نقدی ۹ماهه (<span dir="ltr" class="ltr-num">۲۰٪</span> ذخیره · بدون آزمایشگاه رایگان دانشگاه)</span>
             </div>
             <div class="fin-tranche-pills">
-              <div class="ftp-pill is-ph1">فاز ۱ (م۱ تا م۳): <strong dir="ltr" class="ltr-num">۹۹۱.۴</strong> م.ت</div>
-              <div class="ftp-pill is-ph2">فاز ۲ (م۴ تا م۹): <strong dir="ltr" class="ltr-num">۳,۶۴۹.۰</strong> م.ت</div>
+              <div class="ftp-pill is-ph1">فاز ۱ (م۱ تا م۳): <strong dir="ltr" class="ltr-num">۹۸۵.۳</strong> میلیون تومان</div>
+              <div class="ftp-pill is-ph2">فاز ۲ (م۴ تا م۹): <strong dir="ltr" class="ltr-num">۳,۶۵۴.۸</strong> میلیون تومان</div>
             </div>
           </div>
 
-          <div class="budget-canvas-wrap fin-bar-wrap step" data-step="1">
+          <div class="budget-canvas-wrap fin-bar-wrap s10-bar-wrap step" data-step="1" data-step-initial="true">
             <canvas id="budget-alloc-canvas" aria-label="نمودار تخصیص بودجه ۹ماهه"></canvas>
           </div>
 
-          <!-- Plant X Inspired Hairline 7-Row + Total Cost Table -->
-          <div class="cost-table-wrap step" data-step="2">
-            <table class="cost-table">
+          <!-- Compact 4-Column Booktabs Cost Table (7 Rows + Subtotal + Total, >= 28px AAA) -->
+          <div class="cost-table-wrap s10-table-wrap">
+            <table class="cost-table s10-table">
               <thead>
-                <tr>
-                  <th class="col-row">ردیف</th>
+                <tr class="step" data-step="2">
                   <th class="col-cat">سرفصل هزینه</th>
-                  <th class="col-desc">شرح خلاصه و مبنای برآورد</th>
+                  <th class="col-desc">مبنای برآورد</th>
                   <th class="col-num">مبلغ (میلیون تومان)</th>
                   <th class="col-pct">سهم</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td class="col-row">۱</td>
-                  <td class="col-cat"><span class="ct-dot sw-slate"></span>تحقیق، توسعه و ابزار</td>
-                  <td class="col-desc">نرم‌افزار، مشاوره متالورژی، پتنت و فیکسچرهای اختصاصی</td>
+                <tr class="step" data-step="2" data-slice="6">
+                  <td class="col-cat"><span class="ct-dot sw-s10-r1"></span>۱. تحقیق، توسعه و ابزار</td>
+                  <td class="col-desc">نرم‌افزار، متالورژی و فیکسچر</td>
                   <td class="col-num"><span dir="ltr" class="ltr-num">۸۲.۳</span></td>
                   <td class="col-pct"><span dir="ltr" class="ltr-num">۱.۸٪</span></td>
                 </tr>
-                <tr>
-                  <td class="col-row">۲</td>
-                  <td class="col-cat"><span class="ct-dot sw-blue"></span>مواد ویژه و واردات ۱۰۰٪</td>
-                  <td class="col-desc">تنگستن، حسگر <span dir="ltr" class="en-term">IEPE/MEMS</span>، روغن و ضریب ۲× واردات (۱+۲+۱ نمونه)</td>
+                <tr class="step" data-step="2" data-slice="0">
+                  <td class="col-cat"><span class="ct-dot sw-s10-r2"></span>۲. مواد ویژه و واردات <span dir="ltr" class="ltr-num">۱۰۰٪</span></td>
+                  <td class="col-desc">تنگستن، حسگر و ضریب <span dir="ltr" class="ltr-num">۲×</span> (<span dir="ltr" class="ltr-num">۴</span> نمونه)</td>
                   <td class="col-num"><span dir="ltr" class="ltr-num">۳,۰۰۶.۷</span></td>
                   <td class="col-pct"><span dir="ltr" class="ltr-num">۶۴.۸٪</span></td>
                 </tr>
-                <tr>
-                  <td class="col-row">۳</td>
-                  <td class="col-cat"><span class="ct-dot sw-mid"></span>ساخت و ماشین‌کاری</td>
-                  <td class="col-desc">تراشکاری ۱۲مرحله‌ای، هونینگ عمیق، مونتاژ و آزمون خط</td>
+                <tr class="step" data-step="2" data-slice="5">
+                  <td class="col-cat"><span class="ct-dot sw-s10-r3"></span>۳. ساخت و ماشین‌کاری</td>
+                  <td class="col-desc">تراش <span dir="ltr" class="ltr-num">۱۲</span>مرحله‌ای و هونینگ عمیق</td>
                   <td class="col-num"><span dir="ltr" class="ltr-num">۱۳۳.۱</span></td>
                   <td class="col-pct"><span dir="ltr" class="ltr-num">۲.۹٪</span></td>
                 </tr>
-                <tr>
-                  <td class="col-row">۴</td>
-                  <td class="col-cat"><span class="ct-dot sw-steel"></span>نیروی انسانی تیم</td>
-                  <td class="col-desc">۶۵٪ پرداخت نقدی ۸۰۶ ساعت فنی (۳۵٪ = ۹۸.۷ م.ت آورده تیم)</td>
+                <tr class="step" data-step="2" data-slice="3">
+                  <td class="col-cat"><span class="ct-dot sw-s10-r4"></span>۴. نیروی انسانی تیم</td>
+                  <td class="col-desc"><span dir="ltr" class="ltr-num">۶۵٪</span> نقدی <span dir="ltr" class="ltr-num">۸۰۶</span> ساعت (<span dir="ltr" class="ltr-num">۳۵٪</span> آورده)</td>
                   <td class="col-num"><span dir="ltr" class="ltr-num">۱۸۳.۴</span></td>
                   <td class="col-pct"><span dir="ltr" class="ltr-num">۳.۹٪</span></td>
                 </tr>
-                <tr class="is-highlight-green">
-                  <td class="col-row">۵</td>
-                  <td class="col-cat"><span class="ct-dot sw-green"></span>تست و آزمایشگاه (تعرفه آزاد)</td>
-                  <td class="col-desc">۴۹ ساعت آزمون مودال/شیکر (۴.۵ م.ت/ساعت) + کارگاه؛ <strong>بدون فرض رایگان دانشگاه</strong></td>
+                <tr class="step is-highlight-green" data-step="3" data-slice="2">
+                  <td class="col-cat"><span class="ct-dot sw-s10-r5"></span>۵. تست و آزمایشگاه آزاد</td>
+                  <td class="col-desc"><span dir="ltr" class="ltr-num">۴۹</span> ساعت تعرفه آزاد · <strong>بدون رایگان دانشگاه</strong></td>
                   <td class="col-num"><span dir="ltr" class="ltr-num">۲۸۱.۵</span></td>
                   <td class="col-pct"><span dir="ltr" class="ltr-num">۶.۰٪</span></td>
                 </tr>
-                <tr class="is-highlight-gold">
-                  <td class="col-row">۶</td>
-                  <td class="col-cat"><span class="ct-dot sw-gold"></span>تبلیغات و بازاریابی ۹ماهه</td>
-                  <td class="col-desc">محتوا/بروشور (۴۵) + دیجیتال صنعتی (۵۵) + دمو/نمایشگاه (۶۰) + <span dir="ltr" class="en-term">B2B</span> (۲۰)</td>
+                <tr class="step is-highlight-gold" data-step="4" data-slice="4">
+                  <td class="col-cat"><span class="ct-dot sw-s10-r6"></span>۶. تبلیغات و بازاریابی ۹ماهه</td>
+                  <td class="col-desc">محتوا <span dir="ltr" class="ltr-num">۴۵</span>، دیجیتال <span dir="ltr" class="ltr-num">۵۵</span>، دمو <span dir="ltr" class="ltr-num">۶۰</span>، <span dir="ltr" class="en-term">B2B</span> <span dir="ltr" class="ltr-num">۲۰</span></td>
                   <td class="col-num"><span dir="ltr" class="ltr-num">۱۸۰.۰</span></td>
                   <td class="col-pct"><span dir="ltr" class="ltr-num">۳.۹٪</span></td>
                 </tr>
-                <tr class="is-subtotal">
-                  <td class="col-row">—</td>
+                <tr class="step is-subtotal" data-step="5">
                   <td class="col-cat">جمع مستقیم نقدی (۱ تا ۶)</td>
-                  <td class="col-desc">پیش از اعمال ذخیره احتیاطی مهندسی و نوسان ارز</td>
+                  <td class="col-desc">پیش از ذخیره <span dir="ltr" class="ltr-num">۲۰٪</span> مهندسی</td>
                   <td class="col-num"><span dir="ltr" class="ltr-num">۳,۸۶۷.۰</span></td>
                   <td class="col-pct"><span dir="ltr" class="ltr-num">۸۳.۳٪</span></td>
                 </tr>
-                <tr>
-                  <td class="col-row">۷</td>
-                  <td class="col-cat"><span class="ct-dot sw-amber"></span>ذخیره احتیاطی مهندسی (۲۰٪)</td>
-                  <td class="col-desc">پوشش ریسک نوسان نرخ ارز، گمرک و بازطراحی نمونه</td>
-                  <td class="col-num"><span dir="ltr" class="ltr-num">۷۷۳.۴</span></td>
+                <tr class="step" data-step="5" data-slice="1">
+                  <td class="col-cat"><span class="ct-dot sw-s10-r7"></span>۷. ذخیره احتیاطی مهندسی (<span dir="ltr" class="ltr-num">۲۰٪</span>)</td>
+                  <td class="col-desc">نوسان ارز، گمرک و بازطراحی نمونه</td>
+                  <td class="col-num"><span dir="ltr" class="ltr-num">۷۷۳.۱</span></td>
                   <td class="col-pct"><span dir="ltr" class="ltr-num">۱۶.۷٪</span></td>
                 </tr>
               </tbody>
               <tfoot>
-                <tr>
-                  <td class="col-row">کل</td>
-                  <td class="col-cat">جمع کل سرمایه درخواستی ۹ماهه</td>
-                  <td class="col-desc">معادل <span dir="ltr" class="ltr-num">۱۵,۴۸۳</span> دلار · قالب اختصاصی لاستیکی خارج از بودجه پایه</td>
-                  <td class="col-num"><span dir="ltr" class="ltr-num">۴,۶۴۰.۴</span></td>
-                  <td class="col-pct"><span dir="ltr" class="ltr-num">۱۰۰٪</span></td>
+                <tr class="step" data-step="5">
+                  <td class="col-cat">جمع کل سرمایه ۹ماهه</td>
+                  <td class="col-desc">معادل <span dir="ltr" class="ltr-num">۱۵,۴۸۳</span> دلار · قالب لاستیکی خارج از بودجه</td>
+                  <td class="col-num"><span dir="ltr" class="ltr-num">۴,۶۴۰.۱</span></td>
+                  <td class="col-pct"><span dir="ltr" class="ltr-num">۱۰۰.۰٪</span></td>
                 </tr>
               </tfoot>
             </table>

@@ -104,6 +104,11 @@
       this.marginCountRaf = null;
       this.budgetStep = 0;
       this.budgetProgress = 0;
+      this.budgetHeroRaf = null;
+      this.budgetSpotlightSlice = -1;
+      this.budgetHoverSlice = -1;
+      this.budgetHoverBound = false;
+      this.budgetSliceAlphas = [1, 1, 1, 1, 1, 1, 1];
       this.fundingStep = 0;
       this.fundingProgress = 0;
     }
@@ -184,9 +189,38 @@
           this.setMarginDisplay(61.8);
         }
       } else if (slideId === 'SLIDE-10') {
+        const prevStep = this.budgetStep;
         this.budgetStep = stepNum;
-        if (instant) {
+        const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+        const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        this.bindBudgetHover();
+        if (isRevealAll || reducedMotion) {
+          this.budgetSpotlightSlice = -1;
+        } else if (stepNum === 2) {
+          this.budgetSpotlightSlice = 0;
+        } else if (stepNum === 3) {
+          this.budgetSpotlightSlice = 2;
+        } else if (stepNum === 4) {
+          this.budgetSpotlightSlice = 4;
+        } else {
+          this.budgetSpotlightSlice = -1;
+        }
+        this.syncBudgetSlide(stepNum);
+        const focus = (isRevealAll || reducedMotion)
+          ? -1
+          : (this.budgetHoverSlice >= 0 ? this.budgetHoverSlice : this.budgetSpotlightSlice);
+        if (isRevealAll || reducedMotion) {
           this.budgetProgress = stepNum >= 1 ? 1 : 0;
+          this.budgetSliceAlphas = [1, 1, 1, 1, 1, 1, 1];
+          this.setBudgetHeroDisplay(4640.1);
+        } else if (instant) {
+          this.budgetProgress = (stepNum === 1 && prevStep === 0) ? 0 : (stepNum >= 1 ? 1 : 0);
+          this.budgetSliceAlphas = this.budgetSliceAlphas.map((_, idx) => (focus === -1 || focus === idx ? 1 : 0.34));
+          if (stepNum === 1 && prevStep === 0) {
+            this.triggerBudgetHeroCountUp();
+          } else {
+            this.setBudgetHeroDisplay(4640.1);
+          }
         }
       } else if (slideId === 'SLIDE-11') {
         this.fundingStep = stepNum;
@@ -447,8 +481,18 @@
       this.setMarginDisplay(61.8);
       this.cogsStep = 5;
       this.cogsProgress = [1, 1];
-      this.budgetStep = 2;
+      const s10 = document.querySelector('section[data-slide-id="SLIDE-10"]');
+      if (s10) {
+        s10.querySelectorAll('.s10-table tr').forEach((row) => {
+          row.classList.remove('is-active-row', 'is-past-row');
+        });
+      }
+      this.setBudgetHeroDisplay(4640.1);
+      this.budgetStep = 5;
       this.budgetProgress = 1;
+      this.budgetSpotlightSlice = -1;
+      this.budgetHoverSlice = -1;
+      this.budgetSliceAlphas = [1, 1, 1, 1, 1, 1, 1];
       this.fundingStep = 4;
       this.fundingProgress = 1;
 
@@ -487,6 +531,10 @@
         cancelAnimationFrame(this.marginCountRaf);
         this.marginCountRaf = null;
       }
+      if (this.budgetHeroRaf) {
+        cancelAnimationFrame(this.budgetHeroRaf);
+        this.budgetHeroRaf = null;
+      }
     }
 
     activate(slideId) {
@@ -506,6 +554,9 @@
       } else if (slideId === 'SLIDE-08') {
         this.startCogsChart();
       } else if (slideId === 'SLIDE-10') {
+        this.budgetStep = 0;
+        this.budgetHoverSlice = -1;
+        this.bindBudgetHover();
         this.startBudgetChart();
       } else if (slideId === 'SLIDE-11') {
         this.startFundingDonut();
@@ -3101,28 +3152,127 @@
     }
 
     /* --------------------------------------------------------------------
-     * SLIDE 10: 7-Row 9-Month Capital Allocation Bar (4,640.4 MT Total)
+     * SLIDE 10: 7-Row 9-Month Capital Allocation Bar (4,640.14 MT Exact Sync)
+     * Bidirectional Row <-> Bar Spotlight + Hover Support for Jury Q&A
      * -------------------------------------------------------------------- */
+    setBudgetHeroDisplay(val) {
+      const el = document.getElementById('s10-hero-val');
+      if (!el) return;
+      const fixed = val.toFixed(1);
+      const parts = fixed.split('.');
+      const withCommas = Number(parts[0]).toLocaleString('en-US');
+      el.textContent = this.toFaDigits(`${withCommas}.${parts[1]}`);
+    }
+
+    triggerBudgetHeroCountUp() {
+      if (this.budgetHeroRaf) {
+        cancelAnimationFrame(this.budgetHeroRaf);
+        this.budgetHeroRaf = null;
+      }
+      const endVal = 4640.1;
+      const dur = 700;
+      const t0 = performance.now();
+      this.setBudgetHeroDisplay(0);
+
+      const tick = (now) => {
+        if (this.activeSlideId !== 'SLIDE-10') {
+          this.setBudgetHeroDisplay(endVal);
+          this.budgetHeroRaf = null;
+          return;
+        }
+        const u = Math.max(0, Math.min(1, (now - t0) / dur));
+        const ease = 1 - Math.pow(1 - u, 3);
+        this.setBudgetHeroDisplay(endVal * ease);
+        if (u < 1) {
+          this.budgetHeroRaf = requestAnimationFrame(tick);
+        } else {
+          this.setBudgetHeroDisplay(endVal);
+          this.budgetHeroRaf = null;
+        }
+      };
+      this.budgetHeroRaf = requestAnimationFrame(tick);
+    }
+
+    bindBudgetHover() {
+      if (this.budgetHoverBound) return;
+      const rows = document.querySelectorAll('section[data-slide-id="SLIDE-10"] .s10-table tbody tr[data-slice]');
+      if (!rows.length) return;
+      this.budgetHoverBound = true;
+      rows.forEach((row) => {
+        row.addEventListener('mouseenter', () => {
+          const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+          if (isRevealAll) return;
+          const idx = parseInt(row.dataset.slice || '-1', 10);
+          if (!Number.isNaN(idx) && idx >= 0) {
+            this.budgetHoverSlice = idx;
+            this.syncBudgetSlide(this.budgetStep);
+          }
+        });
+        row.addEventListener('mouseleave', () => {
+          this.budgetHoverSlice = -1;
+          this.syncBudgetSlide(this.budgetStep);
+        });
+      });
+    }
+
+    syncBudgetSlide(stepNum) {
+      const slide = document.querySelector('section[data-slide-id="SLIDE-10"]');
+      if (!slide) return;
+      const rows = Array.from(slide.querySelectorAll('.s10-table tbody tr'));
+      const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+      if (isRevealAll) {
+        rows.forEach((r) => r.classList.remove('is-active-row', 'is-past-row'));
+        return;
+      }
+
+      if (this.budgetHoverSlice >= 0) {
+        const hoverStr = String(this.budgetHoverSlice);
+        rows.forEach((r) => {
+          const match = r.dataset.slice === hoverStr;
+          r.classList.toggle('is-active-row', match);
+          r.classList.toggle('is-past-row', !match && r.classList.contains('visible'));
+        });
+        return;
+      }
+
+      if (stepNum >= 5 || stepNum <= 1) {
+        rows.forEach((r) => r.classList.remove('is-active-row', 'is-past-row'));
+        return;
+      }
+
+      const activeSliceByStep = { 2: '0', 3: '2', 4: '4' };
+      const activeSlice = activeSliceByStep[stepNum] || '';
+      rows.forEach((r) => {
+        const rStep = parseInt(r.dataset.step || '0', 10);
+        const isActive = r.dataset.slice === activeSlice;
+        const isPast = !isActive && rStep <= stepNum && rStep >= 2;
+        r.classList.toggle('is-active-row', isActive);
+        r.classList.toggle('is-past-row', isPast);
+      });
+    }
+
     startBudgetChart(once = false) {
       const canvas = document.getElementById('budget-alloc-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
 
+      const total = 4640.1421;
       const slices = [
-        { share: 3006.7 / 4640.4, color: '#005A9C', pctTxt: '۶۴.۸٪' },
-        { share: 773.4 / 4640.4, color: '#D55E00', pctTxt: '۱۶.۷٪' },
-        { share: 281.5 / 4640.4, color: '#1B7A4A', pctTxt: '۶.۰٪' },
-        { share: 183.4 / 4640.4, color: '#586873', pctTxt: '' },
-        { share: 180.0 / 4640.4, color: '#D98A36', pctTxt: '' },
-        { share: 133.1 / 4640.4, color: '#468BB9', pctTxt: '' },
-        { share: 82.3 / 4640.4, color: '#9AAAB5', pctTxt: '' }
+        { share: 3006.7497 / total, color: '#005A9C', pctTxt: '۶۴.۸٪' }, // slice 0 — Row 2
+        { share: 773.1571 / total, color: '#9A3E00', pctTxt: '۱۶.۷٪' },  // slice 1 — Row 7
+        { share: 281.4937 / total, color: '#15633B', pctTxt: '۶.۰٪' },   // slice 2 — Row 5
+        { share: 183.3650 / total, color: '#43545F', pctTxt: '' },        // slice 3 — Row 4
+        { share: 180.0000 / total, color: '#854D0E', pctTxt: '' },        // slice 4 — Row 6
+        { share: 133.1193 / total, color: '#0F5A8C', pctTxt: '' },        // slice 5 — Row 3
+        { share: 82.2572 / total, color: '#6B7D8A', pctTxt: '' }          // slice 6 — Row 1
       ];
 
       const draw = () => {
         if (this.activeSlideId !== 'SLIDE-10') return;
 
+        const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
         const target = this.budgetStep >= 1 ? 1 : 0;
-        if (once) {
+        if (once || isRevealAll) {
           this.budgetProgress = 1;
         } else {
           const diff = target - this.budgetProgress;
@@ -3133,9 +3283,24 @@
           }
         }
 
+        const activeFocus = (once || isRevealAll)
+          ? -1
+          : (this.budgetHoverSlice >= 0 ? this.budgetHoverSlice : this.budgetSpotlightSlice);
+
+        for (let i = 0; i < slices.length; i += 1) {
+          const aTarget = (activeFocus === -1 || activeFocus === i) ? 1.0 : 0.34;
+          if (once || isRevealAll) {
+            this.budgetSliceAlphas[i] = aTarget;
+          } else {
+            const ad = aTarget - this.budgetSliceAlphas[i];
+            if (Math.abs(ad) < 0.01) this.budgetSliceAlphas[i] = aTarget;
+            else this.budgetSliceAlphas[i] += ad * 0.18;
+          }
+        }
+
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
         const w = canvas.clientWidth || 1752;
-        const h = canvas.clientHeight || 58;
+        const h = canvas.clientHeight || 62;
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
           canvas.width = Math.round(w * dpr);
           canvas.height = Math.round(h * dpr);
@@ -3147,15 +3312,16 @@
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, w, h);
 
-        const barH = 46;
+        const barH = 50;
         const barY = (h - barH) * 0.5;
         const trackPath = new Path2D();
-        trackPath.roundRect(0, barY, w, barH, 8);
+        trackPath.roundRect(0, barY, w, barH, 10);
 
         ctx.fillStyle = '#F1F5F8';
         ctx.fill(trackPath);
 
         const ease = 1 - Math.pow(1 - Math.max(0, Math.min(1, this.budgetProgress)), 3);
+        let focusRect = null;
         if (ease > 0.005) {
           ctx.save();
           ctx.clip(trackPath);
@@ -3170,28 +3336,48 @@
             const xL = idx === slices.length - 1 ? 0 : cursorR - sliceW;
             const drawW = idx === slices.length - 1 ? cursorR : sliceW;
 
+            ctx.save();
+            ctx.globalAlpha = this.budgetSliceAlphas[idx];
             ctx.fillStyle = s.color;
             ctx.fillRect(xL, barY, drawW, barH);
+            ctx.restore();
 
             if (idx > 0) {
               ctx.fillStyle = '#FFFFFF';
               ctx.fillRect(cursorR - 1.5, barY, 3, barH);
             }
 
-            if (s.pctTxt && drawW >= 62) {
+            if (s.pctTxt && drawW >= 78) {
               ctx.save();
-              ctx.globalAlpha = Math.min(1, ease * 1.2);
+              ctx.globalAlpha = Math.min(1, ease * 1.2) * Math.max(0.55, this.budgetSliceAlphas[idx]);
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
-              ctx.font = '800 22px Anjoman, Tahoma, sans-serif';
+              ctx.font = '800 28px Anjoman, Tahoma, sans-serif';
               ctx.fillStyle = '#FFFFFF';
               ctx.fillText(s.pctTxt, xL + drawW * 0.5, barY + barH * 0.5 + 1);
               ctx.restore();
             }
 
+            if (idx === activeFocus) {
+              focusRect = { x: xL, y: barY, w: drawW, h: barH };
+            }
+
             cursorR -= sliceW;
           });
 
+          ctx.restore();
+        }
+
+        // Crisp focus frame around the spotlighted slice (high visibility on narrow slices like 3.9% gold)
+        if (focusRect && ease > 0.7) {
+          ctx.save();
+          const fx = Math.max(2, focusRect.x);
+          const fw = Math.min(w - fx - 2, focusRect.w);
+          const fPath = new Path2D();
+          fPath.roundRect(fx, focusRect.y - 2, fw, focusRect.h + 4, 6);
+          ctx.strokeStyle = '#141C22';
+          ctx.lineWidth = 3.5;
+          ctx.stroke(fPath);
           ctx.restore();
         }
 

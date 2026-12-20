@@ -974,6 +974,20 @@ body.reveal-all-mode .s09-chart .gantt-ext-callout {
   transition-delay: 0ms !important;
 }
 
+body.reveal-all-mode .s10-table tr.step,
+body.reveal-all-mode .s10-table tr.step.visible,
+body.reveal-all-mode .s10-table tr.step.visible.is-past-row,
+body.reveal-all-mode .s10-table tr.step.visible.is-active-row {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+body.reveal-all-mode .s10-table tr.is-active-row td:first-child {
+  box-shadow: none !important;
+}
+
 body.reveal-all-mode .s06-basis-note,
 body.reveal-all-mode .s06-honesty-card {
   opacity: 1 !important;
@@ -2435,6 +2449,24 @@ body.reveal-all-mode .visual-layer img.concept-photo {
     transition-delay: 0ms !important;
   }
 
+  .s10-table {
+    border-collapse: collapse !important;
+  }
+
+  .s10-table tr.step,
+  .s10-table tr.step.visible,
+  .s10-table tr.step.visible.is-past-row,
+  .s10-table tr.step.visible.is-active-row {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .s10-table tr.is-active-row td:first-child {
+    box-shadow: none !important;
+  }
+
   #deck-logos,
   #deck-status,
   #presenter-hud,
@@ -2560,6 +2592,20 @@ body.reveal-all-mode .visual-layer img.concept-photo {
     transform: none !important;
     transition: none !important;
     transition-delay: 0ms !important;
+  }
+
+  .s10-table tr.step,
+  .s10-table tr.step.visible,
+  .s10-table tr.step.visible.is-past-row,
+  .s10-table tr.step.visible.is-active-row {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .s10-table tr.is-active-row td:first-child {
+    box-shadow: none !important;
   }
 }
 
@@ -3590,6 +3636,238 @@ body.reveal-all-mode .visual-layer img.concept-photo {
   font-weight: 900;
   color: var(--accent-blue);
   padding: 13px 14px;
+}
+
+/* S10 Refined Cost Table & Hero Bar: >= 28px AAA, Bidirectional Bar Spotlight */
+.finance-table-layout.s10-layout {
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.s10-layout .fin-hero-strip {
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.s10-layout .fin-hero-kpi {
+  gap: 4px;
+}
+
+.s10-layout .fin-hero-num {
+  font-size: 50px;
+  font-weight: 900;
+  color: #005a9c;
+  line-height: 1.15;
+}
+
+.s10-layout .fin-hero-sub {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3b45;
+  line-height: 1.32;
+  white-space: nowrap;
+}
+
+.s10-layout .fin-tranche-pills {
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.s10-layout .ftp-pill {
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.s10-layout .ftp-pill.is-ph1 {
+  background-color: #f1f7fc;
+  border: 2px solid #005a9c;
+  color: #005a9c;
+}
+
+.s10-layout .ftp-pill.is-ph2 {
+  background-color: #eef7f2;
+  border: 2px solid #15633b;
+  color: #15633b;
+}
+
+.budget-canvas-wrap.fin-bar-wrap.s10-bar-wrap {
+  height: 62px;
+}
+
+.s10-table {
+  font-size: 28px;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.s10-table th,
+.s10-table td {
+  padding: 9px 14px;
+  line-height: 1.26;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.s10-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.s10-table thead th {
+  font-size: 28px;
+  font-weight: 800;
+  color: #141c22;
+  background-color: #f4f7f9;
+  border-top: 2.5px solid #141c22;
+  border-bottom: 2px solid #141c22;
+  padding: 10px 14px;
+}
+
+.s10-table .col-cat {
+  width: 29%;
+  font-weight: 800;
+  color: #141c22;
+}
+
+.s10-table .col-desc {
+  width: 44%;
+  font-weight: 500;
+  color: #2c3b45;
+}
+
+.s10-table .col-desc strong {
+  color: #141c22;
+  font-weight: 800;
+}
+
+.s10-table .col-num {
+  width: 17%;
+  text-align: left;
+  font-weight: 800;
+  color: #141c22;
+  font-variant-numeric: tabular-nums;
+}
+
+.s10-table .col-pct {
+  width: 10%;
+  text-align: left;
+  font-weight: 700;
+  color: #2c3b45;
+  font-variant-numeric: tabular-nums;
+}
+
+.s10-table .ct-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  margin-left: 10px;
+}
+
+.sw-s10-r1 { background-color: #6b7d8a; }
+.sw-s10-r2 { background-color: #005a9c; }
+.sw-s10-r3 { background-color: #0f5a8c; }
+.sw-s10-r4 { background-color: #43545f; }
+.sw-s10-r5 { background-color: #15633b; }
+.sw-s10-r6 { background-color: #854d0e; }
+.sw-s10-r7 { background-color: #9a3e00; }
+
+.s10-table tr.is-highlight-green {
+  background-color: #eef7f2;
+}
+
+.s10-table tr.is-highlight-gold {
+  background-color: #fdf6ec;
+}
+
+.s10-table tr.is-subtotal {
+  background-color: #f4f7f9;
+}
+
+.s10-table tr.is-subtotal td {
+  font-weight: 800;
+  color: #141c22;
+  border-top: 2px solid #8ea0ad;
+}
+
+.s10-table tfoot td {
+  background-color: #eaf3fb;
+  border-top: 2.5px solid #005a9c;
+  border-bottom: 2.5px solid #005a9c;
+  font-size: 30px;
+  font-weight: 900;
+  color: #005a9c;
+  padding: 10px 14px;
+}
+
+.s10-table tfoot td.col-desc {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1c262d;
+}
+
+.s10-table tbody tr[data-slice] {
+  cursor: pointer;
+}
+
+.s10-table tr.step {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-14px);
+  transition: opacity var(--dur-step) var(--ease-mirasa),
+              transform var(--dur-step) var(--ease-mirasa),
+              visibility 0s linear var(--dur-step),
+              background-color 0.25s var(--ease-mirasa);
+}
+
+.s10-table tr.step.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition: opacity var(--dur-step) var(--ease-mirasa),
+              transform var(--dur-step) var(--ease-mirasa),
+              visibility 0s linear 0s,
+              background-color 0.25s var(--ease-mirasa);
+}
+
+.s10-table tr.step.visible.is-past-row {
+  opacity: 0.78;
+}
+
+.s10-table tr.step.visible.is-active-row {
+  opacity: 1;
+}
+
+.s10-table tr.is-active-row td:first-child {
+  box-shadow: inset -5px 0 0 #005a9c;
+}
+
+.s10-table tr.is-highlight-green.is-active-row td:first-child {
+  box-shadow: inset -5px 0 0 #15633b;
+}
+
+.s10-table tr.is-highlight-gold.is-active-row td:first-child {
+  box-shadow: inset -5px 0 0 #854d0e;
+}
+
+.s10-table tr[data-slice="1"].is-active-row td:first-child {
+  box-shadow: inset -5px 0 0 #9a3e00;
+}
+
+.s10-table tr[data-slice="3"].is-active-row td:first-child {
+  box-shadow: inset -5px 0 0 #43545f;
+}
+
+.s10-table tr[data-slice="5"].is-active-row td:first-child {
+  box-shadow: inset -5px 0 0 #0f5a8c;
+}
+
+.s10-table tr[data-slice="6"].is-active-row td:first-child {
+  box-shadow: inset -5px 0 0 #6b7d8a;
 }
 
 /* S11 Investor Deal & Funding Structure */
