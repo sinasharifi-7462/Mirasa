@@ -43,7 +43,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`SLIDE-06`** | شواهد بازار و تمرکز جغرافیایی — Tahmineh (`CMO`) | `90s` | `60` | `28px` (`30–35px` body) | Low | `[x] Done & Verified` | `3dd9bbe` |
 | **`SLIDE-07`** | مقایسه رقبا و مزیت رقابتی — Anahita (`CBDO`) | `90s` | `~99` *(+badges)* | `28px` (`31–36px` body) | Low | `[x] Done & Verified` | `3467e98` |
 | **`SLIDE-08`** | مدل درآمد، بهای تمام‌شده و خدمات — Anahita (`CBDO`) | `90s` | `88` | `28px` (`30–34px` body) | Low | `[x] Done & Verified` | `59e7e6a` |
-| **`SLIDE-09`** | نقشه راه و گانت چارت ۹ماهه — Mohammad (`COO`) | `55s` | **`128`** | **`16.5px`** | **CRITICAL** | `[ ] Pending` | — |
+| **`SLIDE-09`** | نقشه راه و گانت چارت ۹ماهه — Mohammad (`COO`) | `55s` | `106` | `26px` (`28–31px` body) | Low | `[x] Done & Verified` | `72cf91d` |
 | **`SLIDE-10`** | جدول هزینه‌ها و بودجه ۹ماهه — Mohammad (`COO`) | `65s` | **`202`** | **`23px`** | **CRITICAL** | `[ ] Pending` | — |
 | **`SLIDE-11`** | ساختار تأمین مالی و پیشنهاد سرمایه — Mohammad (`COO`) | `60s` | **`171`** | **`17px`** | **CRITICAL** | `[ ] Pending` | — |
 | **`SLIDE-12`** | بوم مدل کسب‌وکار میراسا — Sina (`CEO`) | `45s` | **`230`** | **`21px`** | **CRITICAL** | `[ ] Pending` | — |
@@ -123,14 +123,13 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Instant Step 1 entry (`6 → 5` balanced beats), active-bullet focus, live `0.85s` **`۳۰.۰٪ → ۶۱.۸٪`** count-up on Step 5, zero-scroll HUD (`315/315px`) w/ Mohammad handoff, and clean PDF Page 8 (`13` pp, `960×540 pts`).
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-09` — نقشه راه و گانت چارت ۹ماهه (`128` words | `5` steps | `55s`) — **CRITICAL 7 m RISK**
-- **Current Metrics:** `.gb-green` **`16.5px`**, `.gantt-gate-pill` **`20px`**, `.gantt-bar` **`21px`**, `.gantt-months` **`24px`**, `.gantt-label` **`27px`**.
-- **Required `Financials.xlsx` Sync:** Update **`۰.۹۹` → `۹۸۵ م.ت` (`۰.۹۹ B`)**, **`۳.۶۵` → `۳.۶۵ B` (`۳,۶۵۴.۸ م.ت`)**, and **`۱۱.۴` → `۱۱.۵۵ B` (`۱۱,۵۴۷ م.ت`)**.
-- **Critique & Animation Ideas:**
-  - `16.5px` on `۱۱.۴ میلیارد` inside a `10%`-wide bar is **illegible at 7 m**. Move text labels **beside/above bars** (not stuffed inside narrow tracks!) and widen `م۱۰+` slightly (`12–14%`) so every bar/label hits **`>= 26–30 px`**.
-  - Shorten the two bottom `.roadmap-guardrails` lines into crisp 6–7 word KPIs.
-  - *Animation:* Right-to-left smooth `clip-path` / `scaleX` bar drawing synchronized to Mohammad's narration steps (`Ph1 → Gate 1 diamond pulse → Ph2 → Marketing bar → Gate 2 pulse → Ph3 launch`).
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+### `SLIDE-09` — نقشه راه و گانت چارت ۹ماهه (`106` words | `5` beats | `55s`)
+- **Current Metrics:** Gate pills / `gb-green` **`26px`** (up from `16.5px`/`20px`!), labels / months / bars / Ph3 callout **`28px`**, guardrails **`30/31px`** (both strictly `1`-line, `67px` clear above footer). **Zero `م.ت`!** **Low 7 m risk.**
+- **Applied (`A1 + B1 + C1` + No-`م.ت` Rule):**
+  - Synced Phase 3 **`۱۱.۴ → ۱۱.۵۵ میلیارد`** (`Financials.xlsx`: `11,547.03 MT`); verified Ph1 `۰.۹۹ میلیارد`, Ph2 `۳.۶۵ میلیارد`, Ads `۱۸۰ میلیون تومان`, Cash trough `منفی ۱.۰۱ میلیارد`. Persisted Sina's **no-`م.ت` rule** in `USER_INSTRUCTIONS_AND_PREFERENCES.md` & `MENTOR_GUIDELINES.md`.
+  - Removed duplicate month strings inside bars, placed external **`۱۱.۵۵ میلیارد ←`** pill beside `م۱۰+` green bar, fixed `z-index` so bars sit cleanly **in front** of dashed gate lines, deepened all bar fills to WCAG AAA (`#005a9c` / `#0f5a8c` / `#9a3e00` / `#43545f` / `#15633b`), fixed `تأمین`, and centered gate pills squarely over dividers.
+  - Instant Step 1 entry (`data-step-initial="true"`), GPU RTL `clip-path` bar sweep + staggered `.gantt-ext-callout` glide, zero-scroll HUD (`315/315px`) w/ `SLIDE-10` bridge, and clean PDF Page 9 (`13` pp, `960×540 pts`).
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-10` — جدول هزینه‌ها و بودجه ۹ماهه (`202` words | `2` steps | `65s`) — **CRITICAL CLUTTER & 7 m RISK**
 - **Current Metrics:** `.cost-table` **`23px`**, `.fin-hero-sub`/`.ftp-pill` **`24px`**, `tfoot` **`25px`**. **202 words!**
@@ -182,6 +181,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | `2026-12-20` | `SLIDE-06` | `A2+B1+C1` 2-layer swap (`30px` AAA `TAM/SAM/SOM` chart ↔ stylized Iran Beachhead Map w/ pulsing Tehran–Alborz radar, leader cards & animated dashed `اراک`/`اصفهان`/`اهواز` arcs), `89 → 60` words (`min 24 → 28px`, 1-line `34–35px` bullets + `28px` basis note + `32px` bottom `۰ از ۵۰` honesty card), instant Step 1, zero-scroll HUD (`289/289px`), full-width `946×365` `print-stack-2` PDF Page 6 (`13` pp, `960×540 pts`) | `3dd9bbe` |
 | `2026-12-20` | `SLIDE-07` | `A1+B1+C1` rebalanced 5-col booktabs matrix (`21 → 28px` AAA global brands, `31–36px` cells), semantic `✓/~/✗/!` status circles (`#15633b`/`#9a3e00`), `تأمین`/`تأخیر` + `قطعات تحریمی` orphan fix (Rows `2–5` uniform 1-line), instant Step 1, RTL row glide + spotlight + Step-5 Mirasa column lock-in, zero-scroll HUD (`289/289px`) w/ `S08` bridge, PDF Page 7 (`13` pp, `960×540 pts`) | `3467e98` |
 | `2026-12-20` | `SLIDE-08` | `A1+B1+C1` rebalanced `34px` bullets + **`28px`** staggered 2×2 After-Sales card (up from `22px`, all 1-line, `#15633b` AAA), `30px` AAA COGS chart (`166px` `−۴۷.۵٪` pill, `34px` totals `۹۲۵`/`۴۸۵`), `پس از ۳٪ گارانتی` net-margin bar (`31px`, 1-line) + live `0.85s` count-up (`۳۰٪ → ۶۱.۸٪`), instant Step 1 (`6 → 5` beats), zero-scroll HUD (`315/315px`), PDF Page 8 (`13` pp, `960×540 pts`) | `59e7e6a` |
+| `2026-12-20` | `SLIDE-09` | `A1+B1+C1` + **no-`م.ت` rule** persisted (`USER_INSTRUCTIONS_AND_PREFERENCES.md` + `MENTOR_GUIDELINES.md`); `۱۱.۴ → ۱۱.۵۵ میلیارد` synced; **`16.5 → 26–28px`** bars/labels/months + external **`۱۱.۵۵ میلیارد ←`** pill; z-index fix (bars over gate lines), AAA fills, `1`-line `30/31px` guardrails, instant Step 1, RTL `clip-path` wipe, zero-scroll HUD (`315/315px`), PDF Page 9 (`13` pp, `960×540 pts`) | `72cf91d` |
 
 ---
 
