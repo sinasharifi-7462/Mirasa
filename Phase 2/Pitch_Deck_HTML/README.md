@@ -1,7 +1,7 @@
 # Mirasa Phase 2 HTML Pitch Deck (`Phase 2/Pitch_Deck_HTML/`)
 
 **Branch:** `main`  
-**Synced Baseline:** `۱۴۰۵/۰۹/۱۲` (`2026-12-03` | FX `299,700 Toman/USD`) + **Mentor Session Revision** (`Startup Comments/`, `2026-12-19`)  
+**Synced Baseline:** `۱۴۰۵/۰۹/۱۲` (`2026-12-03` | FX `299,700 Toman/USD`) + **Mentor Session Revision** (`Startup Comments/`, `2026-12-19`) + **Live `Financials.xlsx` Sync** (`2026-12-20`: **`4,640.14 MT`**)  
 **Aesthetic Lineage:** Minimalist HTML stage engine on a **Pure `#FFFFFF` White Background** with **`Anjoman`** typography, **large full-color top-left Mirasa mark (`mirasa-mark.svg`)** on every slide, UT/ENG university logos kept bottom-left (Mirasa removed from bottom-left), and **zero presenter names on slides 01–12** (all 6 names + roles appear exclusively on Slide 13!).
 
 ---
@@ -10,7 +10,9 @@
 
 | File | Purpose |
 | :--- | :--- |
-| [`01_PRESENTATION_FRAMEWORK_AND_TIMELINE.md`](./01_PRESENTATION_FRAMEWORK_AND_TIMELINE.md) | Master 18-minute (**`13` Core Slides**) structure, `3:00`-per-member timeline across all 6 founders, **mentor delivery coaching notes**, explicit handoff cues naming the next speaker, and updated `4,640.4 MT` locked invariants |
+| [`MENTOR_GUIDELINES.md`](./MENTOR_GUIDELINES.md) | **Master non-regression rulebook** consolidating all 19 mentor comments, voice notes, BMC template directives, Sina's overrides, 65" TV @ 7 m optics & 12-point anti-regression gate |
+| [`SLIDE_REFINEMENT_CHECKLIST.md`](./SLIDE_REFINEMENT_CHECKLIST.md) | **Interactive slide-by-slide refinement tracker** (`GLOBAL` + `SLIDE-01..13`), pre-audited metrics, animation ideas, `Financials.xlsx` rounding sync targets & copy-paste kick-start prompt |
+| [`01_PRESENTATION_FRAMEWORK_AND_TIMELINE.md`](./01_PRESENTATION_FRAMEWORK_AND_TIMELINE.md) | Master 18-minute (**`13` Core Slides**) structure, `3:00`-per-member timeline across all 6 founders, **mentor delivery coaching notes**, explicit handoff cues naming the next speaker, and updated `4,640.14 MT` locked invariants |
 | [`02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md`](./02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md) | `Anjoman` typography & BiDi system, white-mode palette, top-left full-color Mirasa mark rule, no-speaker-name chrome rule, dense-table/BMC readability exceptions, and `@media print` preview rules |
 | [`SLIDE_BUILD_CHECKLIST.md`](./SLIDE_BUILD_CHECKLIST.md) | Complete 13-slide audit matrix mapping every mentor comment & user override to its verified slide |
 | [`JURY_QA_CHEATSHEET.md`](./JURY_QA_CHEATSHEET.md) | Standalone skimmable Markdown (`Q1–Q8`) for probable jury Q&A challenges |

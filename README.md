@@ -20,7 +20,7 @@ Machining massive flexible axisymmetric components (such as gas/steam turbine ro
 3. A **rear axial preload screw ($\text{M}16 \times 1.5$)** with a `51102` thrust bearing and $\varnothing 12\text{ mm}$ pushrod (`MECH-014`) to continuously tune absorber stiffness ($k$) and natural frequency ($130\text{--}210\text{ Hz}$).
 4. A **rear-flange industrial accelerometer & FFT guidance display** that directs the operator to the exact tuning setting.
 
-*(Note: See [`Mirasa_Guidelines.md`](./Mirasa_Guidelines.md) for the master startup spec and UT guidelines, [`DIRECTORY_PROTOCOL.md`](./DIRECTORY_PROTOCOL.md) for the mandatory repository directory & `.rar` packaging protocol, [`STARTUP_STATUS_AND_ROADMAP_REPORT.md`](./STARTUP_STATUS_AND_ROADMAP_REPORT.md) for the comprehensive status/economics/roadmap report, and [`CHECKLIST_MIRASA_FIX_AND_COMPLETION.md`](./CHECKLIST_MIRASA_FIX_AND_COMPLETION.md) for the persistent R1–R6 fix and completion checklist. Locked baseline (`۱۴۰۵/۰۹/۱۲`, FX `299,700 Toman/USD`; COO OpEx review `۱۴۰۵/۰۹/۱۷`): **`20% COO` contingency (`4,210.99 MT` 9-month cash = `909.59 MT` Ph1 + `3,301.41 MT` Ph2; `4,328.27 MT` Economic NRE; `11,438.28 MT` Ph3)**, **Row 6 Marketing = `0.00 MT` in 9-month budget (`41.63 MT` `OHD-010` in Phase 3)**, and **custom `FKM` mold tooling (`MECH-006/007`) explicitly excluded (`0.00 MT`) from base Phase 1+2 budget pending pre-Phase-3 proforma**. Phase 1 (`SAVD Set B` 2-page Report, Unified `RFP-SAVD-1405-01-R2`, locally packaged as `Deliverables_RAR/Startup_Sharifi_Ph1.rar`) and Phase 2 ([`Phase 2/Deliverables/`](./Phase%202/Deliverables/): `RFB`, `Market_Analysis`, `Financials.xlsx`, locally packaged as `Deliverables_RAR/Startup_Sharifi_Ph2.rar`) are synchronized, while Pitch Deck `.pptx` slide redesign material is prepared in [`Phase 2/Pitch_Deck_Prep/`](./Phase%202/Pitch_Deck_Prep/) for a dedicated slide-design chat.)*
+*(Note: See [`Mirasa_Guidelines.md`](./Mirasa_Guidelines.md) for the master startup spec and UT guidelines, [`USER_INSTRUCTIONS_AND_PREFERENCES.md`](./USER_INSTRUCTIONS_AND_PREFERENCES.md) for Sina's rules, [`Phase 2/Pitch_Deck_HTML/MENTOR_GUIDELINES.md`](./Phase%202/Pitch_Deck_HTML/MENTOR_GUIDELINES.md) for the `2026-12-19` mentor directives, [`Phase 2/Pitch_Deck_HTML/SLIDE_REFINEMENT_CHECKLIST.md`](./Phase%202/Pitch_Deck_HTML/SLIDE_REFINEMENT_CHECKLIST.md) for the 65" TV @ 7 m refinement tracker, and [`DIRECTORY_PROTOCOL.md`](./DIRECTORY_PROTOCOL.md) for the repository directory & `.rar` packaging protocol. Locked baseline (`۱۴۰۵/۰۹/۱۲`, FX `299,700 Toman/USD`; COO OpEx review `۱۴۰۵/۰۹/۱۷`; **mentor revision `۱۴۰۵/۰۹/۲۸` live-synced `2026-12-20`**): **`20% COO` contingency (`4,640.14 MT` 9-month cash = `985.34 MT` Ph1 + `3,654.81 MT` Ph2; `4,757.42 MT` Economic NRE; `11,547.03 MT` Ph3)**, **Row 5 commercial/LabsNet lab `281.49 MT` (`134.70 MT` Ph3; free UT lab removed)**, **Row 6 Marketing = `180.00 MT` in 9-month budget (`41.63 MT` `OHD-010` in Phase 3)**, **`25%` Preferred Seed Equity offer**, and **custom `FKM` mold tooling (`MECH-006/007`) explicitly excluded (`0.00 MT`) from base Phase 1+2 budget pending pre-Phase-3 proforma**. The active Pitch Deck lives exclusively in [`Phase 2/Pitch_Deck_HTML/`](./Phase%202/Pitch_Deck_HTML/) [legacy `.pptx` removed].)*
 
 ---
 
@@ -77,10 +77,11 @@ Mirasa/
 │
 ├── Phase 2/                              # Phase 2: All Deliverables, Engineering Models, References & Cost Research
 │   ├── Deliverables/                     # Authoritative Submission-Ready Phase 2 Package
-│   │   ├── Market_Analysis/              # Formal Market Analysis report (Market_Analysis_Mirasa_Ph2.docx/.pdf)
-│   │   ├── RFB/                          # Request for Funding Brief (RFB-SAVD-1405-02.docx/.pdf)
-│   │   ├── Financials/                   # Financials.xlsx (8 live-formula sheets incl. Y1_Monthly_CashFlow)
-│   │   └── Pitch_Deck/                   # Existing Midterm Pitch Deck (redesign prep in Phase 2/Pitch_Deck_Prep/)
+│   │   ├── Market_Analysis/              # Formal Market Analysis report (Market_Analysis_Mirasa_Ph2.md synced)
+│   │   ├── RFB/                          # Request for Funding Brief (RFB-Mirasa-1405-09.{tex,pdf,md} synced)
+│   │   ├── Financials/                   # Financials.xlsx + Financials.md (8 live-formula sheets, 4,640.14 MT)
+│   │   └── Pitch_Deck/                   # Legacy PDF snapshot (.pptx removed)
+│   ├── Pitch_Deck_HTML/                  # Active 13-slide HTML pitch deck, MENTOR_GUIDELINES.md & SLIDE_REFINEMENT_CHECKLIST.md
 │   ├── References/                       # Ph1 RFP (R2), Technical Comparison, RFQ, Lab, Quotes & Interview logs
 │   ├── CAD/                              # Canonical Set B (960 mm) CAD drawings, notes & FEA build spec
 │   ├── Simulations/                      # Canonical FRF, time-domain chatter & SLD Python simulations + plots

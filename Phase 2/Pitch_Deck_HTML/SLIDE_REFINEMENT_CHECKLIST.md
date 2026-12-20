@@ -1,0 +1,207 @@
+# Mirasa (میراسا) — Interactive Slide-by-Slide Refinement Checklist
+
+> **Purpose:** Persistent tracker for **multi-chat, human-in-the-loop refinement** of all 13 HTML slides (`Phase 2/Pitch_Deck_HTML/presentation/`) for effortless readability on a **65-inch TV at 7 meters**, radical simplicity, zero text clutter, creative interactive animations, and exact sync with [`../Deliverables/Financials/Financials.xlsx`](../Deliverables/Financials/Financials.xlsx).
+>
+> **Mandatory Companion Rulebook:** Read [`MENTOR_GUIDELINES.md`](./MENTOR_GUIDELINES.md) and [`02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md`](./02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md) before touching any slide.
+
+**Baseline Deck Commit:** `56c5107` (`13` slides, `1920×1080`, `Mirasa_Pitch_Deck_Ph2.pdf`)  
+**Financial SSOT (Synced `2026-12-20`):** `Financials.xlsx` → **`4,640.14 MT`** (`Ph1: 985.34 MT` + `Ph2: 3,654.81 MT`; Direct `3,866.98 MT` + `20%` reserve `773.16 MT`; Economic NRE `4,757.42 MT`; Row 5 real lab `281.49 MT`; Row 6 ads `180.00 MT`; Ph3 Pilot-10 `11,547.03 MT`; `25%` equity, `~2.33×` conditional MOIC).  
+**Note on Tiny Rounding Delta:** Current HTML `SLIDE-09..11` still display the pre-sync rounded figures (`4,640.4`, `991.4 / 3,649.0`, `11.44 B`). Align them to exact `Financials.xlsx` values when refining `SLIDE-09`, `SLIDE-10`, and `SLIDE-11`!
+
+---
+
+## 1. Mandatory Interactive Refinement Protocol (Every New Chat)
+
+When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-step loop:
+
+1. **Inspect First (Zero Edits Yet):** Read the target slide in `index.html`, its CSS in `style.css`, its JS in `visuals.js` / `slides-config.js`, and inspect its live rendered PNG (`1920×1080`) + current font sizes.
+2. **Critique & Propose Across 8 Axes:** Present a concise, opinionated critique and 2–3 concrete redesign/animation options covering:
+   - **(1) 65" TV @ 7 m readability** (`1 CSS px = 0.749 mm`, `7 m = 8.65H` — hard floor `>= 28–30 px`, target `34+ px`)
+   - **(2) Simplicity & cleanness** while preserving every required mentor/engineering datum
+   - **(3) Zero text clutter** (strict word budget; move prose to HUD `notes`)
+   - **(4) Creative, smooth interactive animation** (GPU `transform`/`opacity`/`clip-path`, `cubic-bezier(0.22, 1, 0.36, 1)`)
+   - **(5) Visual hierarchy & 3-second glance test**
+   - **(6) Contrast & glare resilience** (WCAG AAA `>= 7:1` on pure `#FFFFFF`)
+   - **(7) Speaker-slide synergy, timing (`timeBudget`) & handoff cue**
+   - **(8) Mentor guideline compliance, BiDi integrity, PDF parity & `Financials.xlsx` sync**
+3. **Wait for Sina's Opinion:** Do **not** edit any file until Sina replies with his choices, tweaks, or pushback.
+4. **Present Final Slide Plan & Confirm:** Summarize the exact final edits (copy, font sizes, layout, animation sequence, numeric updates) and wait for Sina's explicit go-ahead.
+5. **Implement, Verify & Check Off:** Edit HTML/CSS/JS, run `node --check` + live headless Chrome CDP test (`1920×1080`, zero console errors, zero overflow, forward/back step check), re-export `Mirasa_Pitch_Deck_Ph2.pdf`, visually inspect PNGs, run the **12-Point Anti-Regression Gate** (`MENTOR_GUIDELINES.md §4`), update this checklist + commit log below, and push via `github-sync`.
+
+---
+
+## 2. Master Progress Dashboard
+
+| ID | Slide Title & Owner (HUD Only) | Time | Words | Min CSS Font | 7 m TV Risk | Status | Refinement Commit |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`GLOBAL`** | Chrome, Logos, Motion Tokens, HUD & Print | — | — | `10–14px` (HUD) | Medium | `[ ] Pending` | — |
+| **`SLIDE-01`** | میله هوشمند میراسا — Sina (`CEO`) | `30s` | `37` | `32px` | Low | `[ ] Pending` | — |
+| **`SLIDE-02`** | مسیر ارائه میراسا — Sina (`CEO`) | `45s` | `75` | `>=32px` | Low–Med | `[ ] Pending` | — |
+| **`SLIDE-03`** | مسئله: چتر در تراشکاری طویل — Saghi (`CPO`) | `180s` | `88` | `24px` | Medium | `[ ] Pending` | — |
+| **`SLIDE-04`** | راه‌حل: میراگر هوشمند میراسا — Amirali (`CTO`) | `180s` | `78` | `24px` | Medium | `[ ] Pending` | — |
+| **`SLIDE-05`** | مشتری هدف، سه‌گانه خرید و روش فروش — Tahmineh (`CMO`) | `90s` | **`121`** | `25px` | **High** | `[ ] Pending` | — |
+| **`SLIDE-06`** | شواهد بازار و تمرکز جغرافیایی — Tahmineh (`CMO`) | `90s` | `91` | `24px` | Medium | `[ ] Pending` | — |
+| **`SLIDE-07`** | مقایسه رقبا و مزیت رقابتی — Anahita (`CBDO`) | `90s` | `107` | **`21px`** | **High** | `[ ] Pending` | — |
+| **`SLIDE-08`** | مدل درآمد، بهای تمام‌شده و خدمات — Anahita (`CBDO`) | `90s` | `91` | **`22px`** | **High** | `[ ] Pending` | — |
+| **`SLIDE-09`** | نقشه راه و گانت چارت ۹ماهه — Mohammad (`COO`) | `55s` | **`128`** | **`16.5px`** | **CRITICAL** | `[ ] Pending` | — |
+| **`SLIDE-10`** | جدول هزینه‌ها و بودجه ۹ماهه — Mohammad (`COO`) | `65s` | **`202`** | **`23px`** | **CRITICAL** | `[ ] Pending` | — |
+| **`SLIDE-11`** | ساختار تأمین مالی و پیشنهاد سرمایه — Mohammad (`COO`) | `60s` | **`171`** | **`17px`** | **CRITICAL** | `[ ] Pending` | — |
+| **`SLIDE-12`** | بوم مدل کسب‌وکار میراسا — Sina (`CEO`) | `45s` | **`230`** | **`21px`** | **CRITICAL** | `[ ] Pending` | — |
+| **`SLIDE-13`** | با سپاس از توجه شما + تیم — Sina (`CEO`) | `60s` | `94` | **`23px`** | Medium–High | `[ ] Pending` | — |
+
+*(Legend: `[ ] Pending` · `[~] In Discussion` · `[x] Done & Verified`)*
+
+---
+
+## 3. Pre-Audited Slide-by-Slide Refinement Cards
+
+### `GLOBAL` — Shared Chrome, Typography, Motion & HUD
+- **Current State:** Full-color `mirasa-mark.svg` top-left (`168px` cover, `92px` content, `112px` closing); UT/ENG logos bottom-left (`40px`, filtered `#footer-ink-blue`); counter `۰۱ / ۱۳` bottom-right; HUD uses `rgba(28, 38, 45, 0.95)` (slight background text bleed on white slides).
+- **Critique Topics for Discussion:**
+  - Confirm whether `mirasa-mark.svg` `92px` top-left feels balanced vs. slightly larger/cleaner margin, and verify bottom-left UT/ENG logo clarity/color (compare `#footer-ink-blue` vs. crisp native color).
+  - Introduce unified CSS motion variables (`--ease-mirasa: cubic-bezier(0.22, 1, 0.36, 1)`, shared reveal durations, subtle slide cross-slide transition without dizzying pans).
+  - Raise HUD background opacity to `0.985` or solid `#182228` so presenter notes stay razor-sharp during live talk.
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-01` — میله هوشمند میراسا (Cover + Slogan | `37` words | `30s`)
+- **Current Metrics:** Title `76px`, slogan `40px`, sub `38px`, UT text `34/32px`, `cover-wave-canvas`, `mirasa-mark.svg` `168px`. **Low 7 m risk.**
+- **Critique & Animation Ideas:**
+  - Cleanest slide in the deck. Verify faint `.cover-meta-footer` contrast under bright TV glare at 7 m.
+  - *Animation:* Choreograph the live horizon wave starting with lively high-frequency chatter oscillation and smoothly damping to a calm flat line right as the slogan fades up (physical metaphor of Mirasa in the first 2 seconds!). Subtle breathing ambient motion thereafter.
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-02` — مسیر ارائه میراسا (4-Act Arc | `75` words | `45s`)
+- **Current Metrics:** 4 horizontal columns, 4 steps, zero names. **Low–Medium 7 m risk.**
+- **Critique & Animation Ideas:**
+  - Check `.arc-desc` line breaks and contrast at 7 m; tighten each act description to a crisp 4–5 word hook so Sina breezes through in `45s`.
+  - *Animation:* Animated horizontal progress spine drawing right-to-left connecting Act `۰۱ → ۰۴` with subtle active-card elevation and dim-previous focus.
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-03` — مسئله: چتر در تراشکاری طویل (`88` words | `8` steps | `180s`)
+- **Current Metrics:** `.concept-badge` **`24px`**, print `.gap-name/.gap-desc` **`24px`**; 3 visual layers (`problem-chatter-canvas` → `concept_chatter_lathe.jpg` → Gap Map). **Medium 7 m risk.**
+- **Critique & Animation Ideas:**
+  - `8` steps can feel choppy or repetitive for Saghi's conversational story — consider consolidating to `5–6` fluid beats.
+  - Smooth `وضعیت فعلی: هنوز آزمایشگاهی نشده است` wording into warmer, clearer Persian while keeping radical honesty (`۰/۱۲` tests).
+  - Enlarge `.concept-badge` (`24 → 28px`) or shorten caption so it reads cleanly without dominating the photo.
+  - *Animation:* Smooth crossfade + subtle scale-in (`1.04 → 1.0`) when revealing `concept_chatter_lathe.jpg`, plus a crisp animated vibration ripple ring near the cutting tip before revealing the Gap Map cards.
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-04` — راه‌حل: میراگر هوشمند میراسا (`78` words | `6` steps | `180s`)
+- **Current Metrics:** `.concept-badge` **`24px`**; 3 visual layers (`solution-cutaway-canvas` → `concept_mirasa_exploded.jpg` → interactive `frf-tuner-canvas`). **Medium 7 m risk.**
+- **Critique & Animation Ideas:**
+  - Verify **all FRF Canvas tick labels, legend, axis titles, and slider value readout** are readable at `7 m` (Canvas text often scales smaller than DOM text!).
+  - Consider regenerating `concept_mirasa_exploded.jpg` with Prompt D (`MEDIA_AND_PROMPTS_GUIDE.md`) if Amirali wants spotless cutting-head threads, or adding clean minimal numbered callout dots synchronized to steps 1–5.
+  - *Animation:* Live mass-core anti-phase oscillation in cutaway; animated smooth morph/reveal to 3D concept render; dramatic step-6 FRF peak collapse sweep (`6.06 → 1.32 μm/N`, `-78.2%`) before handing control to the live slider.
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-05` — مشتری هدف، سه‌گانه خرید و روش فروش (`121` words | `7` steps | `90s`)
+- **Current Metrics:** **HIGH CLUTTER.** `.sales-desc` **`25px`**, `.sales-head` `30px`. Long prose sentences in both `B2B` and `B2C` cards + duplicate idea (`کاهش ضایعات`) across Triad & bottom strip.
+- **Critique & Animation Ideas:**
+  - Cut `.sales-desc` from prose paragraphs down to **2 ultra-crisp visual pills / ≤8 words per card** so text jumps to **`30–34 px`**.
+  - Deduplicate bottom takeaway strip vs. Triad row (`تصمیم‌گیر: کاهش ضایعات و بازگشت سرمایه` vs. `انگیزه پرداخت: کاهش ضایعات و توقف خط`).
+  - *Animation:* Animated connector arrows from the 3-column Buying Triad flowing down into the highlighted `B2B` (primary, bold) vs. `B2C` (secondary, compact) cards; subtle step spotlight dimming inactive blocks.
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-06` — شواهد بازار و تمرکز جغرافیایی (`91` words | `5` steps | `90s`)
+- **Current Metrics:** `.bh-badge/.bh-text` **`24px`**, `.sub-note-li` **`25px`**. **Medium 7 m risk.**
+- **Critique & Animation Ideas:**
+  - Shorten the long `برآورد اولیه (۵۶۱ کارگاه رنتک)...` sub-note line (`25px` → `28–30px` concise anchor, full explanation in HUD notes).
+  - Audit `market-sizing-canvas` axis/bar labels for `7 m` legibility.
+  - *Animation:* Smooth bar growth (`TAM → SAM → SOM`) paired with a clean **animated Iran-to-Tehran/Alborz focus ring or pin badge** visually illustrating the beachhead narrowing (`فاز ۱ و ۲` glowing blue vs. `فاز ۳+` subtle dashed nodes).
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-07` — مقایسه رقبا و مزیت رقابتی (`107` words | `5` steps | `90s`)
+- **Current Metrics:** `.m-brand` **`21px`** (too small at 7 m!). **High 7 m risk.**
+- **Critique & Animation Ideas:**
+  - Lift English brand subtitles (`Sandvik / Seco / ISCAR`, `Kennametal / MAQ`, `PZT Systems`) from `21px` to **`>= 26–28 px`**, or show concise Persian+English headers cleanly with one brand per line.
+  - Trim repeated words (`تحریم` ×3, `بسیار بالا (ارزی)` ×2) and replace verbose cells with crisp icon/status badges (`✓ / ~ / ✗` + short 2–3 word tag) for instant 3-second scanning.
+  - *Animation:* Subtle row-by-row entrance wipe while keeping the **Mirasa column gently elevated** (clean highlight glow/border pulse on the final step).
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-08` — مدل درآمد، بهای تمام‌شده و خدمات (`91` words | `6` steps | `90s`)
+- **Current Metrics:** `.as-item` **`22px`**, `.as-head` **`27px`** (After-Sales panel is tight and small for 7 m!). **High 7 m risk.**
+- **Critique & Animation Ideas:**
+  - Lift `.as-item` to **`>= 28–30 px`** using ultra-short crisp phrases + minimal monochrome SVG icons (`12 ماه گارانتی`, `سرویس ۶ماهه`, `۲۴/۷۲ ساعت`, `آموزش + کیت`).
+  - Clarify margin label (`حاشیه سود خالص پس از ۳٪ گارانتی`) so judges don't compute `1 - 925/1380 = 33%` mentally and suspect an error.
+  - Audit `cogs-localization-canvas` bar & legend fonts at `7 m`.
+  - *Animation:* Animated COGS bar morph/drop (`925 → 485 MT`, **`-47.5%`**) synchronized with a live smooth number count-up on the net margin (`۳۰٪ ← ۶۱.۸٪`).
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-09` — نقشه راه و گانت چارت ۹ماهه (`128` words | `5` steps | `55s`) — **CRITICAL 7 m RISK**
+- **Current Metrics:** `.gb-green` **`16.5px`**, `.gantt-gate-pill` **`20px`**, `.gantt-bar` **`21px`**, `.gantt-months` **`24px`**, `.gantt-label` **`27px`**.
+- **Required `Financials.xlsx` Sync:** Update **`۰.۹۹` → `۹۸۵ م.ت` (`۰.۹۹ B`)**, **`۳.۶۵` → `۳.۶۵ B` (`۳,۶۵۴.۸ م.ت`)**, and **`۱۱.۴` → `۱۱.۵۵ B` (`۱۱,۵۴۷ م.ت`)**.
+- **Critique & Animation Ideas:**
+  - `16.5px` on `۱۱.۴ میلیارد` inside a `10%`-wide bar is **illegible at 7 m**. Move text labels **beside/above bars** (not stuffed inside narrow tracks!) and widen `م۱۰+` slightly (`12–14%`) so every bar/label hits **`>= 26–30 px`**.
+  - Shorten the two bottom `.roadmap-guardrails` lines into crisp 6–7 word KPIs.
+  - *Animation:* Right-to-left smooth `clip-path` / `scaleX` bar drawing synchronized to Mohammad's narration steps (`Ph1 → Gate 1 diamond pulse → Ph2 → Marketing bar → Gate 2 pulse → Ph3 launch`).
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-10` — جدول هزینه‌ها و بودجه ۹ماهه (`202` words | `2` steps | `65s`) — **CRITICAL CLUTTER & 7 m RISK**
+- **Current Metrics:** `.cost-table` **`23px`**, `.fin-hero-sub`/`.ftp-pill` **`24px`**, `tfoot` **`25px`**. **202 words!**
+- **Required `Financials.xlsx` Sync:** Update **`۴,۶۴۰.۴` → `۴,۶۴۰.۱ م.ت`**, **`Ph1 991.4 → 985.3`**, **`Ph2 3,649.0 → 3,654.8`**, **Reserve `773.4 → 773.2`**, **Direct `3,867.0`**, **Row 5 `281.5` (`6.1%`)**, **Row 6 `180.0` (`3.9%`)**, **Row 4 `183.4` (`4.0%`)** — verify Hamilton rounding sums cleanly to `100.0%`!
+- **Critique & Animation Ideas:**
+  - The prose **`شرح خلاصه`** column (`202` words total!) forces the table down to `23px`. Either **condense to crisp 3–4 word tags** (e.g., `تنگستن + واردات ۲×`, `۴۹ ساعت تعرفه آزاد`, `دیجیتال، دمو و نمایشگاه`) **or drop the prose column on-slide** and show an animated callout pill only for the **currently spotlighted row (`Row 5` real lab & `Row 6` ads)**! That alone can jump table text from `23px` → **`30–34 px`**!
+  - *Animation:* Animated **row ↔ stacked-bar bidirectional spotlight** — hovering or stepping highlights the matching slice on `budget-alloc-canvas` while dimming other rows subtly so Mohammad points directly at each cost driver effortlessly.
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-11` — ساختار تأمین مالی و پیشنهاد سرمایه‌گذاری (`171` words | `4` steps | `60s`) — **CRITICAL 7 m RISK**
+- **Current Metrics:** `.ph3-lev-note` **`17px`**, `.deal-note`/`.ph3-lev-bar` **`20px`**, `.ds-lbl`/`.ue-lbl` **`21px`**, `.ph3-lev-head` **`22px`**, `.funding-table` **`25px`**.
+- **Required `Financials.xlsx` Sync:** **`۴,۶۴۰.۱ م.ت`**, **`۴,۷۳۸.۹ م.ت`** total 9-mo sources (`۹۸.۷` team `2.1%` + `۹۸۵.۳` Ph1 `20.8%` + `۳,۶۵۴.۸` Ph2 `77.1%`), **Ph3 `11.55 B`** (`۵.۵۲ B` advance `47.8% ≈ 48%` + `۶.۰۳ B` facility `52.2% ≈ 52%`), `pre-money 13.92 B`, `2.33×` (`~۲.۳×`) MOIC.
+- **Critique & Animation Ideas:**
+  - Far too many micro-elements competing simultaneously (`donut` + `leverage bar` + `note` + `funding table` + `deal card` + `disclaimer` + `4 unit-econ stats` = **`171` words**!).
+  - Streamline disclaimer (`تذکر شفاف`) into a short clean 6–7 word badge (`سناریوی پایه مشروط · غیرتضمینی`) and enlarge `ds-lbl`, `ue-lbl`, `funding-table`, and `ph3-lev-bar` toward **`>= 26–30 px`**.
+  - Move `Ph3` secondary details to a subtle bottom strip or progressive focus toggle (`فاز ۱ و ۲` ↔ `فاز ۳`).
+  - *Animation:* Radial arc sweep drawing the Funding Donut, smooth KPI count-up on **`۲۵٪ سهام`** and **`۲.۳×`**, plus crisp slide-up reveal on the Unit Economics strip.
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-12` — بوم مدل کسب‌وکار میراسا (`230` words | `1` step | `45s`) — **CRITICAL 7 m RISK**
+- **Current Metrics:** `.bmc-cell li` **`21px`**, `.bmc-head` **`25px`**, **230 words** all revealed simultaneously in `1` step!
+- **Critique & Animation Ideas:**
+  - **230 words at 21px** is completely unreadable from 7 m during a `45s` narration!
+  - Cut every bullet down to **`2–4` punchy keywords** (`<= 110–120` words across all 9 blocks) → pushes font size up to **`26–30 px`** while preserving the classic 9-block Osterwalder silhouette!
+  - *Animation (Signature Idea):* Break into **4 progressive spotlight steps** matching Sina's story: Step 1 (**Customer & Value:** `بخش مشتری` + `ارزش پیشنهادی`), Step 2 (**Go-to-Market:** `کانال` + `روابط`), Step 3 (**Execution:** `فعالیت` + `منابع` + `شرکا`), Step 4 (**Money:** `درآمد` + `هزینه`), gently dimming inactive blocks (`opacity: 0.25`) so the jury's eyes lock straight onto the active cluster — Step 5 reveals all 9 crisp at 100%!
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+### `SLIDE-13` — با سپاس از توجه شما + تیم بنیان‌گذار (`94` words | `1` step | `60s`)
+- **Current Metrics:** `.pl-task` **`23px`**, `.pl-name/.pl-id` **`27px`**, `.pl-head` `30px`, `.closing-email` (`sharifi.s@ut.ac.ir` — **DO NOT CHANGE!**). **Medium–High 7 m risk.**
+- **Critique & Animation Ideas:**
+  - Lift `.pl-name` to **`30–32 px`** and `.pl-task` to **`>= 26–28 px`** by shortening task lines to 2–3 crisp keywords (or making Role the bold visual anchor and keeping Student IDs subtle/clean).
+  - Verify `sharifi.s@ut.ac.ir` contrast & readability at 7 m.
+  - *Animation:* Gentle breathing pulse on the closing Horizon SVG damper ring + clean staggered entrance across the 3 team pillars (`راهبری → فنی → بازار`).
+- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+
+---
+
+## 4. Session Refinement Changelog
+
+| Date | Slide(s) Refined | Key Changes | Commit |
+| :--- | :--- | :--- | :---: |
+| `2026-12-20` | *Checklist Created* | Baseline audit completed (`56c5107`); `Financials.xlsx` & docs synced to `4,640.14 MT` | *(pending push)* |
+
+---
+
+## 5. Copy-Paste Kick-Start / Continue Prompt for New Chats
+
+```text
+We are interactively refining the Mirasa 13-slide HTML Pitch Deck (`Phase 2/Pitch_Deck_HTML/presentation/`) slide by slide.
+
+Before doing anything, read these files carefully:
+1. `USER_INSTRUCTIONS_AND_PREFERENCES.md`
+2. `Phase 2/Pitch_Deck_HTML/MENTOR_GUIDELINES.md` (mandatory non-regression rules — do NOT violate any rule!)
+3. `Phase 2/Pitch_Deck_HTML/SLIDE_REFINEMENT_CHECKLIST.md` (track progress and check which slide is next)
+4. `Phase 2/Pitch_Deck_HTML/02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md`
+
+Target for this session: [PICK ONE: "the next pending slide in the checklist" OR e.g. "SLIDE-09"]
+
+Follow this exact interactive workflow — DO NOT edit any files until I approve the final plan:
+1. Inspect the target slide's HTML, CSS, JS, live rendered state at 1920x1080, computed font sizes, and PDF preview.
+2. Critique the slide honestly and propose concrete redesign & improvement options across:
+   - Readability on a 65-inch TV from 7 meters (`1 CSS px = 0.749 mm`, target >= 34px body / hard floor >= 28–30px)
+   - Simplicity and cleanness while preserving every required datum
+   - Eliminating text clutter (tight word budget; push prose into HUD notes)
+   - Smooth, professional, creative interactive animations (GPU transform/opacity/clip-path, damped physics easing, full print parity)
+   - Visual hierarchy, contrast under classroom glare, speaker timing/handoff synergy, BiDi/RTL accuracy, and exact sync with `Financials.xlsx` (`4,640.14 MT` baseline).
+3. Stop and ask for my opinion on your critique and options.
+4. Once I reply, present the updated FINAL slide plan and wait for my confirmation.
+5. After I confirm, implement the edits, verify live in headless Chrome (1920x1080, zero console errors, zero overflow, step animations + HUD + print parity), re-export `Mirasa_Pitch_Deck_Ph2.pdf`, inspect the rendered PNG, run the 12-point anti-regression gate in `MENTOR_GUIDELINES.md`, update `SLIDE_REFINEMENT_CHECKLIST.md`, and push via `github-sync`.
+```
