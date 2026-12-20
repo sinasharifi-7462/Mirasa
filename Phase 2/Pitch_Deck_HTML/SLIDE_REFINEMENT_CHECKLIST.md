@@ -34,8 +34,8 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 
 | ID | Slide Title & Owner (HUD Only) | Time | Words | Min CSS Font | 7 m TV Risk | Status | Refinement Commit |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`GLOBAL`** | Chrome, Logos, Motion Tokens, HUD & Print | — | — | `10–14px` (HUD) | Medium | `[ ] Pending` | — |
-| **`SLIDE-01`** | میله هوشمند میراسا — Sina (`CEO`) | `30s` | `37` | `32px` | Low | `[ ] Pending` | — |
+| **`GLOBAL`** | Chrome, Logos, Motion Tokens, HUD & Print | — | — | `15px` (HUD notes) | Low | `[x] Done & Verified` | *(pending)* |
+| **`SLIDE-01`** | میله هوشمند میراسا — Sina (`CEO`) | `30s` | `37` | `32px` (`34px+` body) | Low | `[x] Done & Verified` | *(pending)* |
 | **`SLIDE-02`** | مسیر ارائه میراسا — Sina (`CEO`) | `45s` | `75` | `>=32px` | Low–Med | `[ ] Pending` | — |
 | **`SLIDE-03`** | مسئله: چتر در تراشکاری طویل — Saghi (`CPO`) | `180s` | `88` | `24px` | Medium | `[ ] Pending` | — |
 | **`SLIDE-04`** | راه‌حل: میراگر هوشمند میراسا — Amirali (`CTO`) | `180s` | `78` | `24px` | Medium | `[ ] Pending` | — |
@@ -61,14 +61,15 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Confirm whether `mirasa-mark.svg` `92px` top-left feels balanced vs. slightly larger/cleaner margin, and verify bottom-left UT/ENG logo clarity/color (compare `#footer-ink-blue` vs. crisp native color).
   - Introduce unified CSS motion variables (`--ease-mirasa: cubic-bezier(0.22, 1, 0.36, 1)`, shared reveal durations, subtle slide cross-slide transition without dizzying pans).
   - Raise HUD background opacity to `0.985` or solid `#182228` so presenter notes stay razor-sharp during live talk.
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
+- **Applied (`G1-A`, `G2-B`, `G3-A`):** Opaque `#162027` (`rgba(22, 32, 39, 0.985)`) Presenter HUD with `15px` RTL notes (`line-height: 1.75`); kept bottom-left UT/ENG `#footer-ink-blue` slate filter untouched; unified `--ease-mirasa`, `--dur-slide`, `--dur-step` + `prefers-reduced-motion`; RTL directional horizontal slide glide (`.is-before` / `.is-after` → `.active`, no progress bar); darkened `#deck-status` counter ink (`0.72`); removed dead `#speaker-badge` CSS.
 
 ### `SLIDE-01` — میله هوشمند میراسا (Cover + Slogan | `37` words | `30s`)
-- **Current Metrics:** Title `76px`, slogan `40px`, sub `38px`, UT text `34/32px`, `cover-wave-canvas`, `mirasa-mark.svg` `168px`. **Low 7 m risk.**
+- **Current Metrics:** Title `86px` (`#141c22`), slogan `44px` (`#854d0e` AAA), sub `34px`, footer meta `34px` (`#2c3b45`), UT text `34/32px`, `cover-wave-canvas`, `mirasa-mark.svg` `168px` (`filter: none`). **Low 7 m risk.**
 - **Critique & Animation Ideas:**
-  - Cleanest slide in the deck. Verify faint `.cover-meta-footer` contrast under bright TV glare at 7 m.
-  - *Animation:* Choreograph the live horizon wave starting with lively high-frequency chatter oscillation and smoothly damping to a calm flat line right as the slogan fades up (physical metaphor of Mirasa in the first 2 seconds!). Subtle breathing ambient motion thereafter.
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+  - Cleanest slide in the deck. Strengthened 3-tier hierarchy, deepened slogan & meta contrast to WCAG AAA (`>= 7:1`), fixed wave-to-ring port coupling, and added a 2.2s Damping Lock-In opening choreography with staggered GPU text entrance (full print/reduced-motion parity).
+  - Kept horizon wave 100% iconic & word-free (`37` words). Added 1-second slogan pause cue in HUD notes.
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-02` — مسیر ارائه میراسا (4-Act Arc | `75` words | `45s`)
 - **Current Metrics:** 4 horizontal columns, 4 steps, zero names. **Low–Medium 7 m risk.**
@@ -176,7 +177,8 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 
 | Date | Slide(s) Refined | Key Changes | Commit |
 | :--- | :--- | :--- | :---: |
-| `2026-12-20` | *Checklist Created* | Baseline audit completed (`56c5107`); `Financials.xlsx` & docs synced to `4,640.14 MT` | *(pending push)* |
+| `2026-12-20` | *Checklist Created* | Baseline audit completed (`56c5107`); `Financials.xlsx` & docs synced to `4,640.14 MT` | `6f4b6d2` |
+| `2026-12-20` | `GLOBAL` + `SLIDE-01` | `G1-A` opaque HUD (`15px` notes), `G2-B` slate footer logos kept, `G3-A` motion tokens + RTL glide (no bar) + counter `0.72` + dead CSS cleanup; `S1-A` `86/44/34/34px` AAA cover hierarchy (`#854d0e` slogan), `S2-A` Damping Lock-In 2.2s wave intro + port coupling + staggered rise, `S3-A` pure iconic wave, 1s pause HUD cue, PDF re-exported (`13` pp, `960×540 pts`) | *(pending)* |
 
 ---
 

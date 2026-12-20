@@ -214,10 +214,13 @@ class MirasaStageController {
   goToSlide(targetIndex, { revealAllSteps = false, targetStep = null } = {}) {
     if (targetIndex < 0 || targetIndex >= this.totalSlides) return;
 
-    this.slides.forEach((s) => s.classList.remove('active'));
+    this.slides.forEach((s, idx) => {
+      s.classList.toggle('active', idx === targetIndex);
+      s.classList.toggle('is-before', idx < targetIndex);
+      s.classList.toggle('is-after', idx > targetIndex);
+    });
     this.currentSlideIndex = targetIndex;
     const activeSlide = this.slides[targetIndex];
-    activeSlide.classList.add('active');
 
     if (window.MirasaVisuals && typeof window.MirasaVisuals.activate === 'function') {
       window.MirasaVisuals.activate(activeSlide.dataset.slideId);

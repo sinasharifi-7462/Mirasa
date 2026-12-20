@@ -64,14 +64,19 @@
   --ink-primary: #1c262d;
   --ink-secondary: #43545f;
   --ink-muted: #6c7d88;
-  --ink-footer: rgba(28, 38, 45, 0.58);
+  --ink-footer: rgba(28, 38, 45, 0.72);
 
   --accent-blue: #005a9c;
   --brand-blue: #468bb9;
   --accent-amber: #d55e00;
   --brand-gold: #d98a36;
-  --ink-gold: #9a5b13;
+  --ink-gold: #854d0e;
   --accent-green: #1b7a4a;
+
+  /* Unified Damped-Physics Motion Tokens */
+  --ease-mirasa: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-slide: 0.42s;
+  --dur-step: 0.38s;
 
   /* Stage Geometry */
   --stage-w: 1920px;
@@ -182,16 +187,24 @@ body.cursor-hidden * {
   display: flex;
   flex-direction: column;
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateX(-22px);
   pointer-events: none;
-  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity var(--dur-slide) var(--ease-mirasa),
+              transform var(--dur-slide) var(--ease-mirasa);
   will-change: opacity, transform;
+}
+
+.slide.is-before {
+  transform: translateX(22px);
+}
+
+.slide.is-after {
+  transform: translateX(-22px);
 }
 
 .slide.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateX(0);
   pointer-events: auto;
   z-index: 2;
 }
@@ -199,8 +212,8 @@ body.cursor-hidden * {
 .step {
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity var(--dur-step) var(--ease-mirasa),
+              transform var(--dur-step) var(--ease-mirasa);
 }
 
 .step.visible,
@@ -320,11 +333,12 @@ body.cursor-hidden * {
 }
 
 .cover-slogan {
-  font-size: 40px;
+  font-size: 44px;
   font-weight: 800;
-  color: var(--ink-gold);
+  color: #854d0e;
   line-height: 1.3;
   letter-spacing: 0;
+  margin-top: 2px;
 }
 
 .cover-center-stack {
@@ -334,28 +348,29 @@ body.cursor-hidden * {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 22px;
+  gap: 18px;
   width: 100%;
   min-height: 0;
-  padding-bottom: 18px;
+  padding-bottom: 14px;
 }
 
 .cover-hero {
-  font-size: 76px;
+  font-size: 86px;
   font-weight: 900;
-  line-height: 1.24;
-  color: var(--ink-primary);
+  line-height: 1.2;
+  color: #141c22;
 }
 
 .cover-sub {
-  font-size: 38px;
+  font-size: 34px;
   font-weight: 600;
   color: var(--accent-blue);
+  margin-top: 8px;
 }
 
 .cover-horizon-wrap {
   width: 100%;
-  height: 220px;
+  height: 224px;
   margin: 14px 0 10px;
   display: flex;
   align-items: center;
@@ -363,10 +378,40 @@ body.cursor-hidden * {
 }
 
 .cover-meta-footer {
-  font-size: var(--fs-min);
+  font-size: 34px;
   font-weight: 500;
-  color: var(--ink-secondary);
+  color: #2c3b45;
   line-height: 1.45;
+}
+
+@keyframes mirasaCoverRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.layout-cover.active .cover-hero {
+  animation: mirasaCoverRise 0.55s var(--ease-mirasa) 0.06s both;
+}
+
+.layout-cover.active .cover-slogan {
+  animation: mirasaCoverRise 0.58s var(--ease-mirasa) 0.65s both;
+}
+
+.layout-cover.active .cover-sub {
+  animation: mirasaCoverRise 0.52s var(--ease-mirasa) 0.95s both;
+}
+
+.layout-cover.active .cover-meta-footer {
+  animation: mirasaCoverRise 0.50s var(--ease-mirasa) 1.25s both;
+}
+
+body.reveal-all-mode .layout-cover .cover-hero,
+body.reveal-all-mode .layout-cover .cover-slogan,
+body.reveal-all-mode .layout-cover .cover-sub,
+body.reveal-all-mode .layout-cover .cover-meta-footer {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .meta-sep {
@@ -1425,7 +1470,7 @@ input[type="range"].mirasa-range {
   pointer-events: none;
   background: transparent;
   border: none;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.35s var(--ease-mirasa);
 }
 
 .deck-logos-minimal img {
@@ -1445,7 +1490,7 @@ input[type="range"].mirasa-range {
 .deck-status-minimal.footer-faded {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.65s ease;
+  transition: opacity 0.65s var(--ease-mirasa);
 }
 
 .deck-status-minimal.footer-faded #slide-num-input {
@@ -1469,11 +1514,7 @@ input[type="range"].mirasa-range {
   pointer-events: none;
   background: transparent;
   border: none;
-  transition: opacity 0.35s ease;
-}
-
-#speaker-badge {
-  color: rgba(28, 38, 45, 0.72);
+  transition: opacity 0.35s var(--ease-mirasa);
 }
 
 #slide-counter {
@@ -1519,8 +1560,9 @@ input[type="range"].mirasa-range {
   z-index: 120;
   width: 480px;
   max-width: calc(100vw - 36px);
-  background: rgba(28, 38, 45, 0.95);
+  background: rgba(22, 32, 39, 0.985);
   color: #f8fafb;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
   padding: 16px 20px;
   font-family: var(--font-en);
@@ -1528,8 +1570,8 @@ input[type="range"].mirasa-range {
   line-height: 1.5;
   direction: ltr;
   text-align: left;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  transition: opacity 0.24s var(--ease-mirasa), transform 0.24s var(--ease-mirasa);
 }
 
 #presenter-hud.hud-hidden {
@@ -1570,9 +1612,9 @@ input[type="range"].mirasa-range {
   max-height: 360px;
   overflow-y: auto;
   font-family: var(--font-fa), var(--font-en);
-  font-size: 13px;
-  line-height: 1.65;
-  color: #e4ebf0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #edf2f5;
   direction: rtl;
   text-align: right;
   white-space: pre-line;
@@ -1759,6 +1801,15 @@ input[type="range"].mirasa-range {
     transform: none !important;
   }
 
+  .layout-cover .cover-hero,
+  .layout-cover .cover-slogan,
+  .layout-cover .cover-sub,
+  .layout-cover .cover-meta-footer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   /* Ensure single-layer chart swaps (S06, S08) are always visible in PDF */
   .visual-swap > .visual-layer {
     opacity: 1 !important;
@@ -1824,6 +1875,27 @@ input[type="range"].mirasa-range {
   #backup-drawer,
   .sim-controls {
     display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .step,
+  .deck-logos-minimal,
+  .deck-status-minimal,
+  #presenter-hud,
+  #backup-drawer {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .layout-cover.active .cover-hero,
+  .layout-cover.active .cover-slogan,
+  .layout-cover.active .cover-sub,
+  .layout-cover.active .cover-meta-footer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

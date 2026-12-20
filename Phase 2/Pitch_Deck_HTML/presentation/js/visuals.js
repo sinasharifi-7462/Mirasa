@@ -204,7 +204,7 @@
     }
 
     /* --------------------------------------------------------------------
-     * SLIDE 01: Clean Smooth Horizon Sine Wave (Left -> Core -> Right, mirasa-mark match)
+     * SLIDE 01: Damping Lock-In Horizon Wave (Smooth Port Coupling + Intro)
      * -------------------------------------------------------------------- */
     startCoverWave(once = false) {
       const canvas = document.getElementById('cover-wave-canvas');
@@ -212,16 +212,39 @@
       const ctx = canvas.getContext('2d');
       let t = 0;
 
-      const draw = () => {
+      const reducedMotion = Boolean(
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+      const isStaticMode = once || reducedMotion || (
+        document.body && document.body.classList.contains('reveal-all-mode')
+      );
+      const startTime = performance.now();
+
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const easeOutCubic = (u) => 1 - Math.pow(1 - u, 3);
+      const easeInOutCubic = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+
+      const draw = (now = performance.now()) => {
         if (this.activeSlideId !== 'SLIDE-01') return;
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
         const w = canvas.clientWidth || 1752;
-        const h = canvas.clientHeight || 220;
+        const h = canvas.clientHeight || 224;
         if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
           canvas.width = Math.round(w * dpr);
           canvas.height = Math.round(h * dpr);
         }
+
+        const introElapsedSec = isStaticMode ? 99 : Math.max(0, (now - startTime) / 1000);
+        const ringLockRaw = clamp((introElapsedSec - 0.15) / 0.65, 0, 1);
+        const ringLock = easeOutCubic(ringLockRaw);
+        const ringScale = 0.68 + 0.32 * ringLock;
+        const ringAlpha = ringLock;
+
+        const quenchRaw = clamp((introElapsedSec - 0.50) / 1.60, 0, 1);
+        const quenchFront = easeInOutCubic(quenchRaw);
+
+        const phase = t * 2.8;
 
         ctx.save();
         ctx.scale(dpr, dpr);
@@ -233,6 +256,10 @@
         const padX = 48;
         const ringR = 58;
 
+        // Anti-phase 2-DOF core kinematics synchronized with sine phase
+        const shellDy = 2.5 * Math.sin(phase) * (0.25 + 0.75 * ringLock);
+        const coreDy = 8.5 * Math.sin(phase + Math.PI) * ringLock;
+
         // Subtle centerline axis
         ctx.strokeStyle = '#E6ECF0';
         ctx.lineWidth = 1.8;
@@ -241,9 +268,9 @@
         ctx.lineTo(w - padX, cy);
         ctx.stroke();
 
-        // Left incoming pure smooth sine wave (Vermilion #D55E00, left-to-right)
+        // Left incoming chatter wave (Vermilion #D55E00) smoothly coupled into left ring port
         const leftStart = padX;
-        const leftEnd = coreX - ringR - 16;
+        const leftEnd = coreX - ringR + 2;
         ctx.save();
         ctx.strokeStyle = '#D55E00';
         ctx.lineWidth = 4.6;
@@ -252,63 +279,99 @@
         ctx.beginPath();
         for (let x = leftStart; x <= leftEnd; x += 1) {
           const u = (x - leftStart) / Math.max(1, leftEnd - leftStart);
-          const edgeTaper = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, u * 3.0));
-          const y = cy + edgeTaper * 58 * Math.sin(0.028 * x - t * 2.8);
+          const startTaper = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, u * 3.0));
+          const portTaper = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, (1 - u) * 5.0));
+          const chatterAmp = 58 * startTaper * portTaper;
+          const baseShift = shellDy * (1 - portTaper) * ringLock;
+          const y = cy + baseShift + chatterAmp * Math.sin(0.028 * x - phase);
           if (x === leftStart) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
         ctx.restore();
 
-        // Right outgoing damped stable cut line (Mirasa Blue #005A9C, left-to-right)
-        const outStart = coreX + ringR + 16;
+        // Right outgoing wave: blends from vermilion chatter to calm Mirasa-blue line behind quench front
+        const outStart = coreX + ringR - 2;
         const outEnd = w - padX;
+        const outSpan = Math.max(1, outEnd - outStart);
         ctx.save();
-        ctx.strokeStyle = '#005A9C';
-        ctx.lineWidth = 5.0;
+        if (quenchFront >= 0.999) {
+          ctx.strokeStyle = '#005A9C';
+          ctx.lineWidth = 5.0;
+        } else {
+          const grad = ctx.createLinearGradient(outStart, cy, outEnd, cy);
+          const stopBlue = clamp(quenchFront * 1.15 - 0.14, 0, 1);
+          const stopBlend = clamp(quenchFront * 1.15, 0, 1);
+          if (stopBlue > 0) grad.addColorStop(0, '#005A9C');
+          if (stopBlue > 0 && stopBlue < 1) grad.addColorStop(stopBlue, '#005A9C');
+          if (stopBlend > stopBlue && stopBlend < 1) grad.addColorStop(stopBlend, '#D55E00');
+          grad.addColorStop(1, quenchFront > 0.92 ? '#005A9C' : '#D55E00');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 4.6 + 0.4 * quenchFront;
+        }
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.beginPath();
         for (let x = outStart; x <= outEnd; x += 1) {
-          const d = (x - outStart) / Math.max(1, outEnd - outStart);
-          const residual = 10 * Math.exp(-4.5 * d) * Math.sin(0.028 * x - t * 2.8);
-          const y = cy + residual;
+          const d = (x - outStart) / outSpan;
+          const portOutTaper = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, d * 5.0));
+          const endOutTaper = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, (1 - d) * 3.0));
+          const sinVal = Math.sin(0.028 * x - phase);
+
+          const baseShift = shellDy * (1 - portOutTaper) * ringLock;
+          const yUndamped = cy + baseShift + 54 * portOutTaper * endOutTaper * sinVal;
+          const yDamped = cy + baseShift + 11 * portOutTaper * Math.exp(-4.8 * d) * sinVal;
+
+          const localDamp = easeInOutCubic(clamp((quenchFront * 1.25 - d) / 0.25, 0, 1));
+          const y = yUndamped + (yDamped - yUndamped) * localDamp;
           if (x === outStart) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
         ctx.restore();
 
-        // Anti-phase 2-DOF core kinematics synchronized with sine phase
-        const shellDy = 2.5 * Math.sin(t * 2.8);
-        const coreDy = 8.5 * Math.sin(t * 2.8 + Math.PI);
+        // Damper assembly drawn ON TOP of wave endpoints with white inner backing disc
+        if (ringAlpha > 0.005) {
+          ctx.save();
+          ctx.globalAlpha = ringAlpha;
+          ctx.translate(coreX, cy + shellDy);
+          ctx.scale(ringScale, ringScale);
 
-        // Outer steel bar ring (#1C262D)
-        ctx.strokeStyle = '#1C262D';
-        ctx.lineWidth = 6.5;
-        ctx.beginPath();
-        ctx.arc(coreX, cy + shellDy, ringR, 0, Math.PI * 2);
-        ctx.stroke();
+          // White backing disc so incoming/outgoing strokes tuck seamlessly into the collar
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(0, 0, ringR, 0, Math.PI * 2);
+          ctx.fill();
 
-        // PDMS fluid gap halo
-        ctx.strokeStyle = 'rgba(70, 139, 185, 0.24)';
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.arc(coreX, cy + shellDy * 0.5, 44, 0, Math.PI * 2);
-        ctx.stroke();
+          // Outer steel bar ring (#1C262D)
+          ctx.strokeStyle = '#1C262D';
+          ctx.lineWidth = 6.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, ringR, 0, Math.PI * 2);
+          ctx.stroke();
 
-        // Tungsten absorber core (#D98A36) oscillating 180 deg out of phase
-        ctx.fillStyle = '#D98A36';
-        ctx.beginPath();
-        ctx.arc(coreX, cy + coreDy, 26, 0, Math.PI * 2);
-        ctx.fill();
+          // PDMS fluid gap halo
+          ctx.strokeStyle = 'rgba(70, 139, 185, 0.24)';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.arc(0, -shellDy * 0.5, 44, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Tungsten absorber core (#D98A36) oscillating 180 deg out of phase
+          ctx.fillStyle = '#D98A36';
+          ctx.beginPath();
+          ctx.arc(0, coreDy - shellDy, 26, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
 
         ctx.restore();
         t += 0.028;
         if (!once) this.rafIds.push(requestAnimationFrame(draw));
       };
 
-      if (once) draw();
+      if (once) draw(startTime + 100000);
       else this.rafIds.push(requestAnimationFrame(draw));
     }
 
