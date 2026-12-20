@@ -37,7 +37,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`GLOBAL`** | Chrome, Logos, Motion Tokens, HUD & Print | — | — | `15px` (HUD notes) | Low | `[x] Done & Verified` | `8e0d7ca` |
 | **`SLIDE-01`** | میله هوشمند میراسا — Sina (`CEO`) | `30s` | `37` | `32px` (`34px+` body) | Low | `[x] Done & Verified` | `8e0d7ca` |
 | **`SLIDE-02`** | مسیر ارائه میراسا — Sina (`CEO`) | `45s` | `65` | `32px` (`34px` body) | Low | `[x] Done & Verified` | `bf95d74` |
-| **`SLIDE-03`** | مسئله: چتر در تراشکاری طویل — Saghi (`CPO`) | `180s` | `88` | `24px` | Medium | `[ ] Pending` | — |
+| **`SLIDE-03`** | مسئله: چتر در تراشکاری طویل — Saghi (`CPO`) | `180s` | `91` | `28px` (`33–40px` body) | Low | `[x] Done & Verified` | *(pending)* |
 | **`SLIDE-04`** | راه‌حل: میراگر هوشمند میراسا — Amirali (`CTO`) | `180s` | `78` | `24px` | Medium | `[ ] Pending` | — |
 | **`SLIDE-05`** | مشتری هدف، سه‌گانه خرید و روش فروش — Tahmineh (`CMO`) | `90s` | **`121`** | `25px` | **High** | `[ ] Pending` | — |
 | **`SLIDE-06`** | شواهد بازار و تمرکز جغرافیایی — Tahmineh (`CMO`) | `90s` | `91` | `24px` | Medium | `[ ] Pending` | — |
@@ -76,14 +76,12 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 - **Applied (`A1 + B1 + C1`):** Lands immediately on Step 1 (`data-step-initial="true"`, 3 clicks total); animated RTL gradient spine (`scaleX`) + locked nodes (`deltaPx: 0`) + active card spotlight (`translateY(-6px)` + tinted card border/fill, past acts `0.68`); rebalanced HUD pacing (`۰۰:۳۰ تا ۰۱:۰۵` acts + `۰۱:۰۵ تا ۰۱:۱۵` handoff); removed dead `.arc-who` & duplicate `.arc-tag`; full print/`?all=1`/reduced-motion parity.
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-03` — مسئله: چتر در تراشکاری طویل (`88` words | `8` steps | `180s`)
-- **Current Metrics:** `.concept-badge` **`24px`**, print `.gap-name/.gap-desc` **`24px`**; 3 visual layers (`problem-chatter-canvas` → `concept_chatter_lathe.jpg` → Gap Map). **Medium 7 m risk.**
-- **Critique & Animation Ideas:**
-  - `8` steps can feel choppy or repetitive for Saghi's conversational story — consider consolidating to `5–6` fluid beats.
-  - Smooth `وضعیت فعلی: هنوز آزمایشگاهی نشده است` wording into warmer, clearer Persian while keeping radical honesty (`۰/۱۲` tests).
-  - Enlarge `.concept-badge` (`24 → 28px`) or shorten caption so it reads cleanly without dominating the photo.
-  - *Animation:* Smooth crossfade + subtle scale-in (`1.04 → 1.0`) when revealing `concept_chatter_lathe.jpg`, plus a crisp animated vibration ripple ring near the cutting tip before revealing the Gap Map cards.
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+### `SLIDE-03` — مسئله: چتر در تراشکاری طویل (`91` words | `6` beats | `180s`)
+- **Current Metrics:** `.concept-badge` **`28px`** (`#2c3b45` AAA), Canvas labels **`30px`**, lower headers **`32px`**, Gap Map **`33–36px`**, bullets **`40px`** (all 1-line, active bold focus); print dual-stack `gap: 26px`, Gap Map **`26px`**. **Low 7 m risk.**
+- **Applied (`A1 + B1 + C1` + 3D Coaxial Boring Cutaway):**
+  - Rebuilt `#problem-chatter-canvas` into a crisp **3D horizontal coaxial internal-boring cutaway** matching `concept_chatter_lathe.jpg` (metallic turret collet chuck, Euler-Bernoulli bending boring bar, 45°-hatched hollow stepped shaft cutaway, deep concave bore shading, carbide insert biting upward with undulating chatter waviness & pulsing shockwave ripple, unclipped 3D elliptical spindle rotation arrow).
+  - Consolidated `8 → 6` fluid beats (instant Step 1 entry via `data-step-initial="true"`, 5 clicks total); fixed `+۶` BiDi (`طول به قطر ۶ یا بیشتر`) & honest status (`مرحله فعلی: پیش از آزمون (۰ از ۱۲)`); `28px` Rule #3 badge; active-bullet focus + staggered Gap Map rows (`110ms`) + GPU layer scale/crossfade; zero-scroll concise HUD (`315/315`). Full print/reduced-motion parity.
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-04` — راه‌حل: میراگر هوشمند میراسا (`78` words | `6` steps | `180s`)
 - **Current Metrics:** `.concept-badge` **`24px`**; 3 visual layers (`solution-cutaway-canvas` → `concept_mirasa_exploded.jpg` → interactive `frf-tuner-canvas`). **Medium 7 m risk.**
@@ -177,7 +175,8 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | :--- | :--- | :--- | :---: |
 | `2026-12-20` | *Checklist Created* | Baseline audit completed (`56c5107`); `Financials.xlsx` & docs synced to `4,640.14 MT` | `6f4b6d2` |
 | `2026-12-20` | `GLOBAL` + `SLIDE-01` | `G1-A` opaque HUD (`15px` notes), `G2-B` slate footer logos kept, `G3-A` motion tokens + RTL glide (no bar) + counter `0.72` + dead CSS cleanup; `S1-A` `86/44/34/34px` AAA cover hierarchy (`#854d0e` slogan), `S2-A` Damping Lock-In 2.2s wave intro + port coupling + staggered rise, `S3-A` pure iconic wave, 1s pause HUD cue, PDF re-exported (`13` pp, `960×540 pts`) | `8e0d7ca` |
-| `2026-12-20` | `SLIDE-02` | `A1` balanced 2-line hooks (`75 → 65` words incl. tags, `54/40/34/32px`, `#156599` Act `۰۲`, `.en-term` `B2B`, color-matched tags), `B1` instant Step 1 entry (3 clicks), `C1` animated RTL progress spine + locked nodes (`deltaPx: 0`) + active card spotlight (`-6px`), dead `.arc-who`/duplicate `.arc-tag` cleanup, HUD rebalanced, PDF re-exported (`13` pp, `960×540 pts`) | `bf95d74` |
+| `2026-12-20` | `SLIDE-02` | `A1` balanced 2-line hooks (`75 → 65` words incl. tags, `54/40/34/32px`, `#156599` Act `۰۲`, `.en-term` `B2B`, color-matched tags), `B1` instant Step 1 entry (3 clicks), `C1` animated RTL progress spine + locked nodes (`deltaPx: 0`) + active card spotlight (`-6px`), dead `.arc-who`/duplicate `.arc-tag` cleanup, HUD rebalanced, PDF re-exported (`13` pp, `960×540 pts`); gradient lock fix `23ab9c8` | `bf95d74` |
+| `2026-12-20` | `SLIDE-03` | `A1+B1+C1` 3D horizontal coaxial internal-boring cutaway (matching AI photo) + pulsing shockwave ripple + unclipped 3D rotation arrow, `8 → 6` beats (instant Step 1), `28px` Rule #3 badge, `30px` canvas labels, `33px` AAA Gap Map stagger, active-bullet focus, BiDi/copy polish (1-line `۰ از ۱۲`), zero-scroll HUD, print dual-stack `gap: 26px` / `26px` Gap Map | *(pending)* |
 
 ---
 

@@ -259,8 +259,10 @@ class MirasaStageController {
       }
     });
     layers.forEach((layer) => {
-      layer.style.opacity = layer === activeLayer ? '1' : '0';
-      layer.style.pointerEvents = layer === activeLayer ? 'auto' : 'none';
+      const isActive = layer === activeLayer;
+      layer.classList.toggle('is-active-layer', isActive);
+      layer.style.opacity = isActive ? '1' : '0';
+      layer.style.pointerEvents = isActive ? 'auto' : 'none';
     });
   }
 

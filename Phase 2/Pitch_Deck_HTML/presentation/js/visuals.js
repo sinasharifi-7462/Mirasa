@@ -108,6 +108,7 @@
         this.syncStoryArc(stepNum, instant);
       } else if (slideId === 'SLIDE-03') {
         this.problemStep = stepNum;
+        this.syncProblemBullets(stepNum);
         if (instant) {
           this.problemLowerAlpha = stepNum >= 2 ? 1 : 0;
         }
@@ -164,6 +165,25 @@
       });
     }
 
+    syncProblemBullets(stepNum) {
+      const slide = document.querySelector('section[data-slide-id="SLIDE-03"]');
+      if (!slide) return;
+      const items = Array.from(slide.querySelectorAll('.clean-list li'));
+      const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+      let activeIdx = -1;
+      if (!isRevealAll) {
+        if (stepNum <= 1) activeIdx = 0;
+        else if (stepNum === 2) activeIdx = 1;
+        else if (stepNum === 3) activeIdx = 2;
+        else if (stepNum === 4 || stepNum === 5) activeIdx = 3;
+        else activeIdx = 4;
+      }
+      items.forEach((li, idx) => {
+        li.classList.toggle('is-active-bullet', !isRevealAll && idx === activeIdx);
+        li.classList.toggle('is-past-bullet', !isRevealAll && idx < activeIdx);
+      });
+    }
+
     renderAllStaticForPrint() {
       const prevActive = this.activeSlideId;
       this.syncStoryArc(4, true);
@@ -175,7 +195,13 @@
           col.classList.remove('is-current-step', 'is-past-step');
         });
       }
-      this.problemStep = 8;
+      const s03 = document.querySelector('section[data-slide-id="SLIDE-03"]');
+      if (s03) {
+        s03.querySelectorAll('.clean-list li').forEach((li) => {
+          li.classList.remove('is-active-bullet', 'is-past-bullet');
+        });
+      }
+      this.problemStep = 6;
       this.problemLowerAlpha = 1;
       this.solutionStep = 6;
       this.marketStep = 5;
@@ -413,13 +439,29 @@
     }
 
     /* --------------------------------------------------------------------
-     * SLIDE 03: Clean 2D Turning Schematic (Perpendicular Bar + Radial Chatter)
+     * SLIDE 03: 3D Horizontal Coaxial Internal-Boring Cutaway + Chatter Ripple
      * -------------------------------------------------------------------- */
     startProblemChatter(once = false) {
       const canvas = document.getElementById('problem-chatter-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let t = 0;
+      let t = once ? 0.25 : 0;
+
+      const drawHatch = (pathFn, x0, y0, x1, y1, color = '#C2D0DA', step = 14) => {
+        ctx.save();
+        pathFn();
+        ctx.clip();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.6;
+        const hSpan = y1 - y0;
+        for (let hx = x0 - hSpan; hx < x1 + hSpan; hx += step) {
+          ctx.beginPath();
+          ctx.moveTo(hx, y1);
+          ctx.lineTo(hx + hSpan, y0);
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
 
       const draw = () => {
         if (this.activeSlideId !== 'SLIDE-03') return;
@@ -433,260 +475,449 @@
         }
 
         const lowerTarget = this.problemStep >= 2 ? 1 : 0;
-        if (Math.abs(lowerTarget - this.problemLowerAlpha) < 0.005) {
+        if (once) {
+          this.problemLowerAlpha = lowerTarget;
+        } else if (Math.abs(lowerTarget - this.problemLowerAlpha) < 0.005) {
           this.problemLowerAlpha = lowerTarget;
         } else {
           this.problemLowerAlpha += (lowerTarget - this.problemLowerAlpha) * 0.14;
         }
         const lowerAlpha = this.problemLowerAlpha;
-        const upperShiftY = (1 - lowerAlpha) * 84;
+        const upperShiftY = (1 - lowerAlpha) * 70;
 
         ctx.save();
         ctx.scale(dpr, dpr);
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, w, h);
 
-        // --- Upper Zone: Vertical Turning Bar Perpendicular to Horizontal Stepped Shaft ---
+        // --- Upper Zone: 3D Horizontal Coaxial Internal-Boring Cutaway ---
         ctx.save();
         ctx.translate(0, upperShiftY);
 
-        const barX = 468;
-        const barHalfW = 19;
-        const turretY0 = 18;
-        const turretY1 = 74;
-        const barBotNom = 228;
-        const tipDy = 10 * Math.sin((t + 0.4) * 5.0); // Radial to shaft = axial to bar
-        const curBot = barBotNom + tipDy;
+        const axisY = 232;
+        const turX0 = 24;
+        const turX1 = 118;
+        const colX1 = 148;
+        const turR = 62;
+        const colR = 40;
+        const mouthX = 472;
+        const stepX = 668;
+        const rearX = 842;
+        const boreEndX = 820;
+        const rOuter1 = 92;
+        const rOuter2 = 116;
+        const rInner = 52;
+        const rxEnd = 16;
 
-        // 1. Top Turret / Tool Clamp Block
-        const turX0 = barX - 102;
-        const turW = 204;
+        const rootX = colX1;
+        const tipX = 576;
+        const barR = 16;
+        const barSpan = tipX - rootX;
+        const tipDy = -8.5 * Math.sin((t + 0.35) * 4.8);
+        const modeDy = (x) => {
+          const u = Math.max(0, Math.min(1, (x - rootX) / barSpan));
+          return tipDy * 0.5 * u * u * (3 - u);
+        };
+
+        // 0. Subtle horizontal workpiece/boring centerline (background guide)
         ctx.save();
-        ctx.fillStyle = '#F2F6F9';
-        ctx.strokeStyle = '#1C262D';
-        ctx.lineWidth = 3;
-        ctx.fillRect(turX0, turretY0, turW, turretY1 - turretY0);
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(turX0, turretY0, turW, turretY1 - turretY0);
-        ctx.clip();
-        ctx.strokeStyle = '#CFD9E0';
-        ctx.lineWidth = 2;
-        for (let hx = turX0 - 80; hx < turX0 + turW + 80; hx += 18) {
-          ctx.beginPath();
-          ctx.moveTo(hx, turretY0);
-          ctx.lineTo(hx + 70, turretY1);
-          ctx.stroke();
-        }
-        ctx.restore();
-        ctx.strokeRect(turX0, turretY0, turW, turretY1 - turretY0);
-        ctx.restore();
-
-        // 2. Vertical Turning Bar (perpendicular to horizontal shaft, vibrating vertically/axially)
-        ctx.save();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#1C262D';
-        ctx.lineWidth = 3;
-        ctx.fillRect(barX - barHalfW, turretY1, barHalfW * 2, curBot - turretY1);
-        ctx.strokeRect(barX - barHalfW, turretY1, barHalfW * 2, curBot - turretY1);
-
-        // Subtle vertical bar centerline
-        ctx.strokeStyle = '#9AAAB5';
-        ctx.setLineDash([6, 6]);
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.moveTo(barX, turretY1 + 6);
-        ctx.lineTo(barX, curBot - 4);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Carbide Insert Tip (#D55E00) engaging shaft radially
-        ctx.fillStyle = '#D55E00';
-        ctx.strokeStyle = '#9A4000';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(barX - 14, curBot - 2);
-        ctx.lineTo(barX + 12, curBot - 2);
-        ctx.lineTo(barX - 4, curBot + 18);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-
-        // 3. Radial/Axial Double-Headed Vibration Arrow (↕ parallel to bar, radial to shaft)
-        ctx.save();
-        const arrX = barX + 46;
-        const arrY0 = 148;
-        const arrY1 = 222;
-        ctx.strokeStyle = '#D55E00';
-        ctx.lineWidth = 3;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(arrX, arrY0);
-        ctx.lineTo(arrX, arrY1);
-        ctx.moveTo(arrX - 7, arrY0 + 10);
-        ctx.lineTo(arrX, arrY0);
-        ctx.lineTo(arrX + 7, arrY0 + 10);
-        ctx.moveTo(arrX - 7, arrY1 - 10);
-        ctx.lineTo(arrX, arrY1);
-        ctx.lineTo(arrX + 7, arrY1 - 10);
-        ctx.stroke();
-
-        ctx.direction = 'rtl';
-        ctx.fillStyle = '#D55E00';
-        ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('ارتعاش شعاعی', arrX + 18, (arrY0 + arrY1) * 0.5);
-        ctx.restore();
-
-        // 4. Left Overhang Dimension Bracket ("بیرون‌زدگی ۶۴۰ م.م (نسبت ۸)")
-        ctx.save();
-        const dimX = barX - 52;
-        ctx.strokeStyle = '#43545F';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(dimX, turretY1);
-        ctx.lineTo(dimX, barBotNom);
-        ctx.moveTo(dimX - 9, turretY1);
-        ctx.lineTo(dimX + 9, turretY1);
-        ctx.moveTo(dimX - 9, barBotNom);
-        ctx.lineTo(dimX + 9, barBotNom);
-        ctx.stroke();
-
-        ctx.direction = 'rtl';
-        ctx.fillStyle = '#1C262D';
-        ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('بیرون‌زدگی ۶۴۰ م.م (نسبت ۸)', dimX - 16, (turretY1 + barBotNom) * 0.5);
-        ctx.restore();
-
-        // 5. Horizontal Stepped Heavy Shaft (stepped left/mid/right + tailstock right)
-        const shaftCy = 308;
-        const x0 = 32;
-        const x1 = 198;
-        const x2 = 462;
-        const x3 = 636;
-        const h0 = 76; // Left large shoulder half-height
-        const h1 = 62; // Middle diameter half-height
-        const h2 = 52; // Right machined neck half-height (top edge at y = 256)
-
-        ctx.save();
-        ctx.fillStyle = '#F8FAFB';
-        ctx.strokeStyle = '#1C262D';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(x0, shaftCy - h0);
-        ctx.lineTo(x1, shaftCy - h0);
-        ctx.lineTo(x1, shaftCy - h1);
-        ctx.lineTo(x2, shaftCy - h1);
-        ctx.lineTo(x2, shaftCy - h2);
-        ctx.lineTo(x3, shaftCy - h2);
-        ctx.lineTo(x3, shaftCy + h2);
-        ctx.lineTo(x2, shaftCy + h2);
-        ctx.lineTo(x2, shaftCy + h1);
-        ctx.lineTo(x1, shaftCy + h1);
-        ctx.lineTo(x1, shaftCy + h0);
-        ctx.lineTo(x0, shaftCy + h0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // Subtle step shoulder vertical lines
-        ctx.strokeStyle = '#B8C5CE';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(x1, shaftCy - h1);
-        ctx.lineTo(x1, shaftCy + h1);
-        ctx.moveTo(x2, shaftCy - h2);
-        ctx.lineTo(x2, shaftCy + h2);
-        ctx.stroke();
-
-        // Horizontal shaft centerline (stops cleanly around label)
-        ctx.strokeStyle = '#B8C5CE';
+        ctx.strokeStyle = '#DCE5EC';
         ctx.setLineDash([10, 6, 3, 6]);
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(x0 - 10, shaftCy);
-        ctx.lineTo(240, shaftCy);
-        ctx.moveTo(415, shaftCy);
-        ctx.lineTo(x3, shaftCy);
+        ctx.moveTo(12, axisY);
+        ctx.lineTo(w - 20, axisY);
         ctx.stroke();
         ctx.setLineDash([]);
-
-        // Label inside horizontal stepped shaft
-        ctx.direction = 'rtl';
-        ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
-        ctx.fillStyle = '#43545F';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('شفت پله‌دار', 328, shaftCy);
         ctx.restore();
 
-        // Radial chatter surface waviness carved along the machined top surface (x2..x3)
+        // 1. Right 3D Stepped Hollow Workpiece — Rear Back Face & Exterior Cylindrical Rim Shading
+        ctx.save();
+        // Rear curved cylindrical edge (subtle metallic cap on right end)
+        const outerGrad = ctx.createLinearGradient(0, axisY - rOuter2, 0, axisY + rOuter2);
+        outerGrad.addColorStop(0, '#718696');
+        outerGrad.addColorStop(0.22, '#DCE6EE');
+        outerGrad.addColorStop(0.45, '#F4F8FA');
+        outerGrad.addColorStop(0.76, '#9DB0BE');
+        outerGrad.addColorStop(1, '#5D7280');
+
+        // Rear shoulder right elliptical face visible behind cutaway
+        ctx.fillStyle = outerGrad;
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.ellipse(rearX, axisY, rxEnd, rOuter2, 0, -Math.PI * 0.5, Math.PI * 0.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Step shoulder outer bevel arc at x = stepX
+        ctx.fillStyle = '#CFDCE6';
+        ctx.beginPath();
+        ctx.ellipse(stepX, axisY, 12, rOuter2, 0, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.ellipse(stepX, axisY, 12, rOuter1, 0, Math.PI * 1.5, Math.PI * 0.5, true);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Left mouth exterior rim arc (gives thick 3D front face silhouette)
+        ctx.fillStyle = '#C9D7E1';
+        ctx.beginPath();
+        ctx.ellipse(mouthX, axisY, 13, rOuter1, 0, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.ellipse(mouthX, axisY, 10, rInner, 0, Math.PI * 1.5, Math.PI * 0.5, true);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // 2. Concave Interior Hollow Bore Cylinder (deep 3D tube interior)
+        ctx.save();
+        const boreGrad = ctx.createLinearGradient(0, axisY - rInner, 0, axisY + rInner);
+        boreGrad.addColorStop(0, '#9FB2C0');
+        boreGrad.addColorStop(0.18, '#CFDCE5');
+        boreGrad.addColorStop(0.42, '#EDF3F7');
+        boreGrad.addColorStop(0.72, '#F8FAFB');
+        boreGrad.addColorStop(0.92, '#CBD8E2');
+        boreGrad.addColorStop(1, '#9EB0BD');
+        ctx.fillStyle = boreGrad;
+        ctx.fillRect(mouthX, axisY - rInner, boreEndX - mouthX, rInner * 2);
+
+        // Inner rear cavity ellipse
+        ctx.fillStyle = '#8EA1AF';
+        ctx.strokeStyle = '#334654';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(boreEndX, axisY, 10, rInner, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Subtle inner machined depth rings for unmistakable hollow 3D perspective
+        ctx.strokeStyle = 'rgba(28, 38, 45, 0.14)';
+        ctx.lineWidth = 1.4;
+        [635, 725, 795].forEach((rxPos) => {
+          ctx.beginPath();
+          ctx.ellipse(rxPos, axisY, 9, rInner - 0.5, 0, -Math.PI * 0.5, Math.PI * 0.5);
+          ctx.stroke();
+        });
+
+        // Subtle shaded bore centerline
+        ctx.strokeStyle = 'rgba(67, 84, 95, 0.32)';
+        ctx.setLineDash([7, 6]);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(mouthX, axisY);
+        ctx.lineTo(boreEndX, axisY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // 3. Regenerative Chatter Surface Waviness carved on Upper Inner Bore Wall
         ctx.save();
         ctx.strokeStyle = '#D55E00';
-        ctx.lineWidth = 4.2;
+        ctx.lineWidth = 4.4;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        for (let sx = x2 + 2; sx <= x3 - 4; sx += 2) {
-          const wy = (shaftCy - h2) + 4.5 * Math.sin(0.24 * sx - t * 6.4);
-          if (sx === x2 + 2) ctx.moveTo(sx, wy);
+        for (let sx = mouthX + 4; sx <= tipX - 18; sx += 2) {
+          const wy = (axisY - rInner) + 4.4 * Math.sin(0.24 * sx - t * 6.2);
+          if (sx === mouthX + 4) ctx.moveTo(sx, wy);
           else ctx.lineTo(sx, wy);
         }
         ctx.stroke();
         ctx.restore();
 
-        // 6. Right Live Tailstock Center & Spindle Housing
-        const coneEnd = 742;
-        const tailEnd = w - 24;
+        // 4. Cutaway Cross-Section Walls (Top & Bottom blueprint hatched steel)
+        const topWallPath = () => {
+          ctx.beginPath();
+          ctx.moveTo(mouthX, axisY - rInner);
+          ctx.lineTo(mouthX, axisY - rOuter1);
+          ctx.lineTo(stepX, axisY - rOuter1);
+          ctx.lineTo(stepX, axisY - rOuter2);
+          ctx.lineTo(rearX, axisY - rOuter2);
+          ctx.lineTo(rearX, axisY - rInner);
+          ctx.closePath();
+        };
+        const botWallPath = () => {
+          ctx.beginPath();
+          ctx.moveTo(mouthX, axisY + rInner);
+          ctx.lineTo(mouthX, axisY + rOuter1);
+          ctx.lineTo(stepX, axisY + rOuter1);
+          ctx.lineTo(stepX, axisY + rOuter2);
+          ctx.lineTo(rearX, axisY + rOuter2);
+          ctx.lineTo(rearX, axisY + rInner);
+          ctx.closePath();
+        };
+
+        [topWallPath, botWallPath].forEach((pFn) => {
+          ctx.save();
+          ctx.fillStyle = '#EEF3F7';
+          pFn();
+          ctx.fill();
+          drawHatch(pFn, mouthX, axisY - rOuter2, rearX, axisY + rOuter2, '#BCCBD6', 13);
+          ctx.strokeStyle = '#1C262D';
+          ctx.lineWidth = 2.6;
+          ctx.lineJoin = 'round';
+          pFn();
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Subtle cylindrical sheen highlight strip inside top/bottom outer bevel edges
         ctx.save();
-        // Conical live center engaging shaft right center
-        ctx.fillStyle = '#EBF1F5';
-        ctx.strokeStyle = '#1C262D';
-        ctx.lineWidth = 2.8;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.moveTo(x3, shaftCy);
-        ctx.lineTo(coneEnd, shaftCy - 38);
-        ctx.lineTo(coneEnd, shaftCy + 38);
+        ctx.moveTo(mouthX + 4, axisY - rOuter1 + 4);
+        ctx.lineTo(stepX - 4, axisY - rOuter1 + 4);
+        ctx.moveTo(stepX + 4, axisY - rOuter2 + 4);
+        ctx.lineTo(rearX - 4, axisY - rOuter2 + 4);
+        ctx.stroke();
+        ctx.restore();
+
+        // 5. Horizontal Cantilevered 3D Shaded Boring Bar (Euler-Bernoulli Bending!)
+        ctx.save();
+        const barGrad = ctx.createLinearGradient(0, axisY - barR - 8, 0, axisY + barR + 8);
+        barGrad.addColorStop(0, '#5A6E7D');
+        barGrad.addColorStop(0.24, '#C8D6E0');
+        barGrad.addColorStop(0.42, '#FFFFFF');
+        barGrad.addColorStop(0.68, '#9FB2C0');
+        barGrad.addColorStop(1, '#4C5F6E');
+
+        ctx.fillStyle = barGrad;
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 2.6;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        for (let x = rootX; x <= tipX; x += 6) {
+          const y = axisY - barR + modeDy(x);
+          if (x === rootX) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        for (let x = tipX; x >= rootX; x -= 6) {
+          ctx.lineTo(x, axisY + barR + modeDy(x));
+        }
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        // Collar grooves
-        ctx.fillStyle = '#DCE5EC';
-        ctx.fillRect(coneEnd, shaftCy - 44, 34, 88);
-        ctx.strokeRect(coneEnd, shaftCy - 44, 34, 88);
-        ctx.strokeStyle = '#6C7D88';
+        // Subtle curved bar centerline
+        ctx.strokeStyle = 'rgba(28, 38, 45, 0.35)';
+        ctx.setLineDash([8, 6]);
         ctx.lineWidth = 1.6;
-        for (let gx = coneEnd + 8; gx < coneEnd + 30; gx += 7) {
-          ctx.beginPath();
-          ctx.moveTo(gx, shaftCy - 42);
-          ctx.lineTo(gx, shaftCy + 42);
-          ctx.stroke();
-        }
-
-        // Heavy tailstock chuck housing
-        const hX0 = coneEnd + 34;
-        ctx.fillStyle = '#F2F6F9';
-        ctx.strokeStyle = '#1C262D';
-        ctx.lineWidth = 3;
-        ctx.fillRect(hX0, shaftCy - 72, tailEnd - hX0, 144);
-        ctx.save();
         ctx.beginPath();
-        ctx.rect(hX0, shaftCy - 72, tailEnd - hX0, 144);
-        ctx.clip();
-        ctx.strokeStyle = '#CFD9E0';
-        ctx.lineWidth = 2;
-        for (let hx = hX0 - 140; hx < tailEnd + 140; hx += 18) {
-          ctx.beginPath();
-          ctx.moveTo(hx, shaftCy - 72);
-          ctx.lineTo(hx + 140, shaftCy + 72);
-          ctx.stroke();
+        for (let x = rootX + 10; x <= tipX - 8; x += 10) {
+          const y = axisY + modeDy(x);
+          if (x === rootX + 10) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Tool-head collar & elliptical front tip cap
+        const tipCy = axisY + modeDy(tipX);
+        ctx.fillStyle = '#334654';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(tipX, tipCy, 7, barR, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Carbide Insert Cartridge reaching UP to the upper inner bore wall (axisY - rInner)
+        const insX = tipX - 18;
+        const insBaseY = axisY - barR + modeDy(insX);
+        const insTipY = axisY - rInner + tipDy * 0.45 + 1;
+        // Cartridge neck
+        ctx.fillStyle = '#475A68';
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(insX - 13, insBaseY + 2);
+        ctx.lineTo(insX + 11, insBaseY + 2);
+        ctx.lineTo(insX + 7, insTipY + 12);
+        ctx.lineTo(insX - 10, insTipY + 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Vermilion carbide cutting insert tip (#D55E00) biting into bore ceiling
+        ctx.fillStyle = '#D55E00';
+        ctx.strokeStyle = '#8F3900';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(insX - 11, insTipY + 13);
+        ctx.lineTo(insX + 9, insTipY + 13);
+        ctx.lineTo(insX + 2, insTipY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
         ctx.restore();
-        ctx.strokeRect(hX0, shaftCy - 72, tailEnd - hX0, 144);
+
+        // 6. Left 3D Turret / Collet Toolholder Block (parallel coaxial holder!)
+        ctx.save();
+        const turGrad = ctx.createLinearGradient(0, axisY - turR, 0, axisY + turR);
+        turGrad.addColorStop(0, '#4E606E');
+        turGrad.addColorStop(0.24, '#AEBFCC');
+        turGrad.addColorStop(0.45, '#EFF4F7');
+        turGrad.addColorStop(0.75, '#7C909E');
+        turGrad.addColorStop(1, '#394854');
+
+        // Main turret housing cylinder
+        ctx.fillStyle = turGrad;
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(turX0, axisY - turR);
+        ctx.lineTo(turX1, axisY - turR);
+        ctx.ellipse(turX1, axisY, 10, turR, 0, -Math.PI * 0.5, Math.PI * 0.5);
+        ctx.lineTo(turX0, axisY + turR);
+        ctx.ellipse(turX0, axisY, 8, turR, 0, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Rear subtle chamfer arc
+        ctx.strokeStyle = 'rgba(28, 38, 45, 0.35)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(turX0 + 18, axisY, 6, turR - 2, 0, -Math.PI * 0.45, Math.PI * 0.45);
+        ctx.stroke();
+
+        // Two hex clamp bolts on turret housing
+        [axisY - 38, axisY + 38].forEach((by) => {
+          ctx.fillStyle = '#2B3A44';
+          ctx.beginPath();
+          ctx.ellipse(turX0 + 54, by, 7, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Collet nose clamp sleeve emerging coaxially
+        ctx.fillStyle = turGrad;
+        ctx.strokeStyle = '#1C262D';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(turX1, axisY - colR);
+        ctx.lineTo(colX1, axisY - colR);
+        ctx.ellipse(colX1, axisY, 8, colR, 0, -Math.PI * 0.5, Math.PI * 0.5);
+        ctx.lineTo(turX1, axisY + colR);
+        ctx.ellipse(turX1, axisY, 6, colR, 0, Math.PI * 0.5, Math.PI * 1.5, true);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Front collet bore ellipse around boring bar root
+        ctx.fillStyle = '#2B3A44';
+        ctx.beginPath();
+        ctx.ellipse(colX1, axisY, 5.5, barR + 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 7. Live Pulsing Radial Chatter Shockwave Ripple at Carbide Tip Contact Point
+        ctx.save();
+        const rCenterX = insX + 2;
+        const rCenterY = insTipY + 2;
+        const pulses = once ? [0.42] : [(t * 0.55) % 1, (t * 0.55 + 0.5) % 1];
+        pulses.forEach((p) => {
+          const rad = 11 + p * 44;
+          const alpha = (1 - p) * 0.62;
+          ctx.strokeStyle = `rgba(213, 94, 0, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 3.0 * (1 - p * 0.45);
+          ctx.beginPath();
+          ctx.arc(rCenterX, rCenterY, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        // 8. 3D Elliptical Rotation Arrow Orbiting the Workpiece Rear Axis (well inside canvas!)
+        ctx.save();
+        const rotCX = rearX + 42;
+        const rotRX = 20;
+        const rotRY = 62;
+        ctx.strokeStyle = '#156599';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.ellipse(rotCX, axisY, rotRX, rotRY, 0, -Math.PI * 0.42, Math.PI * 0.42);
+        ctx.stroke();
+        // Crisp arrowhead pointing downward-left along the front orbit
+        const endAng = Math.PI * 0.42;
+        const ax = rotCX + rotRX * Math.cos(endAng);
+        const ay = axisY + rotRY * Math.sin(endAng);
+        ctx.fillStyle = '#156599';
+        ctx.beginPath();
+        ctx.moveTo(ax - 2, ay + 6);
+        ctx.lineTo(ax - 12, ay - 7);
+        ctx.lineTo(ax + 6, ay - 9);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // 9. Clean 7m-Legible Labels (30px bold Anjoman, zero collisions)
+        // Top overhang dimension bracket (x = rootX..tipX, clear of workpiece mouth!)
+        ctx.save();
+        const brY = 92;
+        ctx.strokeStyle = '#2C3B45';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(rootX, brY);
+        ctx.lineTo(tipX, brY);
+        ctx.moveTo(rootX, brY - 9);
+        ctx.lineTo(rootX, brY + 9);
+        ctx.moveTo(tipX, brY - 9);
+        ctx.lineTo(tipX, brY + 9);
+        // Subtle vertical extension lines down to bar root & tip
+        ctx.setLineDash([4, 5]);
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = '#8A9AA6';
+        ctx.moveTo(rootX, brY + 12);
+        ctx.lineTo(rootX, axisY - colR - 8);
+        ctx.moveTo(tipX, brY + 12);
+        ctx.lineTo(tipX, axisY - rOuter1 - 6);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#141C22';
+        ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('بیرون‌زدگی ۶۴۰ م.م (نسبت ۸)', (rootX + tipX) * 0.5, brY - 14);
+        ctx.restore();
+
+        // Radial vibration double-headed arrow & label right below the cantilevered bar
+        ctx.save();
+        const arrX = 418;
+        const arrY0 = axisY + barR + 18;
+        const arrY1 = arrY0 + 62;
+        ctx.strokeStyle = '#D55E00';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(arrX, arrY0);
+        ctx.lineTo(arrX, arrY1);
+        ctx.moveTo(arrX - 8, arrY0 + 11);
+        ctx.lineTo(arrX, arrY0);
+        ctx.lineTo(arrX + 8, arrY0 + 11);
+        ctx.moveTo(arrX - 8, arrY1 - 11);
+        ctx.lineTo(arrX, arrY1);
+        ctx.lineTo(arrX + 8, arrY1 - 11);
+        ctx.stroke();
+
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#D55E00';
+        ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('ارتعاش شعاعی', arrX - 18, (arrY0 + arrY1) * 0.5);
+        ctx.restore();
+
+        // Workpiece caption below the hollow stepped shaft
+        ctx.save();
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#2C3B45';
+        ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText('شفت توخالی دوّار', (mouthX + rearX) * 0.5, axisY + rOuter2 + 16);
         ctx.restore();
 
         ctx.restore(); // End upperShiftY transform
@@ -721,7 +952,7 @@
 
           ctx.direction = 'rtl';
           ctx.fillStyle = '#005A9C';
-          ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+          ctx.font = '700 32px Anjoman, Tahoma, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
           ctx.fillText('برش پایدار', rightBoxX + boxW / 2, boxY + 18);
@@ -745,7 +976,7 @@
 
           ctx.direction = 'rtl';
           ctx.fillStyle = '#D55E00';
-          ctx.font = '700 30px Anjoman, Tahoma, sans-serif';
+          ctx.font = '700 32px Anjoman, Tahoma, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
           ctx.fillText('چتر بازتولیدی', leftBoxX + boxW / 2, boxY + 18);
