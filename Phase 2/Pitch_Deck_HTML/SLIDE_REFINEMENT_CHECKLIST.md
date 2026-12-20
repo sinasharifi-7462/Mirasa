@@ -37,7 +37,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`GLOBAL`** | Chrome, Logos, Motion Tokens, HUD & Print | — | — | `15px` (HUD notes) | Low | `[x] Done & Verified` | `8e0d7ca` |
 | **`SLIDE-01`** | میله هوشمند میراسا — Sina (`CEO`) | `30s` | `37` | `32px` (`34px+` body) | Low | `[x] Done & Verified` | `8e0d7ca` |
 | **`SLIDE-02`** | مسیر ارائه میراسا — Sina (`CEO`) | `45s` | `65` | `32px` (`34px` body) | Low | `[x] Done & Verified` | `bf95d74` |
-| **`SLIDE-03`** | مسئله: چتر در تراشکاری طویل — Saghi (`CPO`) | `180s` | `91` | `28px` (`33–40px` body) | Low | `[x] Done & Verified` | *(pending)* |
+| **`SLIDE-03`** | مسئله: چتر در تراشکاری طویل — Saghi (`CPO`) | `180s` | `91` | `28px` (`33–40px` body) | Low | `[x] Done & Verified` | `be39283` |
 | **`SLIDE-04`** | راه‌حل: میراگر هوشمند میراسا — Amirali (`CTO`) | `180s` | `78` | `24px` | Medium | `[ ] Pending` | — |
 | **`SLIDE-05`** | مشتری هدف، سه‌گانه خرید و روش فروش — Tahmineh (`CMO`) | `90s` | **`121`** | `25px` | **High** | `[ ] Pending` | — |
 | **`SLIDE-06`** | شواهد بازار و تمرکز جغرافیایی — Tahmineh (`CMO`) | `90s` | `91` | `24px` | Medium | `[ ] Pending` | — |
@@ -176,7 +176,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | `2026-12-20` | *Checklist Created* | Baseline audit completed (`56c5107`); `Financials.xlsx` & docs synced to `4,640.14 MT` | `6f4b6d2` |
 | `2026-12-20` | `GLOBAL` + `SLIDE-01` | `G1-A` opaque HUD (`15px` notes), `G2-B` slate footer logos kept, `G3-A` motion tokens + RTL glide (no bar) + counter `0.72` + dead CSS cleanup; `S1-A` `86/44/34/34px` AAA cover hierarchy (`#854d0e` slogan), `S2-A` Damping Lock-In 2.2s wave intro + port coupling + staggered rise, `S3-A` pure iconic wave, 1s pause HUD cue, PDF re-exported (`13` pp, `960×540 pts`) | `8e0d7ca` |
 | `2026-12-20` | `SLIDE-02` | `A1` balanced 2-line hooks (`75 → 65` words incl. tags, `54/40/34/32px`, `#156599` Act `۰۲`, `.en-term` `B2B`, color-matched tags), `B1` instant Step 1 entry (3 clicks), `C1` animated RTL progress spine + locked nodes (`deltaPx: 0`) + active card spotlight (`-6px`), dead `.arc-who`/duplicate `.arc-tag` cleanup, HUD rebalanced, PDF re-exported (`13` pp, `960×540 pts`); gradient lock fix `23ab9c8` | `bf95d74` |
-| `2026-12-20` | `SLIDE-03` | `A1+B1+C1` 3D horizontal coaxial internal-boring cutaway (matching AI photo) + pulsing shockwave ripple + unclipped 3D rotation arrow, `8 → 6` beats (instant Step 1), `28px` Rule #3 badge, `30px` canvas labels, `33px` AAA Gap Map stagger, active-bullet focus, BiDi/copy polish (1-line `۰ از ۱۲`), zero-scroll HUD, print dual-stack `gap: 26px` / `26px` Gap Map | *(pending)* |
+| `2026-12-20` | `SLIDE-03` | `A1+B1+C1` 3D horizontal coaxial internal-boring cutaway (matching AI photo) + pulsing shockwave ripple + unclipped 3D rotation arrow, `8 → 6` beats (instant Step 1), `28px` Rule #3 badge, `30px` canvas labels, `33px` AAA Gap Map stagger, active-bullet focus, BiDi/copy polish (1-line `۰ از ۱۲`), zero-scroll HUD, print dual-stack `gap: 26px` / `26px` Gap Map | `be39283` |
 
 ---
 
