@@ -255,20 +255,75 @@
       }
     }
 
+    computeBmcHeroTransforms() {
+      const grid = document.querySelector('section[data-slide-id="SLIDE-12"] .s12-bmc-grid');
+      if (!grid) return;
+      const gcx = grid.offsetWidth / 2;
+      const gcy = grid.offsetHeight / 2 + 24;
+      const byCls = (cls) => grid.querySelector(`.${cls}`);
+      const place = (cls, targetCx, targetCy, scale) => {
+        const cell = byCls(cls);
+        if (!cell) return;
+        const curCx = cell.offsetLeft + cell.offsetWidth / 2;
+        const curCy = cell.offsetTop + cell.offsetHeight / 2;
+        cell.style.setProperty('--hero-tx', `${(targetCx - curCx).toFixed(1)}px`);
+        cell.style.setProperty('--hero-ty', `${(targetCy - curCy).toFixed(1)}px`);
+        cell.style.setProperty('--hero-scale', String(scale));
+      };
+
+      // Cluster 1: Customer Segments & Value Proposition (tall pair, scale 1.20)
+      place('bmc-cs', gcx + 232.5, gcy, 1.20);
+      place('bmc-vp', gcx - 232.5, gcy, 1.20);
+
+      // Cluster 2: Customer Relationships & Channels (compact pair, scale 1.48)
+      place('bmc-cr', gcx + 284.5, gcy, 1.48);
+      place('bmc-ch', gcx - 284.5, gcy, 1.48);
+
+      // Cluster 3: Activities + Resources (stacked right) & Partners (tall left, scale 1.20)
+      place('bmc-ka', gcx + 230.5, gcy - 164.4, 1.20);
+      place('bmc-kr', gcx + 230.5, gcy + 164.4, 1.20);
+      place('bmc-kp', gcx - 230.5, gcy, 1.20);
+
+      // Cluster 4: Revenue Streams & Cost Structure (50/50 wide pair stacked, scale 1.24)
+      place('bmc-rs', gcx, gcy - 149.5, 1.24);
+      place('bmc-cost', gcx, gcy + 149.5, 1.24);
+    }
+
     syncBmcSlide(stepNum) {
-      const cells = Array.from(document.querySelectorAll('section[data-slide-id="SLIDE-12"] .s12-bmc-grid .bmc-cell'));
+      const slide = document.querySelector('section[data-slide-id="SLIDE-12"]');
+      if (!slide) return;
+      const cells = Array.from(slide.querySelectorAll('.s12-bmc-grid .bmc-cell'));
+      const ribbon = document.getElementById('s12-cluster-ribbon');
+      const ribbonText = document.getElementById('s12-ribbon-text');
       if (!cells.length) return;
+
+      this.computeBmcHeroTransforms();
+
       const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
       const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (isRevealAll || reducedMotion || stepNum >= 5 || stepNum <= 0) {
-        cells.forEach((cell) => cell.classList.remove('is-bmc-active', 'is-bmc-dim'));
+        cells.forEach((cell) => cell.classList.remove('is-bmc-future', 'is-bmc-hero', 'is-bmc-settled'));
+        if (ribbon) ribbon.classList.remove('is-visible', 'is-money');
         return;
       }
+
+      const labels = {
+        1: '۱ از ۴ · مشتری و ارزش پیشنهادی',
+        2: '۲ از ۴ · روابط و کانال‌های فروش',
+        3: '۳ از ۴ · موتور اجرا و شرکای کلیدی',
+        4: '۴ از ۴ · جریان‌های درآمد و ساختار هزینه‌ها'
+      };
+      if (ribbon && ribbonText) {
+        ribbonText.textContent = labels[stepNum] || '';
+        ribbon.classList.toggle('is-money', stepNum === 4);
+        ribbon.classList.add('is-visible');
+      }
+
       cells.forEach((cell) => {
         const cluster = parseInt(cell.dataset.bmcCluster || '0', 10);
-        const isActive = cluster === stepNum;
-        cell.classList.toggle('is-bmc-active', isActive);
-        cell.classList.toggle('is-bmc-dim', !isActive);
+        cell.classList.toggle('is-bmc-future', cluster > stepNum);
+        cell.classList.toggle('is-bmc-hero', cluster === stepNum);
+        cell.classList.toggle('is-bmc-settled', cluster < stepNum);
       });
     }
 
@@ -547,8 +602,10 @@
       this.fundingHoverSlice = -1;
       this.fundingSliceAlphas = [1, 1, 1];
       document.querySelectorAll('section[data-slide-id="SLIDE-12"] .s12-bmc-grid .bmc-cell').forEach((cell) => {
-        cell.classList.remove('is-bmc-active', 'is-bmc-dim');
+        cell.classList.remove('is-bmc-future', 'is-bmc-hero', 'is-bmc-settled');
       });
+      const s12Ribbon = document.getElementById('s12-cluster-ribbon');
+      if (s12Ribbon) s12Ribbon.classList.remove('is-visible', 'is-money');
 
       const drawOnce = (id, fn) => {
         this.activeSlideId = id;
@@ -621,6 +678,8 @@
         this.fundingHoverSlice = -1;
         this.bindFundingHover();
         this.startFundingDonut();
+      } else if (slideId === 'SLIDE-12') {
+        this.computeBmcHeroTransforms();
       }
     }
 
