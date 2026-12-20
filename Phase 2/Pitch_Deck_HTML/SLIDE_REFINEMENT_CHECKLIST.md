@@ -42,7 +42,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`SLIDE-05`** | مشتری هدف، سه‌گانه خرید و روش فروش — Tahmineh (`CMO`) | `90s` | `92` | `29px` (`31–40px` body) | Low | `[x] Done & Verified` | `d4ff78e` |
 | **`SLIDE-06`** | شواهد بازار و تمرکز جغرافیایی — Tahmineh (`CMO`) | `90s` | `60` | `28px` (`30–35px` body) | Low | `[x] Done & Verified` | `3dd9bbe` |
 | **`SLIDE-07`** | مقایسه رقبا و مزیت رقابتی — Anahita (`CBDO`) | `90s` | `~99` *(+badges)* | `28px` (`31–36px` body) | Low | `[x] Done & Verified` | `3467e98` |
-| **`SLIDE-08`** | مدل درآمد، بهای تمام‌شده و خدمات — Anahita (`CBDO`) | `90s` | `91` | **`22px`** | **High** | `[ ] Pending` | — |
+| **`SLIDE-08`** | مدل درآمد، بهای تمام‌شده و خدمات — Anahita (`CBDO`) | `90s` | `88` | `28px` (`30–34px` body) | Low | `[x] Done & Verified` | `59e7e6a` |
 | **`SLIDE-09`** | نقشه راه و گانت چارت ۹ماهه — Mohammad (`COO`) | `55s` | **`128`** | **`16.5px`** | **CRITICAL** | `[ ] Pending` | — |
 | **`SLIDE-10`** | جدول هزینه‌ها و بودجه ۹ماهه — Mohammad (`COO`) | `65s` | **`202`** | **`23px`** | **CRITICAL** | `[ ] Pending` | — |
 | **`SLIDE-11`** | ساختار تأمین مالی و پیشنهاد سرمایه — Mohammad (`COO`) | `60s` | **`171`** | **`17px`** | **CRITICAL** | `[ ] Pending` | — |
@@ -115,14 +115,13 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Instant Step 1 entry (Header + Row 1), RTL row glide + active-row spotlight + Step-5 Mirasa column lock-in frame (`is-mirasa-locked`), zero-scroll HUD (`289/289px`) w/ bridge to `SLIDE-08`, and clean PDF Page 7 (`13` pp, `960×540 pts`).
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-08` — مدل درآمد، بهای تمام‌شده و خدمات (`91` words | `6` steps | `90s`)
-- **Current Metrics:** `.as-item` **`22px`**, `.as-head` **`27px`** (After-Sales panel is tight and small for 7 m!). **High 7 m risk.**
-- **Critique & Animation Ideas:**
-  - Lift `.as-item` to **`>= 28–30 px`** using ultra-short crisp phrases + minimal monochrome SVG icons (`12 ماه گارانتی`, `سرویس ۶ماهه`, `۲۴/۷۲ ساعت`, `آموزش + کیت`).
-  - Clarify margin label (`حاشیه سود خالص پس از ۳٪ گارانتی`) so judges don't compute `1 - 925/1380 = 33%` mentally and suspect an error.
-  - Audit `cogs-localization-canvas` bar & legend fonts at `7 m`.
-  - *Animation:* Animated COGS bar morph/drop (`925 → 485 MT`, **`-47.5%`**) synchronized with a live smooth number count-up on the net margin (`۳۰٪ ← ۶۱.۸٪`).
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+### `SLIDE-08` — مدل درآمد، بهای تمام‌شده و خدمات (`88` words | `5` beats | `90s`)
+- **Current Metrics:** Bullets **`34px`** (all `1`-line, active bold focus), `.as-head` **`30px`**, `.as-item` **`28px`** (`2×2` tiles, all `1`-line, up from `22px`!), COGS chart ticks/unit/legend/pill/X-labels **`30px`** (`34px` totals `۹۲۵` / `۴۸۵`), `.s08-margin-bar` **`31px`** (1-line, zero overflow). **Low 7 m risk.**
+- **Applied (`A1 + B1 + C1`):**
+  - Rebalanced right column (`34px` bullets freeing `95px`) and upgraded After-Sales box (`#15633b` AAA) into 4 crisp **`28px`** staggered tiles preserving every Rule #7 term (`۱۲ ماه گارانتی`, `سرویس ۶ماهه`, `پاسخ ۲۴ · اعزام ۷۲ ساعت`, `آموزش و کیت یدکی`, `تهران و البرز`).
+  - Upgraded `#cogs-localization-canvas` to **`30px` AAA** (`#15633B`, `#C45300`, widened `166px` `−۴۷.۵٪` pill); clarified net margin bar (**`حاشیه سود خالص (پس از ۳٪ گارانتی): ۳۰٪ ← ۶۱.۸٪`**) eliminating jury mental-math confusion.
+  - Instant Step 1 entry (`6 → 5` balanced beats), active-bullet focus, live `0.85s` **`۳۰.۰٪ → ۶۱.۸٪`** count-up on Step 5, zero-scroll HUD (`315/315px`) w/ Mohammad handoff, and clean PDF Page 8 (`13` pp, `960×540 pts`).
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-09` — نقشه راه و گانت چارت ۹ماهه (`128` words | `5` steps | `55s`) — **CRITICAL 7 m RISK**
 - **Current Metrics:** `.gb-green` **`16.5px`**, `.gantt-gate-pill` **`20px`**, `.gantt-bar` **`21px`**, `.gantt-months` **`24px`**, `.gantt-label` **`27px`**.
@@ -182,6 +181,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | `2026-12-20` | `SLIDE-05` | `A1+B1+C1` asymmetric `62%/38%` `B2B`/`B2C` split w/ single-row `29px` keyword pills (`121 → 92` words, min `25 → 29px`), deduplicated 2-col Action Bar (`32/35px`), AAA `#9a3e00`/`#15633b` inks, SVG Triad→`B2B` convergence connector (`<= 0.3px` exact) + `clip-path` wipe + `70ms` pill stagger, instant Step 1 (`7 → 5` calm beats), zero-scroll HUD (`289/289px`), PDF re-exported (`13` pp, `960×540 pts`) | `d4ff78e` |
 | `2026-12-20` | `SLIDE-06` | `A2+B1+C1` 2-layer swap (`30px` AAA `TAM/SAM/SOM` chart ↔ stylized Iran Beachhead Map w/ pulsing Tehran–Alborz radar, leader cards & animated dashed `اراک`/`اصفهان`/`اهواز` arcs), `89 → 60` words (`min 24 → 28px`, 1-line `34–35px` bullets + `28px` basis note + `32px` bottom `۰ از ۵۰` honesty card), instant Step 1, zero-scroll HUD (`289/289px`), full-width `946×365` `print-stack-2` PDF Page 6 (`13` pp, `960×540 pts`) | `3dd9bbe` |
 | `2026-12-20` | `SLIDE-07` | `A1+B1+C1` rebalanced 5-col booktabs matrix (`21 → 28px` AAA global brands, `31–36px` cells), semantic `✓/~/✗/!` status circles (`#15633b`/`#9a3e00`), `تأمین`/`تأخیر` + `قطعات تحریمی` orphan fix (Rows `2–5` uniform 1-line), instant Step 1, RTL row glide + spotlight + Step-5 Mirasa column lock-in, zero-scroll HUD (`289/289px`) w/ `S08` bridge, PDF Page 7 (`13` pp, `960×540 pts`) | `3467e98` |
+| `2026-12-20` | `SLIDE-08` | `A1+B1+C1` rebalanced `34px` bullets + **`28px`** staggered 2×2 After-Sales card (up from `22px`, all 1-line, `#15633b` AAA), `30px` AAA COGS chart (`166px` `−۴۷.۵٪` pill, `34px` totals `۹۲۵`/`۴۸۵`), `پس از ۳٪ گارانتی` net-margin bar (`31px`, 1-line) + live `0.85s` count-up (`۳۰٪ → ۶۱.۸٪`), instant Step 1 (`6 → 5` beats), zero-scroll HUD (`315/315px`), PDF Page 8 (`13` pp, `960×540 pts`) | `59e7e6a` |
 
 ---
 
