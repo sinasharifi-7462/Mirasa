@@ -45,7 +45,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`SLIDE-08`** | مدل درآمد، بهای تمام‌شده و خدمات — Anahita (`CBDO`) | `90s` | `88` | `28px` (`30–34px` body) | Low | `[x] Done & Verified` | `59e7e6a` |
 | **`SLIDE-09`** | نقشه راه و گانت چارت ۹ماهه — Mohammad (`COO`) | `55s` | `106` | `26px` (`28–31px` body) | Low | `[x] Done & Verified` | `72cf91d` |
 | **`SLIDE-10`** | جدول هزینه‌ها و بودجه ۹ماهه — Mohammad (`COO`) | `65s` | `159` *(incl. nums)* | `28px` (`28–30px` table) | Low | `[x] Done & Verified` | `699a08f` |
-| **`SLIDE-11`** | ساختار تأمین مالی و پیشنهاد سرمایه — Mohammad (`COO`) | `60s` | **`171`** | **`17px`** | **CRITICAL** | `[ ] Pending` | — |
+| **`SLIDE-11`** | ساختار تأمین مالی و پیشنهاد سرمایه — Mohammad (`COO`) | `60s` | `124` *(incl. nums)* | `28px` (`28–56px` UI) | Low | `[x] Done & Verified` | `adf3c85` |
 | **`SLIDE-12`** | بوم مدل کسب‌وکار میراسا — Sina (`CEO`) | `45s` | **`230`** | **`21px`** | **CRITICAL** | `[ ] Pending` | — |
 | **`SLIDE-13`** | با سپاس از توجه شما + تیم — Sina (`CEO`) | `60s` | `94` | **`23px`** | Medium–High | `[ ] Pending` | — |
 
@@ -139,15 +139,13 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Instant Step 1 entry (`data-step-initial="true"`, `0.7s` `0.00 → 4.64` count-up + RTL bar sweep), **`6` beats** (`Steps 2/3/4/5` spotlight Row 2 blue / Lab green / Ads gold / **`۱۶.۷٪` Reserve orange** w/ `#fdf3ec` tint + `focusRect` border; `Step 6` unlocks all 7 slices w/ Grand Total), interactive **row-hover → bar spotlight**, zero-scroll HUD (`315/315px`) w/ `SLIDE-11` bridge, and clean PDF Page 10 (`13` pp, `960×540 pts`).
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-11` — ساختار تأمین مالی و پیشنهاد سرمایه‌گذاری (`171` words | `4` steps | `60s`) — **CRITICAL 7 m RISK**
-- **Current Metrics:** `.ph3-lev-note` **`17px`**, `.deal-note`/`.ph3-lev-bar` **`20px`**, `.ds-lbl`/`.ue-lbl` **`21px`**, `.ph3-lev-head` **`22px`**, `.funding-table` **`25px`**.
-- **Required `Financials.xlsx` Sync:** **`۴,۶۴۰.۱ م.ت`**, **`۴,۷۳۸.۹ م.ت`** total 9-mo sources (`۹۸.۷` team `2.1%` + `۹۸۵.۳` Ph1 `20.8%` + `۳,۶۵۴.۸` Ph2 `77.1%`), **Ph3 `11.55 B`** (`۵.۵۲ B` advance `47.8% ≈ 48%` + `۶.۰۳ B` facility `52.2% ≈ 52%`), `pre-money 13.92 B`, `2.33×` (`~۲.۳×`) MOIC.
-- **Critique & Animation Ideas:**
-  - Far too many micro-elements competing simultaneously (`donut` + `leverage bar` + `note` + `funding table` + `deal card` + `disclaimer` + `4 unit-econ stats` = **`171` words**!).
-  - Streamline disclaimer (`تذکر شفاف`) into a short clean 6–7 word badge (`سناریوی پایه مشروط · غیرتضمینی`) and enlarge `ds-lbl`, `ue-lbl`, `funding-table`, and `ph3-lev-bar` toward **`>= 26–30 px`**.
-  - Move `Ph3` secondary details to a subtle bottom strip or progressive focus toggle (`فاز ۱ و ۲` ↔ `فاز ۳`).
-  - *Animation:* Radial arc sweep drawing the Funding Donut, smooth KPI count-up on **`۲۵٪ سهام`** and **`۲.۳×`**, plus crisp slide-up reveal on the Unit Economics strip.
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+### `SLIDE-11` — ساختار تأمین مالی و پیشنهاد سرمایه‌گذاری (`124` tokens incl. numbers | `4` beats | `60s`)
+- **Current Metrics:** `#funding-donut-canvas` center **`56px / 28px`**, Deal Card **`46px / 30px / 28px`**, Phase 3 box / Funding Table **`28–29px`**, Unit Economics **`32px / 28px`**, **`73px` clear above footer**. **Zero `م.ت`!** **Low 7 m risk.**
+- **Applied (`A1 + B1 + C1`):**
+  - Synced exact `Financials.xlsx` figures using **billion scaling** (`۹۸.۷ میلیون` `2.1%`, `۹۸۵.۳ میلیون` `20.8%`, `۳.۶۵ میلیارد` `77.1%` → **`۴.۷۴ میلیارد`**; Ph3 **`۱۱.۵۵ میلیارد`** = `۵.۵۲` advance `48%` + `۶.۰۳` facility `52%`; `۲۵٪` equity / `۱۳.۹۲ میلیارد` pre-money / `~۲.۳×` conditional MOIC: `۲.۷۱ + ۸.۱۱`). Removed all `م.ت` and fixed `تأمین` typo, `۲.۳×` BiDi wrap (`.s11-moic-wrap`), and `.ue-val.is-green` (`#15633b` AAA).
+  - Removed redundant `21px` Donut legend (replaced with color-matched dots in Funding Table + hover → arc spotlight); deepened Phase 3 bar fills to AAA `#15633b` / `#005a9c`; trimmed words **`169 → 124`** (`min 17 → 28px`), vertically centered composition (`73px` clear above footer).
+  - Instant Step 1 entry (`data-step-initial="true"`, radial Donut sweep + `۰.۰۰ → ۴.۷۴` count-up + Funding Table w/ hover sync), `4` beats (`Step 2` Ph3 RTL `clip-path` wipe → `Step 3` Deal `0.75s` `۲۵٪` & `۲.۳×` count-ups → `Step 4` staggered Unit Econ reveal), zero-scroll HUD (`289/289px`) w/ Sina handoff, and pixel-identical PDF Page 11 (`13` pp, `960×540 pts`).
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-12` — بوم مدل کسب‌وکار میراسا (`230` words | `1` step | `45s`) — **CRITICAL 7 m RISK**
 - **Current Metrics:** `.bmc-cell li` **`21px`**, `.bmc-head` **`25px`**, **230 words** all revealed simultaneously in `1` step!
@@ -184,6 +182,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | `2026-12-20` | `SLIDE-09` | `A1+B1+C1` + **no-`م.ت` rule** persisted (`USER_INSTRUCTIONS_AND_PREFERENCES.md` + `MENTOR_GUIDELINES.md`); `۱۱.۴ → ۱۱.۵۵ میلیارد` synced; **`16.5 → 26–28px`** bars/labels/months + external **`۱۱.۵۵ میلیارد ←`** pill; z-index fix (bars over gate lines), AAA fills, `1`-line `30/31px` guardrails, instant Step 1, RTL `clip-path` wipe, zero-scroll HUD (`315/315px`), PDF Page 9 (`13` pp, `960×540 pts`) | `72cf91d` |
 | `2026-12-20` | `SLIDE-10` | `A1+B1+C1` exact `Financials.xlsx` sync (`4,640.1` = `985.3`/`3,654.8`; Direct `3,867.0` + Reserve `773.1`), **zero `م.ت`**, compact 4-col **`28–30px`** AAA booktabs table (`50px` hero, `28px` pills & canvas `%`, `87px` clear above footer, 1-line all rows), live `border-collapse: separate` (no ghost borders), instant Step 1 + `0.7s` count-up + 5-beat bidirectional **Row ↔ Bar spotlight** + Q&A hover, zero-scroll HUD (`236/236px`) w/ `S11` bridge, PDF Page 10 (`13` pp, `960×540 pts`) | `abe8a0d` |
 | `2026-12-20` | `SLIDE-10` (polish) | Added **billion-scaling rule** (`>= 1,000 MT → میلیارد`: `۴.۶۴ میلیارد`, `۳.۶۵ میلیارد`, `۳.۰۱ میلیارد`, `۳.۸۷ میلیارد`, `۷۷۳.۲ میلیون`) & **neutral commercial-lab rule** (`USER_INSTRUCTIONS_AND_PREFERENCES.md` + `MENTOR_GUIDELINES.md`); removed row numbers (`۱.`–`۷.`, `(۱ تا ۶)`) & UT-lab-access wording; added **Step 5 `۱۶.۷٪` orange Reserve spotlight** (`6` beats total), zero-scroll HUD (`315/315px`), PDF Page 10 (`13` pp, `960×540 pts`) | `699a08f` |
+| `2026-12-20` | `SLIDE-11` | `A1+B1+C1` exact `Financials.xlsx` sync w/ billion scaling (`۴.۷۴ میلیارد` = `۹۸.۷ میلیون` + `۹۸۵.۳ میلیون` + `۳.۶۵ میلیارد`; Ph3 `۱۱.۵۵ میلیارد` = `۵.۵۲`+`۶.۰۳`; `۲۵٪`/`۱۳.۹۲ B`/`~۲.۳×`), **zero `م.ت`**, **`17 → 28–56px` AAA**, `169 → 124` tokens, removed duplicate donut legend + added **table-row → donut arc hover**, fixed `تأمین`, `.s11-moic-wrap` (`۲.۳×`), and `.ue-val.is-green` (`#15633b`), instant Step 1 + 4 beats (Ph3 RTL wipe, `0.75s` Deal count-ups, staggered UE strip), `73px` clear above footer, zero-scroll HUD (`289/289px`), PDF Page 11 (`13` pp, `960×540 pts`) | `adf3c85` |
 
 ---
 
