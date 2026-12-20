@@ -250,7 +250,26 @@
           }
           this.setDealDisplays(25, 2.3);
         }
+      } else if (slideId === 'SLIDE-12') {
+        this.syncBmcSlide(stepNum);
       }
+    }
+
+    syncBmcSlide(stepNum) {
+      const cells = Array.from(document.querySelectorAll('section[data-slide-id="SLIDE-12"] .s12-bmc-grid .bmc-cell'));
+      if (!cells.length) return;
+      const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (isRevealAll || reducedMotion || stepNum >= 5 || stepNum <= 0) {
+        cells.forEach((cell) => cell.classList.remove('is-bmc-active', 'is-bmc-dim'));
+        return;
+      }
+      cells.forEach((cell) => {
+        const cluster = parseInt(cell.dataset.bmcCluster || '0', 10);
+        const isActive = cluster === stepNum;
+        cell.classList.toggle('is-bmc-active', isActive);
+        cell.classList.toggle('is-bmc-dim', !isActive);
+      });
     }
 
     syncStoryArc(stepNum, instant = false) {
@@ -527,6 +546,9 @@
       this.fundingProgress = 1;
       this.fundingHoverSlice = -1;
       this.fundingSliceAlphas = [1, 1, 1];
+      document.querySelectorAll('section[data-slide-id="SLIDE-12"] .s12-bmc-grid .bmc-cell').forEach((cell) => {
+        cell.classList.remove('is-bmc-active', 'is-bmc-dim');
+      });
 
       const drawOnce = (id, fn) => {
         this.activeSlideId = id;
