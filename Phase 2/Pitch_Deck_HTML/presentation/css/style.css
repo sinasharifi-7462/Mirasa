@@ -439,7 +439,7 @@ body.reveal-all-mode .layout-cover .cover-meta-footer {
 }
 
 /* ==========================================================================
-   5. SLIDE 02: 4-ACT VISUAL STORY ARC (100% Pure Persian)
+   5. SLIDE 02: 4-ACT VISUAL STORY ARC (Animated RTL Spine + Spotlight)
    ========================================================================== */
 .story-arc-wrap {
   flex: 1;
@@ -451,59 +451,208 @@ body.reveal-all-mode .layout-cover .cover-meta-footer {
 }
 
 .story-arc-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 36px;
+  gap: 32px;
   width: 100%;
   align-items: stretch;
+  padding-top: 46px;
+  --arc-progress: 0;
+}
+
+.arc-spine {
+  position: absolute;
+  top: 14px;
+  right: calc((100% - 96px) / 8);
+  left: calc((100% - 96px) / 8);
+  height: 4px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.arc-spine-track {
+  position: absolute;
+  inset: 0;
+  background-color: #dce5ec;
+  border-radius: 999px;
+}
+
+.arc-spine-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(270deg, #005a9c 0%, #156599 35%, #c05100 68%, #1b7a4a 100%);
+  transform-origin: right center;
+  transform: scaleX(var(--arc-progress, 0));
+  transition: transform 0.52s var(--ease-mirasa);
+  will-change: transform;
 }
 
 .arc-col {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  --arc-accent: #005a9c;
+  --arc-tint: #f4f8fc;
+  --arc-tint-border: #c5dcf0;
+  transition: opacity var(--dur-step) var(--ease-mirasa),
+              transform var(--dur-step) var(--ease-mirasa);
+}
+
+.arc-col.arc-blue {
+  --arc-accent: #005a9c;
+  --arc-tint: #f4f8fc;
+  --arc-tint-border: #c5dcf0;
+}
+
+.arc-col.arc-mid {
+  --arc-accent: #156599;
+  --arc-tint: #f3f8fb;
+  --arc-tint-border: #c3dce9;
+}
+
+.arc-col.arc-amber {
+  --arc-accent: #c05100;
+  --arc-tint: #fdf7f2;
+  --arc-tint-border: #eed0b8;
+}
+
+.arc-col.arc-green {
+  --arc-accent: #1b7a4a;
+  --arc-tint: #f3faf6;
+  --arc-tint-border: #bfe2ce;
+}
+
+.arc-col.step {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.arc-col.step.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.arc-col.step.visible.is-past-step {
+  opacity: 0.68;
+  transform: translateY(0);
+}
+
+.arc-col.step.visible.is-current-step {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.arc-node {
+  position: absolute;
+  top: -41px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 4.5px solid var(--arc-accent);
+  transform: translateX(-50%) scale(0.75);
+  transition: transform 0.42s var(--ease-mirasa),
+              background-color 0.35s var(--ease-mirasa);
+}
+
+.arc-col.visible .arc-node {
+  transform: translateX(-50%) scale(1);
+}
+
+.arc-col.is-current-step .arc-node {
+  background-color: var(--arc-accent);
+  transform: translateX(-50%) scale(1.18);
+}
+
+.arc-card {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding-top: 28px;
-  border-top: 5px solid var(--accent-blue);
+  padding: 26px 24px 24px;
+  border-top: 5px solid var(--arc-accent);
+  border-right: 1px solid transparent;
+  border-left: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  border-radius: 0 0 12px 12px;
+  background-color: transparent;
+  transition: background-color 0.35s var(--ease-mirasa),
+              border-color 0.35s var(--ease-mirasa),
+              transform var(--dur-step) var(--ease-mirasa);
 }
 
-.arc-col.arc-mid { border-top-color: var(--brand-blue); }
-.arc-col.arc-amber { border-top-color: var(--accent-amber); }
-.arc-col.arc-green { border-top-color: var(--accent-green); }
+.arc-col.is-current-step .arc-card {
+  background-color: var(--arc-tint);
+  border-right-color: var(--arc-tint-border);
+  border-left-color: var(--arc-tint-border);
+  border-bottom-color: var(--arc-tint-border);
+  transform: translateY(-6px);
+}
 
 .arc-num {
-  font-size: 46px;
+  font-size: 54px;
   font-weight: 900;
-  line-height: 1.15;
+  line-height: 1.12;
+  color: var(--arc-accent);
   font-variant-numeric: tabular-nums;
 }
 
-.arc-blue .arc-num { color: var(--accent-blue); }
-.arc-mid .arc-num { color: var(--brand-blue); }
-.arc-amber .arc-num { color: var(--accent-amber); }
-.arc-green .arc-num { color: var(--accent-green); }
-
 .arc-title {
-  font-size: 38px;
+  font-size: 40px;
   font-weight: 800;
-  color: var(--ink-primary);
-  line-height: 1.3;
+  color: #141c22;
+  line-height: 1.28;
 }
 
 .arc-desc {
-  font-size: var(--fs-min);
+  font-size: 34px;
   font-weight: 500;
-  color: var(--ink-secondary);
-  line-height: 1.55;
+  color: #2c3b45;
+  line-height: 1.52;
 }
 
-.arc-who {
+.arc-tag {
   margin-top: auto;
-  padding-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid var(--border-hairline);
-  font-size: var(--fs-min);
+  font-size: 32px;
   font-weight: 700;
-  color: var(--ink-primary);
-  line-height: 1.4;
+  color: var(--arc-accent);
+}
+
+body.reveal-all-mode .story-arc-grid {
+  --arc-progress: 1 !important;
+}
+
+body.reveal-all-mode .arc-spine-fill {
+  transform: scaleX(1) !important;
+  transition: none !important;
+}
+
+body.reveal-all-mode .arc-col.step,
+body.reveal-all-mode .arc-col.step.visible,
+body.reveal-all-mode .arc-col.step.visible.is-past-step,
+body.reveal-all-mode .arc-col.step.visible.is-current-step {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+body.reveal-all-mode .arc-col .arc-node {
+  transform: translateX(-50%) scale(1) !important;
+  background-color: var(--arc-accent) !important;
+}
+
+body.reveal-all-mode .arc-col.is-current-step .arc-card {
+  background-color: transparent !important;
+  border-right-color: transparent !important;
+  border-left-color: transparent !important;
+  border-bottom-color: transparent !important;
+  transform: none !important;
 }
 
 /* ==========================================================================
@@ -1810,6 +1959,36 @@ input[type="range"].mirasa-range {
     transform: none !important;
   }
 
+  .story-arc-grid {
+    --arc-progress: 1 !important;
+  }
+
+  .arc-spine-fill {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  .arc-col.step,
+  .arc-col.step.visible,
+  .arc-col.step.visible.is-past-step,
+  .arc-col.step.visible.is-current-step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .arc-col .arc-node {
+    transform: translateX(-50%) scale(1) !important;
+    background-color: var(--arc-accent) !important;
+  }
+
+  .arc-col.is-current-step .arc-card {
+    background-color: transparent !important;
+    border-right-color: transparent !important;
+    border-left-color: transparent !important;
+    border-bottom-color: transparent !important;
+    transform: none !important;
+  }
+
   /* Ensure single-layer chart swaps (S06, S08) are always visible in PDF */
   .visual-swap > .visual-layer {
     opacity: 1 !important;
@@ -1897,21 +2076,37 @@ input[type="range"].mirasa-range {
     opacity: 1 !important;
     transform: none !important;
   }
+
+  .story-arc-grid {
+    --arc-progress: 1 !important;
+  }
+
+  .arc-spine-fill {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  .arc-col.step,
+  .arc-col.step.visible,
+  .arc-col.step.visible.is-past-step,
+  .arc-col.step.visible.is-current-step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .arc-col .arc-node {
+    transform: translateX(-50%) scale(1) !important;
+    background-color: var(--arc-accent) !important;
+  }
+
+  .arc-col.is-current-step .arc-card {
+    transform: none !important;
+  }
 }
 
 /* ==========================================================================
    12. NEW MENTOR-FEEDBACK COMPONENTS (S02-S13 Upgrades)
    ========================================================================== */
-
-/* S02 tag (replaces speaker names) */
-.arc-tag {
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-hairline);
-  font-size: var(--fs-min);
-  font-weight: 700;
-  color: var(--accent-blue);
-}
 
 /* S03 / S04 AI Industrial Concept Renders */
 .concept-figure {

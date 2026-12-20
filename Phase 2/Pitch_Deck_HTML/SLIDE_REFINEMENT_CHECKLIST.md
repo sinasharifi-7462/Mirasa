@@ -36,7 +36,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`GLOBAL`** | Chrome, Logos, Motion Tokens, HUD & Print | — | — | `15px` (HUD notes) | Low | `[x] Done & Verified` | `8e0d7ca` |
 | **`SLIDE-01`** | میله هوشمند میراسا — Sina (`CEO`) | `30s` | `37` | `32px` (`34px+` body) | Low | `[x] Done & Verified` | `8e0d7ca` |
-| **`SLIDE-02`** | مسیر ارائه میراسا — Sina (`CEO`) | `45s` | `75` | `>=32px` | Low–Med | `[ ] Pending` | — |
+| **`SLIDE-02`** | مسیر ارائه میراسا — Sina (`CEO`) | `45s` | `65` | `32px` (`34px` body) | Low | `[x] Done & Verified` | *(pending)* |
 | **`SLIDE-03`** | مسئله: چتر در تراشکاری طویل — Saghi (`CPO`) | `180s` | `88` | `24px` | Medium | `[ ] Pending` | — |
 | **`SLIDE-04`** | راه‌حل: میراگر هوشمند میراسا — Amirali (`CTO`) | `180s` | `78` | `24px` | Medium | `[ ] Pending` | — |
 | **`SLIDE-05`** | مشتری هدف، سه‌گانه خرید و روش فروش — Tahmineh (`CMO`) | `90s` | **`121`** | `25px` | **High** | `[ ] Pending` | — |
@@ -71,12 +71,10 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Kept horizon wave 100% iconic & word-free (`37` words). Added 1-second slogan pause cue in HUD notes.
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-02` — مسیر ارائه میراسا (4-Act Arc | `75` words | `45s`)
-- **Current Metrics:** 4 horizontal columns, 4 steps, zero names. **Low–Medium 7 m risk.**
-- **Critique & Animation Ideas:**
-  - Check `.arc-desc` line breaks and contrast at 7 m; tighten each act description to a crisp 4–5 word hook so Sina breezes through in `45s`.
-  - *Animation:* Animated horizontal progress spine drawing right-to-left connecting Act `۰۱ → ۰۴` with subtle active-card elevation and dim-previous focus.
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+### `SLIDE-02` — مسیر ارائه میراسا (4-Act Arc | `65` words | `45s`)
+- **Current Metrics:** 4 horizontal columns with RTL progress spine & circular milestone nodes; `54/40/34/32px` typography, `1`-line titles, `2`-line balanced descriptions (zero orphan!), Act `۰۲` deepened to `#156599`, `<span dir="ltr" class="en-term">B2B</span>`, zero presenter names. **Low 7 m risk.**
+- **Applied (`A1 + B1 + C1`):** Lands immediately on Step 1 (`data-step-initial="true"`, 3 clicks total); animated RTL gradient spine (`scaleX`) + locked nodes (`deltaPx: 0`) + active card spotlight (`translateY(-6px)` + tinted card border/fill, past acts `0.68`); rebalanced HUD pacing (`۰۰:۳۰ تا ۰۱:۰۵` acts + `۰۱:۰۵ تا ۰۱:۱۵` handoff); removed dead `.arc-who` & duplicate `.arc-tag`; full print/`?all=1`/reduced-motion parity.
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-03` — مسئله: چتر در تراشکاری طویل (`88` words | `8` steps | `180s`)
 - **Current Metrics:** `.concept-badge` **`24px`**, print `.gap-name/.gap-desc` **`24px`**; 3 visual layers (`problem-chatter-canvas` → `concept_chatter_lathe.jpg` → Gap Map). **Medium 7 m risk.**
@@ -179,6 +177,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | :--- | :--- | :--- | :---: |
 | `2026-12-20` | *Checklist Created* | Baseline audit completed (`56c5107`); `Financials.xlsx` & docs synced to `4,640.14 MT` | `6f4b6d2` |
 | `2026-12-20` | `GLOBAL` + `SLIDE-01` | `G1-A` opaque HUD (`15px` notes), `G2-B` slate footer logos kept, `G3-A` motion tokens + RTL glide (no bar) + counter `0.72` + dead CSS cleanup; `S1-A` `86/44/34/34px` AAA cover hierarchy (`#854d0e` slogan), `S2-A` Damping Lock-In 2.2s wave intro + port coupling + staggered rise, `S3-A` pure iconic wave, 1s pause HUD cue, PDF re-exported (`13` pp, `960×540 pts`) | `8e0d7ca` |
+| `2026-12-20` | `SLIDE-02` | `A1` balanced 2-line hooks (`75 → 65` words incl. tags, `54/40/34/32px`, `#156599` Act `۰۲`, `.en-term` `B2B`, color-matched tags), `B1` instant Step 1 entry (3 clicks), `C1` animated RTL progress spine + locked nodes (`deltaPx: 0`) + active card spotlight (`-6px`), dead `.arc-who`/duplicate `.arc-tag` cleanup, HUD rebalanced, PDF re-exported (`13` pp, `960×540 pts`) | *(pending)* |
 
 ---
 

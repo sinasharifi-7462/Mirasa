@@ -104,7 +104,9 @@
     }
 
     onStep(slideId, stepNum, instant = false) {
-      if (slideId === 'SLIDE-03') {
+      if (slideId === 'SLIDE-02') {
+        this.syncStoryArc(stepNum, instant);
+      } else if (slideId === 'SLIDE-03') {
         this.problemStep = stepNum;
         if (instant) {
           this.problemLowerAlpha = stepNum >= 2 ? 1 : 0;
@@ -141,8 +143,38 @@
       }
     }
 
+    syncStoryArc(stepNum, instant = false) {
+      const slide = document.querySelector('section[data-slide-id="SLIDE-02"]');
+      if (!slide) return;
+      const grid = slide.querySelector('.story-arc-grid');
+      const cols = Array.from(slide.querySelectorAll('.arc-col'));
+      const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+      const clamped = Math.max(1, Math.min(4, stepNum || 1));
+      const progress = isRevealAll ? 1 : (clamped - 1) / 3;
+
+      if (grid) {
+        grid.style.setProperty('--arc-progress', String(progress));
+      }
+      cols.forEach((col) => {
+        const colStep = parseInt(col.dataset.step || '0', 10);
+        const isCurrent = !isRevealAll && colStep === clamped;
+        const isPast = !isRevealAll && colStep < clamped;
+        col.classList.toggle('is-current-step', isCurrent);
+        col.classList.toggle('is-past-step', isPast);
+      });
+    }
+
     renderAllStaticForPrint() {
       const prevActive = this.activeSlideId;
+      this.syncStoryArc(4, true);
+      const s02 = document.querySelector('section[data-slide-id="SLIDE-02"]');
+      if (s02) {
+        const grid = s02.querySelector('.story-arc-grid');
+        if (grid) grid.style.setProperty('--arc-progress', '1');
+        s02.querySelectorAll('.arc-col').forEach((col) => {
+          col.classList.remove('is-current-step', 'is-past-step');
+        });
+      }
       this.problemStep = 8;
       this.problemLowerAlpha = 1;
       this.solutionStep = 6;
@@ -375,9 +407,6 @@
       else this.rafIds.push(requestAnimationFrame(draw));
     }
 
-    /* --------------------------------------------------------------------
-     * SLIDE 02: Minimal 6-Row Presenter Roster (Name · Role · Topic)
-     * -------------------------------------------------------------------- */
     toFaDigits(val) {
       const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
       return String(val || '').replace(/[0-9]/g, (d) => fa[Number(d)]);
