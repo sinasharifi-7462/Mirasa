@@ -323,28 +323,36 @@
           <img src="./assets/images/mirasa-mark.svg" alt="نشان میراسا" class="slide-brand-mark">
         </header>
 
-        <div class="split-grid">
-          <div class="split-text">
-            <ul class="clean-list tight-list">
-              <li class="step" data-step="1">بازار کل ایران: <span dir="ltr" class="ltr-num">۸۰</span> تا <span dir="ltr" class="ltr-num">۲۸۰</span> میله سالانه</li>
+        <div class="split-grid s06-split">
+          <div class="split-text s06-text">
+            <ul class="clean-list s06-list">
+              <li class="step" data-step="1" data-step-initial="true">بازار کل ایران: <span dir="ltr" class="ltr-num">۸۰</span> تا <span dir="ltr" class="ltr-num">۲۸۰</span> میله سالانه</li>
               <li class="step" data-step="2">بازار در دسترس: <span dir="ltr" class="ltr-num">۴۰</span> تا <span dir="ltr" class="ltr-num">۷۰</span> کارگاه طویل</li>
               <li class="step" data-step="3">سهم سه‌ساله هدف: <span dir="ltr" class="ltr-num">۸</span> تا <span dir="ltr" class="ltr-num">۳۰</span> میله تجمعی</li>
-              <li class="step focus-item" data-step="4">تمرکز ورود: تهران و البرز (<span class="c-blue">۳۵ تا ۴۰٪</span>، ۱۴ تا ۲۸ کارگاه)</li>
-              <li class="step sub-note-li" data-step="4">برآورد اولیه (۵۶۱ کارگاه رنتک): سهم کل صنعت صمت ~۱۷٪ است؛ تراکم ماشین‌کاری دقیق طویل بالاتر برآورد می‌شود</li>
-              <li class="alert-item step" data-step="5">مصاحبه میدانی: <span dir="ltr" class="ltr-num">۰</span> از <span dir="ltr" class="ltr-num">۵۰</span> تکمیل‌شده (تخمین اولیه)</li>
+              <li class="step focus-item" data-step="4">تمرکز ورود: تهران و البرز (<span class="c-blue">۳۵ تا ۴۰٪</span>، <span dir="ltr" class="ltr-num">۱۴</span> تا <span dir="ltr" class="ltr-num">۲۸</span> کارگاه)</li>
             </ul>
-            <div class="beachhead-strip step" data-step="4">
-              <span class="bh-badge">فاز ۱ و ۲: تهران و البرز</span>
-              <span class="bh-text">شمس‌آباد · چهاردانگه · شهر قدس · فردیس</span>
-              <span class="bh-badge is-next">فاز ۳+: اصفهان · اراک · اهواز</span>
+
+            <div class="s06-basis-note step" data-step="4">
+              مبنا: <span dir="ltr" class="ltr-num">۵۶۱</span> کارگاه رنتک · سهم کل صنعت صمت حدود <span dir="ltr" class="ltr-num">۱۷٪</span>
+            </div>
+
+            <div class="s06-honesty-card step" data-step="5">
+              <span class="s06-honesty-lbl">مصاحبه میدانی:</span>
+              <span class="s06-honesty-val"><span dir="ltr" class="ltr-num">۰</span> از <span dir="ltr" class="ltr-num">۵۰</span> تکمیل‌شده (برآورد اولیه)</span>
             </div>
           </div>
 
           <div class="split-visual">
-            <div class="visual-swap">
-              <div class="visual-layer" data-show-from-step="1" style="opacity: 0; pointer-events: none;">
+            <div class="visual-swap print-stack-2 s06-visual-swap">
+              <div class="visual-layer print-keep" data-show-from-step="1" style="opacity: 0; pointer-events: none;">
                 <div class="market-canvas-wrap">
                   <canvas id="market-sizing-canvas" aria-label="نمودار اندازه بازار ایران"></canvas>
+                </div>
+              </div>
+
+              <div class="visual-layer print-keep" data-show-from-step="4" style="opacity: 0; pointer-events: none;">
+                <div class="iran-map-wrap">
+                  <canvas id="iran-beachhead-canvas" aria-label="نقشه تمرکز جغرافیایی تهران و البرز و توسعه فاز ۳"></canvas>
                 </div>
               </div>
             </div>

@@ -97,6 +97,8 @@
       this.solutionStep = 0;
       this.marketStep = 0;
       this.marketProgress = [0, 0, 0];
+      this.iranMapProgress = 0;
+      this.iranMapPulseT0 = 0;
       this.cogsStep = 0;
       this.cogsProgress = [0, 0];
       this.budgetStep = 0;
@@ -139,13 +141,23 @@
       } else if (slideId === 'SLIDE-05') {
         this.syncBuyingTriad(stepNum);
       } else if (slideId === 'SLIDE-06') {
+        const prevStep = this.marketStep;
         this.marketStep = stepNum;
-        if (instant) {
+        this.syncMarketBullets(stepNum);
+        const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+        const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        if (instant || isRevealAll || reducedMotion) {
           this.marketProgress = [
             stepNum >= 1 ? 1 : 0,
             stepNum >= 2 ? 1 : 0,
             stepNum >= 3 ? 1 : 0
           ];
+          this.iranMapProgress = stepNum >= 4 ? 1 : 0;
+        } else if (prevStep < 4 && stepNum >= 4) {
+          this.iranMapProgress = 0;
+          this.iranMapPulseT0 = performance.now();
+        } else if (stepNum < 4) {
+          this.iranMapProgress = 0;
         }
       } else if (slideId === 'SLIDE-08') {
         this.cogsStep = stepNum;
@@ -243,6 +255,19 @@
       });
     }
 
+    syncMarketBullets(stepNum) {
+      const slide = document.querySelector('section[data-slide-id="SLIDE-06"]');
+      if (!slide) return;
+      const items = Array.from(slide.querySelectorAll('.s06-list li'));
+      const isRevealAll = Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+      const unlockAll = isRevealAll || stepNum >= 5;
+      const activeIdx = unlockAll ? -1 : Math.max(0, Math.min(items.length - 1, (stepNum || 1) - 1));
+      items.forEach((li, idx) => {
+        li.classList.toggle('is-active-bullet', !unlockAll && idx === activeIdx);
+        li.classList.toggle('is-past-bullet', !unlockAll && idx < activeIdx);
+      });
+    }
+
     triggerFrfPeakCollapse() {
       const canvas = document.getElementById('frf-tuner-canvas');
       if (!canvas) {
@@ -300,12 +325,19 @@
           li.classList.remove('is-active-bullet', 'is-past-bullet');
         });
       }
+      const s06 = document.querySelector('section[data-slide-id="SLIDE-06"]');
+      if (s06) {
+        s06.querySelectorAll('.s06-list li').forEach((li) => {
+          li.classList.remove('is-active-bullet', 'is-past-bullet');
+        });
+      }
       this.problemStep = 6;
       this.problemLowerAlpha = 1;
       this.solutionStep = 6;
       this.frfMorph = 1;
       this.marketStep = 5;
       this.marketProgress = [1, 1, 1];
+      this.iranMapProgress = 1;
       this.cogsStep = 6;
       this.cogsProgress = [1, 1];
       this.budgetStep = 2;
@@ -323,7 +355,10 @@
         this.startSolutionCutaway(true);
         this.mountFrfTuner();
       });
-      drawOnce('SLIDE-06', () => this.startMarketChart(true));
+      drawOnce('SLIDE-06', () => {
+        this.startMarketChart(true);
+        this.startIranBeachheadMap(true);
+      });
       drawOnce('SLIDE-08', () => this.startCogsChart(true));
       drawOnce('SLIDE-10', () => this.startBudgetChart(true));
       drawOnce('SLIDE-11', () => this.startFundingDonut(true));
@@ -356,6 +391,7 @@
         this.mountFrfTuner();
       } else if (slideId === 'SLIDE-06') {
         this.startMarketChart();
+        this.startIranBeachheadMap();
       } else if (slideId === 'SLIDE-08') {
         this.startCogsChart();
       } else if (slideId === 'SLIDE-10') {
@@ -2169,7 +2205,15 @@
           canvas.height = Math.round(h * dpr);
         }
 
-        const pad = { top: 96, right: 32, bottom: 88, left: 96 };
+        const isCompact = h < 460;
+        const pad = isCompact
+          ? { top: 68, right: 24, bottom: 56, left: 86 }
+          : { top: 104, right: 28, bottom: 92, left: 102 };
+        const fsTick = isCompact ? 24 : 30;
+        const fsUnit = isCompact ? 24 : 30;
+        const fsLeg = isCompact ? 24 : 30;
+        const fsX = isCompact ? 24 : 30;
+        const fsVal = isCompact ? 24 : 30;
         const plotW = w - pad.left - pad.right;
         const plotH = h - pad.top - pad.bottom;
         const yMax = 540;
@@ -2183,19 +2227,19 @@
 
         // Horizontal reference gridlines & Persian Y-axis ticks
         const yTicks = [0, 100, 200, 300, 400, 500];
-        ctx.font = '600 26px Anjoman, Tahoma, sans-serif';
+        ctx.font = `600 ${fsTick}px Anjoman, Tahoma, sans-serif`;
         ctx.textBaseline = 'middle';
         yTicks.forEach((yv) => {
           const yy = yOf(yv);
           if (yv > 0) {
             ctx.strokeStyle = '#E6ECF0';
-            ctx.lineWidth = 1.4;
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
             ctx.moveTo(pad.left, yy);
             ctx.lineTo(pad.left + plotW, yy);
             ctx.stroke();
           }
-          ctx.fillStyle = '#43545F';
+          ctx.fillStyle = '#2C3B45';
           ctx.textAlign = 'right';
           ctx.fillText(this.toFaDigits(String(yv)), pad.left - 16, yy);
         });
@@ -2210,20 +2254,20 @@
         ctx.stroke();
 
         // Y-axis unit label (top-left)
+        const legY = isCompact ? 30 : 42;
         ctx.save();
         ctx.direction = 'rtl';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.font = '700 26px Anjoman, Tahoma, sans-serif';
-        ctx.fillStyle = '#43545F';
-        ctx.fillText('میلیارد تومان', pad.left - 44, 42);
+        ctx.font = `700 ${fsUnit}px Anjoman, Tahoma, sans-serif`;
+        ctx.fillStyle = '#2C3B45';
+        ctx.fillText('میلیارد تومان', isCompact ? 14 : 18, legY);
         ctx.restore();
 
         // Top-right 2-series horizontal legend
-        const legY = 42;
-        const swW = 28;
-        const swH = 22;
-        const rightEdge = pad.left + plotW - 8;
+        const swW = isCompact ? 24 : 28;
+        const swH = isCompact ? 20 : 22;
+        const rightEdge = pad.left + plotW - 4;
 
         ctx.save();
         ctx.fillStyle = '#005A9C';
@@ -2232,14 +2276,14 @@
         ctx.direction = 'rtl';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
-        ctx.font = '700 26px Anjoman, Tahoma, sans-serif';
-        ctx.fillStyle = '#1C262D';
+        ctx.font = `700 ${fsLeg}px Anjoman, Tahoma, sans-serif`;
+        ctx.fillStyle = '#141C22';
         const lblDirect = 'کف فروش مستقیم';
-        const lblDirectX = rightEdge - swW - 12;
+        const lblDirectX = rightEdge - swW - 10;
         ctx.fillText(lblDirect, lblDirectX, legY);
 
         const lblDirectW = ctx.measureText(lblDirect).width;
-        const sw2Right = lblDirectX - lblDirectW - 36;
+        const sw2Right = lblDirectX - lblDirectW - (isCompact ? 24 : 28);
         const sw2Left = sw2Right - swW;
         const sw2Top = legY - swH / 2;
 
@@ -2249,8 +2293,8 @@
         ctx.fillStyle = '#FDF2EB';
         ctx.fill(swPath);
         ctx.clip(swPath);
-        ctx.strokeStyle = '#D55E00';
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#C45300';
+        ctx.lineWidth = 2.4;
         for (let hx = sw2Left - swH; hx <= sw2Right + swH; hx += 8) {
           ctx.beginPath();
           ctx.moveTo(hx, sw2Top + swH);
@@ -2258,18 +2302,18 @@
           ctx.stroke();
         }
         ctx.restore();
-        ctx.strokeStyle = '#D55E00';
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#C45300';
+        ctx.lineWidth = 2.4;
         ctx.strokeRect(sw2Left, sw2Top, swW, swH);
 
-        ctx.fillStyle = '#1C262D';
-        ctx.fillText('سقف نرخ لیست', sw2Left - 12, legY);
+        ctx.fillStyle = '#141C22';
+        ctx.fillText('سقف نرخ لیست', sw2Left - 10, legY);
         ctx.restore();
 
         // Grouped Bars (RTL Funnel: right = بازار کل, middle = بازار در دسترس, left = سهم سه‌ساله)
         const baseY = pad.top + plotH;
-        const barW = 68;
-        const barGap = 16;
+        const barW = isCompact ? 64 : 74;
+        const barGap = isCompact ? 14 : 18;
 
         groups.forEach((g, idx) => {
           const cx = pad.left + plotW * ((5 - idx * 2) / 6);
@@ -2281,9 +2325,9 @@
           ctx.direction = 'rtl';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
-          ctx.font = '700 29px Anjoman, Tahoma, sans-serif';
-          ctx.fillStyle = this.marketStep >= idx + 1 ? '#1C262D' : '#9AA9B3';
-          ctx.fillText(g.label, cx, baseY + 22);
+          ctx.font = `800 ${fsX}px Anjoman, Tahoma, sans-serif`;
+          ctx.fillStyle = this.marketStep >= idx + 1 ? '#141C22' : '#9AA9B3';
+          ctx.fillText(g.label, cx, baseY + (isCompact ? 16 : 22));
           ctx.restore();
 
           if (ease <= 0.005) return;
@@ -2302,13 +2346,13 @@
           ctx.fillStyle = '#005A9C';
           ctx.fill(directPath);
 
-          // Channel List Ceiling Bar (Hatched #D55E00)
+          // Channel List Ceiling Bar (Hatched #C45300)
           const listPath = topRoundedRect(xList, yList, barW, hList, 6);
           ctx.save();
           ctx.fillStyle = '#FDF2EB';
           ctx.fill(listPath);
           ctx.clip(listPath);
-          ctx.strokeStyle = 'rgba(213, 94, 0, 0.55)';
+          ctx.strokeStyle = 'rgba(196, 83, 0, 0.52)';
           ctx.lineWidth = 2.4;
           for (let hy = baseY + barW; hy >= yList - barW; hy -= 14) {
             ctx.beginPath();
@@ -2317,24 +2361,347 @@
             ctx.stroke();
           }
           ctx.restore();
-          ctx.strokeStyle = '#D55E00';
+          ctx.strokeStyle = '#C45300';
           ctx.lineWidth = 2.6;
           ctx.stroke(listPath);
 
-          // Value labels cleanly above each bar
+          // Value labels cleanly above each bar (WCAG AAA inks)
           ctx.save();
           ctx.globalAlpha = Math.min(1, ease * 1.15);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.font = '700 28px Anjoman, Tahoma, sans-serif';
+          ctx.font = `800 ${fsVal}px Anjoman, Tahoma, sans-serif`;
 
           ctx.fillStyle = '#005A9C';
-          ctx.fillText(g.directTxt, xDirect + barW / 2, yDirect - 10);
+          ctx.fillText(g.directTxt, xDirect + barW / 2, yDirect - (isCompact ? 7 : 10));
 
-          ctx.fillStyle = '#D55E00';
-          ctx.fillText(g.listTxt, xList + barW / 2, yList - 10);
+          ctx.fillStyle = '#9A3E00';
+          ctx.fillText(g.listTxt, xList + barW / 2, yList - (isCompact ? 7 : 10));
           ctx.restore();
         });
+
+        ctx.restore();
+        if (!once) this.rafIds.push(requestAnimationFrame(draw));
+      };
+
+      if (once) draw();
+      else this.rafIds.push(requestAnimationFrame(draw));
+    }
+
+    /* --------------------------------------------------------------------
+     * SLIDE 06 Layer 2: Stylized Iran Beachhead Map (Tehran–Alborz + Ph3)
+     * -------------------------------------------------------------------- */
+    startIranBeachheadMap(once = false) {
+      const canvas = document.getElementById('iran-beachhead-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const iranPoly = [
+        [44.8, 39.7], [45.5, 38.9], [46.5, 38.9], [48.0, 39.6], [48.9, 38.4],
+        [49.4, 37.5], [50.2, 37.2], [51.4, 36.65], [52.6, 36.7], [53.9, 36.85], [53.95, 37.45],
+        [55.2, 37.9], [56.5, 38.2], [58.5, 37.9], [60.3, 36.7], [61.2, 35.6],
+        [60.6, 34.4], [60.9, 33.4], [60.6, 32.0], [61.7, 30.8], [60.9, 29.9],
+        [62.5, 29.3], [63.3, 27.1], [61.5, 25.2], [60.6, 25.3], [58.9, 25.5],
+        [57.8, 25.7], [57.1, 26.6], [56.3, 27.18], [55.2, 26.7], [53.8, 26.8],
+        [52.5, 27.5], [50.8, 28.95], [50.1, 30.1], [48.9, 30.05], [48.0, 30.5],
+        [47.7, 31.8], [46.2, 33.0], [45.5, 34.3], [46.0, 35.4], [45.2, 36.3],
+        [44.8, 37.2], [44.2, 38.2], [44.1, 39.4]
+      ];
+
+      const tehranGeo = [51.25, 35.75];
+      const expansions = [
+        { name: 'اراک', lon: 49.69, lat: 34.09, dx: -18, dy: 0, align: 'right', ctrlLon: 50.15, ctrlLat: 35.25 },
+        { name: 'اصفهان', lon: 51.67, lat: 32.65, dx: 16, dy: 6, align: 'left', ctrlLon: 52.6, ctrlLat: 34.1 },
+        { name: 'اهواز', lon: 48.67, lat: 31.32, dx: -18, dy: 12, align: 'right', ctrlLon: 49.1, ctrlLat: 33.4 }
+      ];
+
+      const roundedRect = (x, y, rw, rh, rad) => {
+        const p = new Path2D();
+        p.moveTo(x + rad, y);
+        p.lineTo(x + rw - rad, y);
+        p.quadraticCurveTo(x + rw, y, x + rw, y + rad);
+        p.lineTo(x + rw, y + rh - rad);
+        p.quadraticCurveTo(x + rw, y + rh, x + rw - rad, y + rh);
+        p.lineTo(x + rad, y + rh);
+        p.quadraticCurveTo(x, y + rh, x, y + rh - rad);
+        p.lineTo(x, y + rad);
+        p.quadraticCurveTo(x, y, x + rad, y);
+        p.closePath();
+        return p;
+      };
+
+      const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      const draw = (now) => {
+        if (this.activeSlideId !== 'SLIDE-06') return;
+        if (!once && this.marketStep < 4) {
+          this.rafIds.push(requestAnimationFrame(draw));
+          return;
+        }
+
+        const tNow = now || performance.now();
+        if (once || reducedMotion) {
+          this.iranMapProgress = 1;
+        } else {
+          const diff = 1 - this.iranMapProgress;
+          this.iranMapProgress = Math.abs(diff) < 0.004 ? 1 : this.iranMapProgress + diff * 0.085;
+        }
+        const ease = 1 - Math.pow(1 - Math.max(0, Math.min(1, this.iranMapProgress)), 3);
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = canvas.clientWidth || 946;
+        const h = canvas.clientHeight || 680;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+
+        const isCompact = h < 460;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.direction = 'ltr';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+
+        // Geo projection box on left (~54% width)
+        const lonMin = 44.0, lonMax = 63.5;
+        const latMin = 25.0, latMax = 39.8;
+        const geoAspect = ((lonMax - lonMin) * 0.843) / (latMax - latMin);
+
+        const mapBoxX = isCompact ? 16 : 10;
+        const mapBoxY = isCompact ? 14 : 52;
+        const mapBoxW = isCompact ? w * 0.44 : w * 0.54;
+        const mapBoxH = isCompact ? h - 28 : h - 104;
+
+        let drawW = mapBoxW;
+        let drawH = drawW / geoAspect;
+        if (drawH > mapBoxH) {
+          drawH = mapBoxH;
+          drawW = drawH * geoAspect;
+        }
+        const offX = mapBoxX + (mapBoxW - drawW) / 2;
+        const offY = mapBoxY + (mapBoxH - drawH) / 2;
+
+        const proj = (lon, lat) => [
+          offX + ((lon - lonMin) / (lonMax - lonMin)) * drawW,
+          offY + ((latMax - lat) / (latMax - latMin)) * drawH
+        ];
+
+        // Smooth Iran silhouette path
+        const pts = iranPoly.map(([lo, la]) => proj(lo, la));
+        const mapPath = new Path2D();
+        const firstMidX = (pts[pts.length - 1][0] + pts[0][0]) / 2;
+        const firstMidY = (pts[pts.length - 1][1] + pts[0][1]) / 2;
+        mapPath.moveTo(firstMidX, firstMidY);
+        for (let i = 0; i < pts.length; i += 1) {
+          const next = pts[(i + 1) % pts.length];
+          const midX = (pts[i][0] + next[0]) / 2;
+          const midY = (pts[i][1] + next[1]) / 2;
+          mapPath.quadraticCurveTo(pts[i][0], pts[i][1], midX, midY);
+        }
+        mapPath.closePath();
+
+        // Subtle shadow + crisp editorial fill & border
+        ctx.save();
+        ctx.fillStyle = '#EEF4F9';
+        ctx.strokeStyle = '#8FA6B7';
+        ctx.lineWidth = isCompact ? 2.2 : 2.8;
+        ctx.lineJoin = 'round';
+        ctx.fill(mapPath);
+        ctx.stroke(mapPath);
+        ctx.restore();
+
+        // Subtle geographic grid dots inside Iran
+        ctx.save();
+        ctx.clip(mapPath);
+        ctx.fillStyle = 'rgba(0, 90, 156, 0.08)';
+        const gridStep = isCompact ? 26 : 34;
+        for (let gx = offX; gx <= offX + drawW; gx += gridStep) {
+          for (let gy = offY; gy <= offY + drawH; gy += gridStep) {
+            ctx.beginPath();
+            ctx.arc(gx, gy, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        const [thX, thY] = proj(tehranGeo[0], tehranGeo[1]);
+
+        // Animated curved dashed expansion arcs (Tehran–Alborz -> Arak / Isfahan / Ahvaz)
+        const fsCity = isCompact ? 22 : 28;
+        expansions.forEach((city) => {
+          const [cx, cy] = proj(city.lon, city.lat);
+          const [kx, ky] = proj(city.ctrlLon, city.ctrlLat);
+
+          if (ease > 0.02) {
+            ctx.save();
+            ctx.strokeStyle = '#9A3E00';
+            ctx.lineWidth = isCompact ? 2.2 : 2.8;
+            ctx.lineCap = 'round';
+            ctx.setLineDash(isCompact ? [6, 5] : [8, 6]);
+            ctx.beginPath();
+            const segs = 28;
+            const maxSeg = Math.max(1, Math.round(segs * ease));
+            for (let s = 0; s <= maxSeg; s += 1) {
+              const u = (s / segs);
+              const inv = 1 - u;
+              const px = inv * inv * thX + 2 * inv * u * kx + u * u * cx;
+              const py = inv * inv * thY + 2 * inv * u * ky + u * u * cy;
+              if (s === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Expansion city ring node
+          const nodeAlpha = Math.max(0, Math.min(1, (ease - 0.35) / 0.5));
+          if (nodeAlpha > 0.02) {
+            ctx.save();
+            ctx.globalAlpha = nodeAlpha;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = '#9A3E00';
+            ctx.lineWidth = isCompact ? 2.4 : 3;
+            ctx.beginPath();
+            ctx.arc(cx, cy, isCompact ? 5.5 : 7.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.direction = 'rtl';
+            ctx.textAlign = city.align;
+            ctx.textBaseline = 'middle';
+            ctx.font = `700 ${fsCity}px Anjoman, Tahoma, sans-serif`;
+            ctx.fillStyle = '#2C3B45';
+            ctx.fillText(city.name, cx + (isCompact ? city.dx * 0.85 : city.dx), cy + (isCompact ? city.dy * 0.8 : city.dy));
+            ctx.restore();
+          }
+        });
+
+        // Pulsing blue radar rings on Tehran–Alborz focal zone
+        if (once || reducedMotion) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(0, 90, 156, 0.14)';
+          ctx.beginPath();
+          ctx.arc(thX, thY, isCompact ? 24 : 34, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(0, 90, 156, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(thX, thY, isCompact ? 16 : 22, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          const cycle = ((tNow - this.iranMapPulseT0) % 2400) / 2400;
+          [0, 0.5].forEach((offset) => {
+            const ph = (cycle + offset) % 1;
+            const rad = 11 + ph * 34;
+            const alpha = (1 - ph) * 0.55;
+            ctx.save();
+            ctx.strokeStyle = `rgba(0, 90, 156, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.arc(thX, thY, rad, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          });
+        }
+
+        // Tehran–Alborz focal pin
+        ctx.save();
+        ctx.fillStyle = '#005A9C';
+        ctx.beginPath();
+        ctx.arc(thX, thY, isCompact ? 7.5 : 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = isCompact ? 2.5 : 3.2;
+        ctx.stroke();
+        ctx.restore();
+
+        // Right-side callout cards
+        const cardX = isCompact ? w * 0.465 : w * 0.57;
+        const cardW = w - cardX - 8;
+        const c1Y = isCompact ? 26 : 114;
+        const c1H = isCompact ? 196 : 276;
+        const c2Y = isCompact ? c1Y + c1H + 18 : c1Y + c1H + 34;
+        const c2H = isCompact ? 104 : 144;
+
+        // Clean blue elbow leader line from Tehran–Alborz pin to Card 1
+        ctx.save();
+        ctx.strokeStyle = '#005A9C';
+        ctx.lineWidth = isCompact ? 2.2 : 2.6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        const kneeY = isCompact ? Math.max(c1Y + 42, thY - 12) : thY - 22;
+        ctx.beginPath();
+        ctx.moveTo(thX + (isCompact ? 10 : 12), thY - (isCompact ? 4 : 6));
+        ctx.lineTo(thX + (isCompact ? 28 : 42), kneeY);
+        ctx.lineTo(cardX, kneeY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Card 1: Phase 1 & 2 Tehran–Alborz Beachhead
+        const c1Path = roundedRect(cardX, c1Y, cardW, c1H, 10);
+        ctx.save();
+        ctx.fillStyle = '#F3F8FC';
+        ctx.fill(c1Path);
+        ctx.strokeStyle = '#005A9C';
+        ctx.lineWidth = 2;
+        ctx.stroke(c1Path);
+        // Right accent bar
+        ctx.fillStyle = '#005A9C';
+        ctx.fillRect(cardX + cardW - 7, c1Y, 7, c1H);
+
+        const c1R = cardX + cardW - 22;
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+
+        ctx.fillStyle = '#005A9C';
+        ctx.font = `800 ${isCompact ? 24 : 30}px Anjoman, Tahoma, sans-serif`;
+        ctx.fillText('فاز ۱ و ۲: تهران و البرز', c1R, c1Y + (isCompact ? 18 : 26));
+
+        ctx.fillStyle = '#141C22';
+        ctx.font = `800 ${isCompact ? 22 : 28}px Anjoman, Tahoma, sans-serif`;
+        ctx.fillText('۳۵ تا ۴۰٪ (۱۴ تا ۲۸ کارگاه)', c1R, c1Y + (isCompact ? 62 : 84));
+
+        // Hairline divider
+        ctx.strokeStyle = '#C5DCF0';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cardX + 18, c1Y + (isCompact ? 102 : 142));
+        ctx.lineTo(cardX + cardW - 18, c1Y + (isCompact ? 102 : 142));
+        ctx.stroke();
+
+        ctx.fillStyle = '#2C3B45';
+        ctx.font = `600 ${isCompact ? 22 : 28}px Anjoman, Tahoma, sans-serif`;
+        ctx.fillText('شمس‌آباد · چهاردانگه', c1R, c1Y + (isCompact ? 116 : 162));
+        ctx.fillText('شهر قدس · فردیس', c1R, c1Y + (isCompact ? 150 : 210));
+        ctx.restore();
+
+        // Card 2: Phase 3+ Expansion
+        const c2Path = roundedRect(cardX, c2Y, cardW, c2H, 10);
+        ctx.save();
+        ctx.fillStyle = '#FAF8F5';
+        ctx.fill(c2Path);
+        ctx.strokeStyle = '#E4D6C2';
+        ctx.lineWidth = 1.8;
+        ctx.stroke(c2Path);
+        ctx.fillStyle = '#9A3E00';
+        ctx.fillRect(cardX + cardW - 6, c2Y, 6, c2H);
+
+        const c2R = cardX + cardW - 22;
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+
+        ctx.fillStyle = '#9A3E00';
+        ctx.font = `800 ${isCompact ? 23 : 28}px Anjoman, Tahoma, sans-serif`;
+        ctx.fillText('فاز ۳ به بعد (توسعه)', c2R, c2Y + (isCompact ? 16 : 24));
+
+        ctx.fillStyle = '#2C3B45';
+        ctx.font = `600 ${isCompact ? 22 : 28}px Anjoman, Tahoma, sans-serif`;
+        ctx.fillText('اصفهان · اراک · اهواز', c2R, c2Y + (isCompact ? 56 : 78));
+        ctx.restore();
 
         ctx.restore();
         if (!once) this.rafIds.push(requestAnimationFrame(draw));
