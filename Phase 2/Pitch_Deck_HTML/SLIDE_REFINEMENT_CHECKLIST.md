@@ -41,7 +41,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`SLIDE-04`** | راه‌حل: میراگر هوشمند میراسا — Amirali (`CTO`) | `180s` | `75` | `28px` (`30–40px` body) | Low | `[x] Done & Verified` | `7c2f1c4` |
 | **`SLIDE-05`** | مشتری هدف، سه‌گانه خرید و روش فروش — Tahmineh (`CMO`) | `90s` | `92` | `29px` (`31–40px` body) | Low | `[x] Done & Verified` | `d4ff78e` |
 | **`SLIDE-06`** | شواهد بازار و تمرکز جغرافیایی — Tahmineh (`CMO`) | `90s` | `60` | `28px` (`30–35px` body) | Low | `[x] Done & Verified` | `3dd9bbe` |
-| **`SLIDE-07`** | مقایسه رقبا و مزیت رقابتی — Anahita (`CBDO`) | `90s` | `107` | **`21px`** | **High** | `[ ] Pending` | — |
+| **`SLIDE-07`** | مقایسه رقبا و مزیت رقابتی — Anahita (`CBDO`) | `90s` | `~99` *(+badges)* | `28px` (`31–36px` body) | Low | `[x] Done & Verified` | `3467e98` |
 | **`SLIDE-08`** | مدل درآمد، بهای تمام‌شده و خدمات — Anahita (`CBDO`) | `90s` | `91` | **`22px`** | **High** | `[ ] Pending` | — |
 | **`SLIDE-09`** | نقشه راه و گانت چارت ۹ماهه — Mohammad (`COO`) | `55s` | **`128`** | **`16.5px`** | **CRITICAL** | `[ ] Pending` | — |
 | **`SLIDE-10`** | جدول هزینه‌ها و بودجه ۹ماهه — Mohammad (`COO`) | `65s` | **`202`** | **`23px`** | **CRITICAL** | `[ ] Pending` | — |
@@ -107,13 +107,13 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Instant Step 1 entry (`data-step-initial="true"`), active-bullet spotlight, zero-scroll HUD (`289/289px`) w/ Anahita handoff, and full `print-stack-2` PDF Page 6 parity (`946×365px` full-width dual stacked canvases, `align-items: stretch`).
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-07` — مقایسه رقبا و مزیت رقابتی (`107` words | `5` steps | `90s`)
-- **Current Metrics:** `.m-brand` **`21px`** (too small at 7 m!). **High 7 m risk.**
-- **Critique & Animation Ideas:**
-  - Lift English brand subtitles (`Sandvik / Seco / ISCAR`, `Kennametal / MAQ`, `PZT Systems`) from `21px` to **`>= 26–28 px`**, or show concise Persian+English headers cleanly with one brand per line.
-  - Trim repeated words (`تحریم` ×3, `بسیار بالا (ارزی)` ×2) and replace verbose cells with crisp icon/status badges (`✓ / ~ / ✗` + short 2–3 word tag) for instant 3-second scanning.
-  - *Animation:* Subtle row-by-row entrance wipe while keeping the **Mirasa column gently elevated** (clean highlight glow/border pulse on the final step).
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+### `SLIDE-07` — مقایسه رقبا و مزیت رقابتی (`~99` prose words + status badges | `5` beats | `90s`)
+- **Current Metrics:** `.m-brand` English global brands **`28px`** AAA `#2c3b45` (up from `21px`, zero clipping: `309/444px`, `251/395px`, `179/328px`), body cells **`31px`**, headers **`32–36px`**, `.is-alert` **`#9a3e00`** AAA. **Low 7 m risk.**
+- **Applied (`A1 + B1 + C1`):**
+  - Rebalanced 5-column booktabs grid (`152px 1.15fr 1.18fr 1.05fr 0.87fr`), lifted all 6 named competitors (`Sandvik · Seco · ISCAR`, `Kennametal · MAQ`, `PZT Systems`) to **`28px` AAA**, and added crisp semantic status circles (`✓` `#15633b` / `~` `#2c3b45` / `✗` `#9a3e00` / `!` `#9a3e00`).
+  - Fixed `تأمین` / `تأخیر`, deduplicated repeated `تحریم`/`بسیار بالا`, eliminated the Row-4 Col-5 orphan (`قطعات تحریمی`), keeping Rows `2–5` uniform sleek single lines.
+  - Instant Step 1 entry (Header + Row 1), RTL row glide + active-row spotlight + Step-5 Mirasa column lock-in frame (`is-mirasa-locked`), zero-scroll HUD (`289/289px`) w/ bridge to `SLIDE-08`, and clean PDF Page 7 (`13` pp, `960×540 pts`).
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-08` — مدل درآمد، بهای تمام‌شده و خدمات (`91` words | `6` steps | `90s`)
 - **Current Metrics:** `.as-item` **`22px`**, `.as-head` **`27px`** (After-Sales panel is tight and small for 7 m!). **High 7 m risk.**
@@ -181,6 +181,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | `2026-12-20` | `SLIDE-04` | `A1+B1+C1` studio brushed-steel cutaway w/ transverse (`↕`) damped tungsten phase lag (`~115°`, NOT rigid `180°`) + radial O-rings + TiN insert; `1.1s` FRF peak-collapse sweep + live `افت ۷۸.۲٪` drop arrow & `۱۳۳.۸ هرتز` pill + `30px` ticks/legend; instant Step 1, 1-line active-bullet focus, `#43545f` `.sim-model-note`, `28px` Rule #3 badge, clean PDF Page 4 | `7c2f1c4` |
 | `2026-12-20` | `SLIDE-05` | `A1+B1+C1` asymmetric `62%/38%` `B2B`/`B2C` split w/ single-row `29px` keyword pills (`121 → 92` words, min `25 → 29px`), deduplicated 2-col Action Bar (`32/35px`), AAA `#9a3e00`/`#15633b` inks, SVG Triad→`B2B` convergence connector (`<= 0.3px` exact) + `clip-path` wipe + `70ms` pill stagger, instant Step 1 (`7 → 5` calm beats), zero-scroll HUD (`289/289px`), PDF re-exported (`13` pp, `960×540 pts`) | `d4ff78e` |
 | `2026-12-20` | `SLIDE-06` | `A2+B1+C1` 2-layer swap (`30px` AAA `TAM/SAM/SOM` chart ↔ stylized Iran Beachhead Map w/ pulsing Tehran–Alborz radar, leader cards & animated dashed `اراک`/`اصفهان`/`اهواز` arcs), `89 → 60` words (`min 24 → 28px`, 1-line `34–35px` bullets + `28px` basis note + `32px` bottom `۰ از ۵۰` honesty card), instant Step 1, zero-scroll HUD (`289/289px`), full-width `946×365` `print-stack-2` PDF Page 6 (`13` pp, `960×540 pts`) | `3dd9bbe` |
+| `2026-12-20` | `SLIDE-07` | `A1+B1+C1` rebalanced 5-col booktabs matrix (`21 → 28px` AAA global brands, `31–36px` cells), semantic `✓/~/✗/!` status circles (`#15633b`/`#9a3e00`), `تأمین`/`تأخیر` + `قطعات تحریمی` orphan fix (Rows `2–5` uniform 1-line), instant Step 1, RTL row glide + spotlight + Step-5 Mirasa column lock-in, zero-scroll HUD (`289/289px`) w/ `S08` bridge, PDF Page 7 (`13` pp, `960×540 pts`) | `3467e98` |
 
 ---
 
