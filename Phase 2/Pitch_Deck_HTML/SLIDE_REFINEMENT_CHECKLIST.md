@@ -46,7 +46,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | **`SLIDE-09`** | نقشه راه و گانت چارت ۹ماهه — Mohammad (`COO`) | `55s` | `106` | `26px` (`28–31px` body) | Low | `[x] Done & Verified` | `72cf91d` |
 | **`SLIDE-10`** | جدول هزینه‌ها و بودجه ۹ماهه — Mohammad (`COO`) | `65s` | `159` *(incl. nums)* | `28px` (`28–30px` table) | Low | `[x] Done & Verified` | `699a08f` |
 | **`SLIDE-11`** | ساختار تأمین مالی و پیشنهاد سرمایه — Mohammad (`COO`) | `60s` | `124` *(incl. nums)* | `28px` (`28–56px` UI) | Low | `[x] Done & Verified` | `adf3c85` |
-| **`SLIDE-12`** | بوم مدل کسب‌وکار میراسا — Sina (`CEO`) | `45s` | **`230`** | **`21px`** | **CRITICAL** | `[ ] Pending` | — |
+| **`SLIDE-12`** | بوم مدل کسب‌وکار میراسا — Sina (`CEO`) | `45s` | `173` *(all 1-line)* | `28px` (`28–29px` BMC) | Low | `[x] Done & Verified` | `fd890c6` |
 | **`SLIDE-13`** | با سپاس از توجه شما + تیم — Sina (`CEO`) | `60s` | `94` | **`23px`** | Medium–High | `[ ] Pending` | — |
 
 *(Legend: `[ ] Pending` · `[~] In Discussion` · `[x] Done & Verified`)*
@@ -147,13 +147,12 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
   - Instant Step 1 entry (`data-step-initial="true"`, radial Donut sweep + `۰.۰۰ → ۴.۷۴` count-up + Funding Table w/ hover sync), `4` beats (`Step 2` Ph3 RTL `clip-path` wipe → `Step 3` Deal `0.75s` `۲۵٪` & `۲.۳×` count-ups → `Step 4` staggered Unit Econ reveal), zero-scroll HUD (`289/289px`) w/ Sina handoff, and pixel-identical PDF Page 11 (`13` pp, `960×540 pts`).
 - **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
-### `SLIDE-12` — بوم مدل کسب‌وکار میراسا (`230` words | `1` step | `45s`) — **CRITICAL 7 m RISK**
-- **Current Metrics:** `.bmc-cell li` **`21px`**, `.bmc-head` **`25px`**, **230 words** all revealed simultaneously in `1` step!
-- **Critique & Animation Ideas:**
-  - **230 words at 21px** is completely unreadable from 7 m during a `45s` narration!
-  - Cut every bullet down to **`2–4` punchy keywords** (`<= 110–120` words across all 9 blocks) → pushes font size up to **`26–30 px`** while preserving the classic 9-block Osterwalder silhouette!
-  - *Animation (Signature Idea):* Break into **4 progressive spotlight steps** matching Sina's story: Step 1 (**Customer & Value:** `بخش مشتری` + `ارزش پیشنهادی`), Step 2 (**Go-to-Market:** `کانال` + `روابط`), Step 3 (**Execution:** `فعالیت` + `منابع` + `شرکا`), Step 4 (**Money:** `درآمد` + `هزینه`), gently dimming inactive blocks (`opacity: 0.25`) so the jury's eyes lock straight onto the active cluster — Step 5 reveals all 9 crisp at 100%!
-- **Progress:** `[ ] Critiqued & Discussed` · `[ ] Plan Approved` · `[ ] Implemented & Verified` · `[ ] Pushed`
+### `SLIDE-12` — بوم مدل کسب‌وکار میراسا (`173` tokens, **all 31 bullets 1-line** | `5` beats | `45s`)
+- **Current Metrics:** `.bmc-head` **`29px`**, `.bmc-cell li` **`28px`**, **all 9 cells `overflowY: false` (`sh === ch`)**, true **`50% / 50%`** Osterwalder bottom split (`870px` each), **`54px` clear above footer**. **Zero `م.ت`, zero `تامین` typos!** **Low 7 m risk.**
+- **Applied (`A1 + B1 + C1`):**
+  - Distilled **`224 → 173` tokens** across all 9 Osterwalder blocks (`21 → 28px` bullets, `25 → 29px` headers) — **every single bullet renders strictly on 1 crisp line** with zero orphan wraps. Removed both `م.ت` occurrences (`۲۸۱.۵ میلیون آزمون + ۱۸۰ میلیون تبلیغات`), fixed both `تأمین` typos, deepened fills/inks to WCAG AAA (`#00508c` / `#15633b` / `#854d0e` / `#141c22`), and upgraded to a 10-track grid for a balanced **`50% / 50%`** bottom row.
+  - Instant Step 1 entry (`data-step-initial="true"`), **`5` beats** (`1`: Customer + Value → `2`: Relations + Channels → `3`: Activities + Resources + Partners → `4`: Revenue + Cost → `5`: all 9 blocks unlocked at `100%`), soft `0.25` dimming w/ subtle lift + **Q&A hover preview**, zero-scroll HUD (`289/289px`) w/ `SLIDE-13` bridge, and pixel-identical PDF Page 12 (`13` pp, `960×540 pts`).
+- **Progress:** `[x] Critiqued & Discussed` · `[x] Plan Approved` · `[x] Implemented & Verified` · `[x] Pushed`
 
 ### `SLIDE-13` — با سپاس از توجه شما + تیم بنیان‌گذار (`94` words | `1` step | `60s`)
 - **Current Metrics:** `.pl-task` **`23px`**, `.pl-name/.pl-id` **`27px`**, `.pl-head` `30px`, `.closing-email` (`sharifi.s@ut.ac.ir` — **DO NOT CHANGE!**). **Medium–High 7 m risk.**
@@ -183,6 +182,7 @@ When refining a slide (or `GLOBAL`), the AI agent **must** follow this exact 5-s
 | `2026-12-20` | `SLIDE-10` | `A1+B1+C1` exact `Financials.xlsx` sync (`4,640.1` = `985.3`/`3,654.8`; Direct `3,867.0` + Reserve `773.1`), **zero `م.ت`**, compact 4-col **`28–30px`** AAA booktabs table (`50px` hero, `28px` pills & canvas `%`, `87px` clear above footer, 1-line all rows), live `border-collapse: separate` (no ghost borders), instant Step 1 + `0.7s` count-up + 5-beat bidirectional **Row ↔ Bar spotlight** + Q&A hover, zero-scroll HUD (`236/236px`) w/ `S11` bridge, PDF Page 10 (`13` pp, `960×540 pts`) | `abe8a0d` |
 | `2026-12-20` | `SLIDE-10` (polish) | Added **billion-scaling rule** (`>= 1,000 MT → میلیارد`: `۴.۶۴ میلیارد`, `۳.۶۵ میلیارد`, `۳.۰۱ میلیارد`, `۳.۸۷ میلیارد`, `۷۷۳.۲ میلیون`) & **neutral commercial-lab rule** (`USER_INSTRUCTIONS_AND_PREFERENCES.md` + `MENTOR_GUIDELINES.md`); removed row numbers (`۱.`–`۷.`, `(۱ تا ۶)`) & UT-lab-access wording; added **Step 5 `۱۶.۷٪` orange Reserve spotlight** (`6` beats total), zero-scroll HUD (`315/315px`), PDF Page 10 (`13` pp, `960×540 pts`) | `699a08f` |
 | `2026-12-20` | `SLIDE-11` | `A1+B1+C1` exact `Financials.xlsx` sync w/ billion scaling (`۴.۷۴ میلیارد` = `۹۸.۷ میلیون` + `۹۸۵.۳ میلیون` + `۳.۶۵ میلیارد`; Ph3 `۱۱.۵۵ میلیارد` = `۵.۵۲`+`۶.۰۳`; `۲۵٪`/`۱۳.۹۲ B`/`~۲.۳×`), **zero `م.ت`**, **`17 → 28–56px` AAA**, `169 → 124` tokens, removed duplicate donut legend + added **table-row → donut arc hover**, fixed `تأمین`, `.s11-moic-wrap` (`۲.۳×`), and `.ue-val.is-green` (`#15633b`), instant Step 1 + 4 beats (Ph3 RTL wipe, `0.75s` Deal count-ups, staggered UE strip), `73px` clear above footer, zero-scroll HUD (`289/289px`), PDF Page 11 (`13` pp, `960×540 pts`) | `adf3c85` |
+| `2026-12-20` | `SLIDE-12` | `A1+B1+C1` 10-track **`50/50`** Osterwalder BMC, **`21 → 28px` bullets / `25 → 29px` headers** (all **31 bullets 1-line**, all 9 cells `overflowY: false`), `224 → 173` tokens, **zero `م.ت`**, fixed `تأمین` ×2, WCAG AAA fills, instant Step 1 + **5-beat 4-cluster spotlight + Q&A hover**, `54px` clear above footer, zero-scroll HUD (`289/289px`), PDF Page 12 (`13` pp, `960×540 pts`) | `fd890c6` |
 
 ---
 
