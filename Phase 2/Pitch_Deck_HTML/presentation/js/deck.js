@@ -1,13 +1,13 @@
 /**
  * MIRASA (میراسا) — Minimalist White-Mode Stage Controller Engine
- * 13-Slide Persian RTL Engine (ArrowLeft = Next, ArrowRight = Prev)
+ * 14-Slide Persian RTL Engine (Space / ArrowLeft = Next, ArrowRight = Prev)
  *
  * Features:
- *  - Manifest-driven 13-slide assembly
- *  - Zero speaker names on visible chrome (slides 01-12 & footer); HUD-only metadata
+ *  - Manifest-driven 14-slide assembly
+ *  - Zero speaker names on visible chrome (slides 01-13 & footer); HUD-only metadata
  *  - Bottom-left: UT & Faculty of Engineering logos ONLY (Mirasa mark moved large to top-left!)
- *  - Bottom-right: Clean Persian counter ("۰۱ / ۱۳") with inline jump input
- *  - Hidden Presenter HUD ('H'), Slide Drawer ('B'), Timers ('R'), Fullscreen ('F')
+ *  - Bottom-right: Clean Persian counter ("۰۱ / ۱۴") with inline jump input
+ *  - Hidden Spacebar-Synced Presenter HUD ('H' / 'M'), Slide Drawer ('B'), Timers ('R'), Fullscreen ('F')
  */
 
 class MirasaStageController {
@@ -247,7 +247,7 @@ class MirasaStageController {
     this.applyStepState(activeSlide, stepMeta, { instant: true });
 
     this.slotRemainingSec = parseInt(activeSlide.dataset.timeBudget || '60', 10);
-    this.updateFooterAndHud(activeSlide);
+    this.updateFooterAndHud(activeSlide, { skipMonologue: true });
     this.syncDrawerHighlight();
     this.syncSlideVideos(activeSlide, { revealAllSteps });
 
@@ -365,7 +365,7 @@ class MirasaStageController {
       .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
   }
 
-  updateFooterAndHud(slide) {
+  updateFooterAndHud(slide, { skipMonologue = false } = {}) {
     this.syncFooterVisibility(slide);
 
     const currentNum = String(this.currentSlideIndex + 1).padStart(2, '0');
@@ -380,7 +380,9 @@ class MirasaStageController {
       const slideId = slide.dataset.slideId || `SLIDE-${currentNum}`;
       if (this.hudSlide) this.hudSlide.textContent = `${slideId} (${currentNum}/${totalNum})`;
       if (this.hudSpeaker) this.hudSpeaker.textContent = slide.dataset.speaker || '-';
-      this.renderHudMonologue(slide, this.getStepGroups(slide));
+      if (!skipMonologue) {
+        this.renderHudMonologue(slide, this.getStepGroups(slide));
+      }
       this.renderTimers();
     }
   }
@@ -438,6 +440,7 @@ class MirasaStageController {
         dot.setAttribute('aria-label', dot.title);
         dot.addEventListener('click', (e) => {
           e.stopPropagation();
+          e.currentTarget?.blur?.();
           const sm = stepMeta || this.getStepGroups(slideEl);
           this.currentStep = Math.max(sm.minInitialStep, Math.min(sm.maxStep, Number(b.step)));
           this.applyStepState(slideEl, sm, { instant: false });
@@ -469,6 +472,15 @@ class MirasaStageController {
 
     if (this.hudShowAllBeats) {
       this.hudNotes.innerHTML = beats.map((b, idx) => renderCard(b, idx === activeIdx)).join('');
+      this.hudNotes.querySelectorAll('.hud-beat-card[data-hud-beat-step]').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetBeatStep = parseInt(card.dataset.hudBeatStep || '0', 10);
+          const sm = stepMeta || this.getStepGroups(slideEl);
+          this.currentStep = Math.max(sm.minInitialStep, Math.min(sm.maxStep, targetBeatStep));
+          this.applyStepState(slideEl, sm, { instant: false });
+        });
+      });
       const activeEl = this.hudNotes.querySelector('.hud-beat-card.is-active');
       if (activeEl && typeof activeEl.scrollIntoView === 'function') {
         try {
@@ -574,16 +586,20 @@ class MirasaStageController {
   }
 
   toggleHud() {
-    if (this.hud) this.hud.classList.toggle('hud-hidden');
+    if (!this.hud) return;
+    const isHidden = this.hud.classList.toggle('hud-hidden');
+    this.hud.setAttribute('aria-hidden', isHidden ? 'true' : 'false');
   }
 
   toggleDrawer(forceState) {
     if (!this.drawer) return;
+    let isHidden;
     if (typeof forceState === 'boolean') {
-      this.drawer.classList.toggle('drawer-hidden', !forceState);
+      isHidden = this.drawer.classList.toggle('drawer-hidden', !forceState);
     } else {
-      this.drawer.classList.toggle('drawer-hidden');
+      isHidden = this.drawer.classList.toggle('drawer-hidden');
     }
+    this.drawer.setAttribute('aria-hidden', isHidden ? 'true' : 'false');
   }
 
   toggleFullscreen() {
@@ -695,10 +711,14 @@ class MirasaStageController {
     }
 
     // Swapped Persian RTL Arrows: ArrowLeft = Next, ArrowRight = Previous
+    // Use physical e.code fallback so shortcuts work even in Persian (FA) keyboard layout
     window.addEventListener('keydown', (e) => {
       if (document.activeElement === this.slideNumInput) return;
+      const key = (e.key || '').toLowerCase();
+      const code = e.code || '';
+      const hasMod = e.ctrlKey || e.metaKey || e.altKey;
 
-      if (e.key === ' ' || e.key === 'ArrowLeft' || e.key === 'PageDown') {
+      if (e.key === ' ' || code === 'Space' || e.key === 'ArrowLeft' || e.key === 'PageDown') {
         e.preventDefault();
         this.next();
       } else if (e.key === 'ArrowRight' || e.key === 'PageUp' || e.key === 'Backspace') {
@@ -710,19 +730,19 @@ class MirasaStageController {
       } else if (e.key === 'End') {
         e.preventDefault();
         this.goToSlide(this.totalSlides - 1);
-      } else if (e.key.toLowerCase() === 'h') {
+      } else if (!hasMod && (key === 'h' || code === 'KeyH')) {
         e.preventDefault();
         this.toggleHud();
-      } else if (e.key.toLowerCase() === 'm') {
+      } else if (!hasMod && (key === 'm' || code === 'KeyM')) {
         e.preventDefault();
         this.toggleHudMode();
-      } else if (e.key.toLowerCase() === 'b') {
+      } else if (!hasMod && (key === 'b' || code === 'KeyB')) {
         e.preventDefault();
         this.toggleDrawer();
-      } else if (e.key.toLowerCase() === 'r') {
+      } else if (!hasMod && (key === 'r' || code === 'KeyR')) {
         e.preventDefault();
         this.resetTimers();
-      } else if (e.key.toLowerCase() === 'f') {
+      } else if (!hasMod && (key === 'f' || code === 'KeyF')) {
         e.preventDefault();
         this.toggleFullscreen();
       } else if (e.key === 'Escape') {
@@ -772,6 +792,7 @@ class MirasaStageController {
 
     this.hudModeBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
+      e.currentTarget?.blur?.();
       this.toggleHudMode();
     });
 

@@ -4,9 +4,9 @@
 >
 > **Mandatory Companion Rulebook:** Read [`MENTOR_GUIDELINES.md`](./MENTOR_GUIDELINES.md) and [`02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md`](./02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md) before touching any slide.
 
-**Baseline Deck Commit:** `56c5107` (`13` slides, `1920×1080`, `Mirasa_Pitch_Deck_Ph2.pdf`)  
-**Financial SSOT (Synced `2026-12-20`):** `Financials.xlsx` → **`4,640.14 MT`** (`Ph1: 985.34 MT` + `Ph2: 3,654.81 MT`; Direct `3,866.98 MT` + `20%` reserve `773.16 MT`; Economic NRE `4,757.42 MT`; Row 5 real lab `281.49 MT`; Row 6 ads `180.00 MT`; Ph3 Pilot-10 `11,547.03 MT`; `25%` equity, `~2.33×` conditional MOIC).  
-**Note on Tiny Rounding Delta:** Current HTML `SLIDE-09..11` still display the pre-sync rounded figures (`4,640.4`, `991.4 / 3,649.0`, `11.44 B`). Align them to exact `Financials.xlsx` values when refining `SLIDE-09`, `SLIDE-10`, and `SLIDE-11`!
+**Current Deck:** `14` slides (`SLIDE-01`, `SLIDE-HOOK`, `SLIDE-02..13`; `1920×1080`, `Mirasa_Pitch_Deck_Ph2.pdf`, Spacebar-synced HUD teleprompter)  
+**Financial SSOT (Synced `2026-12-20` / Audited `2026-12-21`):** `Financials.xlsx` → **`4,640.14 MT`** (`Ph1: 985.34 MT` + `Ph2: 3,654.81 MT`; Direct `3,866.98 MT` + `20%` reserve `773.16 MT`; Economic NRE `4,757.42 MT`; Row 5 real lab `281.49 MT`; Row 6 ads `180.00 MT`; Ph3 Pilot-10 `11,547.03 MT`; `25%` equity, `~2.33×` conditional MOIC).  
+**HTML Display Sync Status:** Resolved — `SLIDE-09`, `SLIDE-10`, `SLIDE-11`, `SLIDE-12`, and `visuals.js` are live-synced to exact `Financials.xlsx` figures (`۴.۶۴ میلیارد`, `۹۸۵.۳ میلیون`, `۳.۶۵ میلیارد`, `۱۱.۵۵ میلیارد`).
 
 ---
 

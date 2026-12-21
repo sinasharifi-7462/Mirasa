@@ -2184,8 +2184,15 @@ body.reveal-all-mode .visual-layer img.concept-photo {
 }
 
 .hud-beat-card.is-inactive {
-  opacity: 0.46;
+  opacity: 0.48;
   border-right-color: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: opacity 0.16s ease, background 0.16s ease;
+}
+
+.hud-beat-card.is-inactive:hover {
+  opacity: 0.85;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .hud-beat-head {
