@@ -16,8 +16,8 @@ window.MIRASA_SLIDES = [
     speaker: 'سینا شریفی (CEO)',
     speakerShort: 'س. شریفی',
     role: 'CEO',
-    timeBudget: 30,
-    window: '00:00–00:30',
+    timeBudget: 25,
+    window: '00:00–00:25',
     status: 'built',
     archetype: '.layout-cover + Large Full-Color Mirasa Mark + Slogan',
     asset: 'Live 60fps Horizon Damping Wave + UT/ENG (Right) + 168px Mirasa Mark (Top-Left)',
@@ -26,18 +26,36 @@ window.MIRASA_SLIDES = [
     plannedBullets: [],
     notes:
       '[لحن — نظر منتور: سینا پرانرژی‌تر، با اعتمادبه‌نفس و شروع کوبنده!]\n' +
-      'بخش ۱ (۰۰:۰۰ تا ۰۰:۱۶): سلام گرم و پرانرژی به دکتر یوسفی‌کما، دستیاران و داوران محترم! معرفی میراسا با شعار: «تراشکاری پایدار، دقیق و بدون چتر» (۱ ثانیه مکث مطمئن پس از شعار).\n' +
-      'بخش ۲ (۰۰:۱۶ تا ۰۰:۳۰): اعلام لنگر مالی/مهندسی (مبنای ۱۴۰۵/۰۹/۱۲، دلار ۲۹۹٬۷۰۰ تومان) و رفتن سریع به مسیر ارائه.'
+      'شروع (۰۰:۰۰ تا ۰۰:۲۵): سلام و وقت بخیر خدمت داوران گرامی؛ معرفی سینا شریفی و میراسا، و آماده‌سازی ذهن داوران برای دیدن ویدیوی واقعی شکست بر اثر چتر در اسلاید بعد.'
+  },
+  {
+    id: 'SLIDE-HOOK',
+    num: '02',
+    titleFa: 'وقتی چتر کنترل نشود...',
+    speaker: 'سینا شریفی (CEO)',
+    speakerShort: 'س. شریفی',
+    role: 'CEO',
+    timeBudget: 15,
+    window: '00:25–00:40',
+    status: 'built',
+    archetype: '.layout-video-hook (Auto-Play 8s Industrial Chatter Failure Clip)',
+    asset: 'chatter_breakage.mp4 (8s) + poster frame for PDF parity',
+    hideLogos: false,
+    hideFooter: false,
+    plannedBullets: [],
+    notes:
+      '[ویدیو به‌طور خودکار با ورود به اسلاید پخش می‌شود — حدود ۸ ثانیه!]\n' +
+      'اجازه بده داوران ۳ تا ۵ ثانیه اول چتر و شکست ناگهانی رو ببینن و بشنون؛ بعد بگو: «دقیقاً همون اتفاقی که دیدین؛ راه‌حل وارداتی حتی کارکرده‌ش بالای ۲.۱ میلیارد تومانه و خدماتی هم نداره. ما توی میراسا میله ضدلرزش و قابل تنظیم ساختیم.»'
   },
   {
     id: 'SLIDE-02',
-    num: '02',
+    num: '03',
     titleFa: 'مسیر ارائه میراسا',
     speaker: 'سینا شریفی (CEO)',
     speakerShort: 'س. شریفی',
     role: 'CEO',
-    timeBudget: 45,
-    window: '00:30–01:15',
+    timeBudget: 35,
+    window: '00:40–01:15',
     status: 'built',
     archetype: '.story-arc-grid (4-Act, NO Speaker Names)',
     asset: '4-Act Box-Free Narrative Arc (بدون اسامی روی اسلاید)',
@@ -51,7 +69,7 @@ window.MIRASA_SLIDES = [
   },
   {
     id: 'SLIDE-03',
-    num: '03',
+    num: '04',
     titleFa: 'مسئله: چتر در تراشکاری طویل',
     speaker: 'ساقی اسدی (CPO)',
     speakerShort: 'س. اسدی',
@@ -76,7 +94,7 @@ window.MIRASA_SLIDES = [
   },
   {
     id: 'SLIDE-04',
-    num: '04',
+    num: '05',
     titleFa: 'راه‌حل: میراگر هوشمند میراسا',
     speaker: 'امیرعلی نویدی (CTO)',
     speakerShort: 'ا. نویدی',
@@ -98,7 +116,7 @@ window.MIRASA_SLIDES = [
   },
   {
     id: 'SLIDE-05',
-    num: '05',
+    num: '06',
     titleFa: 'مشتری هدف، سه‌گانه خرید و روش فروش',
     speaker: 'تهمینه ابویی (CMO)',
     speakerShort: 'ت. ابویی',
@@ -120,7 +138,7 @@ window.MIRASA_SLIDES = [
   },
   {
     id: 'SLIDE-06',
-    num: '06',
+    num: '07',
     titleFa: 'شواهد بازار و تمرکز جغرافیایی',
     speaker: 'تهمینه ابویی (CMO)',
     speakerShort: 'ت. ابویی',
@@ -142,7 +160,7 @@ window.MIRASA_SLIDES = [
   },
   {
     id: 'SLIDE-07',
-    num: '07',
+    num: '08',
     titleFa: 'مقایسه رقبا و مزیت رقابتی',
     speaker: 'آناهیتا کاکاوند (CBDO)',
     speakerShort: 'آ. کاکاوند',
@@ -164,7 +182,7 @@ window.MIRASA_SLIDES = [
   },
   {
     id: 'SLIDE-08',
-    num: '08',
+    num: '09',
     titleFa: 'مدل درآمد، بهای تمام‌شده و خدمات پس از فروش',
     speaker: 'آناهیتا کاکاوند (CBDO)',
     speakerShort: 'آ. کاکاوند',
@@ -186,7 +204,7 @@ window.MIRASA_SLIDES = [
   },
   {
     id: 'SLIDE-09',
-    num: '09',
+    num: '10',
     titleFa: 'نقشه راه و گانت چارت ۹ماهه',
     speaker: 'محمد بشارت (COO)',
     speakerShort: 'م. بشارت',
@@ -208,7 +226,7 @@ window.MIRASA_SLIDES = [
   },
   {
     id: 'SLIDE-10',
-    num: '10',
+    num: '11',
     titleFa: 'جدول هزینه‌ها و بودجه ۹ماهه',
     speaker: 'محمد بشارت (COO)',
     speakerShort: 'م. بشارت',
@@ -232,7 +250,7 @@ window.MIRASA_SLIDES = [
   },
   {
     id: 'SLIDE-11',
-    num: '11',
+    num: '12',
     titleFa: 'ساختار تأمین مالی و پیشنهاد سرمایه‌گذاری',
     speaker: 'محمد بشارت (COO)',
     speakerShort: 'م. بشارت',
@@ -255,7 +273,7 @@ window.MIRASA_SLIDES = [
   },
   {
     id: 'SLIDE-12',
-    num: '12',
+    num: '13',
     titleFa: 'بوم مدل کسب‌وکار میراسا',
     speaker: 'سینا شریفی (CEO)',
     speakerShort: 'س. شریفی',
@@ -278,7 +296,7 @@ window.MIRASA_SLIDES = [
   },
   {
     id: 'SLIDE-13',
-    num: '13',
+    num: '14',
     titleFa: 'با سپاس از توجه شما',
     speaker: 'سینا شریفی (CEO)',
     speakerShort: 'س. شریفی',

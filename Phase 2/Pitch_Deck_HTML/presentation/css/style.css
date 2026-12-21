@@ -5116,3 +5116,97 @@ body.reveal-all-mode .visual-layer img.concept-photo {
   align-self: flex-start;
   letter-spacing: 0;
 }
+
+/* ==========================================================================
+   SLIDE-HOOK (02): INDUSTRIAL CHATTER BREAKAGE VIDEO
+   ========================================================================== */
+.layout-video-hook .slide-head {
+  margin-bottom: 18px;
+}
+
+.video-hook-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.video-frame-shell {
+  width: 100%;
+  max-width: 1290px;
+  aspect-ratio: 16 / 9;
+  max-height: 700px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0f161b;
+  border: 2px solid #cfd9e0;
+  box-shadow: 0 18px 42px rgba(20, 28, 34, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-hook-player {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #0f161b;
+  cursor: pointer;
+}
+
+.video-hook-bar {
+  width: 100%;
+  max-width: 1290px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.video-hook-caption {
+  font-size: 31px;
+  font-weight: 700;
+  color: #141c22;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.video-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.video-ctrl-btn {
+  font-family: var(--font-fa);
+  font-size: 26px;
+  font-weight: 700;
+  color: #1c262d;
+  background: #f1f6fa;
+  border: 1.5px solid #c5dcf0;
+  border-radius: 10px;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.video-ctrl-btn:hover {
+  background: #e2eef8;
+  border-color: #005a9c;
+  transform: translateY(-1px);
+}
+
+body.reveal-all-mode .video-controls {
+  display: none !important;
+}
+
+@media print {
+  .video-controls {
+    display: none !important;
+  }
+}

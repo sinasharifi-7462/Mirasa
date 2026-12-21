@@ -240,11 +240,48 @@ class MirasaStageController {
     this.slotRemainingSec = parseInt(activeSlide.dataset.timeBudget || '60', 10);
     this.updateFooterAndHud(activeSlide);
     this.syncDrawerHighlight();
+    this.syncSlideVideos(activeSlide, { revealAllSteps });
 
     try {
       const hashTag = activeSlide.dataset.slideNum || String(targetIndex + 1).padStart(2, '0');
       window.history.replaceState(null, '', `#${hashTag}`);
     } catch (err) {}
+  }
+
+  syncSlideVideos(activeSlide, { revealAllSteps = false } = {}) {
+    const isRevealAll = revealAllSteps || Boolean(document.body && document.body.classList.contains('reveal-all-mode'));
+    this.slides.forEach((slide) => {
+      const videos = slide.querySelectorAll('video');
+      videos.forEach((video) => {
+        if (slide !== activeSlide || isRevealAll) {
+          try {
+            video.pause();
+            video.currentTime = 0;
+          } catch (err) {}
+        } else {
+          try {
+            video.currentTime = 0;
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {
+                video.muted = true;
+                this.syncMuteButton(video);
+                video.play().catch(() => {});
+              });
+            }
+          } catch (err) {}
+        }
+        this.syncMuteButton(video);
+      });
+    });
+  }
+
+  syncMuteButton(video) {
+    if (!video || !video.id) return;
+    const muteBtn = document.querySelector(`.video-btn-mute[data-video-target="${video.id}"]`);
+    if (muteBtn) {
+      muteBtn.textContent = video.muted ? 'وصل صدا' : 'قطع صدا';
+    }
   }
 
   syncVisualSwap(slideEl) {
@@ -567,8 +604,41 @@ class MirasaStageController {
       }
     });
 
+    document.querySelectorAll('.video-btn-replay').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const vid = document.getElementById(btn.dataset.videoTarget || '');
+        if (!vid) return;
+        try {
+          vid.currentTime = 0;
+          vid.play().catch(() => {});
+        } catch (err) {}
+      });
+    });
+
+    document.querySelectorAll('.video-btn-mute').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const vid = document.getElementById(btn.dataset.videoTarget || '');
+        if (!vid) return;
+        vid.muted = !vid.muted;
+        this.syncMuteButton(vid);
+      });
+    });
+
+    document.querySelectorAll('video.video-hook-player').forEach((vid) => {
+      vid.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (vid.paused) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      });
+    });
+
     document.addEventListener('click', (e) => {
-      if (e.target.closest('input, button, a, label, .sim-controls, #presenter-hud, #backup-drawer, #deck-status')) {
+      if (e.target.closest('input, button, a, label, video, .video-controls, .sim-controls, #presenter-hud, #backup-drawer, #deck-status')) {
         return;
       }
       this.next();
