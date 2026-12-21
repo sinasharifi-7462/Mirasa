@@ -21,13 +21,20 @@ class MirasaStageController {
     this.slideNumInput = document.getElementById('slide-num-input');
     this.slideTotal = document.getElementById('slide-total');
 
-    // Presenter HUD ('H')
+    // Presenter HUD ('H') — Spacebar-Synced Teleprompter
     this.hud = document.getElementById('presenter-hud');
     this.hudSlide = document.getElementById('hud-slide');
     this.hudSpeaker = document.getElementById('hud-speaker');
     this.hudElapsed = document.getElementById('hud-elapsed');
     this.hudRemain = document.getElementById('hud-remain');
+    this.hudStepBadge = document.getElementById('hud-step-badge');
+    this.hudStepDots = document.getElementById('hud-step-dots');
+    this.hudModeBtn = document.getElementById('hud-mode-btn');
+    this.hudCoaching = document.getElementById('hud-coaching');
     this.hudNotes = document.getElementById('hud-notes');
+    this.hudNextPreview = document.getElementById('hud-next-preview');
+    this.hudShowAllBeats = false;
+    this.metaBySlideId = new Map();
 
     // Slide Navigator Drawer ('B')
     this.drawer = document.getElementById('backup-drawer');
@@ -125,6 +132,7 @@ class MirasaStageController {
       section.dataset.speakerNotes = meta.notes || '';
       section.dataset.status = meta.status;
       section.dataset.index = String(idx);
+      this.metaBySlideId.set(meta.id, meta);
 
       if (anchorBefore) {
         this.stage.insertBefore(section, anchorBefore);
@@ -209,6 +217,7 @@ class MirasaStageController {
     if (window.MirasaVisuals && typeof window.MirasaVisuals.onStep === 'function') {
       window.MirasaVisuals.onStep(slideEl.dataset.slideId, this.currentStep, instant);
     }
+    this.renderHudMonologue(slideEl, stepMeta);
   }
 
   goToSlide(targetIndex, { revealAllSteps = false, targetStep = null } = {}) {
@@ -371,8 +380,122 @@ class MirasaStageController {
       const slideId = slide.dataset.slideId || `SLIDE-${currentNum}`;
       if (this.hudSlide) this.hudSlide.textContent = `${slideId} (${currentNum}/${totalNum})`;
       if (this.hudSpeaker) this.hudSpeaker.textContent = slide.dataset.speaker || '-';
-      if (this.hudNotes) this.hudNotes.textContent = slide.dataset.speakerNotes || '';
+      this.renderHudMonologue(slide, this.getStepGroups(slide));
       this.renderTimers();
+    }
+  }
+
+  getSlideMeta(slideEl) {
+    if (!slideEl) return null;
+    return this.metaBySlideId.get(slideEl.dataset.slideId) || this.manifest[this.currentSlideIndex] || null;
+  }
+
+  renderHudMonologue(slideEl, stepMeta) {
+    if (!this.hud || !this.hudNotes || !slideEl) return;
+    const meta = this.getSlideMeta(slideEl);
+    const beats = Array.isArray(meta?.stepMonologues) ? meta.stepMonologues : [];
+    const totalBeats = beats.length;
+
+    if (this.hudCoaching) {
+      this.hudCoaching.textContent = meta?.coaching ? `لحن و اجرا: ${meta.coaching}` : '';
+    }
+
+    if (!totalBeats) {
+      if (this.hudStepBadge) this.hudStepBadge.textContent = 'یادداشت اسلاید';
+      if (this.hudStepDots) this.hudStepDots.innerHTML = '';
+      this.hudNotes.textContent = slideEl.dataset.speakerNotes || '';
+      if (this.hudNextPreview) this.hudNextPreview.innerHTML = '';
+      return;
+    }
+
+    // Match the exact active beat for this.currentStep (exact match first, else nearest <= currentStep)
+    let activeIdx = beats.findIndex((b) => Number(b.step) === this.currentStep);
+    if (activeIdx < 0) {
+      activeIdx = 0;
+      beats.forEach((b, idx) => {
+        if (Number(b.step) <= this.currentStep) activeIdx = idx;
+      });
+    }
+
+    const activeBeat = beats[activeIdx];
+    const nextBeat = beats[activeIdx + 1] || null;
+    const nextSlideMeta = this.manifest[this.currentSlideIndex + 1] || null;
+
+    if (this.hudStepBadge) {
+      this.hudStepBadge.textContent =
+        totalBeats === 1
+          ? 'اسلاید تک‌مرحله‌ای'
+          : `گام ${this.toFaDigits(activeIdx + 1)} از ${this.toFaDigits(totalBeats)}`;
+    }
+
+    if (this.hudStepDots) {
+      this.hudStepDots.innerHTML = '';
+      beats.forEach((b, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'hud-step-dot' + (idx === activeIdx ? ' is-active' : idx < activeIdx ? ' is-past' : '');
+        dot.title = b.label || `گام ${idx + 1}`;
+        dot.setAttribute('aria-label', dot.title);
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const sm = stepMeta || this.getStepGroups(slideEl);
+          this.currentStep = Math.max(sm.minInitialStep, Math.min(sm.maxStep, Number(b.step)));
+          this.applyStepState(slideEl, sm, { instant: false });
+        });
+        this.hudStepDots.appendChild(dot);
+      });
+    }
+
+    if (this.hudModeBtn) {
+      this.hudModeBtn.textContent = this.hudShowAllBeats ? 'فقط گام فعلی [M]' : 'نمای کل [M]';
+      this.hudModeBtn.classList.toggle('is-all-mode', this.hudShowAllBeats);
+    }
+
+    const renderCard = (beat, isActive) => {
+      const cls = isActive ? 'hud-beat-card is-active' : 'hud-beat-card is-inactive';
+      const cueHtml = beat.cue
+        ? `<div class="hud-beat-cue">${this.escapeHtml(beat.cue)}</div>`
+        : '';
+      return `
+        <div class="${cls}" data-hud-beat-step="${Number(beat.step)}">
+          <div class="hud-beat-head">
+            <span class="hud-beat-title">${this.escapeHtml(beat.label || '')}</span>
+          </div>
+          ${cueHtml}
+          <div class="hud-beat-text">${this.escapeHtml(beat.text || '')}</div>
+        </div>
+      `;
+    };
+
+    if (this.hudShowAllBeats) {
+      this.hudNotes.innerHTML = beats.map((b, idx) => renderCard(b, idx === activeIdx)).join('');
+      const activeEl = this.hudNotes.querySelector('.hud-beat-card.is-active');
+      if (activeEl && typeof activeEl.scrollIntoView === 'function') {
+        try {
+          activeEl.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+        } catch (err) {}
+      }
+    } else {
+      this.hudNotes.innerHTML = renderCard(activeBeat, true);
+      this.hudNotes.scrollTop = 0;
+    }
+
+    if (this.hudNextPreview) {
+      if (nextBeat) {
+        this.hudNextPreview.innerHTML = `<strong>با Space بعدی:</strong> ${this.escapeHtml(nextBeat.label || '')}`;
+      } else if (nextSlideMeta) {
+        this.hudNextPreview.innerHTML = `<strong>با Space بعدی ← اسلاید بعد:</strong> ${this.escapeHtml(nextSlideMeta.titleFa)} (${this.escapeHtml(nextSlideMeta.speakerShort)})`;
+      } else {
+        this.hudNextPreview.innerHTML = '<strong>پایان ارائه:</strong> آماده پرسش و پاسخ داوران (Q&amp;A)';
+      }
+    }
+  }
+
+  toggleHudMode() {
+    this.hudShowAllBeats = !this.hudShowAllBeats;
+    const activeSlide = this.slides[this.currentSlideIndex];
+    if (activeSlide) {
+      this.renderHudMonologue(activeSlide, this.getStepGroups(activeSlide));
     }
   }
 
@@ -590,6 +713,9 @@ class MirasaStageController {
       } else if (e.key.toLowerCase() === 'h') {
         e.preventDefault();
         this.toggleHud();
+      } else if (e.key.toLowerCase() === 'm') {
+        e.preventDefault();
+        this.toggleHudMode();
       } else if (e.key.toLowerCase() === 'b') {
         e.preventDefault();
         this.toggleDrawer();
@@ -642,6 +768,11 @@ class MirasaStageController {
         return;
       }
       this.next();
+    });
+
+    this.hudModeBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.toggleHudMode();
     });
 
     this.drawerClose?.addEventListener('click', () => this.toggleDrawer(false));

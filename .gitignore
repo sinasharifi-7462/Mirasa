@@ -37,6 +37,10 @@ ENV/
 *.aiff
 *.amr
 
+# Presenter Voice Demo Recordings (local-only, never pushed to GitHub)
+Presentor Voices/
+Phase 2/Pitch_Deck_HTML/Presentor Voices/
+
 # OS Generated
 .DS_Store
 Thumbs.db

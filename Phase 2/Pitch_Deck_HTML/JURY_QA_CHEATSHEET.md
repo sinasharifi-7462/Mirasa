@@ -15,7 +15,7 @@
 | **`Q4`** | Patent Freedom-to-Operate (`FTO`) & `OFAC` Tungsten Risk | **آ. کاکاوند** (`CBDO`) | `STARTUP_STATUS_AND_ROADMAP_REPORT.md §4`, `Market_Analysis §3-4` |
 | **`Q5`** | Radical Validation Transparency (`0/12 TEST`, `0/50 INT`) | **س. اسدی** (`CPO`) | `Engineering_Validation_Status.md`, `Lab_Test_Logs/`, `Customer_Interviews/` |
 | **`Q6`** | 2-DOF `FRF`, `Sims 2007` Tuning, `SLD` & `RK4` Settling | **ا. نویدی** (`CTO`) | `Phase 2/Simulations/savd_model.py`, `chart_sld_2curve.png`, `chart_chatter_time_2curve.png` |
-| **`Q7`** | Financial Gates (`Ph1+2` vs `Ph3`) & `FKM` Mold Exclusion | **س. شریفی** (`CEO`) | `Financials.xlsx!9Month_Allocation`, `RFB-SAVD-1405-02` |
+| **`Q7`** | Financial Gates (`Ph1+2` vs `Ph3`) & `FKM` Mold Exclusion | **س. شریفی** (`CEO`) | `Financials.xlsx!9Month_Allocation`, `RFB-Mirasa-1405-09` |
 | **`Q8`** | Rear-Flange `IP67` Sensor, `FFT` Comb Filter & Hysteresis | **ا. نویدی** (`CTO`) | `path1_fft_reduction.png`, `path3_operator_tuning_curve.png` |
 
 ---
@@ -35,7 +35,7 @@
 - **Likely Question:** *"What happens to unit cost if sanctions tighten, and how do you bring `924.84 MT` down?"*
 - **Crisp Answer:**
   - `100%` Import Baseline (`Batch-10`): **`COGS = 924.84 MT`** (`$3,085.89`), of which **`442.43 MT` (`47.8%`)** is pure import surcharge (`15%` freight + `40% CIF` customs + `24%` FX spread + `15%` broker = `2.00×` landed multiplier) and `95.7%` (`884.86 MT`) is tied to imported `WHA` + foreign electronics (`39.98 MT` local steel & machining).
-  - Severe Sanctions Stress (`125%` burden): `COGS` rises to **`1,035.45 MT`** (`NRE BEP = 15` bars at `1,380.36 MT`).
+  - Severe Sanctions Stress (`125%` burden): `COGS` rises to **`1,035.45 MT`** (`NRE BEP = 16` bars at `1,380.36 MT`).
   - **2-Lever Localization (`-47.5%` COGS):**
     1. Near-net sintered `W-Ni-Fe` (`$1,001 -> $545` FOB) -> `651.31 MT` (`-29.6%`).
     2. In-house potted industrial `ADXL1002` replacing `$325` `IEPE 786A` (`$198` total electronics FOB) -> `758.81 MT` (`-18.0%`).

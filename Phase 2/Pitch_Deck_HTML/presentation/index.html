@@ -1087,17 +1087,24 @@
     </div>
   </main>
 
-  <!-- Hidden Rehearsal Presenter HUD ('H' key) -->
+  <!-- Hidden Rehearsal Presenter HUD ('H' key) — Spacebar-Synced Teleprompter -->
   <aside id="presenter-hud" class="hud-hidden" aria-hidden="true">
     <div class="hud-grid">
       <div><span class="hud-label">Slide</span><span id="hud-slide" class="hud-val">-</span></div>
       <div><span class="hud-label">Speaker (HUD Only)</span><span id="hud-speaker" class="hud-val">-</span></div>
       <div><span class="hud-label">Total Elapsed</span><span id="hud-elapsed" class="hud-val">00:00 / 18:00</span></div>
-      <div><span class="hud-label">Slot Remaining</span><span id="hud-remain" class="hud-val">00:30</span></div>
+      <div><span class="hud-label">Slot Remaining</span><span id="hud-remain" class="hud-val">00:25</span></div>
     </div>
+    <div class="hud-step-bar">
+      <span id="hud-step-badge" class="hud-step-badge">گام ۱ از ۱</span>
+      <div id="hud-step-dots" class="hud-step-dots" aria-label="گام‌های اسلاید"></div>
+      <button id="hud-mode-btn" type="button" class="hud-mode-btn" title="تغییر بین نمایش تک‌گام و کل اسلاید (کلید M)">نمای کل [M]</button>
+    </div>
+    <div id="hud-coaching" class="hud-coaching"></div>
     <div id="hud-notes" class="hud-notes"></div>
+    <div id="hud-next-preview" class="hud-next-preview"></div>
     <div class="hud-shortcuts">
-      [Space / ←] Next · [→] Back · [H] HUD · [B] Slide Drawer · [R] Reset Timer · [F] Fullscreen
+      [Space / ←] Next Beat · [→] Back · [H] HUD · [M] All Beats · [B] Drawer · [R] Reset · [F] Fullscreen
     </div>
   </aside>
 

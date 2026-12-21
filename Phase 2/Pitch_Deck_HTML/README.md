@@ -16,6 +16,7 @@
 | [`02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md`](./02_DESIGN_SYSTEM_AND_SLIDE_GUIDELINES.md) | `Anjoman` typography & BiDi system, white-mode palette, top-left full-color Mirasa mark rule, no-speaker-name chrome rule, dense-table/BMC readability exceptions, and `@media print` preview rules |
 | [`SLIDE_BUILD_CHECKLIST.md`](./SLIDE_BUILD_CHECKLIST.md) | Complete 14-slide audit matrix mapping every mentor comment & user override to its verified slide |
 | [`JURY_QA_CHEATSHEET.md`](./JURY_QA_CHEATSHEET.md) | Standalone skimmable Markdown (`Q1–Q8`) for probable jury Q&A challenges |
+| [`PRESENTER_MONOLOGUES_AND_TRANSCRIPTS.md`](./PRESENTER_MONOLOGUES_AND_TRANSCRIPTS.md) | **NEW:** Complete Spacebar-synced tuned Persian monologues for all 14 slides (65 beats, matching each founder's voice + mentor rules) & verbatim pre-mentor demo transcripts (`Presentor Voices/` gitignored) |
 | [`MEDIA_AND_PROMPTS_GUIDE.md`](./MEDIA_AND_PROMPTS_GUIDE.md) | **NEW:** Copy-paste prompts for generating industrial concept images & short videos + verified real YouTube reference demos (`Sandvik` & `MAQ`) |
 | [`Mirasa_Pitch_Deck_Ph2.pdf`](./Mirasa_Pitch_Deck_Ph2.pdf) | Fresh **14-slide `16:9` (`960×540 pts`)** PDF preview export of the updated HTML deck |
 | [`presentation/index.html`](./presentation/index.html) | Canonical **14-slide** HTML deck (`SLIDE-01` Cover + Slogan → `SLIDE-HOOK` 8s Chatter Failure Video → `SLIDE-02` Story Arc .. `SLIDE-09` Gantt Chart → `SLIDE-10` Cost Table → `SLIDE-11` Investor Deal → `SLIDE-12` 9-Block BMC → `SLIDE-13` Closing + Team) |
@@ -40,7 +41,8 @@ Open: `http://localhost:8080/Phase%202/Pitch_Deck_HTML/presentation/index.html`
 ### Presenter Controls (Persian RTL)
 - **`←` (`ArrowLeft`) / `Space` / `PageDown` / Click:** Reveal next `.step` or advance slide
 - **`→` (`ArrowRight`) / `PageUp` / `Backspace`:** Step back or go to previous slide
-- **`H`:** Toggle **Presenter HUD** (speaker name, live 3-min slot countdown, 18:00 elapsed timer, **tone coaching**, and spoken handoff script)
+- **`H`:** Toggle **Spacebar-Synced Presenter HUD** (speaker name, live 3-min slot countdown, 18:00 elapsed timer, **tone coaching**, clickable step dots, and **live per-`Space`-beat Persian monologue** + next-beat preview)
+- **`M`:** Toggle HUD between focused single-beat teleprompter and full-slide script view
 - **`B`:** Toggle **14-Slide Navigator Drawer**
 - **`R`:** Reset timers | **`F`:** Fullscreen
 - **Bottom-right counter (`۰۱ / ۱۴`):** Click slide number, type `1`–`14`, and press `Enter` to jump directly
