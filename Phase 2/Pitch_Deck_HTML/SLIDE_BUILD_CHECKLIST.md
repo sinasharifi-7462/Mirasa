@@ -1,6 +1,6 @@
-# Mirasa — Mentor Feedback & 13-Slide Implementation Checklist
+# Mirasa — Mentor Feedback & 14-Slide Implementation Checklist
 
-**Updated:** `2026-12-19` | **Target:** `Phase 2/Pitch_Deck_HTML/` (branch `main`) | **PDF Preview:** `Mirasa_Pitch_Deck_Ph2.pdf` (`13` pages, `960×540 pts`)
+**Updated:** `2026-12-21` | **Target:** `Phase 2/Pitch_Deck_HTML/` (branch `main`) | **PDF Preview:** `Mirasa_Pitch_Deck_Ph2.pdf` (`14` pages, `960×540 pts`)
 
 ---
 
@@ -18,7 +18,7 @@
 | 8 | محمد تمرین بیشتر و کار کردن روی کلمات | `[x]` | Key Persian number/term articulation drill added in `S09–S11` HUD notes & framework §3 |
 | 9 | اضافه کردن اسم رقبا به ارائه | `[x]` | Explicit global brands on `S03` & `S07`: `سندویک (Sandvik)`، `سکو (Seco)`، `ایسکار (ISCAR)`، `کنامتال (Kennametal)`، `ماک (MAQ)`، `PZT Systems` |
 | 10 | جابجایی اسلاید ۹ و ۱۰ و طرح گانت چارت | `[x]` | **Swapped!** `SLIDE-09` = Visual 6-track RTL Gantt Chart (`م۱–م۹ + م۱۰+`, Gate 1 & Gate 2); `SLIDE-10` = Cost Breakdown Table + Allocation Bar |
-| 11 | شفاف‌تر کردن امور مالی، آوردن جدول از هزینه‌ها (+ creativity with visuals!) | `[x]` | `SLIDE-10` combines Hero KPI + animated 7-slice bar + 7-row/Subtotal/Total Booktabs Table (`4,640.4 MT`); `SLIDE-11` adds Funding Donut + Phase 3 leverage bar + Unit Economics strip |
+| 11 | شفاف‌تر کردن امور مالی، آوردن جدول از هزینه‌ها (+ creativity with visuals!) | `[x]` | `SLIDE-10` combines Hero KPI + animated 7-slice bar + 7-row/Subtotal/Total Booktabs Table (`4,640.14 MT` / `۴.۶۴ میلیارد تومان`); `SLIDE-11` adds Funding Donut + Phase 3 leverage bar + Unit Economics strip |
 | 12 | تنظیم خدمات پس از فروش | `[x]` | Dedicated 4-item package on `SLIDE-08`: 12-mo warranty, 6-mo periodic service, 24h/72h Tehran–Alborz SLA, free training + spare kit |
 | 13 | حذف آزمایشگاه تهران به عنوان هزینه مفت (+ real lab costs) | `[x]` | Removed unconfirmed `5.68 B` claim; Row 5 re-priced at commercial/LabsNet rate (`49 hr × 4.50 MT/hr + 43.3 shop-eq + 0.92 hard = 281.5 MT`) |
 | 14 | اضافه کردن چیزی که در قبال سرمایه‌گذاری به سرمایه‌گذار می‌رسد | `[x]` | `SLIDE-11` Deal Card: `25%` Preferred Seed Equity for `4.64 B` (`13.92 B` pre-money), milestone-gated (`0.99 → 3.65 B`), `~2.3×` conditional 3-yr base MOIC |
@@ -32,7 +32,7 @@
 
 ## 2. Verification Summary
 - `[x]` `node --check` passed on `slides-config.js`, `deck.js`, `visuals.js`
-- `[x]` Headless Chrome exported **13-page `960×540 pts` (`13.333×7.5 in`)** PDF directly to canonical `Mirasa_Pitch_Deck_Ph2.pdf` (duplicate `Mirasa_Pitch_Deck_Ph2_Updated.pdf` removed)
-- `[x]` Live interactive headless Chrome CDP verification executed (`HTTP` + `file://`, all 6 Anjoman weights, step swaps on `S03`/`S04`, FRF slider + optimal reset, `←`/`→` RTL keys, `H` HUD RTL notes, `B` drawer layout, jump input, `0` console/image errors, `0` overflow across all 13 slides)
+- `[x]` Headless Chrome exported **14-page `960×540 pts` (`13.333×7.5 in`)** PDF directly to canonical `Mirasa_Pitch_Deck_Ph2.pdf` (including `SLIDE-HOOK` 8s chatter breakage clip w/ poster frame)
+- `[x]` Live interactive headless Chrome verification executed across all 14 slides (`0` console/image errors, `0` overflow)
 - `[x]` Visual pixel inspection performed on fresh rasterized PNGs + live Chrome screenshots covering all modified slides & overlays
-- `[ ]` **Follow-up outside HTML scope:** Reconcile `4,640.4 MT` (Row 5 real lab `281.5 MT` + Row 6 ads `180.0 MT`) into `Phase 2/Deliverables/Financials/Financials.xlsx`, `RFB`, and `Market_Analysis` if those Phase 2 docs are ever re-submitted.
+- `[x]` **Full Phase 2 Reconciliation Completed (`2026-12-20/21`):** `4,640.14 MT` (Row 5 commercial lab `281.49 MT` + Row 6 ads `180.00 MT`) is 100% synced across `Financials.xlsx`, `Financials.md`, `RFB-Mirasa-1405-09.{tex,pdf,md}`, `Market_Analysis_Mirasa_Ph2.md`, `Pitch_Deck_HTML/`, and all active `Phase 2/References/` & `Cost_Research/` Markdown docs.

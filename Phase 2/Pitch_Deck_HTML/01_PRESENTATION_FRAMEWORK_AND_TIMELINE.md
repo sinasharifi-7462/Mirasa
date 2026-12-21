@@ -1,10 +1,10 @@
-# Mirasa (میراسا) — Updated 13-Slide Presentation Framework, Coaching & Timeline
+# Mirasa (میراسا) — Updated 14-Slide Presentation Framework, Coaching & Timeline
 
 **Baseline Date:** `۱۴۰۵/۰۹/۱۲` (`2026-12-03` | FX `299,700 Toman/USD`)  
-**Mentor Revision:** `2026-12-19` (`Startup Comments/` audio + BMC photos + live notes)  
+**Mentor Revision:** `2026-12-19` (`Startup Comments/` audio + BMC photos + live notes) + **Chatter Video Hook (`2026-12-21`)**  
 **Brand Slogan:** **«تراشکاری پایدار، دقیق و بدون چتر»**  
-**Total Duration:** **`18:00` (`1,080 s`)** — **`3:00` (`180 s`) per team member** across **`13` Core Slides** (`۰۱ / ۱۳` .. `۱۳ / ۱۳`)  
-**On-Slide Names Rule:** **ZERO speaker names** on Slides `01–12` or the footer. Every presenter introduces the **next speaker aloud** during their final 8–10 seconds, and **all 6 names + roles (+ student IDs)** appear exclusively on **Slide 13 (last slide)**.
+**Total Duration:** **`18:00` (`1,080 s`)** — **`3:00` (`180 s`) per team member** across **`14` Core Slides** (`۰۱ / ۱۴` .. `۱۴ / ۱۴`)  
+**On-Slide Names Rule:** **ZERO speaker names** on Slides `01–13` or the footer. Every presenter introduces the **next speaker aloud** during their final 8–10 seconds, and **all 6 names + roles (+ UT emails)** appear exclusively on **Slide 14 (last slide)**.
 
 ---
 
@@ -29,7 +29,7 @@
 
 | Window | Duration | Presenter (HUD Only) | Slides Owned | Handoff Line (Name Next Speaker Aloud!) |
 | :---: | :---: | :--- | :--- | :--- |
-| `00:00–01:15` | `75 s` | **سینا شریفی** (`CEO`) | **S01** (`30s`), **S02** (`45s`) | «ساقی اسدی مسئله را برای شما باز می‌کند.» |
+| `00:00–01:15` | `75 s` | **سینا شریفی** (`CEO`) | **S01** (`25s`), **S-HOOK** (`15s` video), **S02** (`35s`) | «ساقی اسدی مسئله را برای شما باز می‌کند.» |
 | `01:15–04:15` | `180 s` | **ساقی اسدی** (`CPO`) | **S03** (`180s`) | «امیرعلی نویدی راه‌حل مکانیکی‌ـ‌الاستومری میراسا را نشان می‌دهد.» |
 | `04:15–07:15` | `180 s` | **امیرعلی نویدی** (`CTO`) | **S04** (`180s`) | «تهمینه ابویی بخش مشتری و بازار را توضیح می‌دهد.» |
 | `07:15–10:15` | `180 s` | **تهمینه ابویی** (`CMO`) | **S05** (`90s`), **S06** (`90s`) | «آناهیتا کاکاوند رقبا، مدل درآمد و خدمات پس از فروش را ارائه می‌کند.» |
@@ -66,4 +66,4 @@
 | 7 | ذخیره احتیاطی مهندسی (۲۰٪) | `773.16` | `16.66%` | FX, customs, redesign buffer |
 | **کل** | **جمع کل درخواست نقدی ۹ماهه** | **`4,640.14`** | **`100.00%`** | **`Ph1: 985.34` + `Ph2: 3,654.81 MT`** (`$15,482.62` @ `299,700 T/USD`) |
 
-*(Phase Tranche Split Reconciliation — Live in `Financials.xlsx` `2026-12-20`: **Phase 1 `M1–M3` = `985.34 MT`** = `[758.04 legacy direct + 18.13 Row 5 lab delta (5 hrs × 4.50 MT/hr) + 45.00 Row 6 content/brochure] × 1.20 − 0.06` MOQ adj.; **Phase 2 `M4–M9` = `3,654.81 MT`** = `[2,751.32 legacy direct + 159.50 Row 5 lab delta (44 hrs × 4.50 MT/hr) + 135.00 Row 6 digital/expo/ABM] × 1.20 − 0.18` MOQ adj.; sum = **`4,640.14 MT`** exact, Economic NRE = **`4,757.42 MT`**, Phase 3 Pilot-10 = **`11,547.03 MT`** [incl. `25` commercial lab hrs `134.70 MT`]. `Financials.xlsx`, `Financials.md`, `RFB-Mirasa-1405-09.{tex,pdf,md}`, and `Market_Analysis_Mirasa_Ph2.md` are now **100% synced** to these exact live-formula figures; aligning the minor rounded display numbers on HTML `SLIDE-09..11` [`4,640.4 → 4,640.1`, `991.4/3,649.0 → 985.3/3,654.8`, `11.44 → 11.55 B`] is queued in [`SLIDE_REFINEMENT_CHECKLIST.md`](./SLIDE_REFINEMENT_CHECKLIST.md).)*
+*(Phase Tranche Split Reconciliation — Live in `Financials.xlsx` `2026-12-20`: **Phase 1 `M1–M3` = `985.34 MT`** = `[758.04 legacy direct + 18.13 Row 5 lab delta (5 hrs × 4.50 MT/hr) + 45.00 Row 6 content/brochure] × 1.20 − 0.06` MOQ adj.; **Phase 2 `M4–M9` = `3,654.81 MT`** = `[2,751.32 legacy direct + 159.50 Row 5 lab delta (44 hrs × 4.50 MT/hr) + 135.00 Row 6 digital/expo/ABM] × 1.20 − 0.18` MOQ adj.; sum = **`4,640.14 MT`** exact, Economic NRE = **`4,757.42 MT`**, Phase 3 Pilot-10 = **`11,547.03 MT`** [incl. `25` commercial lab hrs `134.70 MT`]. `Financials.xlsx`, `Financials.md`, `RFB-Mirasa-1405-09.{tex,pdf,md}`, `Market_Analysis_Mirasa_Ph2.md`, and HTML `SLIDE-09..11` are **100% synced** to these exact live-formula figures.)*
