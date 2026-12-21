@@ -1,0 +1,610 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{longtable}
+\usepackage{utacademic}
+\usepackage{utcovers}
+
+\renewcommand{\thetable}{\thesection-\arabic{table}}
+\renewcommand{\thefigure}{\thesection-\arabic{figure}}
+
+\definecolor{darkgray}{RGB}{82, 92, 102}
+
+\newenvironment{beatquote}{%
+  \par\nopagebreak\vspace{0.3mm}%
+  \list{}{\rightmargin=0.6cm\leftmargin=0.2cm\topsep=1pt\partopsep=0pt\parsep=0.5mm\itemsep=0pt}\item\relax
+}{%
+  \endlist\vspace{0.8mm}%
+}
+
+\newcommand{\rfpmainsec}[2]{%
+  \setcounter{section}{#1}\setcounter{table}{0}\setcounter{figure}{0}%
+  \par\vspace{3.0mm}\noindent%
+  {\large\titr\textcolor{utblue}{#1. #2}}%
+  \par\vspace{1.0mm}%
+}
+\newcommand{\rfpsubsec}[2]{%
+  \par\vspace{2.0mm}\noindent%
+  {\large\titr\textcolor{utblue}{#1. #2}}%
+  \par\vspace{0.6mm}%
+}
+
+\utrunninghead{متن کامل مونولوگ‌های ارائه‌دهندگان (هم‌گام با \lr{Space}): استارت‌آپ میراسا}{دانشگاه تهران $\cdot$ دانشکده مهندسی مکانیک}
+
+\utuniv{دانشگاه تهران}
+\utfaculty{دانشکدگان فنی $\cdot$ دانشکده مهندسی مکانیک}
+\utdept{مرکز سیستم‌ها و فناوری‌های پیشرفته (\lr{CAST})}
+\utcourse{درس ارتعاشات مکانیکی $\cdot$ نیم‌سال اول تحصیلی ۱۴۰۶\lr{--}۱۴۰۵}
+\utdoctype{راهنمای اجرایی ارائه و متن مونولوگ‌ها (\lr{Presenter Script ---} فاز دوم)}
+\utdocnum{SCR-MIRASA-1405-09}
+\uttitle{متن کامل مونولوگ‌های ارائه‌دهندگان (هم‌گام با کلید \lr{Space})}
+\utsubtitle{ارائه ارزیابی فاز دوم میله هوشمند ضدلرزش میراسا (۱۴ اسلاید، ۶۳ گام، ۱۸:۰۰ دقیقه)}
+\utlatintitle{Mirasa Phase 2 Pitch Deck --- Spacebar-Synced Presenters Monologue Script}
+\utcompany{استارت‌آپ میراسا (\lr{Mirasa})}
+
+\utauthorsblock{%
+\begin{tabular}{c c c c}
+\textbf{سینا شریفی} (سرگروه) & مدیرعامل (\lr{CEO}) & \lr{810603264} & \lr{Sharifi.Sina@ut.ac.ir}\\
+\textbf{امیرعلی نویدی} & مدیر ارشد فناوری (\lr{CTO}) & \lr{810603319} & \lr{navidi.amirali@ut.ac.ir}\\
+\textbf{محمد بشارت} & مدیر ارشد عملیات و مالی (\lr{COO}) & \lr{810602279} & \lr{besharat.m@ut.ac.ir}\\
+\textbf{ساقی اسدی} & مدیر ارشد محصول (\lr{CPO}) & \lr{810603211} & \lr{asadi.s@ut.ac.ir}\\
+\textbf{تهمینه ابویی} & مدیر ارشد بازاریابی (\lr{CMO}) & \lr{810603204} & \lr{abouei.t@ut.ac.ir}\\
+\textbf{آناهیتا کاکاوند} & مدیر توسعه کسب‌وکار (\lr{CBDO}) & \lr{810603291} & \lr{kakavand.a@ut.ac.ir}
+\end{tabular}%
+}
+
+\utsupervisor{جناب آقای دکتر عقیل یوسفی‌کما}
+\utadvisor{مهندس مجردی $\cdot$ مهندس پورمند}
+\utdate{تاریخ مبنای قیمت‌گذاری: ۱۴۰۵/۰۹/۱۲ $\vert$ بازبینی منتور: ۱۴۰۵/۰۹/۲۸}
+\utlogo{../Deliverables/RFB/figures/UT-ENG-logo.png}
+
+\begin{document}
+
+\makeutcover
+
+\begin{center}
+\vspace*{-4mm}
+{\normalsize\textbf{بسمه تعالی}}
+\vspace{-1mm}
+\end{center}
+
+\rfpmainsec{1}{زمان‌بندی، سبک اجرا و راهنمای کلیدهای میانبر پنل ارائه‌دهنده (\lr{HUD})}
+
+این دفترچه شامل متن کامل و به‌روزرسانی‌شده مونولوگ‌های شش عضو تیم بنیان‌گذار میراسا است که دقیقاً با فایل زنده \lr{slides-config.js} در پوشه \lr{presentation/js/} (۱۴ اسلاید، ۶۳ گام تعاملی، مدت کل ۱۸:۰۰ دقیقه)، مدل مالی ممیزی‌شده \lr{Financials.xlsx} (مبنای قفل‌شده \lr{4,640.14 MT} با دلار \lr{299,700} تومان) و اصلاحات جلسه منتور هم‌تراز شده است. بخش دوم طوری صفحه‌بندی شده است که هر ارائه‌دهنده بتواند صفحات اختصاصی خود را به‌صورت مجزا چاپ یا روی تلفن همراه مطالعه کند.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{خلاصه سهم زمانی، تعداد کلمات و فرمان‌های لحن و اجرا برای هر ارائه‌دهنده}
+\label{tab:schedule}
+\begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}p{3.0cm} c c c c X}
+\toprule
+\rowcolor{headgray}
+\textbf{ارائه‌دهنده (نقش)} & \textbf{اسلایدها} & \textbf{گام‌ها} & \textbf{زمان} & \textbf{کلمه (سرعت)} & \textbf{نکته کلیدی اجرا (مطابق نظر منتور)} \\
+\midrule
+سینا شریفی (\lr{CEO}) & ۱، ۲، ۳، ۱۳، ۱۴ & ۱۶ & ۳:۰۰ & ۳۶۰ (۱۲۰) & پرانرژی‌تر و کوبنده‌تر؛ مکث ۱ ثانیه‌ای روی شعار و ۴ ثانیه‌ای روی ویدیوی ۸ ثانیه‌ای. \\
+ساقی اسدی (\lr{CPO}) & ۴ & ۶ & ۳:۰۰ & ۳۰۹ (۱۰۳) & خروج از لحن کتابی و یکنواخت؛ داستان‌گویی کارگاهی، صریح و پرانرژی. \\
+امیرعلی نویدی (\lr{CTO}) & ۵ & ۶ & ۳:۰۰ & ۳۱۴ (۱۰۵) & مسلط، آرام ولی پرانرژی؛ معرفی برچسب هوش مصنوعی و بازی زنده با اسلایدر \lr{FRF}. \\
+تهمینه ابویی (\lr{CMO}) & ۶، ۷ & ۱۰ & ۳:۰۰ & ۳۱۶ (۱۰۵) & کاهش ۲۰ تا ۲۵ درصدی شتاب؛ متین و اجرایی با مکث روی اعداد بازار. \\
+آناهیتا کاکاوند (\lr{CBDO}) & ۸، ۹ & ۱۰ & ۳:۰۰ & ۳۳۱ (۱۱۰) & پرانرژی و قاطع؛ نام بردن صریح رقبا و تأکید روی \lr{COGS} هر یک میله. \\
+محمد بشارت (\lr{COO}) & ۱۰، ۱۱، ۱۲ & ۱۵ & ۳:۰۰ & ۳۸۴ (۱۲۸) & تمرین ۵ باره با کرنومتر؛ بدون «امم/خب/هستش» و ادای شمرده اعداد کلیدی. \\
+\midrule
+\textbf{مجموع تیم (۶ نفر)} & \textbf{۱ تا ۱۴} & \textbf{۶۳} & \textbf{۱۸:۰۰} & \textbf{\lr{2,014} (۱۱۲)} & \textbf{رعایت دقیق زمان و تحویل با نام ارائه‌دهنده بعدی} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{راهنمای سریع استفاده از پنل تله‌پرامپتر (\lr{HUD}) در ارائه زنده:}
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{کلید \lr{H}:} باز و بسته کردن پنل ارائه‌دهنده (در هر دو چیدمان انگلیسی و فارسی کیبورد کار می‌کند).
+  \item \textbf{کلید \lr{Space} یا فلش چپ ($\leftarrow$) / \lr{PageDown}:} حرکت به گام بعدی و به‌روزرسانی خودکار متن مونولوگ در \lr{HUD}.
+  \item \textbf{فلش راست ($\rightarrow$) / \lr{PageUp} / \lr{Backspace}:} بازگشت به گام قبلی.
+  \item \textbf{کلید \lr{M}:} جابه‌جایی میان نمایش «فقط گام فعلی» و «نمای کل اسلاید» (با قابلیت کلیک روی هر کارت برای پرش مستقیم).
+  \item \textbf{کلیدهای \lr{B}، \lr{R} و \lr{F}:} باز کردن فهرست اسلایدها (\lr{B})، بازنشانی زمان‌سنج‌ها (\lr{R}) و حالت تمام‌صفحه (\lr{F}).
+\end{itemize}
+
+\clearpage
+\rfpmainsec{2}{متن کامل مونولوگ‌های ارائه‌دهندگان (هم‌گام با ضربه \lr{Space})}
+
+\noindent{\small\textbf{تذکر:} عبارات داخل کروشه مانند [مکث ۴ ثانیه‌ای...] یا متن داخل پرانتز پس از عنوان گام، راهنمای صحنه هستند و نباید با صدای بلند خوانده شوند. تمام صفحات به ترتیب برای هر ارائه‌دهنده مجزا شده‌اند.}
+
+\rfpsubsec{۲-۱}{سینا شریفی (\lr{CEO}، مدیرعامل)}
+{\small\textcolor{utblue}{\textbf{دامنه و زمان:}} بخش‌های آغازین (اسلاید ۱ تا ۳) و پایانی (اسلاید ۱۳ و ۱۴) \lr{---} مجموع ۱۸۰ ثانیه (۳:۰۰ دقیقه)}
+\par\vspace{2mm}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۰۱ (\lr{SLIDE-01}) \lr{---} میله هوشمند میراسا}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۰۰:۰۰ تا ۰۰:۲۵ (۲۵ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} پرانرژی، صدای رسا و مطمئن؛ ۱ ثانیه مکث کوتاه روی شعار میراسا.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} افتتاحیه و شعار میراسا} \enspace {\footnotesize\textcolor{darkgray}{(ارتباط چشمی گرم با دکتر یوسفی‌کما و داوران؛ مکث ۱ ثانیه‌ای بعد از شعار)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+سلام و وقت بخیر خدمت دکتر یوسفی‌کما و داوران عزیز.\par\vspace{1.0mm}
+من سینا شریفی هستم از تیم میراسا؛ «تراشکاری پایدار، دقیق و بدون چتر».\par\vspace{1.0mm}
+امروز گزارش ارزیابی فاز دوم میله هوشمند ضدلرزش‌مون رو آوردیم؛ اما قبل از هر حرفی، فقط هشت ثانیه این ویدیو رو ببینیم.
+\end{beatquote}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۰۲ (\lr{SLIDE-HOOK}) \lr{---} وقتی چتر کنترل نشود...}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۰۰:۲۵ تا ۰۰:۴۰ (۱۵ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} ۴ تا ۵ ثانیه اول سکوت کن تا صدای جیغ و شکست ویدیو اثر بگذاره؛ بعد کوتاه و کوبنده بگو.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} ویدیوی ۸ ثانیه‌ای شکست چتر} \enspace {\footnotesize\textcolor{darkgray}{(ویدیو خودکار پخش می‌شود \lr{---} بعد از لحظه شکست صحبت را شروع کن ($\approx$۱۰ ثانیه گفتار))}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+[مکث ۴ ثانیه‌ای تا لحظه شکست در ویدیو]\par\vspace{1.0mm}
+همین یک لحظه لرزش روی شفت چند میلیاردی، هم تیغه رو می‌شکنه هم قطعه رو ضایع می‌کنه؛ و نمونه وارداتی دست‌دومش بالای \lr{2.1} میلیارد و بی‌خدماته.
+\end{beatquote}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۰۳ (\lr{SLIDE-02}) \lr{---} مسیر ارائه میراسا}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۰۰:۴۰ تا ۰۱:۱۵ (۳۵ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} روایتگری پرانرژی، هر پرده ۸ ثانیه؛ در پایان گام ۴ نام «ساقی اسدی» را شفاف اعلام کن.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} پرده ۰۱ \lr{---} مسئله و فناوری} \enspace {\footnotesize\textcolor{darkgray}{(پرده اول روشن است (اسلاید ۴ تا ۵))}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+توی این ارائه به چهار سؤال کلیدی جواب می‌دیم: اول می‌بینیم چتر دقیقاً چطور رخ می‌ده و میراسا چطور مهارش می‌کنه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} پرده ۰۲ \lr{---} مشتری، بازار و رقابت} \enspace {\footnotesize\textcolor{darkgray}{(پرده دوم روشن شد (اسلاید ۶ تا ۸))}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+دوم بررسی می‌کنیم کدوم کارگاه‌های تهران و البرز خریدارن و جایگاه ما جلوی رقبای جهانی کجاست.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} پرده ۰۳ \lr{---} درآمد، اجرا و سرمایه} \enspace {\footnotesize\textcolor{darkgray}{(پرده سوم روشن شد (اسلاید ۹ تا ۱۲))}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+سوم مدل درآمد، خدمات پس از فروش، نقشه راه نه‌ماهه و مهار ریسک سرمایه سرمایه‌گذار رو نشون می‌دیم.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} پرده ۰۴ \lr{---} بوم کسب‌وکار و تحویل به ساقی} \enspace {\footnotesize\textcolor{darkgray}{(پرده چهارم روشن شد \lr{---} تحویل گرم و پرانرژی به ساقی اسدی)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+و آخر من با بوم مدل کسب‌وکار و معرفی تیم برمی‌گردم. با اجازه شروع می‌کنیم با ساقی اسدی.
+\end{beatquote}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۱۳ (\lr{SLIDE-12}) \lr{---} بوم مدل کسب‌وکار میراسا}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۱۶:۱۵ تا ۱۷:۰۰ (۴۵ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} پرانرژی و یکپارچه‌ساز! هر خوشه وسط صفحه بزرگ می‌شه \lr{---} با ریتم تمیز ۴۵ ثانیه جمع‌بندی کن.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} خوشه ۱ \lr{---} بخش‌های مشتری و ارزش پیشنهادی} \enspace {\footnotesize\textcolor{darkgray}{(دو کارت مشتری و ارزش پیشنهادی بزرگ وسط صحنه‌اند)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+ممنون محمد. کل میراسا در بوم کسب‌وکار:\par\vspace{1.0mm}
+اول مشتری و ارزش: کارگاه‌های تهران و البرز؛ افت \lr{78.2} درصدی تحلیلی، تنظیم ۱۳۰ تا ۲۱۰ هرتز و ۳۴ درصد ارزان‌تر.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} خوشه ۲ \lr{---} روابط با مشتری و کانال‌های توزیع} \enspace {\footnotesize\textcolor{darkgray}{(خوشه ۲ بزرگ شد و خوشه ۱ رفت سر جایش)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+دوم ورود به بازار: دموی \lr{A/B}، اعزام ۷۲ ساعته و سرویس ۶ماهه؛ از کانال \lr{B2B} و یدکی آنلاین.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} خوشه ۳ \lr{---} فعالیت‌ها، منابع و شرکای کلیدی} \enspace {\footnotesize\textcolor{darkgray}{(خوشه ۳ بزرگ شد (بدون ادعای آزمایشگاه رایگان دانشگاه!))}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+سوم اجرا: هونینگ عمیق، \lr{FRF} و بومی‌سازی تنگستن؛ با تیم ۶نفره، آزمایشگاه‌های تعرفه آزاد و پایلوت تکنام و پرشین.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} خوشه ۴ \lr{---} جریان‌های درآمد و ساختار هزینه‌ها} \enspace {\footnotesize\textcolor{darkgray}{(ردیف پایین (درآمد و هزینه) بزرگ شد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+چهارم اقتصاد بوم: فروش \lr{1.38} تا \lr{1.70} میلیارد و سرویس؛ در برابر بودجه \lr{4.64} میلیاردی و هزینه ثابت \lr{1.26} میلیارد.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} نمای کامل بوم ۹بخشی \lr{---} حرکت به معرفی تیم} \enspace {\footnotesize\textcolor{darkgray}{(کل بوم ۹بخشی شفاف و کامل روی صفحه نشست)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+کل \lr{4.64} میلیارد رو یکجا نمی‌خوایم؛ فاز اول ۹۸۵ میلیون برای \lr{PoC} و \lr{FRF} و \lr{3.65} میلیارد فاز دوم مشروط به گیت اوله.
+\end{beatquote}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۱۴ (\lr{SLIDE-13}) \lr{---} با سپاس از توجه شما}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۱۷:۰۰ تا ۱۸:۰۰ (۶۰ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} گرم، پرانرژی و با افتخار در معرفی تک‌تک اعضا! نام خانوادگی تهمینه «ابویی» است.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} گام ۱ \lr{---} سپاس، شعار و مدالیون میراسا} \enspace {\footnotesize\textcolor{darkgray}{(پیام سپاس و مدالیون وسط صفحه است \lr{---} مکث ۱ ثانیه‌ای روی شعار)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+از توجه شما صمیمانه سپاسگزاریم؛ میراسا، «تراشکاری پایدار، دقیق و بدون چتر».\par\vspace{1.0mm}
+تیم شش‌نفره ما در سه ستون شفاف این برنامه رو اجرا می‌کنه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۲ \lr{---} ستون اول: راهبری و عملیات} \enspace {\footnotesize\textcolor{darkgray}{(هدر رفت بالا و ستون آبی (سینا و محمد) روشن شد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+راهبری و عملیات: من سینا شریفی به عنوان مدیرعامل در راهبری و جذب سرمایه، و محمد بشارت مسئول تأمین، ساخت و مدل مالی.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۳ \lr{---} ستون دوم: فنی و محصول} \enspace {\footnotesize\textcolor{darkgray}{(ستون نارنجی (امیرعلی و ساقی) روشن شد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+فنی و محصول: امیرعلی نویدی مدیر فنی در طراحی و شبیه‌سازی فرکانسی، و ساقی اسدی مدیر محصول در نیازسنجی و پروتکل آزمون‌ها.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۴ \lr{---} ستون سوم: بازار و فروش} \enspace {\footnotesize\textcolor{darkgray}{(ستون سبز (تهمینه ابویی و آناهیتا کاکاوند) روشن شد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+بازار و فروش: تهمینه ابویی در تحلیل بازار و ارتباطات، و آناهیتا کاکاوند در مشتری هدف، رقبا و توسعه فروش.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۵ \lr{---} سپاس از استاد/دستیاران و شروع پرسش‌وپاسخ} \enspace {\footnotesize\textcolor{darkgray}{(هر ۳ ستون با ۱۰۰\% شفافیت روشن شدند \lr{---} لبخند گرم و دعوت به \lr{Q\&A})}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+از حمایت‌های دکتر یوسفی‌کما، مهندس مجردی، مهندس پورمند و داوران گرامی سپاسگزاریم.\par\vspace{1.0mm}
+تیم میراسا آماده پاسخ‌گویی به پرسش‌های شماست.
+\end{beatquote}
+
+\clearpage
+\rfpsubsec{۲-۲}{ساقی اسدی (\lr{CPO}، مدیر ارشد محصول)}
+{\small\textcolor{utblue}{\textbf{دامنه و زمان:}} اسلاید ۴ \lr{---} مجموع ۱۸۰ ثانیه (۳:۰۰ دقیقه)}
+\par\vspace{2mm}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۰۴ (\lr{SLIDE-03}) \lr{---} مسئله: چتر در تراشکاری طویل}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۰۱:۱۵ تا ۰۴:۱۵ (۱۸۰ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} لحن عامیانه‌تر، پرانرژی‌تر و غیرمتنی! داستان کارگاهی تعریف کن و از لحن یکنواخت فاصله بگیر.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} گام ۱ \lr{---} تصویر کارگاهی و چتر در شفت طویل} \enspace {\footnotesize\textcolor{darkgray}{(شبیه‌سازی سه‌بعدی برش داخلی روی صفحه است \lr{---} با یک سؤال از داوران شروع کن)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+سلام به همه! من ساقی اسدی هستم، مدیر ارشد محصول میراسا.\par\vspace{1.0mm}
+تا حالا پای یه دستگاه تراش سنگین وایستادین و اون صدای جیغ کرکننده ابزار رو بشنوین؟ توی صنایع سنگین وقتی قراره داخل یه شفت بلند یا سوراخ عمیق رو بتراشیم \lr{---} جایی که نسبت طول آزاد به قطر شش و بالاتر می‌رسه \lr{---} میله سختیش رو از دست می‌ده.\par\vspace{1.0mm}
+همون‌طور که می‌بینین، وسط شفت پله‌دار عملاً نمی‌شه تکیه‌گاه مکانیکی بست؛ برای همین لرزش سریع تشدید می‌شه و چتر شروع می‌شه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۲ \lr{---} شکست اینسرت و ضایعات قطعه} \enspace {\footnotesize\textcolor{darkgray}{(بولت دوم ظاهر شد \lr{---} روی خسارت واقعی کارگاه تأکید کن)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+و چتر فقط یه لرزش ساده نیست! همون ثانیه‌های اول اینسرت کاربایدی ناگهانی می‌شکنه و صافی سطح از بین می‌ره.\par\vspace{1.0mm}
+روی یه شفت توربین چند میلیاردی، یه خطای کوچیک یعنی کل قطعه می‌ره توی ضایعات!
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۳ \lr{---} افت بهره‌وری + تصویر مفهومی هوش مصنوعی} \enspace {\footnotesize\textcolor{darkgray}{(تصویر عوض شد به عکس مفهومی هوش مصنوعی \lr{---} شفاف بگو «تصویرسازی مفهومی هوش مصنوعیه»)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+این تصویر یه تصویرسازی مفهومی با هوش مصنوعیه، پیش از ساخت نمونه فیزیکی، که موج‌های چتر روی سطح داخلی رو نشون می‌ده.\par\vspace{1.0mm}
+اپراتور برای اینکه نه قطعه رو از دست بده و نه تیغه بشکنه، مجبور می‌شه عمق برش و سرعت رو بیاره پایین؛ نتیجه؟ زمان کار چند برابر می‌شه و بهره‌وری سقوط می‌کنه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۴ \lr{---} چرا راه‌حل‌های فعلی جواب نمی‌دن؟} \enspace {\footnotesize\textcolor{darkgray}{(نمودار شکاف رقبا آمد \lr{---} نام برندهای سندویک و سکو را صریح بگو)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+حالا چرا راه‌حل‌های فعلی جواب نمی‌دن؟ سه تا شکاف جدی داریم.\par\vspace{1.0mm}
+اول، میله‌های پسیو وارداتی مثل سندویک و سکو: توی کارخونه روی یه فرکانس ثابت قفل شدن، پس با تغییر طول آزاد از تنظیم خارج می‌شن؛ سرویس داخلی هم ندارن و حتی نمونه کارکرده قطر ۶۰شون بالای \lr{2.1} میلیارد تومانه!\par\vspace{1.0mm}
+دوم، پایشگرهای لرزش؛ فقط هشدار می‌دن و هیچ میرایی ایجاد نمی‌کنن.\par\vspace{1.0mm}
+و سوم، سامانه‌های فعال پیزو؛ هم خیلی گرونن و هم زیر براده داغ و کولانت پرفشار دووم نمیارن.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۵ \lr{---} خلأ واقعی بازار ایران} \enspace {\footnotesize\textcolor{darkgray}{(کادر پایین خلأ بازار ظاهر شد \lr{---} لحن جمع‌بندی قاطع)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+پس خلأ بازار ایران روشنه: یه میراگر تنظیم‌پذیر توی خود کارگاه، مقاوم در برابر براده و کولانت، با قیمت ریالی و منطقی.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۶ \lr{---} شفافیت مرحله فعلی و تحویل به امیرعلی} \enspace {\footnotesize\textcolor{darkgray}{(بولت هشدار نارنجی روشن شد \lr{---} صداقت کامل + تحویل گرم به امیرعلی نویدی)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+در پایان خیلی شفاف بگیم ما هنوز پیش از آزمون هستیم؛ تا امروز صفر از ۱۲ تست آزمایشگاهی و صفر از ۵۰ مصاحبه انجام شده و همه اعداد بر پایه مدل مهندسیه.\par\vspace{1.0mm}
+حالا امیرعلی نویدی معماری فنی میراسا رو براتون باز می‌کنه.
+\end{beatquote}
+
+\clearpage
+\rfpsubsec{۲-۳}{امیرعلی نویدی (\lr{CTO}، مدیر ارشد فناوری)}
+{\small\textcolor{utblue}{\textbf{دامنه و زمان:}} اسلاید ۵ \lr{---} مجموع ۱۸۰ ثانیه (۳:۰۰ دقیقه)}
+\par\vspace{2mm}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۰۵ (\lr{SLIDE-04}) \lr{---} راه‌حل: میراگر هوشمند میراسا}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۰۴:۱۵ تا ۰۷:۱۵ (۱۸۰ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} مسلط، آرام ولی پرانرژی؛ در گام ۴ بگو رندر هوش مصنوعیه؛ در گام ۶ با اسلایدر \lr{FRF} روی \lr{0.35} دور بازی کن.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} گام ۱ \lr{---} بدنه فولادی و هسته تنگستن} \enspace {\footnotesize\textcolor{darkgray}{(برش طولی زنده روی صفحه است \lr{---} معرفی ابعاد \lr{Set B})}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+ممنون ساقی. سلام، امیرعلی نویدی هستم، مدیر فنی میراسا.\par\vspace{1.0mm}
+همون‌طور که دیدید، نمونه‌های وارداتی دو مشکل عمده داشتن: فرکانس ثابت و ناپایداری تو شرایط سخت کارگاهی. ما توی میراسا هر دو رو با هم حل می‌کنیم.\par\vspace{1.0mm}
+مدل ما یه هولدر فولادی به قطر ۸۰ و طول ۹۶۰ میلی‌متره که داخل حفره‌ش یه هسته سنگین تنگستنی \lr{2.986} کیلوگرمی قرار گرفته.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۲ \lr{---} روغن سیلیکون و آب‌بند الاستومری} \enspace {\footnotesize\textcolor{darkgray}{(بولت دوم ظاهر شد \lr{---} توضیح مکانیزم جرم-فنر-دمپر و اختلاف فاز)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+علاوه بر این، محفظه‌مون با روغن سیلیکون ده هزار سانتی‌استوک و رینگ‌های آب‌بند الاستومری \lr{Viton} مجهز شده.\par\vspace{1.0mm}
+این ترکیب یه سیستم جرم، فنر و دمپر می‌سازه؛ وقتی هولدر دچار چتر می‌شه، هسته تنگستنی با یه اختلاف فاز میرا ارتعاش می‌کنه و انرژی چتر رو مستهلک می‌کنه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۳ \lr{---} بوش تفلونی، لقی \lr{0.75} م.م و ضریب ایمنی} \enspace {\footnotesize\textcolor{darkgray}{(بولت سوم ظاهر شد \lr{---} محافظت هسته در برابر برخورد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+برای اینکه هسته تنگستنی به دیواره حفره نخوره و دچار سایش نشه، از بوش‌های راهنمای تفلونی با لقی شعاعی دقیق هفتاد و پنج صدم میلی‌متر استفاده کردیم که ضریب ایمنی حداقل یک و نیم رو حفظ می‌کنن.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۴ \lr{---} طرح مفهومی ۳بعدی و پیچ پیش‌بار \lr{130--210} هرتز} \enspace {\footnotesize\textcolor{darkgray}{(تصویر عوض شد به رندر منفجرشده ۳بعدی \lr{---} حتماً بگو «تصویرسازی مفهومی هوش مصنوعیه»)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+این نمای منفجرشده سه‌بعدی هم یه تصویرسازی مفهومی با هوش مصنوعیه، پیش از نهایی شدن \lr{CAD} و ساخت نمونه.\par\vspace{1.0mm}
+برای تنظیم‌پذیر کردن فرکانس، از یه پیچ پیش‌بار \lr{M16$\times$1.5} استفاده کردیم که با فشردن رینگ‌های الاستومری، فرکانس طبیعی میراگر رو پیوسته از ۱۳۰ تا ۲۱۰ هرتز تغییر می‌ده.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۵ \lr{---} شتاب‌سنج فلنج عقبی و فیلتر شانه‌ای \lr{FFT}} \enspace {\footnotesize\textcolor{darkgray}{(بولت پنجم ظاهر شد \lr{---} حفاظت \lr{IP67} در برابر براده و کولانت)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+اما اپراتور از کجا بفهمه چه فرکانسی درسته؟\par\vspace{1.0mm}
+یه شتاب‌سنج مقاوم \lr{IP67} روی فلنج عقبی \lr{---} دور از براده داغ و کولانت \lr{---} نصب کردیم که با فیلتر شانه‌ای \lr{FFT}، نویز گیربکس رو حذف می‌کنه، فرکانس چتر رو حساب می‌کنه و دقیق می‌گه پیچ پیش‌بار رو چند دور بچرخونه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۶ \lr{---} نمودار تعاملی \lr{FRF} و تحویل به تهمینه} \enspace {\footnotesize\textcolor{darkgray}{(نمودار \lr{FRF} آمد \lr{---} روی نقطه بهینه \lr{0.35} دور (\lr{133.8} هرتز) کلیک کن؛ بگو «تحلیلی و پیش از آزمون» + تحویل به تهمینه ابویی)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+اینجا تحلیل ریاضی مدل‌مون رو می‌بینیم. بدون میراگر، حوالی ۱۴۰ هرتز یه پیک پاسخ حدود ۶ میکرومتر بر نیوتن داریم؛ اما وقتی میراسا رو روی \lr{0.35} دور و \lr{133.8} هرتز تنظیم می‌کنیم، پیک پاسخ \lr{78.2} درصد افت می‌کنه و عمق برش پایدار \lr{4.8} برابر می‌شه!\par\vspace{1.0mm}
+تأکید می‌کنیم این پیش‌بینی مدل تحلیلیه و در انتظار تأیید آزمون فاز اوله.\par\vspace{1.0mm}
+در آخر، فناوری خوب وقتی ارزشمنده که مشتری واقعی داشته باشه؛ تهمینه ابویی خریدار هدف و بازار ایران رو براتون تشریح می‌کنه.
+\end{beatquote}
+
+\clearpage
+\rfpsubsec{۲-۴}{تهمینه ابویی (\lr{CMO}، مدیر ارشد بازاریابی)}
+{\small\textcolor{utblue}{\textbf{دامنه و زمان:}} اسلاید ۶ و ۷ \lr{---} مجموع ۱۸۰ ثانیه (۳:۰۰ دقیقه)}
+\par\vspace{2mm}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۰۶ (\lr{SLIDE-05}) \lr{---} مشتری هدف، سه‌گانه خرید و روش فروش}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۰۷:۱۵ تا ۰۸:۴۵ (۹۰ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} آرام، شمرده و متین ($\approx$۱۲۰ کلمه/دقیقه) \lr{---} هیجان را ۲۰\% پایین‌تر و اجرایی‌تر نگه دار؛ بین هر جمله نفس بگیر.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} گام ۱ \lr{---} استفاده‌کننده (اپراتور و سرپرست کارگاه)} \enspace {\footnotesize\textcolor{darkgray}{(ستون آبی سه‌گانه خرید روشن است \lr{---} لحن آرام و اجرایی)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+سلام، من تهمینه ابویی هستم، مدیر بازاریابی میراسا.\par\vspace{1.0mm}
+برای اینکه میراسا یه کسب‌وکار قابل فروش باشه، سه بازیگر تصمیم خرید رو جداگانه تحلیل کردیم.\par\vspace{1.0mm}
+نفر اول استفاده‌کننده‌ست \lr{---} اپراتور و سرپرست کارگاه؛ تعهد ما تنظیم ساده با راهنمای بسامدی و دوام مطمئن زیر کولانت، بدون پیچیده‌کردن کاره.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۲ \lr{---} خریدار (واحد تدارکات و بازرگانی)} \enspace {\footnotesize\textcolor{darkgray}{(ستون نارنجی ظاهر شد \lr{---} سه عامل قیمتی و تأمین)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+بازیگر دوم خریدار یعنی واحد تدارکات و بازرگانیه؛ با سه معیار کلیدی: قیمت ریالی رقابتی، تأمین بدون تحریم و دسترسی مطمئن به سرویس.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۳ \lr{---} تصمیم‌گیر (مدیر تولید یا مالک کارگاه)} \enspace {\footnotesize\textcolor{darkgray}{(ستون سبز ظاهر شد \lr{---} تمرکز روی بازگشت سرمایه)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+و تصمیم‌گیرنده اصلی، مدیر تولید یا مالک کارگاهه؛ به اون‌ها نشون می‌دیم ارزش مهندسی میراسا مستقیماً ضایعات رو کم و سرمایه رو سریع برمی‌گردونه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۴ \lr{---} تفکیک روش فروش \lr{B2B} و کانال خرد \lr{B2C}} \enspace {\footnotesize\textcolor{darkgray}{(باکس‌های \lr{B2B} (راست، بزرگ) و \lr{B2C} (چپ) ظاهر شدند \lr{---} هر دو اصطلاح \lr{B2B} و \lr{B2C} را صریح بگو)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+روش اصلی ما فروش قراردادی مستقیم \lr{B2B} به صنایع سنگین، نیروگاهی و دریاییه؛ با دموی مقایسه‌ای \lr{A/B}، فاکتور رسمی، ۴۰ درصد پیش‌پرداخت و سرویس دوره‌ای.\par\vspace{1.0mm}
+چون میله قطر ۸۰ کالای مصرفی عام نیست، کانال خرد \lr{B2C} فقط به کیت آب‌بند، یدکی و کارگاه‌های تک‌مالک محدوده.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۵ \lr{---} اولویت ورود و رفع مانع خرید} \enspace {\footnotesize\textcolor{darkgray}{(نوار پایین ظاهر شد \lr{---} پل آرام به اسلاید اندازه بازار)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+اولویت ورودمون پیمانکاران چابک مثل تکنام و پرشینه؛ و تردید کارگاهی رو هم با دموی عملی در محل مشتری برطرف می‌کنیم.
+\end{beatquote}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۰۷ (\lr{SLIDE-06}) \lr{---} شواهد بازار و تمرکز جغرافیایی}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۰۸:۴۵ تا ۱۰:۱۵ (۹۰ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} آرام و دقیق روی عددها مکث کن! اصلاح اعداد قدیمی: \lr{SAM}=\lr{55.2} تا ۲۳۸ میلیارد، \lr{SOM}=۸ تا ۳۰ میله (۱۱ تا ۵۱ میلیارد).}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} گام ۱ \lr{---} بازار کل ایران (\lr{TAM})} \enspace {\footnotesize\textcolor{darkgray}{(نمودار ستونی \lr{TAM/SAM/SOM} روی صفحه است \lr{---} شمرده بگو)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+اندازه بازار ایران رو در سه لایه برآورد کردیم.\par\vspace{1.0mm}
+بازار کل ایران یا \lr{TAM} سالانه ۸۰ تا ۲۸۰ میله‌ست؛ معادل \lr{110.4} تا ۴۷۶ میلیارد تومان.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۲ \lr{---} بازار در دسترس (\lr{SAM})} \enspace {\footnotesize\textcolor{darkgray}{(بولت دوم روشن شد \lr{---} عدد دقیق \lr{55.2} تا ۲۳۸ میلیارد (مکث ۱ ثانیه‌ای))}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+بازار در دسترس یا \lr{SAM} شامل ۴۰ تا ۷۰ کارگاه تراشکاری طویله؛ به ارزش سالانه \lr{55.2} تا ۲۳۸ میلیارد تومان.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۳ \lr{---} سهم سه‌ساله هدف (\lr{SOM})} \enspace {\footnotesize\textcolor{darkgray}{(بولت سوم روشن شد \lr{---} مکث کوتاه روی ۸ تا ۳۰ میله و ۱۱ تا ۵۱ میلیارد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+و سهم هدف سه‌ساله ما یا \lr{SOM} فروش تجمعی ۸ تا ۳۰ میله‌ست؛ معادل ۱۱ تا ۵۱ میلیارد تومان.\par\vspace{1.0mm}
+قرار نیست بازار رو یک‌شبه بگیریم؛ اول جایگاه محکم تخصصی می‌سازیم.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۴ \lr{---} نقشه تمرکز جغرافیایی تهران و البرز} \enspace {\footnotesize\textcolor{darkgray}{(تصویر عوض شد به نقشه ایران با رادار تهران-البرز و کمان‌های اراک/اصفهان/اهواز)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+برای همین ورود فاز یک و دو رو محدود کردیم به تهران و البرز \lr{---} حدود ۳۵ تا ۴۰ درصد هدف، یعنی ۱۴ تا ۲۸ کارگاه در شمس‌آباد، چهاردانگه، شهر قدس و فردیس، بر مبنای فهرست ۵۶۱ رنتک و آمار صمت. توسعه به اراک، اصفهان و اهواز برای فاز سوم به بعده.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۵ \lr{---} شفافیت ۰ از ۵۰ مصاحبه و تحویل به آناهیتا} \enspace {\footnotesize\textcolor{darkgray}{(کارت هشدار نارنجی ظاهر شد \lr{---} لحن صادقانه + تحویل به آناهیتا کاکاوند)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+شفاف بگم تا امروز صفر از ۵۰ مصاحبه تکمیل شده و اعداد اولیه در فاز اول میدانی دقیق می‌شن.\par\vspace{1.0mm}
+حالا آناهیتا کاکاوند رقبا، مدل درآمد و خدمات پس از فروش رو ارائه می‌ده.
+\end{beatquote}
+
+\clearpage
+\rfpsubsec{۲-۵}{آناهیتا کاکاوند (\lr{CBDO}، مدیر توسعه کسب‌وکار)}
+{\small\textcolor{utblue}{\textbf{دامنه و زمان:}} اسلاید ۸ و ۹ \lr{---} مجموع ۱۸۰ ثانیه (۳:۰۰ دقیقه)}
+\par\vspace{2mm}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۰۸ (\lr{SLIDE-07}) \lr{---} مقایسه رقبا و مزیت رقابتی}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۱۰:۱۵ تا ۱۱:۴۵ (۹۰ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} پرانرژی، تیز و دقیق! نام هر شش رقیب جهانی را صریح و مطمئن بگو.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} گام ۱ \lr{---} معرفی رقبا و مقایسه قیمت} \enspace {\footnotesize\textcolor{darkgray}{(سرستون رقبا و ردیف اول (قیمت) روی صفحه است \lr{---} نام برندها را صریح بگو)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+سلام، روزتون بخیر! من آناهیتا کاکاوند هستم، مدیر توسعه کسب‌وکار میراسا.\par\vspace{1.0mm}
+برای اینکه ببینیم چرا مشتری میراسا رو انتخاب می‌کنه، خودمون رو مستقیم با برندهای جهانی مقایسه کردیم: سندویک، سکو، ایسکار، کنامتال، ماک و سامانه‌های فعال پیزو.\par\vspace{1.0mm}
+معیار اول قیمته: میراسا \lr{1.38} تا \lr{1.7} میلیارد تومانه؛ در حالی که حتی کارکرده قطر ۶۰ سندویک بالای \lr{2.1} میلیارد و بقیه رقبا کاملاً ارزی و گرون‌ترن.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۲ \lr{---} مقایسه کارایی و بازه تنظیم} \enspace {\footnotesize\textcolor{darkgray}{(ردیف دوم (کارایی) ظاهر شد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+معیار دوم کاراییه: فرکانس میراسا بین ۱۳۰ تا ۲۱۰ هرتز در کارگاه تنظیم می‌شه؛ اما سندویک، سکو و ایسکار تک‌فرکانسه‌ان، ماک فقط تا قطر ۶۰ می‌ره و پیزوها به کولانت حساسن.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۳ \lr{---} مقایسه خدمات پس از فروش} \enspace {\footnotesize\textcolor{darkgray}{(ردیف سوم (خدمات) ظاهر شد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+سوم خدماته: شارژ روغن، آب‌بند و تنظیم میراسا داخل کشور انجام می‌شه؛ اما وارداتی‌ها پلمب و بی‌خدماتن و پیزوها تعمیرات پیچیده می‌خوان.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۴ \lr{---} مقایسه دسترسی و ریسک تحریم} \enspace {\footnotesize\textcolor{darkgray}{(ردیف چهارم (دسترسی) ظاهر شد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+چهارم دسترسیه: تأمین میراسا ریالی و داخلیه، اما رقبا درگیر تحریم با ضریب دو برابری واردات و تأخیر تحویلن.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۵ \lr{---} صداقت درباره محدودیت میراسا} \enspace {\footnotesize\textcolor{darkgray}{(ردیف پنجم ظاهر شد و ستون میراسا قفل شد \lr{---} پل به اسلاید مدل درآمد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+اما صادقانه بگیم محدودیت فعلی میراسا اینه که هنوز تست کارگاهی نشده و پیش از فروش باید صحت‌سنجی بشه. حالا بریم سراغ مدل درآمد و خدمات.
+\end{beatquote}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۰۹ (\lr{SLIDE-08}) \lr{---} مدل درآمد، بهای تمام‌شده و خدمات پس از فروش}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۱۱:۴۵ تا ۱۳:۱۵ (۹۰ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} دقت روی دو عدد اصلاح‌شده: سربه‌سر «۴ میله وارداتی یا ۲ میله بومی» و بهای تمام‌شده «هر یک میله» ۹۲۵ به ۴۸۵ میلیون!}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} گام ۱ \lr{---} قیمت فروش مستقیم \lr{B2B} و لیست کانال} \enspace {\footnotesize\textcolor{darkgray}{(دو بولت اول و نمودار \lr{COGS} روی صفحه است)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+مدل درآمد ما دو نرخ مشخص داره: فروش مستقیم \lr{B2B} معادل \lr{1.38} میلیارد تومان، و قیمت لیست کانال توزیع \lr{1.70} میلیارد تومان.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۲ \lr{---} زمان اولین درآمد و شرایط وصول} \enspace {\footnotesize\textcolor{darkgray}{(دو بولت بعدی ظاهر شدند (ماه ۱۰ و ۴۰\%/۶۰\%))}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+اولین درآمد تجاری از ماه دهم در فاز سومه؛ با شرایط وصول ۴۰ درصد پیش‌پرداخت هنگام سفارش و ۶۰ درصد هنگام تحویل.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۳ \lr{---} نقطه سربه‌سر عملیاتی} \enspace {\footnotesize\textcolor{darkgray}{(بولت سبز سربه‌سر ظاهر شد \lr{---} دقت کن: ۴ میله در حالت وارداتی، یا فقط ۲ میله پس از بومی‌سازی!)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+برای پوشش هزینه ثابت سالانه، سربه‌سر عملیاتی ما ۴ میله در سال در حالت وارداتیه؛ و پس از بومی‌سازی به تنها ۲ میله در سال می‌رسه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۴ \lr{---} بسته خدمات پس از فروش میراسا} \enspace {\footnotesize\textcolor{darkgray}{(کادر سبز ۴بخشی خدمات پس از فروش ظاهر شد \lr{---} هر ۴ مورد را شفاف بگو)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+بسته خدمات پس از فروش ما با پشتوانه ۳ درصد ذخیره گارانتی شامل ۱۲ ماه گارانتی مکانیکی بدنه و آب‌بند، سرویس دوره‌ای ۶ماهه رینگ، روغن و کالیبره، پاسخ ۲۴ و اعزام ۷۲ ساعته در تهران و البرز، و آموزش رایگان اپراتور با کیت یدکیه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۵ \lr{---} افت \lr{47.5\%} \lr{COGS} با بومی‌سازی و تحویل به محمد} \enspace {\footnotesize\textcolor{darkgray}{(نوار حاشیه سود (۳۰\% $\leftarrow$ \lr{61.8\%}) شمارش می‌شود \lr{---} دقت کن: ۹۲۵ و ۴۸۵ میلیون بهای «هر یک میله» است! تحویل به محمد بشارت)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+و در نمودار سمت چپ: با بومی‌سازی زینتر تنگستن و حسگر، بهای تمام‌شده هر یک میله در بچ ده‌تایی \lr{47.5} درصد کم می‌شه \lr{---} از ۹۲۵ به ۴۸۵ میلیون تومان برای هر میله \lr{---} و حاشیه سود خالص از ۳۰ به \lr{61.8} درصد جهش می‌کنه.\par\vspace{1.0mm}
+در ادامه محمد بشارت نقشه راه، جدول هزینه‌ها و پیشنهاد سرمایه‌گذاری رو ارائه می‌ده.
+\end{beatquote}
+
+\clearpage
+\rfpsubsec{۲-۶}{محمد بشارت (\lr{COO}، مدیر ارشد عملیات و مالی)}
+{\small\textcolor{utblue}{\textbf{دامنه و زمان:}} اسلاید ۱۰، ۱۱ و ۱۲ \lr{---} مجموع ۱۸۰ ثانیه (۳:۰۰ دقیقه)}
+\par\vspace{2mm}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۱۰ (\lr{SLIDE-09}) \lr{---} نقشه راه و گانت چارت ۹ماهه}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۱۳:۱۵ تا ۱۴:۱۰ (۵۵ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} شمرده، آرام و بدون «امم/خب/هستش»! ترتیب جدید: اول گانت چارت، بعد جدول هزینه، بعد پیشنهاد سرمایه.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} گام ۱ \lr{---} گیت‌بندی و فاز ۱ (ماه ۱ تا ۳)} \enspace {\footnotesize\textcolor{darkgray}{(دو ردیف آبی فاز ۱ روی گانت ظاهر شده (\lr{0.99} میلیارد = ۹۸۵ میلیون))}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+ممنون آناهیتا. سلام، محمد بشارت هستم، مدیر عملیات و مالی.\par\vspace{1.0mm}
+پروژه گیت‌بندی شده: فاز اول تا ماه سوم شامل طراحی، ساخت یک نمونه \lr{PoC} و آزمون \lr{FRF} با بودجه ۹۸۵ میلیون تومانه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۲ \lr{---} گیت ۱ و ساخت ۳ نمونه فاز ۲} \enspace {\footnotesize\textcolor{darkgray}{(نوار آبی میانی فاز ۲ ظاهر شد (ماه ۴ تا ۵))}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+پس از قبولی گیت اول، در ماه چهارم و پنجم سه نمونه مهندسی و صنعتی می‌سازیم.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۳ \lr{---} شیکر، برش \lr{A/B} و بازاریابی موازی} \enspace {\footnotesize\textcolor{darkgray}{(نوار نارنجی (جمع فاز ۲: \lr{3.65} میلیارد) و نوار خاکستری تبلیغات (۱۸۰ میلیون) ظاهر شدند)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+تا ماه نهم شیکر هشت‌ساعته و برش \lr{A/B} اجرا می‌شه \lr{---} جمع فاز دوم \lr{3.65} میلیارد. هم‌زمان با ۱۸۰ میلیون، ۵۰ مصاحبه و ۳ دمو داریم.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۴ \lr{---} فاز سوم: پایلوت ۱۰ دستگاه (ماه ۱۰+)} \enspace {\footnotesize\textcolor{darkgray}{(نوار سبز فاز ۳ و برچسب \lr{11.55} میلیارد ظاهر شد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+از ماه دهم و بعد از گیت دوم، فاز سوم یعنی ۱۰ پایلوت با \lr{11.55} میلیارد شروع می‌شه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۵ \lr{---} دو قفل ایمنی و پل به جدول هزینه‌ها} \enspace {\footnotesize\textcolor{darkgray}{(دو کارت پایین ظاهر شدند \lr{---} مکث کوتاه و حرکت به اسلاید بعد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+آزادسازی \lr{3.65} میلیارد مشروط به قبولی \lr{FRF} ماه سومه و با ۴۰ درصد پیش‌پرداخت، کف نقد سال اول منفی \lr{1.01} میلیارد مهار می‌شه.
+\end{beatquote}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۱۱ (\lr{SLIDE-10}) \lr{---} جدول هزینه‌ها و بودجه ۹ماهه}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۱۴:۱۰ تا ۱۵:۱۵ (۶۵ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} اعداد «\lr{4.64} میلیارد»، «\lr{3.01} میلیارد»، «\lr{281.5} میلیون» و «۱۸۰ میلیون» را شمرده بگو! بدون «هستش» و بدون اشاره به آزمایشگاه دانشگاه.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} گام ۱ \lr{---} کل بودجه نقدی ۹ماهه و دو قسط} \enspace {\footnotesize\textcolor{darkgray}{(عدد \lr{4.64} میلیارد شمارش می‌شود + قرص‌های فاز ۱ و فاز ۲)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+کل سرمایه نقدی ۹ماهه با ۲۰ درصد ذخیره احتیاطی، \lr{4.64} میلیارد تومانه: \lr{985.3} میلیون فاز اول و \lr{3.65} میلیارد فاز دوم.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۲ \lr{---} ردیف‌های ۱ تا ۴ (سهم \lr{64.8\%} مواد و واردات)} \enspace {\footnotesize\textcolor{darkgray}{(نوار آبی \lr{64.8\%} هایلایت شد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+بیشترین سهم یعنی \lr{64.8} درصد \lr{---} \lr{3.01} میلیارد تومان \lr{---} خرید تنگستن، حسگر و واردات با ضریب ۲ برای ۴ نمونه‌ست. ابزار \lr{82.3}، ماشین‌کاری \lr{133.1} و پرداخت نقدی تیم \lr{183.4} میلیون تومانه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۳ \lr{---} ردیف ۵: آزمون‌های آزمایشگاهی با تعرفه آزاد} \enspace {\footnotesize\textcolor{darkgray}{(ردیف سبز \lr{281.5} میلیون هایلایت شد \lr{---} تأکید مثبت بر تعرفه آزاد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+تمام ۴۹ ساعت آزمون مودال و شیکر رو واقعی و با تعرفه آزاد آزمایشگاهی و کارگاه قیمت گذاشتیم: \lr{281.5} میلیون تومان، یعنی ۶ درصد بودجه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۴ \lr{---} ردیف ۶: تبلیغات و بازاریابی ۹ماهه} \enspace {\footnotesize\textcolor{darkgray}{(ردیف طلایی ۱۸۰ میلیون هایلایت شد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+برای تبلیغات و بازاریابی ۹ماهه هم ۱۸۰ میلیون بودجه مستقل گذاشتیم: ۴۵ محتوا، ۵۵ دیجیتال، ۶۰ نمایشگاه و ۳ دمو، و ۲۰ میلیون \lr{B2B}.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۵ \lr{---} جمع مستقیم نقدی و ۲۰\% ذخیره مهندسی} \enspace {\footnotesize\textcolor{darkgray}{(جمع مستقیم (\lr{3.87} میلیارد) و نوار نارنجی ذخیره (\lr{773.2} میلیون) هایلایت شدند)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+جمع مستقیم نقدی می‌شه \lr{3.87} میلیارد؛ به اضافه \lr{773.2} میلیون ذخیره ۲۰ درصدی برای نوسان ارز، گمرک و بازطراحی.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۶ \lr{---} جمع کل و شفافیت قالب لاستیکی} \enspace {\footnotesize\textcolor{darkgray}{(فوتر جمع کل (\lr{4.64} میلیارد / \lr{15,483} دلار) روشن شد \lr{---} پل به تأمین مالی)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+جمع کل \lr{4.64} میلیارد تومان یا \lr{15,483} دلاره؛ و قالب اختصاصی رینگ لاستیکی شفاف خارج از بودجه پایه نگه داشته شده.
+\end{beatquote}
+
+\par\vspace{1.8mm}\noindent
+{\normalsize\textbf{\textcolor{utblue}{اسلاید ۱۲ (\lr{SLIDE-11}) \lr{---} ساختار تأمین مالی و پیشنهاد سرمایه‌گذاری}}} \hfill {\footnotesize\textcolor{darkgray}{بازه زمانی: ۱۵:۱۵ تا ۱۶:۱۵ (۶۰ ثانیه)}}
+\par\vspace{0.6mm}\hrule height 0.4pt\vspace{0.9mm}
+
+\noindent{\small\textbf{لحن و اجرا:} آرام، مطمئن و حرفه‌ای! روی «۲۵ درصد سهام ممتاز»، «\lr{13.92} میلیارد» و «مشروط و غیرتضمینی» مکث واضح کن.}\par\vspace{1.0mm}
+
+\noindent\textbf{ورود به اسلاید \lr{---} گام ۱ \lr{---} منابع توسعه ۹ماهه (\lr{4.74} میلیارد)} \enspace {\footnotesize\textcolor{darkgray}{(نمودار حلقه‌ای \lr{4.74} میلیارد و جدول منابع روی صفحه است)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+جمع منابع ۹ماهه \lr{4.74} میلیارد تومانه: \lr{98.7} میلیون آورده غیرنقدی ۳۵ درصدی تیم، \lr{985.3} میلیون فاز اول و \lr{3.65} میلیارد فاز دوم پس از گیت اول.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۲ \lr{---} ساختار تأمین فاز ۳ (\lr{11.55} میلیارد)} \enspace {\footnotesize\textcolor{darkgray}{(نوار سبز/آبی فاز ۳ (۴۸\% پیش‌پرداخت + ۵۲\% تسهیلات) باز شد)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+فاز سوم با \lr{11.55} میلیارد دیگه سهام رقیق نمی‌کنه: ۴۸ درصد معادل \lr{5.52} میلیارد از پیش‌پرداخت مشتری و ۵۲ درصد یعنی \lr{6.03} میلیارد از تسهیلات دانش‌بنیانه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۳ \lr{---} پیشنهاد سرمایه‌گذاری بذر و بازده شرطی} \enspace {\footnotesize\textcolor{darkgray}{(کارت پیشنهاد (۲۵\% سهام ممتاز و \lr{2.3}$\times$) شمارش می‌شود \lr{---} حتماً تأکید کن «مشروط و غیرتضمینی»)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+پیشنهاد ما به سرمایه‌گذار: ۲۵ درصد سهام ممتاز مرحله‌ای در قبال \lr{4.64} میلیارد، با ارزش‌گذاری پیش‌ازسرمایه \lr{13.92} میلیارد تومان.\par\vspace{1.0mm}
+در سناریوی پایه سال سوم با ۲۴ میله بومی، بازده هدف حدود \lr{2.3} برابره \lr{---} \lr{2.71} میلیارد سود به علاوه \lr{8.11} میلیارد ارزش سهام \lr{---} که کاملاً مشروط و غیرتضمینیه.
+\end{beatquote}
+
+\noindent\textbf{\lr{[Space]} \lr{---} گام ۴ \lr{---} خلاصه اقتصاد واحد و تحویل به سینا} \enspace {\footnotesize\textcolor{darkgray}{(نوار پایین اقتصاد واحد ظاهر شد \lr{---} تحویل مطمئن به سینا شریفی)}}\par\nopagebreak\vspace{0.3mm}
+\begin{beatquote}
+پشتوانه این معامله اقتصاد واحده: افت \lr{COGS} از ۹۲۵ به ۴۸۵ میلیون، حاشیه سود \lr{61.8} درصد و سربه‌سر ۶ میله بومی یا ۱۲ وارداتی.\par\vspace{1.0mm}
+در پایان سینا شریفی بوم مدل کسب‌وکار و تیم رو معرفی می‌کنه.
+\end{beatquote}
+
+
+\clearpage
+\rfpmainsec{3}{برگه تقلب سریع اعداد قفل‌شده مالی و فنی (مرجع پاسخ‌گویی در \lr{Q\&A})}
+
+این جدول مرجع سریع اعداد تأییدشده و هم‌تراز با \lr{Financials.xlsx} (بازبینی منتور ۱۴۰۵/۰۹/۲۸) جهت مرور لحظه آخر پیش از شروع دفاع است.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.24}
+\caption{اعداد کلیدی قفل‌شده مالی، تجاری و فنی استارت‌آپ میراسا (\lr{Set B --- D=80 mm, L=960 mm})}
+\label{tab:cheatsheet}
+\begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}p{4.8cm} >{\centering\arraybackslash}p{3.4cm} X}
+\toprule
+\rowcolor{headgray}
+\textbf{شاخص کلیدی} & \textbf{مقدار قفل‌شده} & \textbf{توضیح و نکته دفاعی در برابر داوران} \\
+\midrule
+سرمایه نقدی ۹ماهه (\lr{20\% COO}) & \lr{4.64} میلیارد تومان & معادل \lr{\$15,482.62}؛ مستقیم \lr{3.87} میلیارد + ذخیره \lr{773.2} میلیون \\
+قسط اول (فاز ۱، ماه ۱ تا ۳) & \lr{985.3} میلیون تومان & ساخت ۱ نمونه \lr{PoC} (شامل ۱ هسته \lr{W-Ni-Fe}) و آزمون \lr{FRF} گیت ۱ \\
+قسط دوم (فاز ۲، ماه ۴ تا ۹) & \lr{3.65} میلیارد تومان & مشروط به قبولی گیت ۱؛ ساخت ۲ نمونه مهندسی + ۱ صنعتی + ۳ دمو \\
+آزمون‌های آزمایشگاهی (ردیف ۵) & \lr{281.5} میلیون تومان & ۴۹ ساعت تست به تعرفه آزاد (\lr{4.50 MT/hr}) + کارگاه؛ صفر فرض رایگان \\
+تبلیغات و بازاریابی ۹ماهه (ردیف ۶) & \lr{180.0} میلیون تومان & ۴۵ محتوا و بروشور + ۵۵ دیجیتال + ۶۰ نمایشگاه و ۳ دمو + ۲۰ \lr{ABM} \\
+بودجه فاز ۳ (پایلوت ۱۰ دستگاه) & \lr{11.55} میلیارد تومان & \lr{48\%} پیش‌پرداخت مشتری (\lr{5.52} میلیارد) + \lr{52\%} تسهیلات (\lr{6.03} میلیارد) \\
+پیشنهاد سرمایه‌گذاری بذر & \lr{25\%} سهام ممتاز & پیش‌ازسرمایه \lr{13.92} میلیارد / پس‌ازسرمایه \lr{18.56} میلیارد (مرحله‌ای) \\
+ضریب بازدهی هدف ۳ ساله (\lr{MOIC}) & حدود \lr{2.33}$\times$ (شرطی) & \lr{2.71} میلیارد سود + \lr{8.11} میلیارد ارزش سهام (غیرتضمینی، ۲۴ میله بومی) \\
+بهای تمام‌شده هر میله (\lr{COGS}) & ۹۲۵ $\leftarrow$ ۴۸۵ میلیون & افت \lr{47.5\%} در بچ ۱۰تایی پس از بومی‌سازی \lr{Near-Net WHA + ADXL1002} \\
+قیمت فروش مستقیم \lr{B2B} / لیست & \lr{1.38 / 1.70} میلیارد & حاشیه سود خالص \lr{30\%} وارداتی $\leftarrow$ \lr{61.8\%} بومی‌سازی‌شده (\lr{B2B}) \\
+سربه‌سر عملیاتی (\lr{OpEx}) / \lr{NRE} & \lr{4/2} و \lr{12/6} میله & وارداتی/بومی؛ \lr{OpEx} سال ۱ برابر \lr{1.26} میلیارد و کف نقد \lr{-1.01} میلیارد \\
+اندازه بازار (\lr{TAM / SAM / SOM}) & \lr{110--476 / 55.2--238 / 11--51} & میلیارد تومان (فاز ۱ و ۲ متمرکز بر تهران و البرز؛ ۰ از ۵۰ مصاحبه) \\
+عملکرد دینامیکی (مدل تحلیلی) & افت \lr{78.2\%} / \lr{4.8}$\times$ & پیک \lr{FRF} و عمق برش پایدار در \lr{130--210 Hz} (در انتظار آزمون فاز ۱) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{4mm}
+\noindent\textbf{نکته درباره قالب لاستیکی و وضعیت آزمایش‌ها:} هزینه قالب اختصاصی رینگ \lr{Viton/FKM} خارج از بودجه پایه فازهای اول و دوم نگه داشته شده است (تا دریافت پیش‌فاکتور کتبی ثامن‌تجارت پیش از فاز ۳). تمامی اعداد فنی و تجاری پیش از اجرای ۱۲ آزمون آزمایشگاهی و ۵۰ مصاحبه میدانی به‌عنوان مدل مهندسی و برآورد اولیه معرفی می‌شوند.
+
+\end{document}
